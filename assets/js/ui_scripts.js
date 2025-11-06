@@ -2489,7 +2489,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .ripple-map {
         position: fixed;
         border-radius: 50%;
-        background: rgba(47, 76, 193, 0.3);
+        background: rgba(255, 255, 255, 0.3);
         transform: scale(0);
         animation: rippleMap 0.7s ease-out;
         pointer-events: none;
