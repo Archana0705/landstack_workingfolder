@@ -1505,6 +1505,8 @@ $(".parcel-info-mini").remove();
         ['fa-map', 'M Plan', 'm-plan', () => masterPlanView?.(data)],
         ['fa-hospital', 'N Facility', 'n-facility', () => nearByView?.(data, lat, long)],
         ['fa-plug-circle-bolt', 'Utilities', 'utilities', () => loadUtilityIconsPanel?.(data, lat, long)],
+        ['fa-solid fa-file-invoice-dollar', 'Properties', 'properties', () => propertyTaxInfo?.(data, lat, long)],
+        ['fa-solid fa-stamp', 'Layout', 'layout', () => laoutApprovalInfo?.(data, lat, long)],
     ];
 
     icons.forEach(([icon, label, panel, handler]) => {
@@ -3888,6 +3890,21 @@ function loadUtilityIconsPanel() {
     }
 }
 
+function propertyTaxInfo(){
+    clearVertexLabels();
+    facilitiesMarkerSourceClear();
+    
+    enableSubPannelView();
+ 
+}
+
+function laoutApprovalInfo(){
+    clearVertexLabels();
+    facilitiesMarkerSourceClear();
+    
+    enableSubPannelView();
+ 
+}
 function closeIGRInfoPanel(){
     const infoPanel = document.getElementById("igr-info-panel");
     if (infoPanel) {
@@ -6035,7 +6052,9 @@ $(document).on('click', '.parcel-actions .action-item', function (e) {
       'crop': '.cropContainer',
       'm-plan': '.mPlanContainer',
       'n-facility': '.nearbyfacilitiesContainer',
-      'utilities': '.utilitiesContainer'
+      'utilities': '.utilitiesContainer',
+      'properties': '.propertyTaxContainer',
+      'layout': '.layoutApprovalContainer'
     };
     const lat = parseFloat($("#latitude").val());
     const lon = parseFloat($("#longitude").val());
