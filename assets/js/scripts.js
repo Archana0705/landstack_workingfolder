@@ -5437,12 +5437,12 @@ function masterPlanView(){
 
     const masterContainer = document.createElement('div');
     masterContainer.id = 'masterplan-info-container';
-    masterContainer.className = 'mt-2 p-3 border rounded position-relative bg-white';
+    masterContainer.className = 'position-relative bg-white';
     masterContainer.style.maxHeight = '400px';
     masterContainer.style.overflow = 'hidden';
-    masterContainer.style.border = '1px solid #ddd';
-    masterContainer.style.borderRadius = '15px';
-    masterContainer.style.marginBottom = '8px';
+    // masterContainer.style.border = '1px solid #ddd';
+    // masterContainer.style.borderRadius = '15px';
+    // masterContainer.style.marginBottom = '8px';
 
     const sourceText = $('<div>').addClass('text-muted font12 mt-1').css('visibility', 'hidden');
     const closeBtn = $('<button>').addClass('btn-close ms-2').attr('aria-label', 'Close').on('click', () => {

@@ -2567,3 +2567,12 @@ document.addEventListener("DOMContentLoaded", () => {
         setInterval(checkNetworkSpeed,10000);
       });
 {/* // network */}
+
+
+// loader
+      window.addEventListener("load", () => {
+        const loader = document.getElementById("appLoader");
+        setTimeout(() => loader.classList.add("hide"), 500);   // smooth fade out
+        setTimeout(() => loader.remove(), 1100);               // cleanup
+      });
+{/* loader */}
