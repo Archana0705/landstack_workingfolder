@@ -483,8 +483,6 @@ map.on('singleclick', function (evt) {
     markerSource.clear();
     facilitiesMarkerSourceClear();
     // simplifiedHidePanel();
-    closeAregPanel();
-    closeFMBSketchPanel();
     const coordinates = ol.proj.toLonLat(evt.coordinate);
     const lon = coordinates[0].toFixed(6);
     const lat = coordinates[1].toFixed(6);
@@ -508,7 +506,9 @@ map.on('singleclick', function (evt) {
 var currentRequest = null;
 
 function landDetailsShow(lat,lon){
-    $("#latlongpoints").html(`(${lat}, ${lon})`);
+    $("#parcelSubPanel").removeClass("active");
+    $("#msgBox").hide();
+    $("#latlongpoints").html(`${lat}, ${lon}`);
     
     var allowRequest = null;
     if (currentRequest != null) {
@@ -556,17 +556,9 @@ function landDetailsShow(lat,lon){
                     $(".error-message").empty().hide();
                 }else{
                     responseMessage = response.message;
-                    showToast('warning', response.message)
-                    document.getElementById('areg-tab-container')?.remove();
-                    document.getElementById('crop-info-container')?.remove();
-                    document.getElementById('facility-info-container')?.remove();
-                    document.getElementById('fmb-sketch-info-panel')?.remove();
-                    document.getElementById('igr-info-container')?.remove();
-                    document.getElementById('vertex-info-container')?.remove();
-                    document.getElementById('facility-info-container')?.remove();
-                    document.getElementById('encumbrance-info-panel')?.remove();
-                    document.getElementById('masterplan-info-container')?.remove();
-                    $(".error-message").empty().text(responseMessage).show();
+                    $("#infohintdiv").text(responseMessage);
+                    $("#infoHint").show().fadeIn(500);
+                    
                     var response = {
                         "success": 0,
                         "message": "No Land Details Found",
@@ -599,15 +591,7 @@ function landDetailsShow(lat,lon){
             } else if(response.error == 0){
                 showToast('error', response.message)
                 $(".error-message").empty().text(response.message).show();
-                document.getElementById('areg-tab-container')?.remove();
-                document.getElementById('crop-info-container')?.remove();
-                document.getElementById('facility-info-container')?.remove();
-                document.getElementById('fmb-sketch-info-panel')?.remove();
-                document.getElementById('igr-info-container')?.remove();
-                document.getElementById('vertex-info-container')?.remove();
-                document.getElementById('facility-info-container')?.remove();
-                document.getElementById('encumbrance-info-panel')?.remove();
-                document.getElementById('masterplan-info-container')?.remove();
+                
             }else {
                 $(".error-message").empty().text(response.message).show();
                 var response = {
@@ -643,16 +627,7 @@ function landDetailsShow(lat,lon){
         error: function (xhr, status, error) {
         }
     });
-    document.getElementById('areg-tab-container')?.remove();
-    document.getElementById('crop-info-container')?.remove();
-    document.getElementById('fmb-sketch-info-panel')?.remove();
-    document.getElementById('igr-info-container')?.remove();
-    document.getElementById('vertex-info-container')?.remove();
-    document.getElementById('thematic-info-container')?.remove();
-    document.getElementById('JSB-info-container')?.remove();
-    document.getElementById('facility-info-container')?.remove();
-    document.getElementById('encumbrance-info-panel')?.remove();
-    document.getElementById('masterplan-info-container')?.remove();
+    
 }
 
 $(document).ready(function () {
@@ -750,14 +725,14 @@ $(document).ready(function () {
                             facilitiesMarkerSource.addFeature(feature);
                         
                             const listItem = $(`
-                                <li class="facility-item" style="margin-bottom: 3px;">
+                                <li class="facility-item" style="margin-bottom: 3px;font-family: 'Poppins', sans-serif;">
                                     <div class="d-flex facilities-details">
                                         <div class="facility-serial" style="width: 18px;">${index + 1}.</div>
                                         <div class="facility-name" style="flex: 1;">${facility.label ? facility.label: '-'}</div>
                                         <div class="facility-distance">${facility.distance ? facility.distance: '-'} ${facility.distance_unit ? facility.distance_unit: '-'}</div>
                                         <div class="facility-action">
                                             <a href="${direction}" target="_blank">
-                                                <img src="assets/icons/direction.svg" class="info-icon-img-style" alt="">
+                                                <i class='fas fa-directions info-icon-img-style' style='font-size: 20px;color: #314ec7;margin-left: 6px;' alt='Direction'></i>
                                             </a>
                                         </div>
                                     </div>
@@ -1523,7 +1498,7 @@ $(".parcel-info-mini").remove();
         ['fa-map-location-dot', 'FMB', 'fmb', () => openFMBSketchInfo?.(data, lat, long)],
         ['fa-vector-square', 'Vertex', 'vertex', () => highlightVertices?.(data.geojson_geom, data)],
         ['fa-coins', 'G-Value', 'g-value', () => openIGRInfo?.(data, lat, long)],
-        ['fa-file-contract', 'EC', 'ec', () => openECnfo?.(data, lat, long)],
+        ['fa-file-contract', 'EC', 'ec', () => openECInfo?.(data, lat, long)],
         ['fa-draw-polygon', 'Boundary', 'boundary', () => JSBIconInfo?.(data, lat, long)],
         ['fa-chart-area', 'Thematic', 'thematic', () => loadThematicIconsFromJson?.(data, lat, long)],
         ['fa-seedling', 'Crop', 'crop', () => cropDetails?.(data)],
@@ -1552,6 +1527,8 @@ $(".parcel-info-mini").remove();
       $('#offcanvasScrolling-left').offcanvas('show');
     }
 
+
+
     // Create subpanel element (DOM approach - safe)
     const subPanelEl = document.createElement('div');
     subPanelEl.className = 'parcel-info-mini';
@@ -1575,11 +1552,15 @@ $(".parcel-info-mini").remove();
     item.appendChild(span);
     return item;
     };
-
-    grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District', data.district_name || data.district_name_en || '-'));
-    grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk', data.taluk_name || '-'));
-    grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Village', isUrban ? (data.revenue_town_name || '-') : (data.village_name || '-'), 'full'));
-
+    if (!isUrban) {
+        grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District', data.district_name || data.district_name_en || '-'));
+        grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk', data.taluk_name || '-'));
+        grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Village', isUrban ? (data.revenue_town_name || '-') : (data.village_name || '-'), 'full'));
+    }else{
+        grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> Town', data.revenue_town_name || data.revenue_town_tamil_name || '-'));
+        grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> R.Ward', data.revenue_ward_name || '-'));
+        grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> R.Block', data.revenue_block_name || '-', 'full'));
+    }
     subPanelEl.appendChild(grid);
 
     // meta area
@@ -1587,16 +1568,44 @@ $(".parcel-info-mini").remove();
     meta1.className = 'pim-meta';
 
     const metaRow = (iconHtml, labelText, value) => {
-    const div = document.createElement('div');
-    div.innerHTML = `${iconHtml} <span>${labelText}</span> <strong>${safe(value)}</strong>`;
-    return div;
+    const row = document.createElement('div');
+
+    const iconSpan = document.createElement('span');
+    iconSpan.className = 'meta-icon';
+    iconSpan.innerHTML = iconHtml || '';
+    row.appendChild(iconSpan);
+
+    row.appendChild(document.createTextNode(' '));
+
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = labelText + ':';
+    row.appendChild(labelSpan);
+
+    row.appendChild(document.createTextNode(' '));
+
+    const strong = document.createElement('strong');
+    if (value instanceof Node) {
+        strong.appendChild(value);
+    } else {
+        const text = (typeof safe === 'function') ? safe(value ?? '-') : String(value ?? '-');
+        strong.textContent = text;
+    }
+    row.appendChild(strong);
+
+    return row;
     };
 
-    meta1.appendChild(metaRow('<i class="fa-solid fa-code-branch"></i>', 'LGD:', data.lgd_village_code || '-'));
-    meta1.appendChild(metaRow('<i class="fa-solid fa-hashtag"></i>', 'Survey:', data.survey_number || '-'));
-    meta1.appendChild(metaRow('<i class="fa-solid fa-diagram-next"></i>', 'Sub Div:', data.sub_division || '-'));
+    meta1.appendChild(metaRow('<i class="fa-solid fa-code-branch"></i>', 'LGD', data.lgd_village_code));
+    meta1.appendChild(metaRow('<i class="fa-solid fa-hashtag"></i>', 'Survey', data.survey_number));
+
+    const subDivSpan = document.createElement('span');
+    subDivSpan.id = 'subdivelement';
+    subDivSpan.textContent = data.sub_division ?? '-';
+
+    meta1.appendChild(metaRow('<i class="fa-solid fa-diagram-next"></i>', 'Sub Div', subDivSpan));
 
     subPanelEl.appendChild(meta1);
+
 
     // insert above the subPanelContent element (outside + above)
     const subPanelContentEl = document.getElementById('subPanelContent');
@@ -1790,7 +1799,7 @@ function displayVertexDetails(vertices) {
     });
 
     // Append close button to title
-    panelTitle.appendChild(closeButton);
+    // panelTitle.appendChild(closeButton);
 
     // Create the table content
     let vertexTableContent = `
@@ -1966,15 +1975,7 @@ function highlightVertex(coordinate) {
 function openAregInfo(data) {
     facilitiesMarkerSourceClear();
     $(".error-message").empty().hide();
-    document.getElementById('vertex-info-container')?.remove();
-    document.getElementById('crop-info-container')?.remove();
-    document.getElementById('fmb-sketch-info-panel')?.remove();
-    document.getElementById('thematic-info-container')?.remove();
-    document.getElementById('JSB-info-container')?.remove();
-    document.getElementById('igr-info-container')?.remove();
-    document.getElementById('facility-info-container')?.remove();
-    document.getElementById('encumbrance-info-panel')?.remove();
-    document.getElementById('masterplan-info-container')?.remove();
+    
 
     let sub_division_numbers = '';
     var lapad_district_codes = LpadAdding(data.district_code,'district');
@@ -2008,6 +2009,8 @@ function openAregInfo(data) {
                 if (result.count > 0 && result.message == 'Sub division Details Found') {
                     if(result.data.length == 1){
                         $("#subDivs").text(result.data.subdiv_no);
+                        $("#subdivelement").text(result.data.subdiv_no);
+
                         sub_division_numbers = data.is_fmb == 1 ? ($("#subDivs").text() != null ? $("#subDivs").text() : '-') : '-';
 
                         const params = {
@@ -2075,7 +2078,9 @@ function openAregInfo(data) {
                         
                 }
             } else {
-                $(".error-message").empty().text('No sub divisions found in Areg for the selected location').show();
+                enableSubPannelView();
+                $(".pattaContainer").html('<div id="msgBox" class="message-box"></div>');
+                showMessage("info", "No sub divisions found in Areg for the selected location");
             }
         })
         .catch(error => {
@@ -2111,6 +2116,7 @@ function openAregInfo(data) {
                 if (result.count > 0 && result.message == 'Sub division Details Found') {
                     if(result.data.length == 1){
                         $("#subDivs").text(result.data.subdiv_no);
+                        $("#subdivelement").text(result.data.subdiv_no);
                         sub_division_numbers = data.is_fmb == 1 ? ($("#subDivs").text() != null ? $("#subDivs").text() : '-') : '-';
 
                         const urbanParams = {
@@ -2204,21 +2210,17 @@ function fetchAreg(params){
             beforeSend: function(){
             },
             success: function (response) {
-            if (response.success) {
-                if(response.success == 1){
-                    $(".error-message").empty().hide();
-                    const responseData = response;
-                    populateInfoPanel(responseData);
-                }else{
-                    $(".error-message").empty().text(response.message).show();
-                }
-                } else {
-                    console.error(response.message);
-                    $(".error-message").empty().text(response.message).show();
-                }
+            const responseData = response;
+                populateInfoPanel(responseData);
             },
             error: function (xhr, status, error) {
                 console.error('Error in fetching AREG - ', error);
+                let responseDetails = {
+                    success:0,
+                    message:"Error in fetching AREG",
+                    error:error
+                }
+                populateInfoPanel(responseDetails);
             }
         });
         $("#subdivision_info").empty().hide();
@@ -2229,6 +2231,7 @@ function fetchAregForUrban(urbanParams){
     
     var landType = urbanParams.areaType;
     enableSubPannelView();
+    $(".pattaContainer").empty();
     $.ajax({
             url: `${BASE_URL}/v1/tamil_nillam_urban_ownership`,
         method: 'POST',
@@ -2237,22 +2240,25 @@ function fetchAregForUrban(urbanParams){
         beforeSend: function(){
         },
         success: function (response) {
-                if (response.success == 1) {
-                    populateInfoPanel(response,landType);
-            } else {
-                console.error(response.message);
-                $(".error-message").empty().text(response.message).show();
-            }
+                
+            populateInfoPanel(response,landType);
         },
         error: function (xhr, status, error) {
             console.error('Error in fetching AREG - ', error);
+            populateInfoPanel(response,landType);
         }
     });
 }
 
 function populateInfoPanel(response, landType) {
-    $(".error-message").empty();
     $(".pattaContainer").empty();
+    let aregResponse = response;
+    console.log(response);
+    if(aregResponse.success != 1){
+        $(".pattaContainer").html('<div id="msgBox" class="message-box"></div>');
+        showMessage('error',aregResponse.message);
+        return;
+    }
   // helper to find pattaContainer inside the subpanel area
   function findPattaContainer() {
     const subPanelContent = document.getElementById('subPanelContent');
@@ -2487,7 +2493,6 @@ function populateInfoPanel(response, landType) {
       }
 
     } else {
-      closeAregPanel();
       $(".error-message").empty().text('No Ownership Details Found for the Selected Land Parcel').show();
     }
   } else {
@@ -2585,7 +2590,7 @@ function populateInfoPanel(response, landType) {
       `;
 
       // Append all
-      tabContainer.appendChild(closeButton);
+    //   tabContainer.appendChild(closeButton);
       tabContainer.appendChild(tabNav);
       tabContainer.appendChild(tabContent);
       tabContent.appendChild(ownershipTabPane);
@@ -2667,30 +2672,6 @@ function populateInfoPanel(response, landType) {
   }
 }
 
-
-function showTabContent(tabId) {
-    const tabs = document.querySelectorAll("#areg-info-panel .tab-content");
-    tabs.forEach((tab) => {
-        tab.style.display = tab.id === tabId ? "block" : "none";
-    });
-
-    const tabButtons = document.querySelectorAll("#areg-info-panel .tabs button");
-    tabButtons.forEach((button) => {
-        button.classList.toggle("active", button.textContent === tabId.replace('-', ' '));
-    });
-}
-
-
-// Function to Close the Info Panel
-function closeAregPanel() {
-    const infoPanel = document.getElementById("areg-info-panel");
-    if (infoPanel) {
-        infoPanel.style.display = "none";
-    }
-}
-
-/** Areg Info Panel Creation End */
-
 /** FMB Sketch Info Panel Creation Start*/
 
 function openFMBSketchInfo(data) {
@@ -2726,6 +2707,7 @@ function openFMBSketchInfo(data) {
     }
     
     enableSubPannelView();
+    $(".fmbContainer").empty();
     $.ajax({
         url: `${FMB_SKETCH_URL}`,
         method: 'POST',
@@ -2759,6 +2741,7 @@ function openFMBSketchInfo(data) {
                             }
 
                             // Create PDF URL
+                            
                             const pdfURL = URL.createObjectURL(blob);
                             displayFMBSketch(pdfURL);
                             
@@ -2784,16 +2767,57 @@ function openFMBSketchInfo(data) {
             } else {
                 // alert(response.message);
                 $(".error-message").empty().text(response.message).show();
+
+                
             }
         },
         error: function (xhr, status, error) {
             $(".error-message").empty().text('Unable to fetch data from NIC. ', error).show();
+            let fmbpaloads={
+                message:'Unable to fetch data from NIC.',
+                success:0
+            }
+            displayFMBSketch(fmbpaloads);
         }
     });
 }
 
 function displayFMBSketch(fmbSketchUrl) {
+    // Clear any previous content
     $(".fmbContainer").empty();
+    
+    let pdfSrc = null;
+
+    if (typeof fmbSketchUrl === 'string' && fmbSketchUrl.trim() !== '') {
+        pdfSrc = fmbSketchUrl;
+    } else if (fmbSketchUrl && typeof fmbSketchUrl === 'object' && Number(fmbSketchUrl.success) === 1) {
+        // If backend ever passes an object with an explicit URL or data field, prefer them
+        if (typeof fmbSketchUrl.url === 'string' && fmbSketchUrl.url.trim() !== '') {
+            pdfSrc = fmbSketchUrl.url;
+        } else if (typeof fmbSketchUrl.data === 'string' && (fmbSketchUrl.data.startsWith('http') || fmbSketchUrl.data.startsWith('blob:') || fmbSketchUrl.data.startsWith('/'))) {
+            pdfSrc = fmbSketchUrl.data;
+        }
+    }
+
+    if (!pdfSrc) {
+        $(".fmbContainer").html('<div id="msgBox" class="message-box"></div>');
+
+        const msg = (fmbSketchUrl && typeof fmbSketchUrl === 'object' && fmbSketchUrl.message != null)
+            ? String(fmbSketchUrl.message)
+            : 'An unexpected error occurred while loading the sketch.';
+
+        try {
+            showMessage('error', msg);
+        } catch (err) {
+            console.error('showMessage failed:', err);
+            $('#msgBox').text(msg);
+        }
+
+        $(".error-message").empty().text(msg).show();
+
+        return;
+    }
+
     const fmbContainer = document.querySelector('.fmbContainer');
     const iconSection = document.querySelector('.info-icons');
 
@@ -2834,7 +2858,6 @@ function displayFMBSketch(fmbSketchUrl) {
     closeButton.setAttribute('aria-label', 'Close FMB sketch preview');
     closeButton.addEventListener('click', () => {
         sketchContainer.remove();
-        // preserve existing jQuery usage in your app
         if (window.$) $('.district-icon img').removeClass('district-icon-active');
     });
 
@@ -2860,7 +2883,8 @@ function displayFMBSketch(fmbSketchUrl) {
     sketchFrame.style.width = '100%';
     sketchFrame.style.height = '150px';
     sketchFrame.style.border = 'none';
-    sketchFrame.src = fmbSketchUrl + '#view=FitH&zoom=page-fit&toolbar=1&navpanes=1&scrollbar=1';
+    // Attach PDF URL with viewer parameters
+    sketchFrame.src = pdfSrc + '#view=FitH&zoom=page-fit&toolbar=1&navpanes=1&scrollbar=1';
     sketchFrame.allowFullscreen = true;
     sketchFrame.style.objectFit = 'cover';
 
@@ -2894,43 +2918,27 @@ function displayFMBSketch(fmbSketchUrl) {
 
     // Append close & fullscreen button
     panelTitle.appendChild(fullscreenButton);
-    panelTitle.appendChild(closeButton);
+    // panelTitle.appendChild(closeButton);
 
     // Append the title and iframe content
     sketchContainer.appendChild(panelTitle);
     sketchContainer.appendChild(sketchFrame);
 
     // Insert the sketch container inside the chosen parent (.fmbContainer preferred)
-    // If we found .fmbContainer, append to it; otherwise insert after .info-icons like before
     if (fmbContainer) {
         fmbContainer.appendChild(sketchContainer);
         // Optionally bring it into view
         sketchContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
-        // previous behavior: insert after .info-icons
         iconSection.insertAdjacentElement('afterend', sketchContainer);
     }
 }
 
 
-function closeFMBSketchPanel() {
-    const infoPanel = document.getElementById("fmb-sketch-info-panel");
-    if (infoPanel) {
-        const iframe = document.getElementById("fmb-sketch-viewer");
-        infoPanel.style.display = "none";
-        iframe.src = ""; // Clear the iframe content
-    }
-
-}
-
-
-/** FMB Sketch Info Panel Creation End*/
-
 /** IGR Info Panel */
 function openIGRInfo(data, lat, long) {
     clearVertexLabels();
     facilitiesMarkerSourceClear();
-    $(".error-message").empty().hide();
 
     if (data.rural_urban === "rural") {
         const params = {
@@ -2990,7 +2998,7 @@ function openIGRInfo(data, lat, long) {
                     });
 
                     // Append close button to panel title
-                    panelTitle.appendChild(closeButton);
+                    // panelTitle.appendChild(closeButton);
 
                     // Append the title to the container
                     igrContainer.appendChild(panelTitle);
@@ -3050,22 +3058,24 @@ function openIGRInfo(data, lat, long) {
                             igrContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }
 
-                        $(".error-message").empty().hide();
                     } else {
-                        $(".error-message").empty().text('Guideline Value not found for the selected Land').show();
+                        $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
+                        showMessage('error', 'Guideline Value not found for the selected Land');
                     }
                 } else {
                     console.error(response.message);
-                    $(".error-message").empty().text(response.message).show();
+                     $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
+                    showMessage('error', msg);
                 }
             },
             error: function (xhr, status, error) {
-                console.error("Error in fetching IGR Land Value - ", error);
-                $(".error-message").empty().text("Error in fetching IGR Land Value - " + error).show();
+                $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
+                showMessage('info', 'Error in fetching IGR Land Value'+error);
             }
         });
     } else {
-        $(".error-message").empty().text('Urban in Progress').show();
+        $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
+        showMessage('info', 'Urban in Progress');
     }
 }
 
@@ -3113,7 +3123,7 @@ function loadThematicIconsFromJson() {
                 if (window.$) $('.district-icon img').removeClass('district-icon-active');
             });
 
-            panelTitle.appendChild(closeButton);
+            // panelTitle.appendChild(closeButton);
             thematicContainer.appendChild(panelTitle);
 
             const scrollWrapper = document.createElement('div');
@@ -3195,7 +3205,7 @@ function loadThematicIconsFromJson() {
                         }
 
                         const textDiv = document.createElement("div");
-                        textDiv.innerHTML = `<strong class="font-size-9 p-a">${layer.name}</strong>`;
+                        textDiv.innerHTML = `<strong class="font-size-8 p-a">${layer.name}</strong>`;
 
                         card.appendChild(iconSpan);
                         card.appendChild(textDiv);
@@ -3276,7 +3286,7 @@ function JSBIconInfo(data, lat, long) {
         if (window.$) $('.district-icon img').removeClass('district-icon-active');
     });
 
-    panelTitle.appendChild(closeButton);
+    // panelTitle.appendChild(closeButton);
     JSBContainer.appendChild(panelTitle);
 
     const scrollWrapper = document.createElement('div');
@@ -3362,7 +3372,7 @@ function JSBIconInfo(data, lat, long) {
                     const titles = document.createElement('div');
                     const title = document.createElement('strong');
                     title.textContent = (field.layer_display_name == 'TANGEDCO') ? 'TNPDCL' : field.layer_display_name || '';
-                    title.className = 'p-a font-size-9';
+                    title.className = 'p-a font-size-8';
 
                     titles.appendChild(title);
                     imgWrapper.appendChild(img);
@@ -3442,7 +3452,7 @@ function nearByView() {
         if (window.$) $('.district-icon img').removeClass('district-icon-active');
     });
 
-    panelTitle.appendChild(closeButton);
+    // panelTitle.appendChild(closeButton);
     JSBContainer.appendChild(panelTitle);
 
     const scrollWrapper = document.createElement('div');
@@ -5109,13 +5119,12 @@ navButtons.forEach(button => {
 });
 
 
-function openECnfo(data){
+function openECInfo(data){
     var result = data;
     clearVertexLabels();
     facilitiesMarkerSourceClear();
-    $(".error-message").empty().hide();
     enableSubPannelView();
-    
+    $(".ECContainer").empty();
     $.ajax({
         url: GI_VIEWER_API_URL + '/encumbrance_certificate',
         type: "POST",
@@ -5138,12 +5147,19 @@ function openECnfo(data){
                 if(ec_status == 100){
                     displayEncumbranceCertificate(ECBase64String);
                 }else{
-                    $(".error-message").empty().text('No Encumbrance Certificate data found for selected survey/subdivision').show();
+                    $(".ECContainer").html('<div id="msgBox" class="message-box"></div>');
+                    showMessage('error', 'No Encumbrance Certificate data found for selected survey/subdivision');
                 }
+            }else{
+                console.log("response",response);
+                $(".ECContainer").html('<div id="msgBox" class="message-box"></div>');
+                showMessage('error', 'Encumbrance Certificate data unable to fetch');
             }
         },
         error: function(xhr, status, error) {
             console.log(error);
+            $(".ECContainer").html('<div id="msgBox" class="message-box"></div>');
+            showMessage('error', 'No Encumbrance Certificate data found for selected survey/subdivision');
         }
     });
     
@@ -5166,7 +5182,7 @@ function displayEncumbranceCertificate(base64String) {
     const ecContainer = document.createElement('div');
     ecContainer.id = 'encumbrance-info-panel';
     ecContainer.className = 'mt-2 p-3 border rounded position-relative bg-white text-center';
-    ecContainer.style.maxWidth = '250px';
+    ecContainer.style.maxWidth = 'auto';
     ecContainer.style.cursor = 'pointer';
     ecContainer.style.border = '1px solid #ddd';
     ecContainer.style.borderRadius = '15px';
@@ -5231,7 +5247,7 @@ function displayEncumbranceCertificate(base64String) {
     });
 
     ecContainer.appendChild(panelTitle);
-    ecContainer.appendChild(closeButton);
+    // ecContainer.appendChild(closeButton);
     ecContainer.appendChild(previewFrame);
 
     // Append inside .ECContainer (preferred) or fallback to after .info-icons
@@ -5412,10 +5428,10 @@ function masterPlanView(){
         if (window.$) $('.district-icon img').removeClass('district-icon-active');
     });
     const headerRow = $('<div>').addClass('d-flex justify-content-between align-items-start mb-2');
-    headerRow.append(sourceText, closeBtn);
+    // headerRow.append(sourceText, closeBtn);
     $(masterContainer).append(headerRow);
 
-    const heading = $('<h5>')
+    const heading = $('<h6>')
         .addClass('text-center mb-2 font12 fw-bold')
         .text('Master Plan Information for selected location');
     $(masterContainer).append(heading);
@@ -5763,7 +5779,10 @@ function goToLocation() {
     markerSource.addFeature(markerFeature);
 
     // Call function to load land details
-    landDetailsShow(lat, lng);
+    landDetailsShow(latInput, lngInput);
+    $("#latitude").val(latInput);
+    $("#longitude").val(lngInput);
+    $("#parcelPopup").show();
 }
 
 let watchId = null;
@@ -5944,8 +5963,7 @@ function moveToCurrentLocation() {
                 const iframe = document.getElementById('pattaViewerFrame');
                 iframe.src = `data:application/pdf;base64,${base64PDF}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`;
 
-                // Optional: show a small thumbnail inside tab (if desired)
-                // Or rely on the fullscreen button
+               
 
                 // Create modal dynamically if not exists
                 if (!document.getElementById('pattaModal')) {
@@ -6019,6 +6037,9 @@ $(document).on('click', '.parcel-actions .action-item', function (e) {
       'n-facility': '.nearbyfacilitiesContainer',
       'utilities': '.utilitiesContainer'
     };
+    const lat = parseFloat($("#latitude").val());
+    const lon = parseFloat($("#longitude").val());
+    $("#subPanelTitle").text(panelKey.charAt(0).toUpperCase() + panelKey.slice(1) + " Information ("+lat+", "+lon+")");
 
     // 4. Hide all sub panels, then show the matched one (if any)
     const $subPanels = $('#subPanelContent').children();
@@ -6033,3 +6054,29 @@ $(document).on('click', '.parcel-actions .action-item', function (e) {
       console.warn('No container mapped for panelKey:', panelKey);
     }
 });
+
+function showMessage(type, text) {
+
+  // Capitalize first letter
+  text = text.charAt(0).toUpperCase() + text.slice(1);
+
+  const msgBox = document.getElementById("msgBox");
+  msgBox.className = "message-box"; // reset
+
+  if (type === "info") msgBox.classList.add("message-info");
+  if (type === "warning") msgBox.classList.add("message-warning");
+  if (type === "error") msgBox.classList.add("message-error");
+
+  msgBox.innerHTML = text;
+  msgBox.style.display = "block";
+
+  // Auto hide after 30 seconds
+//   setTimeout(() => {
+//     msgBox.style.display = "none";
+//   }, 30000);
+}
+
+
+// showMessage("info", "This is an info message");
+// showMessage("warning", "This is a warning message");
+// showMessage("error", "Something went wrong!");

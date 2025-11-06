@@ -486,6 +486,16 @@
         }
       });
       
+      const $infoHint = $('#infoHint');
+      const $closeinfoHintBtn = $('#closeinfoHint');
+
+      if ($infoHint.length && $closeinfoHintBtn.length) {
+          $closeinfoHintBtn.on('click', function () {
+              $infoHint.addClass('fade-out');
+              setTimeout(() => $infoHint.hide(), 500);
+          });
+      }
+
       function showToast(msg, type="info"){
         const toast = `<div class="toast align-items-center text-bg-${type} border-0 show" role="alert" style="position:fixed; bottom:80px; right:20px; z-index:2000;">
           <div class="d-flex"><div class="toast-body">${msg}</div>
@@ -493,27 +503,7 @@
         $('body').append(toast);
       }
       
-      // $('.basemap-btn').on('click', function() {
-      //   $('.basemap-btn').removeClass('active');
-      //   $(this).addClass('active');
       
-      //   const val = $(this).data('value');
-      //   if (val === 'Satellite') {
-      //     map.getLayers().getArray()[0].setSource(
-      //       new ol.source.XYZ({
-      //         url: 'https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png' // replace with satellite source
-      //       })
-      //     );
-      //   } else if (val === 'Terrain') {
-      //     map.getLayers().getArray()[0].setSource(
-      //       new ol.source.XYZ({
-      //         url: 'https://{a-c}.tile.opentopomap.org/{z}/{x}/{y}.png'
-      //       })
-      //     );
-      //   } else {
-      //     map.getLayers().getArray()[0].setSource(new ol.source.OSM());
-      //   }
-      // });
       
       $('.filter-btn').on('click', function() {
         $('.filter-btn').removeClass('active');
@@ -1349,7 +1339,7 @@
     // <!-- land parcel -->
     
       const subPanel = document.getElementById('parcelSubPanel');
-      const subPanelTitle = document.getElementById('subPanelTitle');
+      // const subPanelTitle = document.getElementById('subPanelTitle');
       // const subPanelContent = document.getElementById('subPanelContent');
       const minimizeBtn = document.getElementById('minimizeSubPanel');
       const closeBtn = document.getElementById('closeSubPanel');
@@ -1367,9 +1357,6 @@
             console.warn('Missing data-panel attribute on', item);
             return;
           }
-          
-          subPanelTitle.textContent = `${type.charAt(0).toUpperCase()}${type.slice(1)} Information`;
-          
           //  // show subpanel
           subPanel.classList.add('active');
           subPanel.classList.remove('minimized');

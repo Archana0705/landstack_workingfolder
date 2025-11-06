@@ -3503,3 +3503,56 @@ cubic-bezier(0.25, 1, 0.3, 1);
   .clear-btn:hover {
     color: #333;
   }
+
+  .message-box {
+  padding: 25px 10px;
+  border-radius: 6px;
+  margin: 10px 0;
+  font-weight: 500;
+  text-align: center;
+  display: none;
+}
+
+.message-info {
+  background: #e8f4ff;
+  color: #005fa3;
+  border: 1px solid #90c9ff;
+}
+
+.message-warning {
+  background: #fff8e5;
+  color: #a07600;
+  border: 1px solid #ffd966;
+}
+
+.message-error {
+  background: #ffe7e7;
+  color: #a30000;
+  border: 1px solid #ff9b9b;
+}
+#infoHint{
+  display: none;
+}
+.font-size-8{
+  font-size: 8px;
+}
+.JSB-icon-card img {
+    padding: 2px;
+    margin: 0px;
+    border-radius: 10px;
+    background-color: #2f4cc1;
+}
+.JSB-icon-card:hover, .JSB-icon-card.active {
+    transform: scale(1.1);
+    transition: all 0.1s ease-in-out;
+    font-weight: 600 !important;
+}
+.JSB-icon-card-active {
+    background: #ff0000 !important;
+    border-radius: 300px !important;
+    padding: 4px !important;
+}
+.facility-action img{
+  width: 20px;
+  height: 20px;
+}
