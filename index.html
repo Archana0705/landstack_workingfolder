@@ -541,7 +541,73 @@
                     <div class="nearbyfacilitiesContainer"></div>
                     <div class="utilitiesContainer"></div>
                     <div class="propertyTaxContainer"></div>
-                    <div class="layoutApprovalContainer"></div>
+                    <div class="layoutApprovalContainer">
+
+                        <!-- layout approval -->
+                         <div class="layout-approval-card">
+  <div class="la-header">
+    <i class="fa-solid fa-file-signature"></i>
+    <h5>Layout Approval Details</h5>
+  </div>
+
+  <div class="la-grid">
+    <div class="la-item">
+      <label>Layout Approval</label>
+      <span class="status approved"><i class="fa-solid fa-circle-check"></i> Yes</span>
+    </div>
+
+    <div class="la-item">
+      <label>Approval Number</label>
+      <span>TNURB/2025/11234</span>
+    </div>
+
+    <div class="la-item">
+      <label>Applicant Name</label>
+      <span>R. Kumar</span>
+    </div>
+
+    <div class="la-item full">
+      <label>Survey Numbers</label>
+      <div class="survey-tags">
+        <span>169/1</span>
+        <span>169/2</span>
+        <span>169/4</span>
+        <span>170/3A</span>
+      </div>
+    </div>
+
+    <div class="la-item">
+      <label>Village Name</label>
+      <span>Patchapalayam</span>
+    </div>
+
+    <div class="la-item">
+      <label>Site Area (sq.ft)</label>
+      <span>12,480</span>
+    </div>
+
+    <div class="la-item">
+      <label>Centage (₹)</label>
+      <span>45,000</span>
+    </div>
+
+    <div class="la-item">
+      <label>OSR Charge (₹)</label>
+      <span>1,20,000</span>
+    </div>
+
+    <div class="la-item full la-plan">
+      <label>Layout Plan</label>
+      <a href="assets/pdf/pdf.pdf" target="_blank" class="la-link">
+        <i class="fa-solid fa-file-pdf"></i> View Approved Plan (PDF)
+      </a>
+    </div>
+  </div>
+</div>
+                         <!-- layout approval -->
+
+
+                    </div>
                 </div>
             </div>
         </div>
@@ -1255,6 +1321,18 @@
             </div>
         </div>
     </div>
+
+        <!-- layout approval pdf modal -->
+    <div id="pdfModal" class="pdf-modal">
+      <div class="pdf-overlay"></div>
+      <div class="pdf-content">
+        <button class="pdf-close" id="closePdfBtn" aria-label="Close PDF">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <iframe id="pdfViewer" src="" frameborder="0"></iframe>
+      </div>
+    </div> 
+    <!-- layout approval pdf modal -->
 
 
     <script src="vendor/jquery/jquery-3.7.1.min.js"></script>

@@ -3556,3 +3556,203 @@ cubic-bezier(0.25, 1, 0.3, 1);
   width: 20px;
   height: 20px;
 }
+
+ /* =====================
+   Layout Approval Section
+   ===================== */
+.layout-approval-card {
+  background: linear-gradient(180deg, #ffffffdd, #f8faff);
+  backdrop-filter: blur(6px);
+  border: 1px solid #e5e9ff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(47, 76, 193, 0.08);
+  padding: 14px 16px 18px;
+  font-family: "Poppins", sans-serif;
+  color: #1a2b6b;
+  margin-top: 12px;
+  animation: fadeUp 0.3s ease both;
+}
+
+/* Header */
+.la-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2f4cc1;
+  border-bottom: 1px solid #e8ebff;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+.la-header i {
+  font-size: 18px;
+  color: #3e5af1;
+}
+
+/* Grid Layout */
+.la-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px 14px;
+}
+
+.la-item {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #edf0ff;
+  padding: 8px 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.la-item.full {
+  grid-column: 1 / -1;
+}
+
+/* Labels and values */
+.la-item label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5a6ab4;
+  margin-bottom: 2px;
+}
+.la-item span {
+  font-size: 13px;
+  color: #222;
+  font-weight: 500;
+}
+
+/* Survey numbers as tags */
+.survey-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.survey-tags span {
+  background: #eef2ff;
+  color: #2f4cc1;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+/* Status styles */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+.status i {
+  font-size: 11px;
+}
+.status.approved {
+  color: #22b573;
+}
+.status.rejected {
+  color: #e63946;
+}
+
+/* Layout plan link */
+.la-plan .la-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f3f5ff;
+  color: #2f4cc1;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.la-plan .la-link:hover {
+  background: #e3e6ff;
+  color: #1a2b6b;
+}
+.la-plan .la-link i {
+  font-size: 15px;
+  color: #e53935;
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* PDF Modal Overlay */
+.pdf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.pdf-modal.active {
+  display: flex;
+}
+
+/* Content Container */
+.pdf-content {
+  position: relative;
+  width: 90%;
+  height: 90%;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  animation: scaleIn 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+/* Iframe PDF Viewer */
+.pdf-content iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Close Button */
+.pdf-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  border: none;
+  font-size: 20px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+.pdf-close:hover {
+  background: #2f4cc1;
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+/* Overlay fade */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Popup scale animation */
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+/*pd viewer*/

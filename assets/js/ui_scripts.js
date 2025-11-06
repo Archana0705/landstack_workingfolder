@@ -2192,3 +2192,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // <!-- tolltip -->
+
+
+    // <!-- pdf viewer -->
+
+      document.addEventListener("DOMContentLoaded", () => {
+  const pdfLinks = document.querySelectorAll(".la-link");
+  const pdfModal = document.getElementById("pdfModal");
+  const pdfViewer = document.getElementById("pdfViewer");
+  const closePdfBtn = document.getElementById("closePdfBtn");
+
+  pdfLinks.forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      const pdfUrl = link.getAttribute("href");
+      openPdfModal(pdfUrl);
+    });
+  });
+
+  function openPdfModal(url) {
+    pdfViewer.src = url;
+    pdfModal.classList.add("active");
+    document.body.style.overflow = "hidden"; // prevent background scroll
+  }
+
+  function closePdfModal() {
+    pdfModal.classList.remove("active");
+    pdfViewer.src = ""; // stop loading
+    document.body.style.overflow = "";
+  }
+
+  closePdfBtn.addEventListener("click", closePdfModal);
+  pdfModal.querySelector(".pdf-overlay")?.addEventListener("click", closePdfModal);
+});
+
+
+    // <!-- pdf viewer -->
