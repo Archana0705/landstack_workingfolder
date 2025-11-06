@@ -260,7 +260,7 @@
             <div class="panel-body">
                 <!-- === Filter Tabs === -->
                 <div class="filter-mode-toggle mb-3">
-                    <button class="filter-btn active" data-mode="rural" >
+                    <button class="filter-btn active" data-mode="rural">
                         <i class="fa-solid fa-tree-city me-1"></i> Rural
                     </button>
                     <button class="filter-btn" data-mode="urban">
@@ -275,7 +275,7 @@
 
 
                     <div class="mainWrap">
-                         <div class="filter-field show">
+                        <div class="filter-field show">
                             <label>Select District</label>
                             <select class="form-select form-select-sm" id="district-dropdown">
                                 <option>Select District</option>
@@ -288,35 +288,35 @@
                             </select>
                         </div>
 
-                    
 
 
 
-                    <!-- Rural Tab -->
-                    <div class="filter-tab active" id="filterRural">
-                       
-                        <div class="filter-field">
-                            <label>Select Village</label>
-                            <select class="form-select form-select-sm" id="village-dropdown">
-                                <option>Select Village</option>
-                            </select>
+
+                        <!-- Rural Tab -->
+                        <div class="filter-tab active" id="filterRural">
+
+                            <div class="filter-field">
+                                <label>Select Village</label>
+                                <select class="form-select form-select-sm" id="village-dropdown">
+                                    <option>Select Village</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Select Survey Number</label>
+                                <select class="form-select form-select-sm" id="survey-number-dropdown">
+                                    <option>Select Survey Number</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Select Sub Division</label>
+                                <select class="form-select form-select-sm" id="sub-division-dropdown">
+                                    <option>Select Sub Division</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="filter-field">
-                            <label>Select Survey Number</label>
-                            <select class="form-select form-select-sm" id="survey-number-dropdown">
-                                <option>Select Survey Number</option>
-                            </select>
-                        </div>
-                        <div class="filter-field">
-                            <label>Select Sub Division</label>
-                            <select class="form-select form-select-sm" id="sub-division-dropdown">
-                                <option>Select Sub Division</option>
-                            </select>
-                        </div>
-                    </div>
-                    <!-- Urban Tab -->
-                    <div class="filter-tab" id="filterUrban">
-                        <!-- <div class="filter-field">
+                        <!-- Urban Tab -->
+                        <div class="filter-tab" id="filterUrban">
+                            <!-- <div class="filter-field">
                             <label>Select District</label>
                             <select class="form-select form-select-sm">
                                 <option>Select District</option>
@@ -328,54 +328,53 @@
                                 <option>Select Taluk</option>
                             </select>
                         </div> -->
-                        <div class="filter-field">
-                            <label>Select Town</label>
-                            <select class="form-select form-select-sm" id="town-dropdown">
-                                <option>Select Town</option>
-                            </select>
+                            <div class="filter-field">
+                                <label>Select Town</label>
+                                <select class="form-select form-select-sm" id="town-dropdown">
+                                    <option>Select Town</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Select Ward</label>
+                                <select class="form-select form-select-sm" id="ward-dropdown">
+                                    <option>Select Ward</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Select Block</label>
+                                <select class="form-select form-select-sm" id="block-dropdown">
+                                    <option>Select Block</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Select Survey Number</label>
+                                <select class="form-select form-select-sm" id="urban-survey-number-dropdown">
+                                    <option>Select Survey Number</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Select Sub Division</label>
+                                <select class="form-select form-select-sm" id="urban-sub-division-dropdown">
+                                    <option>Select Sub Division</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="filter-field">
-                            <label>Select Ward</label>
-                            <select class="form-select form-select-sm" id="ward-dropdown">
-                                <option>Select Ward</option>
-                            </select>
-                        </div>
-                        <div class="filter-field">
-                            <label>Select Block</label>
-                            <select class="form-select form-select-sm" id="block-dropdown">
-                                <option>Select Block</option>
-                            </select>
-                        </div>
-                        <div class="filter-field">
-                            <label>Select Survey Number</label>
-                            <select class="form-select form-select-sm" id="urban-survey-number-dropdown">
-                                <option>Select Survey Number</option>
-                            </select>
-                        </div>
-                        <div class="filter-field">
-                            <label>Select Sub Division</label>
-                            <select class="form-select form-select-sm" id="urban-sub-division-dropdown">
-                                <option>Select Sub Division</option>
-                            </select>
-                        </div>
-                    </div>
 
-                    </div> 
+                    </div>
                     <!-- Goto Tab -->
                     <div class="filter-tab" id="filterGoto">
                         <div class="filter-field">
                             <label>Enter your place name</label>
                             <div class="input-group search-input-group mb-2">
                                 <input type="search" class="form-control" placeholder="Enter place name..."
-                                       onkeypress="if(event.keyCode==13) { searchlocation(); }"
-                                       id="search_query_text"
-                                       oninput="this.value = this.value.replace(/[^0-9a-z ]/gi, '')"
-                                       maxlength="20" autocomplete="off">
+                                    onkeypress="if(event.keyCode==13) { searchlocation(); }" id="search_query_text"
+                                    oninput="this.value = this.value.replace(/[^0-9a-z ]/gi, '')" maxlength="20"
+                                    autocomplete="off">
                                 <button class="btn btn-search" type="button" onclick="searchlocation()">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
-                                         class="bi bi-search search-icon" viewBox="0 0 16 16">
+                                        class="bi bi-search search-icon" viewBox="0 0 16 16">
                                         <path fill-rule="evenodd"
-                                              d="M11 6a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM15.7 14.3l-3.9-3.9a6 6 0 1 0-1.4 1.4l3.9 3.9a1 1 0 0 0 1.4-1.4z"/>
+                                            d="M11 6a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM15.7 14.3l-3.9-3.9a6 6 0 1 0-1.4 1.4l3.9 3.9a1 1 0 0 0 1.4-1.4z" />
                                     </svg>
                                 </button>
                                 <ul class="search-results d-none" id="result_search"></ul>
@@ -384,11 +383,13 @@
                         <div class="text-center text-muted my-2">— or —</div>
                         <div class="filter-field">
                             <label>Latitude (Decimal Degrees)</label><span style="color:red;">*</span>
-                            <input type="text" class="form-control form-control-sm latlongdiv" id="latitude_div" placeholder="e.g., 11.0234">
+                            <input type="text" class="form-control form-control-sm latlongdiv" id="latitude_div"
+                                placeholder="e.g., 11.0234">
                         </div>
                         <div class="filter-field">
                             <label>Longitude (Decimal Degrees)</label><span style="color:red;">*</span>
-                            <input type="text" class="form-control form-control-sm latlongdiv" id="longitude_div" placeholder="e.g., 78.1567">
+                            <input type="text" class="form-control form-control-sm latlongdiv" id="longitude_div"
+                                placeholder="e.g., 78.1567">
                         </div>
                     </div>
                 </div>
@@ -460,7 +461,7 @@
                 <div id="section-thematic" class="layer-section d-none">
                     <label class="form-label small mb-2">Thematic Maps</label>
                     <div class="accordion" id="themeAccordion">
-                        
+
                     </div>
                     <!-- End accordion -->
                 </div>
@@ -508,7 +509,7 @@
 
             <!-- Scrollable content starts here -->
             <div class="parcel-content">
-                
+
             </div>
             <!-- Sub Panel -->
             <div class="parcel-subpanel" id="parcelSubPanel">
@@ -540,76 +541,268 @@
                     <div class="mPlanContainer"></div>
                     <div class="nearbyfacilitiesContainer"></div>
                     <div class="utilitiesContainer"></div>
-                    <div class="propertyTaxContainer"></div>
+                    <div class="propertyTaxContainer">
+                        <!-- property tax -->
+                        <div id="parcelSubPanel111" class="parcel-tax-panel">
+                            <!-- Property Header -->
+                            <div class="property-header">
+                                <div class="property-info">
+                                    <i class="fa-solid fa-house-chimney"></i>
+                                    <div>
+                                        <h5>Property ID: 633666 (Rural)</h5>
+                                        <p>Contains <strong>2 Buildings</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Property Tree -->
+                            <div class="property-tree">
+                                <!-- Building Node -->
+                                <div class="building-node">
+                                    <div class="tree-connector"></div>
+                                    <div class="building-header" onclick="toggleBuilding('b112')">
+                                        <div class="left">
+                                            <i class="fa-solid fa-building"></i>
+                                            <span class="building-title">Building ID: 112</span>
+                                        </div>
+                                        <div class="right">
+                                            <span class="badge">3 Assessments</span>
+                                            <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div id="b112" class="building-body collapse">
+                                        <div class="assessment-list">
+                                            <div class="tree-branch"></div>
+                                            <div class="assessment-item panelInfoWrap"
+                                                onclick="showAssessmentDetails('A-201')">📋 Assessment ID: A-201</div>
+                                            <div class="assessment-item panelInfoWrap"
+                                                onclick="showAssessmentDetails('A-202')">📋 Assessment ID: A-202</div>
+                                            <div class="assessment-item panelInfoWrap"
+                                                onclick="showAssessmentDetails('A-203')">📋 Assessment ID: A-203</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- More Buildings -->
+                                <div class="building-node">
+                                    <div class="tree-connector"></div>
+                                    <div class="building-header" onclick="toggleBuilding('b113')">
+                                        <div class="left">
+                                            <i class="fa-solid fa-building"></i>
+                                            <span class="building-title">Building ID: 113</span>
+                                        </div>
+                                        <div class="right">
+                                            <span class="badge">2 Assessments</span>
+                                            <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                                        </div>
+                                    </div>
+                                    <div id="b113" class="building-body collapse">
+                                        <div class="assessment-list">
+                                            <div class="tree-branch"></div>
+                                            <div class="assessment-item panelInfoWrap"
+                                                onclick="showAssessmentDetails('A-301')">📋 Assessment ID: A-301</div>
+                                            <div class="assessment-item panelInfoWrap"
+                                                onclick="showAssessmentDetails('A-302')">📋 Assessment ID: A-302</div>
+                                        </div>
+                                    </div> 
+                                </div>
+                            </div>
+                            <!-- Assessment Details -->
+                            <!-- <div id="assessmentDetails" class="assessment-details hidden">
+                                <div class="details-header">
+                                    <h6><i class="fa-solid fa-file-invoice"></i> Assessment ID: A-201</h6>
+                                    <span class="badge status-yes">Plan Approved</span>
+                                </div>
+                                <div class="assessment-details-grid">
+                                    <div><strong>Old Door No</strong><span>23A</span></div>
+                                    <div><strong>New Door No</strong><span>45B</span></div>
+                                    <div><strong>Owner Name</strong><span>R. Kumar</span></div>
+                                    <div><strong>Usage</strong><span>Residential</span></div>
+                                    <div><strong>Plot Area</strong><span>2400 sqft</span></div>
+                                    <div><strong>Build Area</strong><span>1600 sqft</span></div>
+                                    <div><strong>Floor Count</strong><span>2</span></div>
+                                    <div><strong>Half Year Tax (₹)</strong><input type="number" value="2500"></div>
+                                    <div><strong>Demand (₹)</strong><span>12 000</span></div>
+                                    <div><strong>Collection (₹)</strong><span>10 000</span></div>
+                                    <div><strong>Balance (₹)</strong><span>2 000</span></div>
+                                    <div><strong>SUC Demand</strong><span>300</span></div>
+                                    <div><strong>SUC Collection</strong><span>250</span></div>
+                                    <div><strong>SUC Balance</strong><span>50</span></div>
+                                    <div><strong>Total (₹)</strong><span class="highlight">12 300</span></div>
+                                </div>
+                            </div> -->
+                        </div>
+                        <!-- property tax -->
+                    </div>
                     <div class="layoutApprovalContainer">
 
+                        <!-- error message -->
+                         <div id="msgBox1" class="message-box message-error show">
+                            <div class="msg-icon">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <div class="msg-content">
+                                <strong>Error:</strong> Unable to fetch data from <span class="highlight">NIC</span>.
+                            </div>
+                            <button class="msg-close" aria-label="Close">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                            </div> 
+
+                         <!-- error message -->
+                          
                         <!-- layout approval -->
-                         <div class="layout-approval-card">
-  <div class="la-header">
-    <i class="fa-solid fa-file-signature"></i>
-    <h5>Layout Approval Details</h5>
-  </div>
+                        <div class="layout-approval-card">
+                            <div class="la-header">
+                                <i class="fa-solid fa-file-signature"></i>
+                                <h5>Layout Approval Details</h5>
+                            </div>
 
-  <div class="la-grid">
-    <div class="la-item">
-      <label>Layout Approval</label>
-      <span class="status approved"><i class="fa-solid fa-circle-check"></i> Yes</span>
-    </div>
+                            <div class="la-grid">
+                                <div class="la-item">
+                                    <label>Layout Approval</label>
+                                    <span class="status approved"><i class="fa-solid fa-circle-check"></i> Yes</span>
+                                </div>
 
-    <div class="la-item">
-      <label>Approval Number</label>
-      <span>TNURB/2025/11234</span>
-    </div>
+                                <div class="la-item">
+                                    <label>Approval Number</label>
+                                    <span>TNURB/2025/11234</span>
+                                </div>
 
-    <div class="la-item">
-      <label>Applicant Name</label>
-      <span>R. Kumar</span>
-    </div>
+                                <div class="la-item">
+                                    <label>Applicant Name</label>
+                                    <span>R. Kumar</span>
+                                </div>
 
-    <div class="la-item full">
-      <label>Survey Numbers</label>
-      <div class="survey-tags">
-        <span>169/1</span>
-        <span>169/2</span>
-        <span>169/4</span>
-        <span>170/3A</span>
-      </div>
-    </div>
+                                <div class="la-item full">
+                                    <label>Survey Numbers</label>
+                                    <div class="survey-tags">
+                                        <span>169/1</span>
+                                        <span>169/2</span>
+                                        <span>169/4</span>
+                                        <span>170/3A</span>
+                                    </div>
+                                </div>
 
-    <div class="la-item">
-      <label>Village Name</label>
-      <span>Patchapalayam</span>
-    </div>
+                                <div class="la-item">
+                                    <label>Village Name</label>
+                                    <span>Patchapalayam</span>
+                                </div>
 
-    <div class="la-item">
-      <label>Site Area (sq.ft)</label>
-      <span>12,480</span>
-    </div>
+                                <div class="la-item">
+                                    <label>Site Area (sq.ft)</label>
+                                    <span>12,480</span>
+                                </div>
 
-    <div class="la-item">
-      <label>Centage (₹)</label>
-      <span>45,000</span>
-    </div>
+                                <div class="la-item">
+                                    <label>Centage (₹)</label>
+                                    <span>45,000</span>
+                                </div>
 
-    <div class="la-item">
-      <label>OSR Charge (₹)</label>
-      <span>1,20,000</span>
-    </div>
+                                <div class="la-item">
+                                    <label>OSR Charge (₹)</label>
+                                    <span>1,20,000</span>
+                                </div>
 
-    <div class="la-item full la-plan">
-      <label>Layout Plan</label>
-      <a href="assets/pdf/pdf.pdf" target="_blank" class="la-link">
-        <i class="fa-solid fa-file-pdf"></i> View Approved Plan (PDF)
-      </a>
-    </div>
-  </div>
-</div>
-                         <!-- layout approval -->
+                                <div class="la-item full la-plan">
+                                    <label>Layout Plan</label>
+                                    <a href="assets/pdf/pdf.pdf" target="_blank" class="la-link">
+                                        <i class="fa-solid fa-file-pdf"></i> View Approved Plan (PDF)
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- layout approval -->
+
+                        
 
 
                     </div>
                 </div>
             </div>
+
+            <!-- 3rd sub panel -->
+             <div class="infoSubPanel">
+          <div class="subpanel-header">
+            <div class="subpanel-title">
+              <button id="backToSubPanel" class="btn-icon back-btn" style="position: relative;">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <strong>Main /</strong>
+              <span id="subPanelTitle">Sub Panel /</span>
+              <span id="subPanelWrapTitle" class="active">Info</span>
+            </div>
+            <div class="subpanel-actions">
+              <button id="toggleFullPanel1" class="btn-icon" aria-label="Maximize" data-bs-original-title="Maximize">
+                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="subpanel-body"> 
+            
+
+            <div class="parcel-info-mini">
+            <div class="pim-grid">
+              <div class="pim-item">
+                <label><i class="fa-solid fa-landmark"></i> District</label>
+                <span>Kallakurichi</span>
+              </div>
+              <div class="pim-item">
+                <label><i class="fa-solid fa-building-columns"></i> Taluk</label>
+                <span>Ulundurpet</span>
+              </div>
+              <div class="pim-item full">
+                <label><i class="fa-solid fa-tree-city"></i> Village</label>
+                <span>Patchapalayam</span>
+              </div>
+            </div>
+            <div class="pim-meta">
+              <div><i class="fa-solid fa-code-branch"></i> <span>LGD:</span> <strong>633666</strong> <small>(Rural)</small></div>
+              <div><i class="fa-solid fa-hashtag"></i> <span>Survey:</span> <strong>169</strong></div>
+              <div><i class="fa-solid fa-diagram-next"></i> <span>Sub Div:</span> <strong>4</strong></div>
+            </div>
+          </div>
+
+ 
+          <div id="assessmentDetails1" class="assessment-details">
+
+            <!-- <div class="left mb-2">
+                      <i class="fa-solid fa-building"></i>
+                      <span class="building-title">Building ID: 112</span>
+                    </div> -->
+
+                    <div class="details-header header-flex">
+                  <h6 class="mb-0"><i class="fa-solid fa-building"></i> Building ID: 112</h6> 
+                </div>
+
+                <div class="details-header1 header-flex">
+                  <h6><i class="fa-solid fa-file-invoice"></i> Assessment ID: A-201</h6>
+                  <span class="badge status-yes">Plan Approved</span>
+                </div>
+                <div class="assessment-details-grid">
+                  <div><strong>Old Door No</strong><span>23A</span></div>
+                  <div><strong>New Door No</strong><span>45B</span></div>
+                  <div><strong>Owner Name</strong><span>R. Kumar</span></div>
+                  <div><strong>Usage</strong><span>Residential</span></div>
+                  <div><strong>Plot Area</strong><span>2400 sqft</span></div>
+                  <div><strong>Build Area</strong><span>1600 sqft</span></div>
+                  <div><strong>Floor Count</strong><span>2</span></div>
+                  <div><strong>Half Year Tax (₹)</strong><input type="number" value="2500"></div>
+                  <div><strong>Demand (₹)</strong><span>12 000</span></div>
+                  <div><strong>Collection (₹)</strong><span>10 000</span></div>
+                  <div><strong>Balance (₹)</strong><span>2 000</span></div>
+                  <div><strong>SUC Demand</strong><span>300</span></div>
+                  <div><strong>SUC Collection</strong><span>250</span></div>
+                  <div><strong>SUC Balance</strong><span>50</span></div>
+                  <div><strong>Total (₹)</strong><span class="highlight">12 300</span></div>
+                </div>
+              </div>
+
+
+          </div>
+        </div>
+             <!-- 3rd sub panel -->
+
+
         </div>
     </div>
     <!-- Pulse marker to indicate current location (center of map by default) -->
@@ -1304,35 +1497,46 @@
 
 
     <!-- tour -->
-     
+
     <!-- Legend Modal (Bottom Positioned) -->
     <div class="modal fade" id="legendModal" tabindex="-1" aria-labelledby="legendModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-scrollable modal-bottom">
             <div class="modal-content bg-dark text-white">
-            <div class="modal-header border-0">
-                <h5 class="modal-title" id="legendModalLabel">
-                <i class="fa-solid fa-list me-2"></i> Legend
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body" id="legend-content">
-                <!-- Legends dynamically inserted here -->
-            </div>
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="legendModalLabel">
+                        <i class="fa-solid fa-list me-2"></i> Legend
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="legend-content">
+                    <!-- Legends dynamically inserted here -->
+                </div>
             </div>
         </div>
     </div>
 
-        <!-- layout approval pdf modal -->
-    <div id="pdfModal" class="pdf-modal">
-      <div class="pdf-overlay"></div>
-      <div class="pdf-content">
-        <button class="pdf-close" id="closePdfBtn" aria-label="Close PDF">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <iframe id="pdfViewer" src="" frameborder="0"></iframe>
-      </div>
-    </div> 
     <!-- layout approval pdf modal -->
+    <div id="pdfModal" class="pdf-modal">
+        <div class="pdf-overlay"></div>
+        <div class="pdf-content">
+            <button class="pdf-close" id="closePdfBtn" aria-label="Close PDF">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <iframe id="pdfViewer" src="" frameborder="0"></iframe>
+        </div>
+    </div>
+    <!-- layout approval pdf modal -->
+
+    <!-- 🌐 Smart Network Status Toast -->
+    <div id="networkToast" class="network-toast">
+      <div class="toast-icon"><i class="fa-solid fa-wifi"></i></div>
+      <div class="toast-content">
+        <span id="toastTitle">Checking connection...</span>
+        <small id="toastMessage">Please wait...</small>
+      </div>
+    </div>
+    <!-- 🌐 Smart Network Status Toast -->
 
 
     <script src="vendor/jquery/jquery-3.7.1.min.js"></script>
@@ -1359,7 +1563,7 @@
                 let name = $(this).text().trim();
                 $('#search_query_text').val(name); // fill input box
                 $('#result_search').addClass('d-none');
-                
+
                 markerSource.clear();
 
                 // Project coordinates and create marker
@@ -1369,19 +1573,19 @@
                 });
 
                 markerSource.addFeature(markerFeature);
-                landDetailsShow(lat,lon);
+                landDetailsShow(lat, lon);
                 $("#parcelPopup").show();
             });
 
-            
+
 
         });
-        
+
         function clearGeoJson() {
             geojsonSource.clear();
             geojsonLayer.setVisible(false);
         }
-        function fetchGeometry(caseType, districtCode, talukCode, villageCode, survey_number,sub_division_number) {
+        function fetchGeometry(caseType, districtCode, talukCode, villageCode, survey_number, sub_division_number) {
             $.ajax({
                 url: `${BASE_URL}/v1/get_geom`,
                 method: 'POST',
@@ -1559,18 +1763,18 @@
             }
         }
 
-      $('#search_query_text').on('input', function () {
-                if ($(this).val().length >= 3) {
-                    //$('#search_location').removeClass('d-none');
-                    $('.loaderGif').removeClass('d-none');
-                    searchTimeout = setTimeout(searchlocation, 2000);
-                }
-                else {
-                    //$('#search_location').addClass('d-none');
-                    $('#result_search').empty();
-                    $('#result_search').addClass('d-none');
-                }
-            });
+        $('#search_query_text').on('input', function () {
+            if ($(this).val().length >= 3) {
+                //$('#search_location').removeClass('d-none');
+                $('.loaderGif').removeClass('d-none');
+                searchTimeout = setTimeout(searchlocation, 2000);
+            }
+            else {
+                //$('#search_location').addClass('d-none');
+                $('#result_search').empty();
+                $('#result_search').addClass('d-none');
+            }
+        });
 
         // Hide list if clicked outside
         $(document).on('click', function (e) {

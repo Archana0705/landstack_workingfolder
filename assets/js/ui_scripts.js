@@ -1466,6 +1466,9 @@
       $("#closeSubPanel").on("click", function(){
         $("#parcelSubPanel").attr("style", "display: none !important");
       });
+      $("#backToSubPanel").on("click", function(){
+        $(".infoSubPanel").attr("style", "display: none !important");
+      }); 
       // // Open subpanel on icon click
       // actions.forEach(item => {
       //   item.addEventListener('click', () => {
@@ -2228,3 +2231,339 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // <!-- pdf viewer -->
+
+
+    // property tax 
+      function toggleBuilding(id) {
+        const section = document.getElementById(id);
+        const header = section.previousElementSibling;
+        const isOpen = section.classList.contains('show');
+      
+        if (isOpen) {
+          section.classList.remove('show');
+          header.classList.remove('open');
+          section.style.maxHeight = null;
+        } else {
+          section.classList.add('show');
+          header.classList.add('open');
+          section.style.maxHeight = section.scrollHeight + "px";
+        }
+      }
+      
+      function showAssessmentDetails(id) {
+        const panel = document.getElementById("assessmentDetails");
+        panel.classList.remove("hidden");
+        panel.querySelector("h6").innerHTML =
+          `<i class='fa-solid fa-file-invoice'></i> Assessment ID: ${id}`;
+      }
+    // property tax
+
+    // 3rd sub panel
+    // <!-- 3 panel -->
+
+      document.addEventListener("DOMContentLoaded", () => {
+  const parcelPopup = document.getElementById("parcelPopup");
+  const parcelSubPanel = document.getElementById("parcelSubPanel");
+  const infoSubPanel = document.querySelector(".infoSubPanel");
+  const panelInfoWrap = document.querySelector(".panelInfoWrap");
+  const backToSubPanel = document.getElementById("backToSubPanel");
+
+  // Show main panel when clicking on map (example trigger)
+  // document.getElementById("map").addEventListener("click", () => parcelPopup.style.display = "block");
+
+  // Step 1: Click "action-item" -> open SubPanel
+  document.querySelectorAll(".action-item").forEach(item => {
+    item.addEventListener("click", () => {
+      parcelSubPanel.classList.add("active");
+    });
+  });
+
+  $(".infoSubPanel").attr("style", "display: none !important");
+
+  // Step 2: Click panelInfoWrap -> open InfoSubPanel
+  panelInfoWrap.addEventListener("click", () => {
+    infoSubPanel.classList.add("active");
+    parcelSubPanel.classList.remove("active");
+    $(".infoSubPanel").attr("style", "display: block !important");
+  });
+
+  // Step 3: Back from InfoSubPanel → SubPanel
+  backToSubPanel.addEventListener("click", () => {
+    infoSubPanel.classList.remove("active");
+    parcelSubPanel.classList.add("active");
+  });
+});
+
+      
+
+    {/* <!-- 3 panel --> */}
+
+
+    {/* // <!-- 3rd panel toggle --> */}
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggleBtn1 = document.getElementById("toggleFullPanel1");
+        const icon = toggleBtn1.querySelector("i");
+        const popup = document.getElementById("parcelPopup");
+
+        toggleBtn1.addEventListener("click", () => {
+          const isExpanded = popup.classList.toggle("subInfoPanel");
+
+          icon.classList.add("animate__animated", "animate__fadeIn"); // subtle icon fade animation
+
+          if (isExpanded) {
+            icon.classList.replace("fa-up-right-and-down-left-from-center", "fa-down-left-and-up-right-to-center");
+            toggleBtn1.title = "Restore";
+          } else {
+            icon.classList.replace("fa-down-left-and-up-right-to-center", "fa-up-right-and-down-left-from-center");
+            toggleBtn1.title = "Maximize";
+          }
+
+          // Remove animation class after transition
+          setTimeout(() => icon.classList.remove("animate__animated", "animate__fadeIn"), 400);
+        });
+      });
+
+
+    {/* <!-- 3rd panel toggle --> */}
+ 
+    // 3rd sub panel
+
+
+    // error message close
+    document.querySelector('.msg-close')?.addEventListener('click', () => {
+  const msgBox = document.getElementById('msgBox1');
+  msgBox.style.transition = 'all 0.4s ease';
+  msgBox.style.opacity = '0';
+  msgBox.style.transform = 'translateY(10px)';
+  setTimeout(() => (msgBox.style.display = 'none'), 400);
+});
+
+    // error message close
+
+
+    setTimeout(() => {
+  const info = document.getElementById("subdivision_info");
+  if (info) {
+    info.style.transition = "opacity 0.4s ease";
+    info.style.opacity = "0";
+    setTimeout(() => (info.style.display = "none"), 400);
+  }
+}, 5000);
+
+
+
+      // === Scroll Lock ===
+      function temporarilyDisableScroll(duration = 800) {
+        document.documentElement.classList.add("disable-scroll");
+        document.body.classList.add("disable-scroll");
+        setTimeout(() => {
+          document.documentElement.classList.remove("disable-scroll");
+          document.body.classList.remove("disable-scroll");
+        }, duration);
+      }
+      
+      // === Confetti Burst for Add Bookmark ===
+      function launchBookmarkConfetti(x, y) {
+        temporarilyDisableScroll(1200);
+      
+        const colors = ["#2f4cc1", "#f0ad4e", "#ffc107", "#17a2b8", "#6610f2", "#28a745"];
+        const count = 25;
+      
+        for (let i = 0; i < count; i++) {
+          const confetti = document.createElement("div");
+          confetti.classList.add("bookmark-confetti");
+      
+          // Randomize flight path manually (no CSS random)
+          const xMove = (Math.random() - 0.5) * 200;
+          const yMove = (Math.random() - 1.2) * 250;
+          const rotate = Math.random() * 720;
+      
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.left = `${x}px`;
+          confetti.style.top = `${y}px`;
+          confetti.style.transform = `translate(0, 0) rotate(0deg)`;
+          confetti.style.setProperty("--x-move", `${xMove}px`);
+          confetti.style.setProperty("--y-move", `${yMove}px`);
+          confetti.style.setProperty("--rotate", `${rotate}deg`);
+          document.body.appendChild(confetti);
+      
+          // Trigger reflow for animation
+          confetti.offsetWidth;
+          confetti.style.animation = "bookmarkConfettiFly 1.3s ease-out forwards";
+      
+          setTimeout(() => confetti.remove(), 1300);
+        }
+      }
+      
+      // === Ripple effect on Buttons ===
+      document.addEventListener("click", (e) => {
+        const target = e.target.closest("button");
+        if (target) {
+          temporarilyDisableScroll(600);
+      
+          const ripple = document.createElement("span");
+          ripple.classList.add("ripple");
+          const rect = target.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          ripple.style.width = ripple.style.height = `${size}px`;
+          ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+          ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+          target.style.position = "relative";
+          target.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 600);
+        }
+      });
+      
+      // === Ripple for Map Click ===
+      document.getElementById("map")?.addEventListener("click", (e) => {
+        temporarilyDisableScroll(700);
+        const ripple = document.createElement("span");
+        ripple.classList.add("ripple-map");
+        const size = 120;
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - size / 2}px`;
+        ripple.style.top = `${e.clientY - size / 2}px`;
+        ripple.style.zIndex = "999999";
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 700);
+      });
+      
+      // === Confetti on Add Bookmark Button ===
+      function bindBookmarkConfetti() {
+        document.querySelectorAll(".btnAnimate").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            launchBookmarkConfetti(x, y);
+          });
+        });
+      }
+      
+      // === DOM Ready Handling ===
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindBookmarkConfetti);
+      } else {
+        bindBookmarkConfetti();
+      }
+      
+      // === Inject Styles ===
+      const css = document.createElement("style");
+      css.innerHTML = `
+      .disable-scroll { overflow: hidden !important; }
+      
+      /* 🎉 Bookmark Confetti */
+      .bookmark-confetti {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        opacity: 0.9;
+        z-index: 999999999;
+        pointer-events: none;
+      }
+      
+      @keyframes bookmarkConfettiFly {
+        0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+        100% {
+          transform: translate(var(--x-move), var(--y-move)) rotate(var(--rotate));
+          opacity: 0;
+        }
+      }
+      
+      /* 🌊 Ripple for Buttons */
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        transform: scale(0);
+        animation: rippleEffect 0.6s ease-out;
+        pointer-events: none;
+        z-index: 10;
+      }
+      @keyframes rippleEffect {
+        to { transform: scale(3.5); opacity: 0; }
+      }
+      
+      /* 💧 Ripple for Map */
+      .ripple-map {
+        position: fixed;
+        border-radius: 50%;
+        background: rgba(47, 76, 193, 0.3);
+        transform: scale(0);
+        animation: rippleMap 0.7s ease-out;
+        pointer-events: none;
+      }
+      @keyframes rippleMap {
+        to { transform: scale(4); opacity: 0; }
+      }
+      `;
+      document.head.appendChild(css);
+//  ripple
+
+// network 
+      document.addEventListener("DOMContentLoaded", () => {
+        const toast = document.getElementById("networkToast");
+        const iconWrapper = toast.querySelector(".toast-icon");
+        const icon = toast.querySelector(".toast-icon i");
+        const title = document.getElementById("toastTitle");
+        const msg = document.getElementById("toastMessage");
+      
+        let toastTimeout;
+      
+        function showToast(status, message, iconClass, color, mode, pulse=false) {
+          clearTimeout(toastTimeout);
+          toast.classList.remove("reconnect");
+          iconWrapper.className = `toast-icon ${mode}`;
+          icon.className = `fa-solid ${iconClass}`;
+          toast.style.background = color;
+          title.textContent = status;
+          msg.textContent = message;
+          toast.style.display = "flex";
+          requestAnimationFrame(() => {
+            toast.classList.add("show");
+            if(pulse) toast.classList.add("reconnect");
+          });
+        }
+      
+        function hideToast(delay=3000){
+          clearTimeout(toastTimeout);
+          toastTimeout=setTimeout(()=>{
+            toast.classList.remove("show","reconnect");
+            setTimeout(()=>toast.style.display="none",400);
+          },delay);
+        }
+      
+        // offline
+        window.addEventListener("offline",()=>{
+          showToast("No Internet","Please check your connection.","fa-wifi-slash","#dc3545","offline");
+        });
+      
+        // online with pulse
+        window.addEventListener("online",()=>{
+          showToast("Back Online","Connection restored successfully!","fa-wifi","#28a745","online",true);
+          hideToast(2500);
+        });
+      
+        // slow network
+        async function checkNetworkSpeed(){
+          try{
+            const start=Date.now();
+            // https://httpbin.org/status/204
+            await fetch("https://www.gstatic.com/generate_204",{cache:"no-store",mode:"no-cors"});
+            const t=Date.now()-start;
+            if(navigator.onLine && t>1500){
+              showToast("Slow Internet","Your connection seems slow.","fa-gauge-low","#f0ad4e","slow");
+              hideToast(4000);
+            } else if(!navigator.onLine){
+              showToast("No Internet","Please check your connection.","fa-wifi-slash","#dc3545","offline");
+            }
+          }catch{
+            if(!navigator.onLine){
+              showToast("No Internet","Please check your connection.","fa-wifi-slash","#dc3545","offline");
+            }
+          }
+        }
+        setInterval(checkNetworkSpeed,10000);
+      });
+{/* // network */}

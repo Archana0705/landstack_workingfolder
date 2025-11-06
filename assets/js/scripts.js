@@ -1472,7 +1472,12 @@ $(".parcel-info-mini").remove();
       <div><i class="fa-solid fa-hashtag"></i> <span>Survey No:</span> <strong>${data.survey_number || '-'}</strong></div>
       <div id='subdivisionid'><i class="fa-solid fa-diagram-next"></i> <span>Sub Division:</span> <strong id="subDivs">${data.sub_division || '-'}</strong>
       </div>
-      <span id="subdivision_info"></span>
+
+
+      <div id="subdivision_info" class="info-warning">
+        
+        </div>
+
     `;
     infoDiv.appendChild(meta);
 
@@ -1769,7 +1774,7 @@ function displayVertexDetails(vertices) {
     // Create the container for the vertex info
     const vertexContainer = document.createElement('div');
     vertexContainer.id = 'vertex-info-container';
-    vertexContainer.className = 'mt-2 p-3 border rounded position-relative';
+    vertexContainer.className = 'position-relative';
     vertexContainer.style.maxHeight = '400px';   // Max height for scrollable content
     vertexContainer.style.overflowY = 'auto';    // Vertical scroll bar
     vertexContainer.style.background = '#f9f9f9';
@@ -1779,7 +1784,7 @@ function displayVertexDetails(vertices) {
     const panelTitle = document.createElement('div');
     panelTitle.className = 'd-flex justify-content-between align-items-center';
     panelTitle.innerHTML = `
-        <h6 class="m-0">Vertex Information (${vertices.length} Vertices)</h6>
+        <h6 class="m-0"><i class="fa-solid fa-vector-square"></i> Vertex Information (${vertices.length} Vertices)</h6>
     `;
 
     // Create close button
@@ -2979,7 +2984,7 @@ function openIGRInfo(data, lat, long) {
                     const panelTitle = document.createElement('div');
                     panelTitle.className = 'd-flex justify-content-between align-items-center';
                     panelTitle.innerHTML = `
-                        <h6 class="m-0">Guide Line Value from Registration Department</h6>
+                        <h6 class="m-0 titleText">Guide Line Value from Registration Department</h6>
                     `;
 
                     // Create close button
@@ -5289,8 +5294,8 @@ function cropDetails() {
     // Create container
     const cropContainer = document.createElement('div');
     cropContainer.id = 'crop-info-container';
-    cropContainer.className = 'mt-2 p-3 border rounded position-relative bg-white';
-    cropContainer.style.maxHeight = '400px';
+    cropContainer.className = 'position-relative bg-white';
+    cropContainer.style.maxHeight = '60vh';
     cropContainer.style.overflow = 'auto';
     cropContainer.style.border = '1px solid #ddd';
     cropContainer.style.borderRadius = '15px';
@@ -5307,11 +5312,11 @@ function cropDetails() {
     const headerRow = $('<div>')
         .addClass('d-flex justify-content-end align-items-start mb-2')
         .append(closeBtn);
-    $(cropContainer).append(headerRow);
+    // $(cropContainer).append(headerRow);
 
     // Title
     const heading = $('<h5>')
-        .addClass('text-center mb-2 font12 fw-bold')
+        .addClass('titleText')
         .text('Crop Information for Selected Location');
     $(cropContainer).append(heading);
 
@@ -5657,7 +5662,11 @@ function generateDropdown(result) {
 
     // Append the dropdown to the container
     container.appendChild(select);
-    $("#subdivision_info").empty().text('For the selected location, The map contents are not updated. Please select the Survey/Sub division from the dropdown (land records) & proceed further.').show();
+    $("#subdivision_info").empty().html(`<i class="fa-solid fa-triangle-exclamation"></i>
+        <span>
+            For the selected location, the map contents are not updated.<br />
+            Please select the <strong>Survey/Sub division</strong> from the dropdown (land records) & proceed further.
+        </span>`).show();
 }
 
 
@@ -6067,6 +6076,8 @@ $(document).on('click', '.parcel-actions .action-item', function (e) {
     if (selector) {
       $('#subPanelContent').find(selector).show();
       $("#parcelSubPanel").attr("style", "display: block !important");
+      
+      
 
     } else {
       // If no mapping, optionally do nothing or show a default
