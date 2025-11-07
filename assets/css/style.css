@@ -3356,6 +3356,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
   color: #1a2b6b;
   line-height: 1.4;
   box-shadow: 0 1px 6px rgba(47, 76, 193, 0.05);
+      margin-top: 48px;
 }
 
 /* Header */
@@ -4207,7 +4208,8 @@ tr:nth-child(odd) td {
 /* Each card */
 .igr-card {
   position: relative;
-  background: linear-gradient(145deg, #f9fbff, #f1f4ff);
+  /* background: linear-gradient(145deg, #f9fbff, #f1f4ff); */
+      background: #fff; 
   border: 1px solid #e1e6ff !important;
   border-radius: 12px !important;
   padding: 10px 14px !important;
@@ -4216,6 +4218,15 @@ tr:nth-child(odd) td {
   display: flex;
   align-items: center; 
   gap: 10px;
+  margin-bottom: 10px; 
+}
+
+.igr-card-header 
+ {
+    font-size: 15px;
+    color: #1e3a8a;
+    font-weight: 600;
+    margin-bottom: 10px;
 }
 
 .igr-card:hover {
@@ -4724,3 +4735,16 @@ tr:nth-child(odd) td {
       pointer-events: none;
       }
 /* loader */
+
+.igr-header-icon {
+    font-size: 18px;
+    background: #eef3ff;
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2e4db7;
+    margin-right: 8px;
+    box-shadow: 0 4px 10px rgba(13,56,161,0.08);
+}

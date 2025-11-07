@@ -1491,7 +1491,7 @@ $(".parcel-info-mini").remove();
       <i class="fa-solid fa-circle-info me-1"></i>
       Click on the icons below to view more details.
     `;
-    parcelContent.appendChild(document.createElement('hr'));
+    // parcelContent.appendChild(document.createElement('hr'));
     parcelContent.appendChild(infoHint);
 
     // --- Action Icons ---
@@ -2379,7 +2379,7 @@ function populateInfoPanel(response, landType) {
       pattaTabPane.role = 'tabpanel';
       pattaTabPane.innerHTML = `
         <div style="overflow:hidden">
-            <div class="p-4" style="display: inline-block; text-align: center;">
+            <div class="col-lg-12 text-center py-4">
                 <button class="btn btn-sm btn-outline-primary" id="pattaViewDownload" onclick="searchPattaNumber()">
                     <i class="fa-solid fa-file-pdf"></i> View & Download Patta (PDF)
                 </button>
@@ -2778,8 +2778,9 @@ function openFMBSketchInfo(data) {
                 // alert(response.message);
                 $(".error-message").empty().text(response.message).show();
 
-                
+                // alert(0);
             }
+            // alert(1);
         },
         error: function (xhr, status, error) {
             $(".error-message").empty().text('Unable to fetch data from NIC. ', error).show();
@@ -2788,6 +2789,7 @@ function openFMBSketchInfo(data) {
                 success:0
             }
             displayFMBSketch(fmbpaloads);
+            // alert(2);
         }
     });
 }
@@ -2821,7 +2823,7 @@ function displayFMBSketch(fmbSketchUrl) {
         try { showMessage('error', msg); } 
         catch { $('#msgBox').text(msg); }
 
-        $(".error-message").text(msg).show();
+        showMessage('error', msg);
         return;
     }
 
@@ -2836,7 +2838,7 @@ function displayFMBSketch(fmbSketchUrl) {
 
     // ✅ Button section — fixed quoting around pdfSrc
     const modalHTML = `
-        <div id="fmbButtons" class="mt-2 text-center">
+        <div id="fmbButtons" class="col-lg-12 text-center py-4">
             <button class="btn btn-sm btn-outline-primary" onclick="viewPDF('${pdfSrc}')">
                 <i class="fa-solid fa-file-pdf"></i> View & Download FMB Sketch (PDF)
             </button>
@@ -2860,144 +2862,72 @@ function openIGRInfo(data, lat, long) {
     clearVertexLabels();
     facilitiesMarkerSourceClear();
 
-    if (data.rural_urban === "rural") {
-        const params = {
-            latitude: lat,
-            longitude: long,
-            layer_name: IGR_SERVICE_LAYER_NAME,
-        };
-        enableSubPannelView();
-        $.ajax({
-            url: `${IGR_URL}`,
-            method: 'POST',
-            headers: { 'X-APP-ID': 'te$t' },
-            data: params,
-            beforeSend: function(){
-            },
-            success: function (response) {
-                if (response.success) {
-                    $(".gValueContainer").empty();
-                    const gValueContainer = document.querySelector('.gValueContainer');
-                    const iconSection = document.querySelector('.info-icons');
-
-                    // Remove any existing IGR info container
-                    document.getElementById('igr-info-container')?.remove();
-
-                    // Create the container for IGR info
-                    const igrContainer = document.createElement('div');
-                    igrContainer.id = 'igr-info-container';
-                    igrContainer.className = 'mt-1 p-3 border rounded position-relative';
-                    igrContainer.style.maxHeight = '400px';   // Max height for scrollable content
-                    igrContainer.style.overflowY = 'auto';    // Vertical scroll bar
-                    igrContainer.style.background = '#f9f9f9';
-                    igrContainer.style.border = '1px solid #ddd';
-                    igrContainer.style.marginBottom = '8px';
-
-                    // Add the title with a close button
-                    const panelTitle = document.createElement('div');
-                    panelTitle.className = 'd-flex justify-content-between align-items-center';
-                    panelTitle.innerHTML = `
-                        <h6 class="m-0 titleText">Guide Line Value from Registration Department</h6>
-                    `;
-
-                    // Create close button
-                    const closeButton = document.createElement('button');
-                    closeButton.innerHTML = '&times;';
-                    closeButton.className = 'btn-close vertex-close position-absolute pdf-close';
-                    closeButton.style.top = '5px';
-                    closeButton.style.right = '10px';
-                    closeButton.style.fontSize = '18px';
-                    closeButton.style.cursor = 'pointer';
-                    closeButton.style.border = 'none';
-                    closeButton.style.background = 'transparent';
-
-                    // Close button event listener
-                    closeButton.addEventListener('click', () => {
-                        igrContainer.remove();
-                        $('.district-icon img').removeClass('district-icon-active');
-                    });
-
-                    // Append close button to panel title
-                    // panelTitle.appendChild(closeButton);
-
-                    // Append the title to the container
-                    igrContainer.appendChild(panelTitle);
-
-                    const contentDiv = document.createElement('div');
-                    contentDiv.className = 'igr-card-content mt-2';
-
-                    let hasValidData = false; // Flag to check if there's valid data
-
-                    // Function to format rupee values with commas
-                    const formatRupees = (amount) =>
-                        `₹${new Intl.NumberFormat('en-IN').format(amount)}`;
-
-                    // Loop through the response data to create cards for each field
-                    response.data.forEach(item => {
-                        const fields = [
-                            { label: "Land Type", value: item.land_name },
-                            { label: "Classification of Land Type", value: item.land_name_type },
-                            { label: "Metric Rate", value: item.metric_rate ? formatRupees(item.metric_rate) : null },
-                            { label: "Price per Hectare", value: item.price_per_hect ? formatRupees(item.price_per_hect) : null },
-                        ];
-
-                        fields.forEach(field => {
-                            if (field.value) {
-                                hasValidData = true; // At least one field has a value
-                                const card = document.createElement("div");
-                                card.classList.add("igr-card", "p-2", "mb-2", "border", "rounded");
-                                card.style.background = "#fff";
-                                card.style.boxShadow = "0 2px 8px rgba(0,0,0,0.1)";
-
-                                card.innerHTML = `
-                                    <div>
-                                        <strong>${field.label}:</strong>
-                                    </div>
-                                    <div>${field.value}</div>
-                                `;
-
-                                // Append the card to the content div
-                                contentDiv.appendChild(card);
-                            }
-                        });
-                    });
-
-                    // Show the info panel only if there is valid data
-                    if (hasValidData) {
-                        igrContainer.appendChild(contentDiv);
-
-                        // Insert the IGR container inside .gValueContainer if present, else after .info-icons
-                        if (gValueContainer) {
-                            gValueContainer.appendChild(igrContainer);
-                            igrContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        } else if (iconSection) {
-                            iconSection.insertAdjacentElement('afterend', igrContainer);
-                        } else {
-                            // If neither container exists, append to body as a last resort
-                            document.body.appendChild(igrContainer);
-                            igrContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }
-
-                    } else {
-                        $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
-                        showMessage('error', 'Guideline Value not found for the selected Land');
-                    }
-                } else {
-                    console.error(response.message);
-                     $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
-                    showMessage('error', msg);
-                }
-            },
-            error: function (xhr, status, error) {
-                $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
-                showMessage('info', 'Error in fetching IGR Land Value'+error);
-            }
-        });
-    } else {
+    if (data.rural_urban !== "rural") {
         $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
         showMessage('info', 'Urban in Progress');
+        return;
     }
+
+    const params = {
+        latitude: lat,
+        longitude: long,
+        layer_name: IGR_SERVICE_LAYER_NAME,
+    };
+
+    enableSubPannelView();
+
+    $.ajax({
+        url: `${IGR_URL}`,
+        method: 'POST',
+        headers: { 'X-APP-ID': 'te$t' },
+        data: params,
+        success: function (response) {
+            $(".gValueContainer").empty();
+
+            if (!(response && response.success && Array.isArray(response.data) && response.data.length > 0)) {
+                $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
+                showMessage('error', 'Guideline Value not found for the selected Land');
+                return;
+            }
+
+            const item = response.data[0]; // first item only
+
+            const formatRupees = amt => `₹${new Intl.NumberFormat('en-IN').format(amt)}`;
+
+            const cardHTML = `
+                <div class="igr-card-wrapper">
+                    <div class="igr-card-header d-flex align-items-center">
+                    <i class="fa-solid fa-file-lines igr-header-icon me-2"></i>
+                        Guide Line Value from Registration Department
+                    </div>
+
+                    <div class="igr-card">
+                        <b>Land Type:</b> ${item.land_name || "-"}
+                    </div>
+
+                    <div class="igr-card">
+                        <b>Classification of Land Type:</b> ${item.land_name_type || "-"}
+                    </div>
+
+                    <div class="igr-card">
+                        <b>Metric Rate:</b> ${item.metric_rate ? formatRupees(item.metric_rate) : "-"}
+                    </div>
+
+                    <div class="igr-card">
+                        <b>Price per Hectare:</b> ${item.price_per_hect ? formatRupees(item.price_per_hect) : "-"}
+                    </div>
+                </div>
+            `;
+
+            $(".gValueContainer").append(cardHTML);
+        },
+        error: function (xhr, status, error) {
+            $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
+            showMessage('info', 'Error fetching IGR Land Value ' + error);
+        }
+    });
 }
+
 
 
 function loadThematicIconsFromJson() {
@@ -5238,95 +5168,53 @@ function openECInfo(data){
 function displayEncumbranceCertificate(base64String) {
 
     $(".ECContainer").empty();
-    // Prefer .ECContainer; fall back to .info-icons
+
     const ecParent = document.querySelector('.ECContainer');
     const iconSection = document.querySelector('.info-icons');
     const parentTarget = ecParent || iconSection;
 
     if (!parentTarget) {
-        console.warn('No .ECContainer or .info-icons element found to attach Encumbrance Certificate.');
+        console.warn("No ECContainer or info-icons found.");
         return;
     }
 
+    const dataUrl = `data:application/pdf;base64,${base64String}`;
+
+    // Create container box
     const ecContainer = document.createElement('div');
-    ecContainer.id = 'encumbrance-info-panel';
-    ecContainer.className = 'mt-2 p-3 border rounded position-relative bg-white text-center';
-    ecContainer.style.maxWidth = 'auto';
-    ecContainer.style.cursor = 'pointer';
-    ecContainer.style.border = '1px solid #ddd';
-    ecContainer.style.borderRadius = '15px';
-    ecContainer.title = 'Click to view full Encumbrance Certificate';
+    ecContainer.className = "mt-2 p-3 border rounded bg-white";
+    ecContainer.style.cursor = "pointer";
+    ecContainer.style.borderRadius = "12px";
+    ecContainer.title = "Click to view Encumbrance Certificate";
 
-    // Header
-    const panelTitle = document.createElement('div');
-    panelTitle.className = 'd-flex align-items-center justify-content-between';
-    panelTitle.innerHTML = `<h6 class="m-0">Encumbrance Certificate</h6>`;
-
-    const closeButton = document.createElement('button');
-    closeButton.innerHTML = '&times;';
-    closeButton.className = 'btn-close';
-    closeButton.style.position = 'absolute';
-    closeButton.style.top = '6px';
-    closeButton.style.right = '10px';
-    closeButton.style.fontSize = '18px';
-    closeButton.style.cursor = 'pointer';
-    closeButton.style.border = 'none';
-    closeButton.style.background = 'transparent';
-
-    closeButton.addEventListener('click', (e) => {
-        e.stopPropagation();
-        ecContainer.remove();
-        if (window.$) $('.district-icon img').removeClass('district-icon-active');
-    });
-
-    // Small preview iframe
-    const previewFrame = document.createElement('iframe');
-    previewFrame.style.width = '100%';
-    previewFrame.style.height = '150px';
-    previewFrame.style.border = 'none';
-    previewFrame.style.borderRadius = '10px';
-    previewFrame.src = `data:application/pdf;base64,${base64String}#view=FitH&zoom=50`;
-
-    // Modal HTML
-    const modalHTML = `
-    <div class="modal fade" id="ecModal" tabindex="-1" aria-labelledby="ecModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="ecModalLabel">Encumbrance Certificate</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body p-0">
-            <iframe id="ecModalFrame" src="data:application/pdf;base64,${base64String}#view=FitH&zoom=page-fit&toolbar=1" 
-              style="width:100%; height:80vh; border:none;" allowfullscreen></iframe>
-          </div>
+    // View button (like FMB sketch)
+    const buttonHTML = `
+        <div class="col-lg-12 text-center py-4">
+            <button class="btn btn-sm btn-outline-primary" onclick="viewPDF('${dataUrl}')">
+                <i class="fa-solid fa-file-pdf"></i> View & Download EC (PDF)
+            </button>
         </div>
-      </div>
-    </div>`;
+    `;
 
-    // Add modal to body only once
-    if (!document.getElementById('ecModal')) {
-        document.body.insertAdjacentHTML('beforeend', modalHTML);
-    }
+    // Assemble
+    const btnWrapper = document.createElement("div");
+    btnWrapper.innerHTML = buttonHTML;
+    ecContainer.appendChild(btnWrapper);
 
-    // On click → open modal
-    ecContainer.addEventListener('click', () => {
-        const ecModal = new bootstrap.Modal(document.getElementById('ecModal'));
-        ecModal.show();
+    // Clicking whole box = open PDF
+    ecContainer.addEventListener("click", () => {
+        viewPDF(dataUrl);
     });
 
-    ecContainer.appendChild(panelTitle);
-    // ecContainer.appendChild(closeButton);
-    ecContainer.appendChild(previewFrame);
-
-    // Append inside .ECContainer (preferred) or fallback to after .info-icons
+    // Append to UI
     if (ecParent) {
         ecParent.appendChild(ecContainer);
-        ecContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        ecContainer.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {
-        iconSection.insertAdjacentElement('afterend', ecContainer);
+        iconSection.insertAdjacentElement("afterend", ecContainer);
     }
 }
+
 
 function cropDetails() {
     clearVertexLabels();
