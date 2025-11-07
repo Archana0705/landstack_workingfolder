@@ -339,6 +339,7 @@
           }, 400);
           isFilterVisible = false;
         }
+        loadDistrict();
       });
       
       // Layers toggle
@@ -1465,6 +1466,8 @@
 
       $("#closeSubPanel").on("click", function(){
         $("#parcelSubPanel").attr("style", "display: none !important");
+         map.removeLayer(vertexLayer);
+         $('.parcel-actions .action-item').removeClass('active');
       });
       $("#backToSubPanel").on("click", function(){
         $(".infoSubPanel").attr("style", "display: none !important");
@@ -2199,35 +2202,96 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // <!-- pdf viewer -->
 
-      document.addEventListener("DOMContentLoaded", () => {
-  const pdfLinks = document.querySelectorAll(".la-link");
-  const pdfModal = document.getElementById("pdfModal");
-  const pdfViewer = document.getElementById("pdfViewer");
-  const closePdfBtn = document.getElementById("closePdfBtn");
+      // Universal PDF Viewer - Single function for all use cases
+function viewPDF(source, options = {}) {
+    // Default options
+    const config = {
+        modalType: 'default', // 'patta', 'ec', 'fmb', etc.
+        onOpen: null,
+        onClose: null,
+        ...options
+    };
 
-  pdfLinks.forEach(link => {
-    link.addEventListener("click", e => {
-      e.preventDefault();
-      const pdfUrl = link.getAttribute("href");
-      openPdfModal(pdfUrl);
-    });
-  });
+    // Get modal elements based on type
+    const modalId = config.modalType === 'default' ? 'pdfModal' : `${config.modalType}Modal`;
+    const viewerId = config.modalType === 'default' ? 'pdfViewer' : `${config.modalType}Viewer`;
+    const closeBtnId = config.modalType === 'default' ? 'closePdfBtn' : `close${config.modalType.charAt(0).toUpperCase() + config.modalType.slice(1)}Btn`;
 
-  function openPdfModal(url) {
-    pdfViewer.src = url;
-    pdfModal.classList.add("active");
-    document.body.style.overflow = "hidden"; // prevent background scroll
-  }
+    const modal = document.getElementById(modalId);
+    const viewer = document.getElementById(viewerId);
+    const closeBtn = document.getElementById(closeBtnId);
 
-  function closePdfModal() {
-    pdfModal.classList.remove("active");
-    pdfViewer.src = ""; // stop loading
-    document.body.style.overflow = "";
-  }
+    if (!modal || !viewer) {
+        console.error(`PDF modal not found: ${modalId}`);
+        return false;
+    }
 
-  closePdfBtn.addEventListener("click", closePdfModal);
-  pdfModal.querySelector(".pdf-overlay")?.addEventListener("click", closePdfModal);
-});
+    // Process PDF source (Base64 or URL)
+    let pdfData;
+    if (typeof source === 'string') {
+        if (source.startsWith('data:application/pdf') || source.length > 1000) {
+            // Base64 data - clean and format
+            const cleanBase64 = source.replace(/^data:application\/pdf;base64,/, '');
+            pdfData = `data:application/pdf;base64,${cleanBase64}`;
+        } else {
+            // URL
+            pdfData = source;
+        }
+    } else if (source && typeof source === 'object') {
+        // Object with base64 or url property
+        if (source.base64) {
+            const cleanBase64 = source.base64.replace(/^data:application\/pdf;base64,/, '');
+            pdfData = `data:application/pdf;base64,${cleanBase64}`;
+        } else if (source.url) {
+            pdfData = source.url;
+        }
+    }
+
+    if (!pdfData) {
+        console.error('Invalid PDF source');
+        return false;
+    }
+
+    // Set PDF source and show modal
+    viewer.src = pdfData;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    // Call onOpen callback
+    if (config.onOpen) config.onOpen();
+
+    // Close function
+    function closeModal() {
+        modal.classList.remove('active');
+        viewer.src = '';
+        document.body.style.overflow = '';
+        if (config.onClose) config.onClose();
+        
+        // Remove event listeners
+        closeBtn.removeEventListener('click', closeModal);
+        overlay.removeEventListener('click', closeModal);
+        document.removeEventListener('keydown', handleEscape);
+    }
+
+    // Setup event listeners
+    const overlay = modal.querySelector('.pdf-overlay');
+    
+    closeBtn.addEventListener('click', closeModal);
+    if (overlay) overlay.addEventListener('click', closeModal);
+    
+    function handleEscape(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    }
+    document.addEventListener('keydown', handleEscape);
+
+    return closeModal; // Return close function for manual control
+}
+
+      
+
+ 
 
 
     // <!-- pdf viewer -->

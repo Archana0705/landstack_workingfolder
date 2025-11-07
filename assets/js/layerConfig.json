@@ -912,6 +912,16 @@
                 "defaultVisibility": false,
                 "url": "https://tngis.tnega.org/xyz_tiles/Marshland/cmwssb_sewer_xyz_for_marshland/{z}/{x}/{y}.png",
                 "groupby":"cmwssb_sewer"
+            },
+            {
+                "id": "substation",
+                "name": "substation",
+                "title": "substation",
+                "type": "vector",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/vector-tiles/tneb/substation/{z}/{x}/{y}.pbf",
+                "groupby":"cmwssb_sewer"
             }
             
         ]

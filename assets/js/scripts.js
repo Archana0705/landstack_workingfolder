@@ -464,7 +464,7 @@ function toggleMenu() {
 // }
 
 
-loadDistrict();
+// loadDistrict();
 siteVisitorsCount();
 // Click event listener on the map
 
@@ -1687,7 +1687,7 @@ function addGeoJsonLayer(geojson) {
     
 
 
-$("#info-close").on("click", function(){
+$("#closeParcel").on("click", function(){
     clearVertexLabels();
     geojsonSource.clear();
     map.removeLayer(vertexLayer);
@@ -2330,7 +2330,7 @@ function populateInfoPanel(response, landType) {
           </button>
         </li>
         <li class="nav-item">
-          <button class="nav-link" id="patta-download-tab" data-bs-toggle="tab" data-bs-target="#patta" type="button" role="tab" aria-controls="patta" aria-selected="false" data-details='${JSON.stringify(landDetail)}' onclick='searchPattaNumber(this)'>
+          <button class="nav-link" id="patta-download-tab" data-bs-toggle="tab" data-bs-target="#patta" type="button" role="tab" aria-controls="patta" aria-selected="false" data-details='${JSON.stringify(landDetail)}'>
               <i class="fa-solid fa-file-lines me-1"></i> Patta View
           </button>
         </li>
@@ -2378,13 +2378,16 @@ function populateInfoPanel(response, landType) {
       pattaTabPane.id = 'patta';
       pattaTabPane.role = 'tabpanel';
       pattaTabPane.innerHTML = `
-        <div class="d-flex align-items-center pdfheader">
-          <h6 class="m-0 px-2">Patta Document</h6>
-          <button id="fullscreenPattaBtn" class="btn btn-sm btn-outline-secondary ms-2" style="border: none; background: transparent; cursor: pointer; font-size: 24px; left: 116px; position: relative;">
-            ⛶
-          </button>
+        <div style="overflow:hidden">
+            <div class="p-4" style="display: inline-block; text-align: center;">
+                <button class="btn btn-sm btn-outline-primary" id="pattaViewDownload" onclick="searchPattaNumber()">
+                    <i class="fa-solid fa-file-pdf"></i> View & Download Patta (PDF)
+                </button>
+            </div>
+
+            
         </div>
-        <iframe id="pattaViewerFrame" style="width: 100%; height: 350px; border: none; object-fit: contain;" allowfullscreen></iframe>
+        
       `;
 
       // Append elements
@@ -2790,7 +2793,7 @@ function openFMBSketchInfo(data) {
 }
 
 function displayFMBSketch(fmbSketchUrl) {
-    // Clear any previous content
+
     $(".fmbContainer").empty();
     
     let pdfSrc = null;
@@ -2798,148 +2801,58 @@ function displayFMBSketch(fmbSketchUrl) {
     if (typeof fmbSketchUrl === 'string' && fmbSketchUrl.trim() !== '') {
         pdfSrc = fmbSketchUrl;
     } else if (fmbSketchUrl && typeof fmbSketchUrl === 'object' && Number(fmbSketchUrl.success) === 1) {
-        // If backend ever passes an object with an explicit URL or data field, prefer them
         if (typeof fmbSketchUrl.url === 'string' && fmbSketchUrl.url.trim() !== '') {
             pdfSrc = fmbSketchUrl.url;
-        } else if (typeof fmbSketchUrl.data === 'string' && (fmbSketchUrl.data.startsWith('http') || fmbSketchUrl.data.startsWith('blob:') || fmbSketchUrl.data.startsWith('/'))) {
+        } else if (typeof fmbSketchUrl.data === 'string' && (
+            fmbSketchUrl.data.startsWith('http') ||
+            fmbSketchUrl.data.startsWith('blob:') ||
+            fmbSketchUrl.data.startsWith('/')
+        )) {
             pdfSrc = fmbSketchUrl.data;
         }
     }
 
     if (!pdfSrc) {
         $(".fmbContainer").html('<div id="msgBox" class="message-box"></div>');
-
         const msg = (fmbSketchUrl && typeof fmbSketchUrl === 'object' && fmbSketchUrl.message != null)
             ? String(fmbSketchUrl.message)
             : 'An unexpected error occurred while loading the sketch.';
+        
+        try { showMessage('error', msg); } 
+        catch { $('#msgBox').text(msg); }
 
-        try {
-            showMessage('error', msg);
-        } catch (err) {
-            console.error('showMessage failed:', err);
-            $('#msgBox').text(msg);
-        }
-
-        $(".error-message").empty().text(msg).show();
-
+        $(".error-message").text(msg).show();
         return;
     }
 
     const fmbContainer = document.querySelector('.fmbContainer');
     const iconSection = document.querySelector('.info-icons');
-
-    // If neither container exists, abort gracefully
     const parentTarget = fmbContainer || iconSection;
-    if (!parentTarget) {
-        console.warn('No .fmbContainer or .info-icons element found to attach FMB sketch panel.');
-        return;
-    }
+    if (!parentTarget) return;
 
-    // Create the container for the FMB sketch info
+    // ✅ Create sketch container
     const sketchContainer = document.createElement('div');
-    sketchContainer.id = 'fmb-sketch-info-panel';
-    sketchContainer.className = 'mt-2 border rounded position-relative bg-white';
-    sketchContainer.style.height = '150px';
-    sketchContainer.style.overflow = 'hidden';
-    sketchContainer.style.border = '1px solid #ddd';
-    sketchContainer.style.position = 'relative';
-    sketchContainer.style.color = 'black';
-    sketchContainer.style.padding = '0'; // keep iframe flush
+    sketchContainer.className = 'border p-2 mt-2';
 
-    // Add the title with a close button and fullscreen button
-    const panelTitle = document.createElement('div');
-    panelTitle.className = 'd-flex align-items-center pdfheader';
-    panelTitle.style.width = '100%';
-    panelTitle.style.height = '0'; // visually keep header zero-height so buttons float over iframe
+    // ✅ Button section — fixed quoting around pdfSrc
+    const modalHTML = `
+        <div id="fmbButtons" class="mt-2 text-center">
+            <button class="btn btn-sm btn-outline-primary" onclick="viewPDF('${pdfSrc}')">
+                <i class="fa-solid fa-file-pdf"></i> View & Download FMB Sketch (PDF)
+            </button>
+        </div>
+    `;
 
-    // Create close button
-    const closeButton = document.createElement('button');
-    closeButton.innerHTML = '&times;';
-    closeButton.className = 'btn-close vertex-close position-absolute';
-    closeButton.style.top = '4px';
-    closeButton.style.right = '8px';
-    closeButton.style.cursor = 'pointer';
-    closeButton.style.border = 'none';
-    closeButton.style.background = 'transparent';
-    closeButton.style.fontSize = '22px';
-    closeButton.setAttribute('aria-label', 'Close FMB sketch preview');
-    closeButton.addEventListener('click', () => {
-        sketchContainer.remove();
-        if (window.$) $('.district-icon img').removeClass('district-icon-active');
-    });
+    sketchContainer.innerHTML = modalHTML;
 
-    // Fullscreen (Modal open) button
-    const fullscreenButton = document.createElement('button');
-    fullscreenButton.innerHTML = '<i class="bi bi-file-earmark-pdf"></i>';
-    fullscreenButton.id = 'full-screen-btn';
-    fullscreenButton.className = 'btn btn-outline-secondary';
-    fullscreenButton.style.border = 'none';
-    fullscreenButton.style.background = 'transparent';
-    fullscreenButton.style.cursor = 'pointer';
-    fullscreenButton.style.fontSize = '40px';
-    fullscreenButton.style.left = '50%';
-    fullscreenButton.style.top = '50%';
-    fullscreenButton.style.transform = 'translate(-50%, -50%)';
-    fullscreenButton.style.position = 'absolute';
-    fullscreenButton.style.zIndex = '10';
-    fullscreenButton.setAttribute('aria-label', 'Open FMB sketch in fullscreen');
-
-    // Create the iframe (small preview)
-    const sketchFrame = document.createElement('iframe');
-    sketchFrame.id = 'fmb-sketch-viewer';
-    sketchFrame.style.width = '100%';
-    sketchFrame.style.height = '150px';
-    sketchFrame.style.border = 'none';
-    // Attach PDF URL with viewer parameters
-    sketchFrame.src = pdfSrc + '#view=FitH&zoom=page-fit&toolbar=1&navpanes=1&scrollbar=1';
-    sketchFrame.allowFullscreen = true;
-    sketchFrame.style.objectFit = 'cover';
-
-    // Create Bootstrap modal if not already present
-    if (!document.getElementById('fmbSketchModal')) {
-        const modalHTML = `
-          <div class="modal fade" id="fmbSketchModal" tabindex="-1" aria-labelledby="fmbSketchModalLabel" aria-hidden="true" style="backdrop-filter: blur(5px);">
-            <div class="modal-dialog modal-xl modal-dialog-centered">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="fmbSketchModalLabel">FMB Sketch</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-0">
-                  <iframe id="fmb-sketch-modal-viewer" style="width:100%; height:80vh; border:none;" allowfullscreen></iframe>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-        document.body.insertAdjacentHTML('beforeend', modalHTML);
-    }
-
-    // On fullscreen (PDF icon) click → open modal
-    fullscreenButton.addEventListener('click', () => {
-        const modalViewer = document.getElementById('fmb-sketch-modal-viewer');
-        modalViewer.src = sketchFrame.src; // Use same PDF source
-        const modal = new bootstrap.Modal(document.getElementById('fmbSketchModal'));
-        modal.show();
-    });
-
-    // Append close & fullscreen button
-    panelTitle.appendChild(fullscreenButton);
-    // panelTitle.appendChild(closeButton);
-
-    // Append the title and iframe content
-    sketchContainer.appendChild(panelTitle);
-    sketchContainer.appendChild(sketchFrame);
-
-    // Insert the sketch container inside the chosen parent (.fmbContainer preferred)
     if (fmbContainer) {
         fmbContainer.appendChild(sketchContainer);
-        // Optionally bring it into view
         sketchContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
         iconSection.insertAdjacentElement('afterend', sketchContainer);
     }
 }
+
 
 
 /** IGR Info Panel */
@@ -3925,18 +3838,261 @@ const layerControlThematic = document.getElementById('accordionPanelsStayOpenExa
 const layers = {};
 
 
+// FULL script: supports WMS, XYZ, vector(url/geojson), vectortile(.pbf) + grouped categories
 fetch(jsonFilePath)
   .then(response => {
     if (!response.ok) throw new Error('Failed to load JSON file');
     return response.json();
   })
   .then(jsonData => {
-    // container where the accordion should be appended
+    // target container for accordion
     const layerControl = document.getElementById('section-layers') || document.querySelector('.layer-section');
+    if (!layerControl) {
+      console.warn('Layer control container not found (#section-layers or .layer-section)');
+      return;
+    }
+
+    // shorthand helpers
+    const sanitizeId = (s) => ('' + (s || '')).toString().replace(/\s+/g, '-').replace(/[^A-Za-z0-9-_:.]/g, '').toLowerCase();
+
+    // create accordion container
     const layerAccordion = document.createElement('div');
     layerAccordion.className = 'accordion';
     layerAccordion.id = 'layerAccordion';
 
+    // helper: UI block for a single layer item
+    function createLayerItemBlock(layerInfo, uniqueSuffix) {
+      const layerItem = document.createElement('div');
+      layerItem.className = 'layer-item';
+
+      const safeIdBase = sanitizeId(layerInfo.id || layerInfo.title || layerInfo.name || 'layer');
+      const inputId = `${safeIdBase}-${uniqueSuffix}`;
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.className = 'layer-check';
+      checkbox.id = inputId;
+      checkbox.checked = !!layerInfo.defaultVisibility;
+
+      const label = document.createElement('label');
+      label.setAttribute('for', inputId);
+
+      const iconDiv = document.createElement('div');
+      iconDiv.className = 'layer-icon';
+      const iconI = document.createElement('i');
+      iconI.className = layerInfo.iconClass || 'fa-solid fa-map';
+      iconDiv.appendChild(iconI);
+
+      const infoDiv = document.createElement('div');
+      infoDiv.className = 'layer-info';
+
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'layer-title';
+      titleDiv.textContent = layerInfo.title || layerInfo.name || layerInfo.id || 'Untitled Layer';
+
+      const descDiv = document.createElement('div');
+      descDiv.className = 'layer-desc';
+      descDiv.textContent = layerInfo.description || layerInfo.desc || '';
+
+      infoDiv.appendChild(titleDiv);
+      if (descDiv.textContent) infoDiv.appendChild(descDiv);
+
+      label.appendChild(iconDiv);
+      label.appendChild(infoDiv);
+
+      layerItem.appendChild(checkbox);
+      layerItem.appendChild(label);
+
+      return { layerItem, checkbox };
+    }
+
+    // default style creator for vector layers (simple)
+    function createStyle(layerInfo) {
+      const strokeWidth = (layerInfo.style && layerInfo.style.strokeWidth) || 2;
+      const strokeColor = (layerInfo.style && layerInfo.style.strokeColor) || '#3388ff';
+      const fillColor = (layerInfo.style && layerInfo.style.fillColor) || 'rgba(51,136,255,0.2)';
+      const radius = (layerInfo.style && layerInfo.style.radius) || 6;
+
+      return new ol.style.Style({
+        stroke: new ol.style.Stroke({ width: strokeWidth, color: strokeColor }),
+        fill: new ol.style.Fill({ color: fillColor }),
+        image: new ol.style.Circle({
+          radius: radius,
+          stroke: new ol.style.Stroke({ color: strokeColor }),
+          fill: new ol.style.Fill({ color: fillColor })
+        })
+      });
+    }
+
+    // helper: create vector layer (handles GeoJSON and vectortiles (.pbf) automatically)
+    function createVectorLayer(layerInfo) {
+      const type = (layerInfo.type || '').toString().toLowerCase();
+      const url = layerInfo.url || '';
+      const looksLikeTileTemplate = /\{z\}|\{x\}|\{y\}|\.(pbf)(\?|$)/i.test(url);
+
+      // Simple styleFunction wrapper that returns either per-feature styleFunction or static style
+      const resolveStyle = (info) => {
+        if (typeof info.styleFunction === 'function') return info.styleFunction;
+        const fixedStyle = info.style ? createStyle(info) : createStyle(info);
+        // return a function that ignores the feature (or could read properties)
+        return (feature, resolution) => fixedStyle;
+      };
+
+      // VECTOR TILE (.pbf) -> ol.source.VectorTile + ol.format.MVT + ol.layer.VectorTile
+      if (looksLikeTileTemplate) {
+        // Use ol.source.VectorTile with MVT format; pass the template URL as-is (do NOT encode)
+        const vtSource = new ol.source.VectorTile({
+          format: new ol.format.MVT(),
+          url: url,
+          // optional: set tileGrid or maxZoom if server expects a limit
+          // tileGrid: ol.tilegrid.createXYZ({ maxZoom: layerInfo.maxZoom || 22 })
+        });
+
+        const vtLayer = new ol.layer.VectorTile({
+          source: vtSource,
+          style: resolveStyle(layerInfo),
+          visible: !!layerInfo.defaultVisibility,
+          opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1
+        });
+
+        return vtLayer;
+      }
+
+      // FALLBACK -> GeoJSON remote or inline (ol.source.Vector + ol.layer.Vector)
+      const format = new ol.format.GeoJSON();
+      let source;
+
+      // if URL provided and looks like JSON endpoint or .geojson, use remote vector source
+      if (type === 'vector' && url) {
+        source = new ol.source.Vector({
+          url: url,
+          format: format
+        });
+      } else {
+        // inline data
+        const data = layerInfo.data || {};
+        const features = format.readFeatures(data, {
+          featureProjection: map.getView().getProjection()
+        });
+        source = new ol.source.Vector({ features });
+      }
+
+      // cluster not meaningful for vector tiles; only for ol.source.Vector
+      if (layerInfo.cluster) {
+        const clusterSource = new ol.source.Cluster({
+          distance: typeof layerInfo.clusterDistance === 'number' ? layerInfo.clusterDistance : 40,
+          source: source
+        });
+        return new ol.layer.Vector({
+          source: clusterSource,
+          style: typeof layerInfo.styleFunction === 'function' ? layerInfo.styleFunction : createStyle(layerInfo),
+          visible: !!layerInfo.defaultVisibility,
+          opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1
+        });
+      }
+
+      // normal vector layer
+      return new ol.layer.Vector({
+        source: source,
+        style: typeof layerInfo.styleFunction === 'function' ? layerInfo.styleFunction : (layerInfo.style ? createStyle(layerInfo) : undefined),
+        visible: !!layerInfo.defaultVisibility,
+        opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1
+      });
+    }
+
+    // store created layers for later control: key => ol.layer
+    const layers = {};
+
+    // function to create the appropriate OpenLayers layer and UI element, and register it
+    function createAndRegisterLayer(layerInfo, uniqueSuffix, fallbackLayerKey) {
+      let olLayer = null;
+      const type = layerInfo && layerInfo.type ? layerInfo.type.toString().toLowerCase() : null;
+
+      try {
+        if (type === 'wms') {
+          olLayer = new ol.layer.Tile({
+            source: new ol.source.TileWMS({
+              url: layerInfo.url,
+              params: layerInfo.params || {},
+              serverType: layerInfo.serverType || 'geoserver'
+            }),
+            opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1,
+            visible: !!layerInfo.defaultVisibility
+          });
+        } else if (type === 'xyz') {
+          olLayer = new ol.layer.Tile({
+            source: new ol.source.XYZ({ url: layerInfo.url }),
+            opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1,
+            visible: !!layerInfo.defaultVisibility
+          });
+        } else if (type === 'vector' || type === 'geojson' || (layerInfo.url && /\{z\}|\{x\}|\{y\}|\.(pbf)(\?|$)/i.test(layerInfo.url))) {
+          // vector (GeoJSON) OR vector-tile (.pbf) will be handled by createVectorLayer which auto-detects
+          olLayer = createVectorLayer(layerInfo);
+        } else {
+          // unsupported or missing type
+          olLayer = null;
+        }
+      } catch (err) {
+        console.error('Error creating layer for', layerInfo, err);
+        olLayer = null;
+      }
+
+      // add to map & register
+      const layerKey = layerInfo.id || fallbackLayerKey || (`layer-${Math.random().toString(36).slice(2,9)}`);
+      if (olLayer) {
+        try {
+          map.addLayer(olLayer);
+        } catch (err) {
+          console.warn('Failed to add layer to map', layerKey, err);
+        }
+        layers[layerKey] = olLayer;
+      }
+
+      // create UI
+      const { layerItem, checkbox } = createLayerItemBlock(layerInfo, uniqueSuffix);
+
+      // if layer missing or unsupported, disable checkbox
+      if (!olLayer) {
+        checkbox.disabled = true;
+        checkbox.title = 'Layer type unsupported or failed to create';
+      }
+
+      // wire checkbox: toggle visibility only (no remove/add)
+      checkbox.addEventListener('change', (e) => {
+        if (!olLayer) return;
+        const visible = !!e.target.checked;
+        olLayer.setVisible(visible);
+
+        // refresh source if available and turned on (useful for WMS/Vector)
+        try {
+          const src = olLayer.getSource && olLayer.getSource();
+          if (visible && src && typeof src.refresh === 'function') src.refresh();
+        } catch (err) {
+          // ignore
+        }
+
+        // if vector was loaded lazily and zoom requested when first turned on, optionally fit
+        if (visible && (type === 'vector' || type === 'geojson') && layerInfo.zoomToExtentOnLoad) {
+          try {
+            const src = olLayer.getSource();
+            const extent = src && typeof src.getExtent === 'function' ? src.getExtent() : null;
+            if (extent && !ol.extent.isEmpty(extent)) {
+              map.getView().fit(extent, { padding: [20,20,20,20], maxZoom: layerInfo.maxZoom || 16 });
+            }
+          } catch (err) {
+            // ignore
+          }
+        }
+
+        // update legends or other UI
+        if (typeof updateAllLegends === 'function') updateAllLegends(jsonData);
+      });
+
+      // return UI element wrapper for appending
+      return { olLayer, uiElement: layerItem };
+    }
+
+    // process JSON categories (with grouping support like Ramsar example)
     jsonData.forEach((category, cIdx) => {
       const accordionItem = document.createElement('div');
       accordionItem.className = 'accordion-item animate-item show';
@@ -3973,58 +4129,8 @@ fetch(jsonFilePath)
       const listings = document.createElement('div');
       listings.className = 'layer-list';
 
-      // Helper to create a single layer-item block
-      function createLayerItemBlock(layerInfo, uniqueSuffix) {
-        const layerItem = document.createElement('div');
-        layerItem.className = 'layer-item';
-
-        // unique id for checkbox (avoid duplicates across categories)
-        const inputId = `${layerInfo.id || layerInfo.title || 'layer'}-${uniqueSuffix}`;
-
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.className = 'layer-check';
-        checkbox.id = inputId;
-        checkbox.checked = !!layerInfo.defaultVisibility;
-
-        // label wrapper
-        const label = document.createElement('label');
-        label.setAttribute('for', inputId);
-
-        const iconDiv = document.createElement('div');
-        iconDiv.className = 'layer-icon';
-        const iconI = document.createElement('i');
-        // try to use provided icon class, fallback to a map icon
-        iconI.className = layerInfo.iconClass || 'fa-solid fa-map';
-        iconDiv.appendChild(iconI);
-
-        const infoDiv = document.createElement('div');
-        infoDiv.className = 'layer-info';
-
-        const titleDiv = document.createElement('div');
-        titleDiv.className = 'layer-title';
-        titleDiv.textContent = layerInfo.title || layerInfo.name || layerInfo.id || 'Untitled Layer';
-
-        const descDiv = document.createElement('div');
-        descDiv.className = 'layer-desc';
-        descDiv.textContent = layerInfo.description || layerInfo.desc || layerInfo.summary || '';
-
-        infoDiv.appendChild(titleDiv);
-        if (descDiv.textContent) infoDiv.appendChild(descDiv);
-
-        label.appendChild(iconDiv);
-        label.appendChild(infoDiv);
-
-        // add elements to layerItem: checkbox before label so label's for works
-        layerItem.appendChild(checkbox);
-        layerItem.appendChild(label);
-
-        return { layerItem, checkbox };
-      }
-
-      // Special grouping for Ramsar site category (as you had)
-      if (category.category === "Ramsar Site Pallikaranai Lake" && Array.isArray(category.layers)) {
-        // group by groupby key
+      // support Ramsar-style grouping if present (groupby property)
+      if (Array.isArray(category.layers) && category.layers.some(l => l.groupby)) {
         const grouped = category.layers.reduce((acc, layer) => {
           const key = layer.groupby || 'ungrouped';
           if (!acc[key]) acc[key] = [];
@@ -4032,7 +4138,7 @@ fetch(jsonFilePath)
           return acc;
         }, {});
 
-        const groupTitles = {
+        const groupTitles = category.groupTitles || {
           marshland: "Marsh Land",
           lrapm: "Land Records Around Pallikaranai Marshland",
           waterbodies: "Waterbodies",
@@ -4052,86 +4158,19 @@ fetch(jsonFilePath)
           groupDiv.appendChild(groupHeader);
 
           grouped[groupKey].forEach((layerInfo, lIdx) => {
-            // create OpenLayers layer just like previously
-            let layer;
-            if (layerInfo.type === "wms") {
-              layer = new ol.layer.Tile({
-                source: new ol.source.TileWMS({
-                  url: layerInfo.url,
-                  params: layerInfo.params,
-                  serverType: 'geoserver'
-                }),
-                opacity: layerInfo.defaultOpacity,
-                visible: layerInfo.defaultVisibility
-              });
-            } else if (layerInfo.type === "xyz") {
-              layer = new ol.layer.Tile({
-                source: new ol.source.XYZ({ url: layerInfo.url }),
-                opacity: layerInfo.defaultOpacity,
-                visible: layerInfo.defaultVisibility
-              });
-            }
-
-            if (layer) {
-              map.addLayer(layer);
-              layers[layerInfo.id || `${category.category}-${lIdx}`] = layer;
-            }
-
-            const { layerItem, checkbox } = createLayerItemBlock(layerInfo, `${cIdx}-${groupKey}-${lIdx}`);
-
-            // wire checkbox to OpenLayers layer visibility
-            checkbox.addEventListener('change', (e) => {
-              if (!layer) return;
-              map.removeLayer(layer);
-              if (e.target.checked) map.addLayer(layer);
-              layer.setVisible(e.target.checked);
-              updateAllLegends(jsonData);
-            });
-
-            groupDiv.appendChild(layerItem);
+            // create layer depending on type
+            const layer = createAndRegisterLayer(layerInfo, `${cIdx}-${groupKey}-${lIdx}`, `${category.category || 'cat'}-${groupKey}-${lIdx}`);
+            // UI wiring handled inside createAndRegisterLayer
+            groupDiv.appendChild(layer.uiElement);
           });
 
           listings.appendChild(groupDiv);
         });
-
       } else if (Array.isArray(category.layers)) {
         // normal (non-grouped) rendering
         category.layers.forEach((layerInfo, lIdx) => {
-          let layer;
-          if (layerInfo.type === "wms") {
-            layer = new ol.layer.Tile({
-              source: new ol.source.TileWMS({
-                url: layerInfo.url,
-                params: layerInfo.params,
-                serverType: 'geoserver'
-              }),
-              opacity: layerInfo.defaultOpacity,
-              visible: layerInfo.defaultVisibility
-            });
-          } else if (layerInfo.type === "xyz") {
-            layer = new ol.layer.Tile({
-              source: new ol.source.XYZ({ url: layerInfo.url }),
-              opacity: layerInfo.defaultOpacity,
-              visible: layerInfo.defaultVisibility
-            });
-          }
-
-          if (layer) {
-            map.addLayer(layer);
-            layers[layerInfo.id || `${category.category}-${lIdx}`] = layer;
-          }
-
-          const { layerItem, checkbox } = createLayerItemBlock(layerInfo, `${cIdx}-${lIdx}`);
-
-          checkbox.addEventListener('change', (e) => {
-            if (!layer) return;
-            map.removeLayer(layer);
-            if (e.target.checked) map.addLayer(layer);
-            layer.setVisible(e.target.checked);
-            updateAllLegends(jsonData);
-          });
-
-          listings.appendChild(layerItem);
+          const layer = createAndRegisterLayer(layerInfo, `${cIdx}-${lIdx}`, `${category.category || 'cat'}-${lIdx}`);
+          listings.appendChild(layer.uiElement);
         });
       }
 
@@ -4144,15 +4183,23 @@ fetch(jsonFilePath)
       layerAccordion.appendChild(accordionItem);
     });
 
-    // empty existing accordion (if any) and append the generated one
+    // replace existing accordion and append new
     const existing = document.getElementById('layerAccordion');
     if (existing) existing.remove();
-    if (layerControl) layerControl.appendChild(layerAccordion);
+    layerControl.appendChild(layerAccordion);
 
-    // Delay legend update slightly like before
-    setTimeout(() => updateAllLegends(jsonData), 200);
+    // small delay then update legends/UI
+    setTimeout(() => {
+      if (typeof updateAllLegends === 'function') updateAllLegends(jsonData);
+    }, 200);
+
+    // expose layers registry if other code wants to use it
+    if (!window.myAppLayers) window.myAppLayers = {};
+    Object.assign(window.myAppLayers, layers);
   })
   .catch(error => console.error('Error loading JSON:', error));
+
+
 
 
 
@@ -5962,8 +6009,10 @@ function moveToCurrentLocation() {
   }
   
 
-  function searchPattaNumber(el){
-    const responseData = JSON.parse(el.getAttribute('data-details'));
+  function searchPattaNumber(){
+    const tabEl = document.getElementById('patta-download-tab');
+    const responseData = JSON.parse(tabEl.getAttribute('data-details'));
+
     let pattaNo = responseData.pattaNo;
     $.ajax({
     url: TAMIL_NILAM_API_URL + '/pattacopy',
@@ -5977,47 +6026,14 @@ function moveToCurrentLocation() {
     },
     success: function (response) {
         if (typeof response === 'string') {
-                try { response = JSON.parse(response); } 
-                catch (e) { console.error(e); return; }
+            try { response = JSON.parse(response); } 
+            catch (e) { console.error(e); return; }
         }
 
         if (response.success === '1') {
                 const base64PDF = response.data;
                 if (!base64PDF) return console.error("Invalid base64 PDF");
-
-                // Update existing iframe in the tab
-                const iframe = document.getElementById('pattaViewerFrame');
-                iframe.src = `data:application/pdf;base64,${base64PDF}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`;
-
-               
-
-                // Create modal dynamically if not exists
-                if (!document.getElementById('pattaModal')) {
-                    const modalHTML = `
-                        <div class="modal fade" id="pattaModal" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-xl modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title">Patta Document Viewer</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body p-0">
-                                        <iframe id="pattaModalFrame" style="width:100%; height:80vh; border:none;" allowfullscreen></iframe>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>`;
-                    document.body.insertAdjacentHTML('beforeend', modalHTML);
-                }
-
-                // Fullscreen button copies iframe src into modal and opens modal
-                const fullscreenBtn = document.getElementById('fullscreenPattaBtn');
-                fullscreenBtn.addEventListener('click', () => {
-                    const modalFrame = document.getElementById('pattaModalFrame');
-                    modalFrame.src = iframe.src; // copy current PDF
-                    const modal = new bootstrap.Modal(document.getElementById('pattaModal'));
-                    modal.show();
-                });
+                viewPDF(base64PDF);
 
         } else if (response.success === '2') {
                 Swal.fire({ icon: 'error', title: 'Patta Details Not Found', text: response.message || 'Check patta number.' });
