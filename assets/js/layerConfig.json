@@ -96,58 +96,6 @@
                     "LAYERS": "generic_viewer:crz_cadastral",
                     "STYLES": ""
                 }
-            }
-            ,{
-                "id": "crza1_mangrove_buffer",
-                "name": "CRZ - IA Mangrove Buffer",
-                "title": "CRZ - IA Mangrove Buffer",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:crza1_mangrove_buffer",
-                    "STYLES": ""
-                }
-            },
-            {
-                "id": "crz2",
-                "name": "CRZ -II",
-                "title": "CRZ -II",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:crz2",
-                    "STYLES": ""
-                }
-            },
-            {
-                "id": "crz_3a",
-                "name": "CRZ - III",
-                "title": "CRZ - III",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:crz_3a",
-                    "STYLES": ""
-                }
-            },
-            {
-                "id": "crz_3b",
-                "name": "CRZ - III - No Development Zone",
-                "title": "CRZ - III - No Development Zone",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:crz_3b",
-                    "STYLES": ""
-                }
             },
             {
                 "id": "crz_boundary",
@@ -161,100 +109,7 @@
                     "LAYERS": "generic_viewer:crz_boundary",
                     "STYLES": ""
                 }
-            },
-            {
-                "id": "crz_ib",
-                "name": "CRZ-IB",
-                "title": "CRZ-IB",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:crz_ib",
-                    "STYLES": ""
-                }
-            },
-            {
-                "id": "crz1a",
-                "name": "CRZ - IA",
-                "title": "CRZ - IA",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:crz1a",
-                    "STYLES": ""
-                }
-            },
-            {
-                "id": "crz_iv_a",
-                "name": "CRZ-IV A",
-                "title": "CRZ-IV A",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:crz_iv_a",
-                    "STYLES": ""
-                }
-            },
-            {
-                "id": "crz_4b_07_07_2022",
-                "name": "CRZ - IV - B",
-                "title": "CRZ - IV - B",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:crz_4b_07_07_2022",
-                    "STYLES": ""
-                }
-            },
-            {
-                "id": "high_tide_line",
-                "name": "High Tide Line",
-                "title": "High Tide Line",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:high_tide_line",
-                    "STYLES": ""
-                }
-            },
-            {
-                "id": "low_tide_line",
-                "name": "Low Tide Line",
-                "title": "Low Tide Line",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:low_tide_line",
-                    "STYLES": ""
-                }
-            },
-            {
-                "id": "cvca_boundary",
-                "name": "Critically Vulnerable Coastal Areas (CVCA) Boundary",
-                "title": "Critically Vulnerable Coastal Areas (CVCA) Boundary",
-                "type": "wms",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tn.gov.in/app/wms",
-                "params": {
-                    "LAYERS": "generic_viewer:cvca_boundary",
-                    "STYLES": ""
-                }
             }
-            
-            
         ]
     },
     {
@@ -466,18 +321,14 @@
         "category": "Utilities",
         "layers": [
             {
-                "id": "kancheepuram_buildings",
-                "name": "Buildings",
-                "title": "Buildings",
-                "type": "wms",
+                "id": "building",
+                "name": "Building",
+                "title": "Building",
+                "type": "vector",
                 "defaultOpacity": 1,
                 "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/geoserver/wms",
-                "params": {
-                    "LAYERS": "land_stack:kancheepuram_buildings",
-                    "STYLES": ""
-                },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "url": "https://tngis.tnega.org/vector-tiles/utilities/building/{z}/{x}/{y}.pbf",
+                "groupby":"infrastructure"
             },
             {
                 "id": "kancheepuram_machine_hole",
@@ -491,7 +342,8 @@
                     "LAYERS": "land_stack:kancheepuram_machine_hole",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"waterbodies"
             },
             {
                 "id": "kancheepuram_sewerline",
@@ -505,7 +357,8 @@
                     "LAYERS": "land_stack:kancheepuram_sewerline",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"waterbodies"
             },
             {
                 "id": "kancheepuram_water_supply",
@@ -519,7 +372,8 @@
                     "LAYERS": "land_stack:kancheepuram_water_supply",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"waterbodies"
             },
             {
                 "id": "kancheepuram_water_supply_valves",
@@ -533,7 +387,8 @@
                     "LAYERS": "land_stack:kancheepuram_water_supply_valves",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"waterbodies"
             },
             {
                 "id": "rural_cadastral",
@@ -547,7 +402,8 @@
                     "LAYERS": "land_stack:rural_cadastral",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"admin_boundries"
             },
             {
                 "id": "urban_cadastral",
@@ -561,7 +417,8 @@
                     "LAYERS": "land_stack:urban_cadastral",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"admin_boundries"
             },
             {
                 "id": "tneb_distribution_transformer",
@@ -575,7 +432,8 @@
                     "LAYERS": "land_stack:tneb_distribution_transformer",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"tneb"
             },
             {
                 "id": "tneb_ht_line_cable_kanchipuram",
@@ -589,7 +447,8 @@
                     "LAYERS": "land_stack:tneb_ht_line_cable_kanchipuram",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"tneb"
             },
             {
                 "id": "tneb_ht_line_kanchipuram",
@@ -603,7 +462,8 @@
                     "LAYERS": "land_stack:tneb_ht_line_kanchipuram",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"tneb"
             },
             {
                 "id": "tneb_ht_pole_kanchipuram",
@@ -617,7 +477,8 @@
                     "LAYERS": "land_stack:tneb_ht_pole_kanchipuram",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"tneb"
             },
             {
                 "id": "tneb_lt_line_kanchipuram",
@@ -631,7 +492,8 @@
                     "LAYERS": "land_stack:tneb_lt_line_kanchipuram",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"tneb"
             },
             {
                 "id": "tneb_lt_pole_kanchipuram",
@@ -645,7 +507,8 @@
                     "LAYERS": "land_stack:tneb_lt_pole_kanchipuram",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"tneb"
             },
             {
                 "id": "tneb_substation",
@@ -659,7 +522,9 @@
                     "LAYERS": "land_stack:tneb_substation",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"tneb"
+
             },
             {
                 "id": "Consumer_location",
@@ -673,7 +538,8 @@
                     "LAYERS": "land_stack:consumer_location",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"tneb"
             },
             {
                 "id": "consumer_service_line_new",
@@ -687,7 +553,8 @@
                     "LAYERS": "land_stack:consumer_service_line_new",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"tneb"
             },
             {
                 "id": "kancheepuram_existing_master_plan",
@@ -701,7 +568,8 @@
                     "LAYERS": "land_stack:kancheepuram_existing_master_plan",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"master_plan"
             },
             {
                 "id": "kancheepuram_proposed_master_plan",
@@ -715,215 +583,11 @@
                     "LAYERS": "land_stack:kancheepuram_proposed_master_plan",
                     "STYLES": ""
                 },
-                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png"
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"master_plan"
             }   
             
         ]
-    },
-    {
-        "category": "Ramsar Site Pallikaranai Lake",
-        "layers": [
-            {
-                "id": "marshland",
-                "name": "Marsh land",
-                "title": "Marsh land",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/tile/marshland/{z}/{x}/{y}.png",
-                "groupby":"marshland"
-            },
-            {
-                "id": "Pallikaranai_marshland_land_parcels",
-                "name": "Land Records Around Pallikaranai Marshland",
-                "title": "Land Records Around Pallikaranai Marshland",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/Pallikaranai_marshland_land_parcels/{z}/{x}/{y}.png",
-                "groupby":"lrapm"
-            },
-            {
-                "id": "Marshlandbuckingham_canal_tile",
-                "name": "Buckingham Canal",
-                "title": "Buckingham Canal",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/buckingham_canal_tile/{z}/{x}/{y}.png",
-                "groupby":"waterbodies"
-            },
-            {
-                "id": "Veerangal_Odai_tile",
-                "name": "Veerangal Odai Thuraippakkam Maduvu",
-                "title": "Veerangal Odai Thuraippakkam Maduvu",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/Veerangal_Odai_tile/{z}/{x}/{y}.png",
-                "groupby":"waterbodies"
-            },
-            {
-                "id": "Pallikaranai_marshland_waterbody",
-                "name": "Pallikaranai Marshland Waterbodies",
-                "title": "Pallikaranai Marshland Waterbodies",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/Pallikaranai_marshland_waterbody/{z}/{x}/{y}.png",
-                "groupby":"waterbodies"
-            },
-            {
-                "id": "encroachment_in_kaliveli_land",
-                "name": "Encrochemnt In Kaliveli Land",
-                "title": "Encrochemnt In Kaliveli Land",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/encroachment_in_kaliveli_land_tile/{z}/{x}/{y}.png",
-                "groupby":"lrapm"
-            },
-            {
-                "id": "government_land_tile",
-                "name": "Converted To Governement Land",
-                "title": "Converted To Governement Land",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/government_land_tile/{z}/{x}/{y}.png",
-                "groupby":"lrapm"
-            },
-            {
-                "id": "grazing_land_tile",
-                "name": "Converted To Grazing Land",
-                "title": "Converted To Grazing Land",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/grazing_land_tile/{z}/{x}/{y}.png",
-                "groupby":"lrapm"
-            },
-            {
-                "id": "land_alloted_to_other_department",
-                "name": "Land Allotted to Other Department",
-                "title": "Land Allotted to Other Department",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/land_alloted_to_other_department/{z}/{x}/{y}.png",
-                "groupby":"lrapm"
-            },
-            {
-                "id": "Patta_Land_tile",
-                "name": "Already Patta Was Given",
-                "title": "Already Patta Was Given",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/Patta_Land_tile/{z}/{x}/{y}.png",
-                "groupby":"lrapm"
-            },
-            {
-                "id": "proposal_for_sport_city",
-                "name": "Proposal Has Been Sent For Sport City",
-                "title": "Proposal Has Been Sent For Sport City",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/proposal_for_sport_city/{z}/{x}/{y}.png",
-                "groupby":"lrapm"
-            },
-            {
-                "id": "remaining_kaliveli_land",
-                "name": "Remaining  Kaliveli Land",
-                "title": "Remaining  Kaliveli Land",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/remaining_kaliveli_land/{z}/{x}/{y}.png",
-                "groupby":"waterbodies"
-            },
-            {
-                "id": "remains_as_kaliveli_conversion_land",
-                "name": "Remains As Kaliveli in Conversion Land",
-                "title": "Remains As Kaliveli in Conversion Land",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/remains_as_kaliveli_conversion_land/{z}/{x}/{y}.png",
-                "groupby":"waterbodies"
-            },
-            {
-                "id": "salt_pan_tile",
-                "name": "Salt pan",
-                "title": "Salt pan",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/salt_pan_tile/{z}/{x}/{y}.png",
-                "groupby":"lrapm"
-            },
-            {
-                "id": "kaliveli_land_buffer_30m_tile",
-                "name": "Remaining  Kaliveli Land Buffer 30m",
-                "title": "Remaining  Kaliveli Land Buffer 30m",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/kaliveli_land_buffer_30m_tile/{z}/{x}/{y}.png",
-                "groupby":"buffer_zone"
-            },
-            {
-                "id": "kaliveli_land_buffer_50m_tile",
-                "name": "Remaining  Kaliveli Land Buffer 50m",
-                "title": "Remaining  Kaliveli Land Buffer 50m",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/kaliveli_land_buffer_50m_tile/{z}/{x}/{y}.png",
-                "groupby":"buffer_zone"
-            },
-            {
-                "id": "kaliveli_land_buffer_1km_tile",
-                "name": "Remaining  Kaliveli Land Buffer 1Km",
-                "title": "Remaining  Kaliveli Land Buffer 1Km",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/kaliveli_land_buffer_1km_tile/{z}/{x}/{y}.png",
-                "groupby":"buffer_zone"
-            },
-            {
-                "id": "buffer",
-                "name": "1 KM and 2 KM Buffer from Marsh land",
-                "title": "1 KM and 2 KM Buffer from Marsh land",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/tile/buffer/{z}/{x}/{y}.png",
-                "groupby":"buffer_zone"
-            },
-            {
-                "id": "cmwssb_sewer_xyz_for_marshland",
-                "name": "CMWSSB Sewer Line",
-                "title": "CMWSSB Sewer Line",
-                "type": "xyz",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/xyz_tiles/Marshland/cmwssb_sewer_xyz_for_marshland/{z}/{x}/{y}.png",
-                "groupby":"cmwssb_sewer"
-            },
-            {
-                "id": "substation",
-                "name": "substation",
-                "title": "substation",
-                "type": "vector",
-                "defaultOpacity": 1,
-                "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/vector-tiles/tneb/substation/{z}/{x}/{y}.pbf",
-                "groupby":"cmwssb_sewer"
-            }
-            
-        ]
     }
+    
 ]

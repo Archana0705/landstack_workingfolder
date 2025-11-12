@@ -2535,7 +2535,7 @@ th {
   left: 50%; 
   transform: translateX(-50%);
   width: 30%;
-  height: 35vh;
+  height: 40vh;
   background: #fff;
   border-radius: 16px 16px 0 0;
   box-shadow: 0 -6px 16px rgba(0,0,0,0.12);
@@ -2546,7 +2546,7 @@ th {
   flex-direction: column;
 }
 
-.bookmarks-drawer.active { bottom: 0; }
+.bookmarks-drawer.active { bottom: 32px; }
 
 .drawer-header {
   display: flex;
@@ -3901,6 +3901,8 @@ cubic-bezier(0.25, 1, 0.3, 1);
       margin-top: 10px;
       margin-left: 18px;
       position: relative;
+      overflow: auto;
+      height: 100px;
       }
       .assessment-item {
       padding: 8px 12px;
@@ -4660,6 +4662,7 @@ tr:nth-child(odd) td {
       z-index: 999999;
       overflow: hidden;
       transition: opacity .6s ease, transform .6s ease;
+      display: none;
       }
       /* Inner layout */
       .loader-inner {
@@ -4748,3 +4751,77 @@ tr:nth-child(odd) td {
     margin-right: 8px;
     box-shadow: 0 4px 10px rgba(13,56,161,0.08);
 }
+
+.appmenuLoader {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.appmenuLoader span {
+  width: 12px;
+  height: 12px;
+  background-color: #4b9cdb;
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.appmenuLoader span:nth-child(2) { animation-delay: 0.2s; }
+.appmenuLoader span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-15px); }
+}
+
+
+/* selected assessment/building highlight */
+.assessment-item.selected {
+  background: linear-gradient(180deg, rgba(11,58,146,0.06), rgba(11,58,146,0.02));
+  border-radius: 8px;
+  padding-left: 8px;
+  font-weight: 700;
+  color: #0b3a92;
+}
+.building-header.selected {
+  background: rgba(11,58,146,0.03);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 2px 6px rgba(11,58,146,0.03) inset;
+}
+
+/* breadcrumb pill style */
+.breadcrumb-container {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-bottom:10px;
+  flex-wrap:wrap;
+}
+.breadcrumb-container .bc-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#f1f6ff;
+  color:#0b3a92;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:13px;
+  cursor:pointer;
+  border:1px solid rgba(11,58,146,0.08);
+}
+.breadcrumb-container .bc-pill:hover { filter:brightness(0.98); }
+.breadcrumb-container .bc-current {
+  background:#0b3a92;
+  color:#fff;
+  font-weight:700;
+  border-color: rgba(11,58,146,0.12);
+}
+.breadcrumb-sep { color: #9aa7c7; margin: 0 4px; }
+
+/* ensure selection doesn't break layout on small screens */
+@media (max-width:720px){
+  .breadcrumb-container { gap:6px; }
+  .assessment-item.selected { padding-left:6px; }
+}
+

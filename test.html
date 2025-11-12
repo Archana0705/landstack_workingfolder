@@ -1,398 +1,557 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
 <head>
-<meta charset="utf-8" />
-<title>TN GIS Vector Tiles Viewer - OpenLayers</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css">
-<script src="https://cdn.jsdelivr.net/npm/ol@latest/dist/ol.js"></script>
-<style>
-  html, body, #map { margin:0; padding:0; width:100%; height:100%; }
-  #popup {
-    position:absolute;
-    background:#fff;
-    padding:8px;
-    border-radius:5px;
-    border:1px solid #ccc;
-    display:none;
-    font-size:13px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.3);
-  }
-</style>
+  <meta charset="utf-8"/>
+  <title>Parcel × Vector-tiles Intersection — Debug Enhanced</title>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- OpenLayers -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css">
+  <script src="https://cdn.jsdelivr.net/npm/ol@latest/dist/ol.js"></script>
+
+  <!-- Turf.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+
+  <!-- pbf + mapbox vector-tile -->
+  <script src="https://unpkg.com/pbf@3.2.1/dist/pbf.min.js"></script>
+  <script src="https://unpkg.com/@mapbox/vector-tile@1.3.1/dist/vector-tile.js"></script>
+
+  <style>
+    html,body{ margin:0; padding:0; height:100%; font-family: Arial, sans-serif; }
+    #map { width:100vw; height:64vh; }
+    .controls { padding:8px; background:#fff; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    button { padding:8px 12px; }
+    label { font-size:13px; }
+    textarea { width:98%; height:90px; margin-top:8px; display:block; }
+    .note { font-size:12px; color:#666; margin-left:12px; }
+    #infoPanel { padding:8px; height:20vh; overflow:auto; border-top:1px solid #ddd; background:#f9f9f9; font-size:13px; }
+    #infoPanel pre { white-space:pre-wrap; word-break:break-word; font-size:12px; }
+    .debug-info { background:#fff; border:1px solid #ddd; padding:8px; margin:4px 0; }
+    .success { color: green; font-weight: bold; }
+    .warning { color: orange; font-weight: bold; }
+    .error { color: red; font-weight: bold; }
+  </style>
 </head>
 <body>
+  <div class="controls">
+    <button id="btnRun">Compute intersections (auto tiles)</button>
+    <button id="btnDebug">Run Diagnostic Test</button>
+    <label>Zoom (tile z)
+      <input id="inpZ" type="number" value="16" min="10" max="18" style="width:64px; margin-left:6px"/>
+    </label>
+    <label>Layer name
+      <input id="inpLayer" type="text" value="building" style="width:100px; margin-left:6px"/>
+    </label>
+    <label>Union results?
+      <select id="selUnion" style="margin-left:6px">
+        <option value="no" selected>No</option>
+        <option value="yes">Yes (union all intersections)</option>
+      </select>
+    </label>
+    <button id="btnDownload">Download GeoJSON</button>
+    <div class="note">If CORS issues occur, use a proxy.</div>
+  </div>
 
-<div id="map"></div>
-<div id="popup"></div>
+  <div style="padding:8px;">
+    <div><strong>Parcel (target geometry)</strong> — prefilled with your parcel MultiPolygon:</div>
+    <textarea id="parcelGeoJSON">
+{"type":"MultiPolygon","coordinates":[[[[80.23846303441043,13.075192341419351],[80.23778938159748,13.075044858127987],[80.23754742812123,13.074991269592307],[80.23754753903857,13.074992394737137],[80.23755835981046,13.075270624591317],[80.23815825513444,13.07540886985674],[80.23840385684008,13.075465256232803],[80.23840406851274,13.075464207087352],[80.23846303441043,13.075192341419351]]]]}
+    </textarea>
+  </div>
+
+  <div id="map"></div>
+
+  <div id="infoPanel">
+    <strong>Debug Information</strong>
+    <div id="debugText" class="debug-info">No run yet.</div>
+    <div id="diagnosticInfo" class="debug-info"></div>
+    <pre id="firstGeom"></pre>
+  </div>
 
 <script>
-const vtURL = "https://tngis.tnega.org/vector-tiles/tneb/substation/{z}/{x}/{y}.pbf";
+$(function(){
 
-// Vector tile source
-const vSource = new ol.source.VectorTile({
-  format: new ol.format.MVT(),
-  url: vtURL,
-  tileSize: 512
-});
+  // --- Map & layers ---
+  const baseLayer = new ol.layer.Tile({ source: new ol.source.OSM() });
 
-// Style by feature layer name (circle boundary)
-const style = new ol.style.Style({
-  stroke: new ol.style.Stroke({
-    color: "rgba(0, 120, 255, 0.9)",
-    width: 2
-  }),
-  fill: new ol.style.Fill({
-    color: "rgba(0, 120, 255, 0.2)"
-  })
-});
-
-// Vector Tile Layer
-const vLayer = new ol.layer.VectorTile({
-  source: vSource,
-  style: style
-});
-
-// Base Layer
-const base = new ol.layer.Tile({
-  source: new ol.source.OSM()
-});
-
-// Map
-const map = new ol.Map({
-  target: "map",
-  layers: [base, vLayer],
-  view: new ol.View({
-    center: ol.proj.fromLonLat([78.9629, 20.5937]),
-    zoom: 6
-  })
-});
-
-// Popup on click
-const popup = document.getElementById("popup");
-
-map.on("singleclick", function(evt) {
-  popup.style.display = "none";
-  map.forEachFeatureAtPixel(evt.pixel, function(feat) {
-    const props = feat.getProperties();
-    delete props.geometry;
-    let html = "<b>Properties</b><br>";
-    for (let k in props) html += `${k}: ${props[k]}<br>`;
-    popup.innerHTML = html;
-    popup.style.display = "block";
-
-    const pixel = map.getPixelFromCoordinate(evt.coordinate);
-    popup.style.left = pixel[0] + 15 + "px";
-    popup.style.top = pixel[1] - 15 + "px";
-    return true;
+  // tile features (raw) for visual check
+  const tilesLayer = new ol.layer.Vector({
+    source: new ol.source.Vector(),
+    style: new ol.style.Style({
+      stroke: new ol.style.Stroke({ color: '#0066cc', width: 1 }),
+      fill: new ol.style.Fill({ color: 'rgba(0,102,204,0.06)' })
+    })
   });
-});
 
+  // parcel (target)
+  const parcelLayer = new ol.layer.Vector({
+    source: new ol.source.Vector(),
+    style: new ol.style.Style({
+      stroke: new ol.style.Stroke({ color: '#006600', width: 2 }),
+      fill: new ol.style.Fill({ color: 'rgba(0,170,0,0.08)' })
+    })
+  });
 
-
-
-// FULL script: supports WMS, XYZ, vector(url/geojson), vectortile(.pbf) — NO grouping logic
-fetch(jsonFilePath)
-  .then(response => {
-    if (!response.ok) throw new Error('Failed to load JSON file');
-    return response.json();
-  })
-  .then(jsonData => {
-    // target container for accordion
-    const layerControl = document.getElementById('section-layers') || document.querySelector('.layer-section');
-    if (!layerControl) {
-      console.warn('Layer control container not found (#section-layers or .layer-section)');
-      return;
-    }
-
-    // shorthand helpers
-    const sanitizeId = (s) => ('' + (s || '')).toString().replace(/\s+/g, '-').replace(/[^A-Za-z0-9-_:.]/g, '').toLowerCase();
-
-    // create accordion container
-    const layerAccordion = document.createElement('div');
-    layerAccordion.className = 'accordion';
-    layerAccordion.id = 'layerAccordion';
-
-    // helper: UI block for a single layer item
-    function createLayerItemBlock(layerInfo, uniqueSuffix) {
-      const layerItem = document.createElement('div');
-      layerItem.className = 'layer-item';
-
-      const safeIdBase = sanitizeId(layerInfo.id || layerInfo.title || layerInfo.name || 'layer');
-      const inputId = `${safeIdBase}-${uniqueSuffix}`;
-
-      const checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.className = 'layer-check';
-      checkbox.id = inputId;
-      checkbox.checked = !!layerInfo.defaultVisibility;
-
-      const label = document.createElement('label');
-      label.setAttribute('for', inputId);
-
-      const iconDiv = document.createElement('div');
-      iconDiv.className = 'layer-icon';
-      const iconI = document.createElement('i');
-      iconI.className = layerInfo.iconClass || 'fa-solid fa-map';
-      iconDiv.appendChild(iconI);
-
-      const infoDiv = document.createElement('div');
-      infoDiv.className = 'layer-info';
-
-      const titleDiv = document.createElement('div');
-      titleDiv.className = 'layer-title';
-      titleDiv.textContent = layerInfo.title || layerInfo.name || layerInfo.id || 'Untitled Layer';
-
-      const descDiv = document.createElement('div');
-      descDiv.className = 'layer-desc';
-      descDiv.textContent = layerInfo.description || layerInfo.desc || '';
-
-      infoDiv.appendChild(titleDiv);
-      if (descDiv.textContent) infoDiv.appendChild(descDiv);
-
-      label.appendChild(iconDiv);
-      label.appendChild(infoDiv);
-
-      layerItem.appendChild(checkbox);
-      layerItem.appendChild(label);
-
-      return { layerItem, checkbox };
-    }
-
-    // default style creator for vector layers (simple)
-    function createStyle(layerInfo) {
-      const strokeWidth = (layerInfo.style && layerInfo.style.strokeWidth) || 2;
-      const strokeColor = (layerInfo.style && layerInfo.style.strokeColor) || '#3388ff';
-      const fillColor = (layerInfo.style && layerInfo.style.fillColor) || 'rgba(51,136,255,0.2)';
-      const radius = (layerInfo.style && layerInfo.style.radius) || 6;
-
+  // intersections (individuals)
+  const intersectLayer = new ol.layer.Vector({
+    source: new ol.source.Vector(),
+    style: function(feature) {
+      // highlight first intersected feature (id = 'first_intersect')
+      if (feature.getId && feature.getId() === 'first_intersect') {
+        return new ol.style.Style({
+          stroke: new ol.style.Stroke({ color: '#ff0000', width: 4 }),
+          fill: new ol.style.Fill({ color: 'rgba(255,0,0,0.45)' })
+        });
+      }
       return new ol.style.Style({
-        stroke: new ol.style.Stroke({ width: strokeWidth, color: strokeColor }),
-        fill: new ol.style.Fill({ color: fillColor }),
-        image: new ol.style.Circle({
-          radius: radius,
-          stroke: new ol.style.Stroke({ color: strokeColor }),
-          fill: new ol.style.Fill({ color: fillColor })
-        })
+        stroke: new ol.style.Stroke({ color: '#ff0000', width: 2 }),
+        fill: new ol.style.Fill({ color: 'rgba(255,0,0,0.35)' })
       });
     }
+  });
 
-    // helper: create vector layer (handles GeoJSON and vectortiles (.pbf) automatically)
-    function createVectorLayer(layerInfo) {
-      const type = (layerInfo.type || '').toString().toLowerCase();
-      const url = layerInfo.url || '';
-      const looksLikeTileTemplate = /\{z\}|\{x\}|\{y\}|\.(pbf)(\?|$)/i.test(url);
+  const map = new ol.Map({
+    target: 'map',
+    layers: [ baseLayer, tilesLayer, parcelLayer, intersectLayer ],
+    view: new ol.View({
+      center: ol.proj.fromLonLat([80.2388,13.0752]),
+      zoom: 18
+    })
+  });
 
-      // Simple styleFunction wrapper that returns either per-feature styleFunction or static style
-      const resolveStyle = (info) => {
-        if (typeof info.styleFunction === 'function') return info.styleFunction;
-        const fixedStyle = info.style ? createStyle(info) : createStyle(info);
-        return (feature, resolution) => fixedStyle;
-      };
+  const geojsonFormat = new ol.format.GeoJSON();
 
-      // VECTOR TILE (.pbf) -> ol.source.VectorTile + ol.format.MVT + ol.layer.VectorTile
-      if (looksLikeTileTemplate) {
-        const vtSource = new ol.source.VectorTile({
-          format: new ol.format.MVT(),
-          url: url
-        });
+  // --- helpers for tiles ---
+  function lon2tileX(lon, z) {
+    return Math.floor((lon + 180) / 360 * Math.pow(2, z));
+  }
+  function lat2tileY(lat, z) {
+    const rad = lat * Math.PI / 180;
+    return Math.floor((1 - Math.log(Math.tan(rad) + 1/Math.cos(rad)) / Math.PI) / 2 * Math.pow(2, z));
+  }
+  function tile2lon(x, z) { return x / Math.pow(2, z) * 360 - 180; }
+  function tile2lat(y, z) {
+    const n = Math.PI - 2 * Math.PI * y / Math.pow(2, z);
+    return 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+  }
 
-        const vtLayer = new ol.layer.VectorTile({
-          source: vtSource,
-          style: resolveStyle(layerInfo),
-          visible: !!layerInfo.defaultVisibility,
-          opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1
-        });
+  function addGeoJSONToLayer(geojson, layer) {
+    const feats = geojsonFormat.readFeatures(geojson, {
+      dataProjection: 'EPSG:4326',
+      featureProjection: map.getView().getProjection()
+    });
+    layer.getSource().clear();
+    layer.getSource().addFeatures(feats);
+    return feats;
+  }
 
-        return vtLayer;
+  // Enhanced fetch and decode tile layer with better diagnostics
+  async function fetchTileFeatures(z, x, y, layerName='building') {
+    const template = 'https://tngis.tnega.org/vector-tiles/utilities/building/{z}/{x}/{y}.pbf';
+    const url = template.replace('{z}', z).replace('{x}', x).replace('{y}', y);
+
+    console.log(`Fetching tile: ${url}`);
+    
+    try {
+      const res = await fetch(url);
+      if (!res.ok) {
+        console.warn(`Tile fetch failed: ${res.status} ${res.statusText} for ${url}`);
+        return [];
+      }
+      
+      const ab = await res.arrayBuffer();
+      console.log(`Tile ${z}/${x}/${y} size: ${ab.byteLength} bytes`);
+      
+      if (ab.byteLength === 0) {
+        console.warn(`Empty tile response for ${z}/${x}/${y}`);
+        return [];
+      }
+      
+      const vt = new window.VectorTile(new window.PBF(ab));
+      
+      // Log ALL available layers
+      const availableLayers = Object.keys(vt.layers || {});
+      console.log(`Available layers in tile ${z}/${x}/${y}:`, availableLayers);
+      
+      // If requested layer doesn't exist, try any available layer
+      if (!vt.layers[layerName] && availableLayers.length > 0) {
+        layerName = availableLayers[0];
+        console.log(`Layer 'building' not found, trying '${layerName}' instead`);
+      }
+      
+      if (!vt.layers[layerName]) {
+        console.warn(`Layer '${layerName}' not found in tile ${z}/${x}/${y}`);
+        return [];
       }
 
-      // FALLBACK -> GeoJSON remote or inline (ol.source.Vector + ol.layer.Vector)
-      const format = new ol.format.GeoJSON();
-      let source;
-
-      if (type === 'vector' && url) {
-        source = new ol.source.Vector({
-          url: url,
-          format: format
-        });
-      } else {
-        const data = layerInfo.data || {};
-        const features = format.readFeatures(data, {
-          featureProjection: map.getView().getProjection()
-        });
-        source = new ol.source.Vector({ features });
+      const layer = vt.layers[layerName];
+      console.log(`Layer '${layerName}' has ${layer.length} features`);
+      
+      const out = [];
+      for (let i=0;i<layer.length;i++){
+        const f = layer.feature(i);
+        const geojson = f.toGeoJSON(x, y, z);
+        
+        // Add debug info to feature properties
+        geojson.properties = geojson.properties || {};
+        geojson.properties._debug_tile = `${z}/${x}/${y}`;
+        geojson.properties._debug_feature_index = i;
+        geojson.properties._debug_layer = layerName;
+        
+        out.push(geojson);
       }
-
-      if (layerInfo.cluster) {
-        const clusterSource = new ol.source.Cluster({
-          distance: typeof layerInfo.clusterDistance === 'number' ? layerInfo.clusterDistance : 40,
-          source: source
-        });
-        return new ol.layer.Vector({
-          source: clusterSource,
-          style: typeof layerInfo.styleFunction === 'function' ? layerInfo.styleFunction : createStyle(layerInfo),
-          visible: !!layerInfo.defaultVisibility,
-          opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1
-        });
-      }
-
-      return new ol.layer.Vector({
-        source: source,
-        style: typeof layerInfo.styleFunction === 'function' ? layerInfo.styleFunction : (layerInfo.style ? createStyle(layerInfo) : undefined),
-        visible: !!layerInfo.defaultVisibility,
-        opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1
-      });
+      return out;
+    } catch (error) {
+      console.error(`Error processing tile ${z}/${x}/${y}:`, error);
+      return [];
     }
+  }
 
-    // store created layers for later control: key => ol.layer
-    const layers = {};
+  function tileRangeForBBox(bbox, z) {
+    const [minLon, minLat, maxLon, maxLat] = bbox;
+    let xMin = lon2tileX(minLon, z);
+    let xMax = lon2tileX(maxLon, z);
+    let yMin = lat2tileY(maxLat, z);
+    let yMax = lat2tileY(minLat, z);
+    const maxTile = Math.pow(2, z) - 1;
+    xMin = Math.max(0, Math.min(xMin, maxTile));
+    xMax = Math.max(0, Math.min(xMax, maxTile));
+    yMin = Math.max(0, Math.min(yMin, maxTile));
+    yMax = Math.max(0, Math.min(yMax, maxTile));
+    return { xMin, xMax, yMin, yMax };
+  }
 
-    // function to create the appropriate OpenLayers layer and UI element, and register it
-    function createAndRegisterLayer(layerInfo, uniqueSuffix, fallbackLayerKey) {
-      let olLayer = null;
-      const type = layerInfo && layerInfo.type ? layerInfo.type.toString().toLowerCase() : null;
+  // Diagnostic function to test basic functionality
+  async function runDiagnosticTest() {
+    $('#diagnosticInfo').html('Running diagnostic test...');
+    $('#debugText').text('Diagnostic running...');
+    
+    const z = parseInt($('#inpZ').val(),10);
+    const layerName = $('#inpLayer').val().trim() || 'building';
+    
+    let diagnosticLog = '<strong>Diagnostic Results:</strong><br>';
+    
+    try {
+      // Parse parcel geometry
+      let raw;
+      try { 
+        raw = JSON.parse($('#parcelGeoJSON').val().trim()); 
+      } catch(e){ 
+        diagnosticLog += `<span class="error">Invalid parcel GeoJSON: ${e.message}</span>`;
+        $('#diagnosticInfo').html(diagnosticLog);
+        return;
+      }
 
+      let parcelFeature;
+      if (raw.type === 'Feature') parcelFeature = raw;
+      else if (raw.type === 'FeatureCollection') parcelFeature = (raw.features && raw.features[0]);
+      else if (raw.type === 'Polygon' || raw.type === 'MultiPolygon') parcelFeature = { type:'Feature', properties:{}, geometry: raw };
+      else { 
+        diagnosticLog += `<span class="error">Unsupported parcel geometry type: ${raw.type}</span>`;
+        $('#diagnosticInfo').html(diagnosticLog);
+        return;
+      }
+
+      // Test parcel geometry validity
       try {
-        if (type === 'wms') {
-          olLayer = new ol.layer.Tile({
-            source: new ol.source.TileWMS({
-              url: layerInfo.url,
-              params: layerInfo.params || {},
-              serverType: layerInfo.serverType || 'geoserver'
-            }),
-            opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1,
-            visible: !!layerInfo.defaultVisibility
-          });
-        } else if (type === 'xyz') {
-          olLayer = new ol.layer.Tile({
-            source: new ol.source.XYZ({ url: layerInfo.url }),
-            opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1,
-            visible: !!layerInfo.defaultVisibility
-          });
-        } else if (type === 'vector' || type === 'geojson' || (layerInfo.url && /\{z\}|\{x\}|\{y\}|\.(pbf)(\?|$)/i.test(layerInfo.url))) {
-          olLayer = createVectorLayer(layerInfo);
-        } else {
-          olLayer = null;
-        }
-      } catch (err) {
-        console.error('Error creating layer for', layerInfo, err);
-        olLayer = null;
+        const parcelValid = turf.booleanValid(parcelFeature);
+        diagnosticLog += `Parcel geometry valid: <span class="${parcelValid ? 'success' : 'error'}">${parcelValid}</span><br>`;
+        
+        const parcelArea = turf.area(parcelFeature);
+        diagnosticLog += `Parcel area: ${parcelArea.toFixed(2)} sq meters<br>`;
+        
+        const bbox = turf.bbox(parcelFeature);
+        diagnosticLog += `Parcel bbox: [${bbox.map(c => c.toFixed(6)).join(', ')}]<br>`;
+      } catch (e) {
+        diagnosticLog += `<span class="error">Parcel geometry error: ${e.message}</span><br>`;
       }
 
-      const layerKey = layerInfo.id || fallbackLayerKey || (`layer-${Math.random().toString(36).slice(2,9)}`);
-      if (olLayer) {
+      // Get tile range
+      const bbox = turf.bbox(parcelFeature);
+      const rng = tileRangeForBBox(bbox, z);
+      diagnosticLog += `Tile range: x=${rng.xMin}-${rng.xMax}, y=${rng.yMin}-${rng.yMax} (${(rng.xMax - rng.xMin + 1) * (rng.yMax - rng.yMin + 1)} tiles)<br>`;
+
+      // Test fetch one tile
+      const testTile = { x: rng.xMin, y: rng.yMin, z: z };
+      diagnosticLog += `Testing tile: ${testTile.z}/${testTile.x}/${testTile.y} (layer: ${layerName})<br>`;
+      
+      const testFeatures = await fetchTileFeatures(testTile.z, testTile.x, testTile.y, layerName);
+      diagnosticLog += `Tile features found: <span class="${testFeatures.length > 0 ? 'success' : 'warning'}">${testFeatures.length}</span><br>`;
+      
+      if (testFeatures.length > 0) {
+        const firstFeature = testFeatures[0];
+        diagnosticLog += `First feature type: ${firstFeature.geometry.type}<br>`;
+        diagnosticLog += `First feature properties: ${JSON.stringify(firstFeature.properties)}<br>`;
+        
+        // Test coordinate range
+        if (firstFeature.geometry.coordinates && firstFeature.geometry.coordinates[0]) {
+          const firstCoord = Array.isArray(firstFeature.geometry.coordinates[0][0]) ? 
+                            firstFeature.geometry.coordinates[0][0] : 
+                            firstFeature.geometry.coordinates[0];
+          diagnosticLog += `First coordinate: [${firstCoord[0].toFixed(6)}, ${firstCoord[1].toFixed(6)}]<br>`;
+          
+          const lonValid = firstCoord[0] >= -180 && firstCoord[0] <= 180;
+          const latValid = firstCoord[1] >= -90 && firstCoord[1] <= 90;
+          diagnosticLog += `Coordinate valid: lon=${lonValid}, lat=${latValid}<br>`;
+        }
+        
+        // Test intersection with parcel
         try {
-          map.addLayer(olLayer);
-        } catch (err) {
-          console.warn('Failed to add layer to map', layerKey, err);
+          const testIntersection = turf.intersect(firstFeature, parcelFeature);
+          diagnosticLog += `Test intersection: <span class="${testIntersection ? 'success' : 'warning'}">${testIntersection ? 'SUCCESS' : 'No intersection'}</span><br>`;
+        } catch (intersectError) {
+          diagnosticLog += `<span class="error">Intersection test failed: ${intersectError.message}</span><br>`;
         }
-        layers[layerKey] = olLayer;
-      }
-
-      const { layerItem, checkbox } = createLayerItemBlock(layerInfo, uniqueSuffix);
-
-      if (!olLayer) {
-        checkbox.disabled = true;
-        checkbox.title = 'Layer type unsupported or failed to create';
-      }
-
-      checkbox.addEventListener('change', (e) => {
-        if (!olLayer) return;
-        const visible = !!e.target.checked;
-        olLayer.setVisible(visible);
-
-        try {
-          const src = olLayer.getSource && olLayer.getSource();
-          if (visible && src && typeof src.refresh === 'function') src.refresh();
-        } catch (err) {
-          // ignore
-        }
-
-        if (visible && (type === 'vector' || type === 'geojson') && layerInfo.zoomToExtentOnLoad) {
-          try {
-            const src = olLayer.getSource();
-            const extent = src && typeof src.getExtent === 'function' ? src.getExtent() : null;
-            if (extent && !ol.extent.isEmpty(extent)) {
-              map.getView().fit(extent, { padding: [20,20,20,20], maxZoom: layerInfo.maxZoom || 16 });
+      } else {
+        diagnosticLog += `<span class="warning">No features in test tile - trying alternative layer names...</span><br>`;
+        
+        // Try common layer names
+        const commonLayers = ['buildings', 'building', 'polygon', 'features', 'layer0'];
+        for (const altLayer of commonLayers) {
+          if (altLayer !== layerName) {
+            const altFeatures = await fetchTileFeatures(testTile.z, testTile.x, testTile.y, altLayer);
+            if (altFeatures.length > 0) {
+              diagnosticLog += `<span class="success">Found features in layer '${altLayer}': ${altFeatures.length} features</span><br>`;
+              break;
             }
-          } catch (err) {
-            // ignore
           }
         }
-
-        if (typeof updateAllLegends === 'function') updateAllLegends(jsonData);
-      });
-
-      return { olLayer, uiElement: layerItem };
+      }
+      
+    } catch (error) {
+      diagnosticLog += `<span class="error">Diagnostic error: ${error.message}</span><br>`;
     }
+    
+    $('#diagnosticInfo').html(diagnosticLog);
+    $('#debugText').text('Diagnostic complete');
+  }
 
-    // process JSON categories (no grouping — simple per-category rendering)
-    jsonData.forEach((category, cIdx) => {
-      const accordionItem = document.createElement('div');
-      accordionItem.className = 'accordion-item animate-item show';
+  // --- Main run ---
+  $('#btnRun').click(async function(){
+    try {
+      $('#debugText').text('Running intersection analysis...');
+      $('#diagnosticInfo').html('');
+      $('#firstGeom').text('');
+      intersectLayer.getSource().clear();
+      tilesLayer.getSource().clear();
+      parcelLayer.getSource().clear();
 
-      const headerId = `layerHeader-${cIdx}`;
-      const collapseId = `layerCollapse-${cIdx}`;
+      const z = parseInt($('#inpZ').val(),10);
+      const doUnion = $('#selUnion').val() === 'yes';
+      const layerName = $('#inpLayer').val().trim() || 'building';
 
-      const header = document.createElement('h2');
-      header.className = 'accordion-header';
-      header.id = headerId;
+      // parse parcel geometry
+      let raw;
+      try { raw = JSON.parse($('#parcelGeoJSON').val().trim()); } catch(e){ alert('Invalid parcel GeoJSON: '+e.message); return; }
 
-      const button = document.createElement('button');
-      button.className = 'accordion-button collapsed';
-      button.type = 'button';
-      button.setAttribute('data-bs-toggle', 'collapse');
-      button.setAttribute('data-bs-target', `#${collapseId}`);
-      button.setAttribute('aria-expanded', 'false');
-      button.setAttribute('aria-controls', collapseId);
-      button.textContent = category.category || `Category ${cIdx + 1}`;
+      let parcelFeature;
+      if (raw.type === 'Feature') parcelFeature = raw;
+      else if (raw.type === 'FeatureCollection') parcelFeature = (raw.features && raw.features[0]);
+      else if (raw.type === 'Polygon' || raw.type === 'MultiPolygon') parcelFeature = { type:'Feature', properties:{}, geometry: raw };
+      else { alert('Unsupported parcel geometry type: ' + raw.type); return; }
 
-      header.appendChild(button);
+      addGeoJSONToLayer(parcelFeature, parcelLayer);
 
-      const collapse = document.createElement('div');
-      collapse.id = collapseId;
-      collapse.className = 'accordion-collapse collapse';
-      collapse.setAttribute('aria-labelledby', headerId);
-      collapse.setAttribute('data-bs-parent', '#layerAccordion');
+      const bbox = turf.bbox(parcelFeature);
+      const rng = tileRangeForBBox(bbox, z);
 
-      const body = document.createElement('div');
-      body.className = 'accordion-body';
+      const tilesToFetch = [];
+      for (let tx = rng.xMin; tx <= rng.xMax; tx++) {
+        for (let ty = rng.yMin; ty <= rng.yMax; ty++) {
+          tilesToFetch.push({ x: tx, y: ty, z });
+        }
+      }
+      console.log('Tiles to fetch:', tilesToFetch);
+      $('#debugText').text(`Fetching ${tilesToFetch.length} tiles...`);
 
-      const listings = document.createElement('div');
-      listings.className = 'layer-list';
+      // draw tile boxes
+      const tileBoxes = { type:'FeatureCollection', features: tilesToFetch.map(t => {
+        const minLon = tile2lon(t.x, t.z);
+        const maxLon = tile2lon(t.x+1, t.z);
+        const maxLat = tile2lat(t.y, t.z);
+        const minLat = tile2lat(t.y+1, t.z);
+        return {
+          type:'Feature',
+          geometry: { type:'Polygon', coordinates:[[
+            [minLon, minLat], [maxLon, minLat], [maxLon, maxLat], [minLon, maxLat], [minLon, minLat]
+          ]]},
+          properties: { x:t.x, y:t.y, z:t.z }
+        };
+      })};
+      addGeoJSONToLayer(tileBoxes, tilesLayer);
 
-      if (Array.isArray(category.layers)) {
-        category.layers.forEach((layerInfo, lIdx) => {
-          const layer = createAndRegisterLayer(layerInfo, `${cIdx}-${lIdx}`, `${category.category || 'cat'}-${lIdx}`);
-          listings.appendChild(layer.uiElement);
-        });
+      // Enhanced Intersection loop with better diagnostics
+      const intersected = [];
+      let firstAdded = false;
+      let totalFeaturesProcessed = 0;
+      let tilesWithFeatures = 0;
+
+      for (const t of tilesToFetch) {
+        try {
+          const feats = await fetchTileFeatures(t.z, t.x, t.y, layerName);
+          console.log(`Tile ${t.z}/${t.x}/${t.y} features:`, feats.length);
+          
+          if (feats.length > 0) {
+            tilesWithFeatures++;
+            totalFeaturesProcessed += feats.length;
+            
+            $('#debugText').text(`Processing tile ${t.z}/${t.x}/${t.y} (${feats.length} features)...`);
+
+            for (let i = 0; i < feats.length; i++) {
+              const tf = feats[i];
+              
+              // Enhanced geometry validation
+              try {
+                // Check geometry validity
+                const tileValid = turf.booleanValid(tf);
+                const parcelValid = turf.booleanValid(parcelFeature);
+                
+                if (!tileValid) {
+                  console.warn(`Invalid tile feature geometry at ${t.z}/${t.x}/${t.y} feature ${i}`);
+                  continue;
+                }
+                
+                if (!parcelValid) {
+                  console.error('Parcel geometry is invalid');
+                  continue;
+                }
+                
+                let inter = null;
+                try {
+                  // First try direct intersection
+                  inter = turf.intersect(tf, parcelFeature);
+                } catch (intersectError) {
+                  console.warn('Direct intersect failed, trying buffer(0):', intersectError.message);
+                  try {
+                    // Try with buffering to fix potential geometry issues
+                    const cleanedTf = turf.buffer(tf, 0);
+                    const cleanedParcel = turf.buffer(parcelFeature, 0);
+                    inter = turf.intersect(cleanedTf, cleanedParcel);
+                  } catch (bufferError) {
+                    console.warn('Buffer intersect also failed:', bufferError.message);
+                    inter = null;
+                  }
+                }
+
+                if (inter) {
+                  // normalize to array of features
+                  let featuresToAdd = [];
+                  if (inter.type === 'FeatureCollection') featuresToAdd = inter.features;
+                  else if (inter.type === 'Feature') featuresToAdd = [inter];
+                  else if (inter.type === 'GeometryCollection') featuresToAdd = inter.geometries.map(g => ({ type:'Feature', properties:{}, geometry: g }));
+                  else if (inter.geometry) featuresToAdd = [inter];
+                  else featuresToAdd = [{ type:'Feature', properties:{}, geometry: inter }];
+
+                  featuresToAdd.forEach((f, idx) => {
+                    f.properties = f.properties || {};
+                    f.properties._source_tile = { z: t.z, x: t.x, y: t.y };
+                    f.properties._orig_props = tf.properties || {};
+                    f.properties._intersect_id = `tile_${t.z}_${t.x}_${t.y}_feat_${i}_${idx}`;
+
+                    intersected.push(f);
+
+                    // convert to OL feature and add
+                    const olFeat = geojsonFormat.readFeature(f, { dataProjection:'EPSG:4326', featureProjection: map.getView().getProjection() });
+                    // set id on first intersected feature for highlighting
+                    if (!firstAdded) {
+                      olFeat.setId('first_intersect');
+                      firstAdded = true;
+                      // show full geojson in info panel
+                      $('#firstGeom').text(JSON.stringify(f, null, 2));
+                      $('#debugText').text(`FIRST INTERSECTION FOUND at ${t.z}/${t.x}/${t.y}!`);
+                    }
+                    // set readable id for debugging
+                    olFeat.setId(f.properties._intersect_id);
+                    intersectLayer.getSource().addFeature(olFeat);
+                  });
+                }
+              } catch (featureError) {
+                console.warn(`Error processing feature ${i} in tile ${t.z}/${t.x}/${t.y}:`, featureError.message);
+              }
+            } // for feats
+          }
+        } catch (tileErr) {
+          console.warn('Tile fetch/parse error for', t, tileErr && tileErr.message);
+          continue;
+        }
+      } // for tiles
+
+      const intersectFC = { type:'FeatureCollection', features: intersected };
+      $('#btnDownload').data('geojson', intersectFC);
+      
+      // Final summary
+      const summary = `Analysis complete. Processed ${totalFeaturesProcessed} features from ${tilesWithFeatures} tiles. Intersections found: ${intersected.length}`;
+      console.log(summary);
+      $('#debugText').text(summary);
+      
+      if (intersected.length === 0) {
+        $('#diagnosticInfo').html(`<span class="warning">No intersections found. Possible reasons:
+        - No building features in tile area
+        - Layer name might be incorrect (tried: '${layerName}')
+        - Coordinate system mismatch
+        - Parcel outside tile coverage area</span>`);
       }
 
-      body.appendChild(listings);
-      collapse.appendChild(body);
+      // optionally union
+      if (doUnion && intersected.length > 0) {
+        try {
+          $('#debugText').text('Computing union of intersections...');
+          let unioned = intersected[0];
+          for (let i=1;i<intersected.length;i++) {
+            unioned = turf.union(unioned, intersected[i]);
+            if (!unioned) {
+              console.warn('turf.union returned null at index', i);
+              unioned = intersected[i];
+            }
+          }
+          if (unioned) {
+            const uFC = { type:'FeatureCollection', features:[unioned] };
+            addGeoJSONToLayer(uFC, intersectLayer);
+            $('#btnDownload').data('geojson', uFC);
+            $('#debugText').text('Union completed and displayed.');
+          }
+        } catch (e) {
+          console.warn('Union failed or slow, returning individual intersections. Error:', e && e.message);
+          $('#debugText').text(summary + ' (union failed)');
+        }
+      }
 
-      accordionItem.appendChild(header);
-      accordionItem.appendChild(collapse);
+      // zoom to first intersection if present else to parcel
+      const view = map.getView();
+      if (intersected.length) {
+        const featsI = geojsonFormat.readFeatures(intersectFC, { dataProjection:'EPSG:4326', featureProjection:view.getProjection() });
+        if (featsI.length) view.fit(featsI[0].getGeometry().getExtent(), { padding:[20,20,20,20], maxZoom:20 });
+      } else {
+        const pf = geojsonFormat.readFeature(parcelFeature, { dataProjection:'EPSG:4326', featureProjection:view.getProjection() });
+        view.fit(pf.getGeometry().getExtent(), { padding:[20,20,20,20], maxZoom:20 });
+      }
 
-      layerAccordion.appendChild(accordionItem);
-    });
+    } catch (err) {
+      console.error(err);
+      $('#debugText').text('Error: ' + (err.message || err));
+      $('#diagnosticInfo').html(`<span class="error">Fatal error: ${err.message}</span>`);
+    }
+  });
 
-    // replace existing accordion and append new
-    const existing = document.getElementById('layerAccordion');
-    if (existing) existing.remove();
-    layerControl.appendChild(layerAccordion);
+  // Diagnostic button
+  $('#btnDebug').click(function(){
+    runDiagnosticTest();
+  });
 
-    // small delay then update legends/UI
-    setTimeout(() => {
-      if (typeof updateAllLegends === 'function') updateAllLegends(jsonData);
-    }, 200);
+  // Download
+  $('#btnDownload').click(function(){
+    const fc = $(this).data('geojson');
+    if (!fc) { alert('No result to download'); return; }
+    const blob = new Blob([JSON.stringify(fc)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'intersections.geojson';
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  });
 
-    // expose layers registry if other code wants to use it
-    if (!window.myAppLayers) window.myAppLayers = {};
-    Object.assign(window.myAppLayers, layers);
-  })
-  .catch(error => console.error('Error loading JSON:', error));
-
+});
 </script>
-
 </body>
 </html>

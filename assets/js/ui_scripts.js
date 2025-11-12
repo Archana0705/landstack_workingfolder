@@ -339,7 +339,7 @@
           }, 400);
           isFilterVisible = false;
         }
-        loadDistrict();
+        // loadDistrict();
       });
       
       // Layers toggle
@@ -1467,6 +1467,7 @@
       $("#closeSubPanel").on("click", function(){
         $("#parcelSubPanel").attr("style", "display: none !important");
          map.removeLayer(vertexLayer);
+         clearVectorBoundarySourceData();
          $('.parcel-actions .action-item').removeClass('active');
       });
       $("#backToSubPanel").on("click", function(){
@@ -2314,12 +2315,7 @@ function viewPDF(source, options = {}) {
         }
       }
       
-      function showAssessmentDetails(id) {
-        const panel = document.getElementById("assessmentDetails");
-        panel.classList.remove("hidden");
-        panel.querySelector("h6").innerHTML =
-          `<i class='fa-solid fa-file-invoice'></i> Assessment ID: ${id}`;
-      }
+      
     // property tax
 
     // 3rd sub panel
@@ -2628,7 +2624,7 @@ function viewPDF(source, options = {}) {
             }
           }
         }
-        setInterval(checkNetworkSpeed,10000);
+        // setInterval(checkNetworkSpeed,10000);
       });
 {/* // network */}
 

@@ -436,16 +436,6 @@ const facilitiesMarkerLayer = new ol.layer.Vector({
 });
 map.addLayer(facilitiesMarkerLayer);
 
-// document.addEventListener('click', function (event) {
-//     const menu = document.getElementById('menu');
-//     const navbar = document.getElementById('navbar');
-
-//     // Check if the click is outside the navbar and menu
-//     if (!navbar.contains(event.target) && !menu.contains(event.target)) {
-//         menu.classList.remove('show');
-//         menu.classList.add('hidden');
-//     }
-// });
 
 // Function to toggle the menu visibility
 function toggleMenu() {
@@ -464,7 +454,7 @@ function toggleMenu() {
 // }
 
 
-// loadDistrict();
+loadDistrict();
 siteVisitorsCount();
 // Click event listener on the map
 
@@ -530,6 +520,7 @@ function landDetailsShow(lat,lon){
             up: userPermission? userPermission : '',
         },
         beforeSend:function(){
+            $("#appmenuLoader").show();
         },
         success: function (response) {
             $(".error-message").empty().hide();
@@ -622,9 +613,10 @@ function landDetailsShow(lat,lon){
                 }
                 displaySimplifiedInfo(response, lat, lon)
             }
-
+            $("#appmenuLoader").hide();
         },
         error: function (xhr, status, error) {
+            $("#appmenuLoader").hide();
         }
     });
     
@@ -1466,19 +1458,32 @@ $(".parcel-info-mini").remove();
     const meta = document.createElement('div');
     meta.className = 'meta-compact';
     meta.innerHTML = `
-      <div><i class="fa-solid fa-code-branch"></i> <span>Village LGD Code:</span>
-          <strong>${data.lgd_village_code || '-'}</strong> <small>(${data.rural_urban || '-'})</small>
-      </div>
-      <div><i class="fa-solid fa-hashtag"></i> <span>Survey No:</span> <strong>${data.survey_number || '-'}</strong></div>
-      <div id='subdivisionid'><i class="fa-solid fa-diagram-next"></i> <span>Sub Division:</span> <strong id="subDivs">${data.sub_division || '-'}</strong>
-      </div>
+  <div>
+    <i class="fa-solid fa-code-branch"></i> 
+    <span>Village LGD Code:</span>
+    <strong>${data.lgd_village_code || '-'}</strong> 
+    <small>(${data.rural_urban || '-'})</small>
+  </div>
 
+  <div style="display:flex; gap:12px; align-items:center;">
+    
+    <div>
+      <i class="fa-solid fa-hashtag"></i> 
+      <span>Survey No:</span> 
+      <strong>${data.survey_number || '-'}</strong>
+    </div>
 
-      <div id="subdivision_info" class="info-warning">
-        
-        </div>
+    <div id='subdivisionid'>
+      <i class="fa-solid fa-diagram-next"></i> 
+      <span>Sub Division:</span> 
+      <strong id="subDivs">${data.sub_division || '-'}</strong>
+    </div>
 
-    `;
+  </div>
+
+  <div id="subdivision_info" class="info-warning"></div>
+`;
+
     infoDiv.appendChild(meta);
 
     // Add infoDiv to parcel-content
@@ -1509,8 +1514,8 @@ $(".parcel-info-mini").remove();
         ['fa-seedling', 'Crop', 'crop', () => cropDetails?.(data)],
         ['fa-map', 'M Plan', 'm-plan', () => masterPlanView?.(data)],
         ['fa-hospital', 'N Facility', 'n-facility', () => nearByView?.(data, lat, long)],
-        ['fa-plug-circle-bolt', 'Utilities', 'utilities', () => loadUtilityIconsPanel?.(data, lat, long)],
-        ['fa-solid fa-file-invoice-dollar', 'Properties', 'properties', () => propertyTaxInfo?.(data, lat, long)],
+        // ['fa-plug-circle-bolt', 'Utilities', 'utilities', () => loadUtilityIconsPanel?.(data, lat, long)],
+        ['fa-solid fa-file-invoice-dollar', 'Properties Tax', 'properties', () => propertyTaxInfo?.(data, lat, long)],
         ['fa-solid fa-stamp', 'Layout', 'layout', () => laoutApprovalInfo?.(data, lat, long)],
     ];
 
@@ -1563,11 +1568,19 @@ $(".parcel-info-mini").remove();
         grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District', data.district_name || data.district_name_en || '-'));
         grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk', data.taluk_name || '-'));
         grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Village', isUrban ? (data.revenue_town_name || '-') : (data.village_name || '-'), 'full'));
-    }else{
-        grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> Town', data.revenue_town_name || data.revenue_town_tamil_name || '-'));
-        grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> R.Ward', data.revenue_ward_name || '-'));
-        grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> R.Block', data.revenue_block_name || '-', 'full'));
+    }else {
+        grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District', data.district_name || data.district_name_en || '-'));
+        grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk', data.taluk_name || '-'));
+
+        // Combine Town + Ward + Block
+        const town = data.revenue_town_name || data.revenue_town_tamil_name || '-';
+        const ward = data.revenue_ward_name || '-';
+        const block = data.revenue_block_name || '-';
+        const townWardBlock = `${town} / ${ward} / ${block}`;
+
+        grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Town / Ward / Block', townWardBlock, 'full'));
     }
+
     subPanelEl.appendChild(grid);
 
     // meta area
@@ -1693,6 +1706,7 @@ $("#closeParcel").on("click", function(){
     map.removeLayer(vertexLayer);
     markerSource.clear();
     facilitiesMarkerSourceClear();
+    clearVectorBoundarySourceData();
 });
 
 // Global variable to hold reference to the vertex layer
@@ -2207,31 +2221,34 @@ function openAregInfo(data) {
 
 
 function fetchAreg(params){
-
-        enableSubPannelView();
-        $.ajax({
-        url: `${AREG_SEARCH_URL}`,
-            method: 'POST',
-            headers: { 'X-APP-NAME': 'demo' },
-        data: params,
-            beforeSend: function(){
-            },
-            success: function (response) {
-            const responseData = response;
-                populateInfoPanel(responseData);
-            },
-            error: function (xhr, status, error) {
-                console.error('Error in fetching AREG - ', error);
-                let responseDetails = {
-                    success:0,
-                    message:"Error in fetching AREG",
-                    error:error
-                }
-                populateInfoPanel(responseDetails);
+    $(".appmenuLoader").show();
+    enableSubPannelView();
+    $.ajax({
+    url: `${AREG_SEARCH_URL}`,
+        method: 'POST',
+        headers: { 'X-APP-NAME': 'demo' },
+    data: params,
+        beforeSend: function(){
+        },
+        success: function (response) {
+        const responseData = response;
+            populateInfoPanel(responseData);
+            $(".appmenuLoader").hide();
+        },
+        error: function (xhr, status, error) {
+            console.error('Error in fetching AREG - ', error);
+            let responseDetails = {
+                success:0,
+                message:"Error in fetching AREG",
+                error:error
             }
-        });
-        $("#subdivision_info").empty().hide();
-    }
+            populateInfoPanel(responseDetails);
+            $(".appmenuLoader").hide();
+        }
+    });
+    $("#subdivision_info").empty().hide();
+    $(".appmenuLoader").hide();
+}
 
 
 function fetchAregForUrban(urbanParams){
@@ -2321,19 +2338,24 @@ function populateInfoPanel(response, landType) {
       tabNav.innerHTML = `
         <li class="nav-item">
           <button class="nav-link active" id="ownership-tab" data-bs-toggle="tab" data-bs-target="#ownership" type="button" role="tab" aria-controls="ownership" aria-selected="true">
-              <i class="fa-solid fa-user-shield me-1"></i> Ownership Details
+              <i class="fa-solid fa-user-shield me-1"></i> Ownership
           </button>
         </li>
         <li class="nav-item mx-2">
           <button class="nav-link" id="land-tab" data-bs-toggle="tab" data-bs-target="#land" type="button" role="tab" aria-controls="land" aria-selected="false">
-              <i class="fa-solid fa-tree-city me-1"></i> Land Details
+              <i class="fa-solid fa-tree-city me-1"></i> Land
           </button>
         </li>
         <li class="nav-item">
-          <button class="nav-link" id="patta-download-tab" data-bs-toggle="tab" data-bs-target="#patta" type="button" role="tab" aria-controls="patta" aria-selected="false" data-details='${JSON.stringify(landDetail)}'>
-              <i class="fa-solid fa-file-lines me-1"></i> Patta View
+          <button class="nav-link" id="patta-download-tab" data-bs-toggle="tab" data-bs-target="#patta" type="button" role="tab" aria-controls="patta" aria-selected="false" data-details='${JSON.stringify(landDetail)}'onclick='searchPattaNumber(this)'>
+              <i class="fa-solid fa-file-lines me-1"></i> Patta
           </button>
         </li>
+        <!-- <li class="nav-item mx-2">
+          <button class="nav-link" id="patta-download-tab" data-bs-toggle="tab" data-bs-target="#patta" type="button" role="tab" aria-controls="patta" aria-selected="false" data-details='${JSON.stringify(landDetail)}'onclick='openFMBSketchInfo(this)'>
+              <i class="fa-solid fa-map-location-dot me-1"></i> FMB
+          </button>
+        </li> -->
       `;
 
       // Create the tab content container with scrollable area
@@ -2377,18 +2399,18 @@ function populateInfoPanel(response, landType) {
       pattaTabPane.className = 'tab-pane fade';
       pattaTabPane.id = 'patta';
       pattaTabPane.role = 'tabpanel';
-      pattaTabPane.innerHTML = `
-        <div style="overflow:hidden">
-            <div class="col-lg-12 text-center py-4">
-                <button class="btn btn-sm btn-outline-primary" id="pattaViewDownload" onclick="searchPattaNumber()">
-                    <i class="fa-solid fa-file-pdf"></i> View & Download Patta (PDF)
-                </button>
-            </div>
+    //   pattaTabPane.innerHTML = `
+    //     <div style="overflow:hidden">
+    //         <div class="col-lg-12 text-center py-4">
+    //             <button class="btn btn-sm btn-outline-primary" id="pattaViewDownload" onclick="searchPattaNumber()">
+    //                 <i class="fa-solid fa-file-pdf"></i> View & Download Patta (PDF)
+    //             </button>
+    //         </div>
 
             
-        </div>
+    //     </div>
         
-      `;
+    //   `;
 
       // Append elements
     //   tabContainer.appendChild(closeButton);
@@ -2694,6 +2716,7 @@ function openFMBSketchInfo(data) {
     var lapad_ward_codes = LpadAdding(data.firka_ward_number,'ward');
     var lapad_block_codes = LpadAdding(data.urban_block_number,'block');
     let params={};
+    let fmbApiUrl = '';
     if(data.rural_urban == 'rural'){
         params = {
             districtCode: data.district_code,
@@ -2703,6 +2726,7 @@ function openFMBSketchInfo(data) {
             subdivisionNumber: data.is_fmb == 1 ? ($("#subDivs").text() != null ? $("#subDivs").text() : '') : '',
             type: data.rural_urban,
         };
+        fmbApiUrl = FMB_SKETCH_URL;
     }else if(data.rural_urban == 'urban'){
         params = {
             districtCode: data.district_code,
@@ -2714,6 +2738,7 @@ function openFMBSketchInfo(data) {
             subdivisionNumber: data.is_fmb == 1 ? ($("#subDivs").text() != null ? $("#subDivs").text() : '') : '',
             type: data.rural_urban,
         };
+        fmbApiUrl = FMB_SKETCH_URBAN_URL;
     }
     
     enableSubPannelView();
@@ -2749,17 +2774,12 @@ function openFMBSketchInfo(data) {
                             if (String.fromCharCode.apply(null, byteArray.slice(0, 5)) !== pdfSignature) {
                                 throw new Error('Invalid PDF');
                             }
-
-                            // Create PDF URL
-                            
                             const pdfURL = URL.createObjectURL(blob);
                             displayFMBSketch(pdfURL);
                             
 
                         } catch (error) {
                             console.error("Caught error in onloadend:", error);
-                            // alert('FMB Sketch could not be downloaded for visualization. Please contact the Revenue Surveyor in taluk office.');
-
                             $(".error-message").empty().text('FMB Sketch could not be downloaded for visualization. Please contact the Revenue Surveyor in taluk office.').show();
 
                         }
@@ -2768,19 +2788,14 @@ function openFMBSketchInfo(data) {
                     // Read the blob content as ArrayBuffer to check for PDF signature
                     fileReader.readAsArrayBuffer(blob);
                 } catch (error) {
-                    // Handle invalid base64 or PDF error
-                    // alert('FMB Sketch could not be downloaded for visualization. Please contact the Revenue Surveyor in taluk office.');
                     $(".error-message").empty().text('FMB Sketch could not be downloaded for visualization. Please contact the Revenue Surveyor in taluk office.').show();
                     console.error('Error while loading PDF:', error);
                     // You can display a custom message here, e.g., "Invalid PDF data."
                 }
             } else {
-                // alert(response.message);
                 $(".error-message").empty().text(response.message).show();
 
-                // alert(0);
             }
-            // alert(1);
         },
         error: function (xhr, status, error) {
             $(".error-message").empty().text('Unable to fetch data from NIC. ', error).show();
@@ -2789,7 +2804,6 @@ function openFMBSketchInfo(data) {
                 success:0
             }
             displayFMBSketch(fmbpaloads);
-            // alert(2);
         }
     });
 }
@@ -2861,18 +2875,20 @@ function displayFMBSketch(fmbSketchUrl) {
 function openIGRInfo(data, lat, long) {
     clearVertexLabels();
     facilitiesMarkerSourceClear();
-
+    let params = {};
     if (data.rural_urban !== "rural") {
-        $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
-        showMessage('info', 'Urban in Progress');
-        return;
+        params = {
+            latitude: lat,
+            longitude: long,
+            type: data.rural_urban
+        };
+    }else{
+        params = {
+            latitude: lat,
+            longitude: long,
+            type: data.rural_urban
+        };
     }
-
-    const params = {
-        latitude: lat,
-        longitude: long,
-        layer_name: IGR_SERVICE_LAYER_NAME,
-    };
 
     enableSubPannelView();
 
@@ -2880,42 +2896,62 @@ function openIGRInfo(data, lat, long) {
         url: `${IGR_URL}`,
         method: 'POST',
         headers: { 'X-APP-ID': 'te$t' },
-        data: params,
+        data: JSON.stringify(params),
         success: function (response) {
             $(".gValueContainer").empty();
 
-            if (!(response && response.success && Array.isArray(response.data) && response.data.length > 0)) {
+            // make sure data is an array and contains at least one non-null object
+            if (
+                !(response &&
+                  response.success &&
+                  Array.isArray(response.data) &&
+                  response.data.some(d => d && typeof d === 'object'))
+            ) {
                 $(".gValueContainer").html('<div id="msgBox" class="message-box"></div>');
                 showMessage('error', 'Guideline Value not found for the selected Land');
                 return;
             }
 
-            const item = response.data[0]; // first item only
+            // choose first non-null object (defensive)
+            const item = response.data.find(d => d && typeof d === 'object') || {};
 
-            const formatRupees = amt => `₹${new Intl.NumberFormat('en-IN').format(amt)}`;
+            const formatRupees = amt => {
+                const n = Number(amt);
+                if (!Number.isFinite(n)) return '-';
+                return `₹${new Intl.NumberFormat('en-IN').format(n)}`;
+            };
+            let streetName = '';
+            let hectare = '';
+            if(data.rural_urban == 'urban'){
+                streetName = `<div class="igr-card">
+                                <b>Street Name:</b> ${item.road_name ?? "-"}
+                            </div>`;
+            }else{
+                hectare = `<div class="igr-card">
+                        <b>Price per Hectare:</b> ${item.price_per_hect != null ? formatRupees(item.price_per_hect) : "-"}
+                    </div>`;
+            }
 
             const cardHTML = `
                 <div class="igr-card-wrapper">
                     <div class="igr-card-header d-flex align-items-center">
-                    <i class="fa-solid fa-file-lines igr-header-icon me-2"></i>
+                        <i class="fa-solid fa-file-lines igr-header-icon me-2"></i>
                         Guide Line Value from Registration Department
                     </div>
-
+                    ${streetName}
                     <div class="igr-card">
-                        <b>Land Type:</b> ${item.land_name || "-"}
+                        <b>Land Type:</b> ${item.land_name ?? "-"}
                     </div>
 
                     <div class="igr-card">
-                        <b>Classification of Land Type:</b> ${item.land_name_type || "-"}
+                        <b>Classification of Land Type:</b> ${item.land_name_type ?? "-"}
                     </div>
 
                     <div class="igr-card">
-                        <b>Metric Rate:</b> ${item.metric_rate ? formatRupees(item.metric_rate) : "-"}
+                        <b>Metric Rate:</b> ${item.metric_rate != null ? formatRupees(item.metric_rate) : "-"}
                     </div>
-
-                    <div class="igr-card">
-                        <b>Price per Hectare:</b> ${item.price_per_hect ? formatRupees(item.price_per_hect) : "-"}
-                    </div>
+                    ${hectare}
+                    
                 </div>
             `;
 
@@ -3600,7 +3636,7 @@ function loadUtilityIconsPanel() {
             if (window.$) $('.district-icon img').removeClass('district-icon-active');
         });
         titleRow.appendChild(h);
-        titleRow.appendChild(closeBtn);
+        // titleRow.appendChild(closeBtn);
         panel.appendChild(titleRow);
 
         // carousel wrapper
@@ -3738,13 +3774,812 @@ function loadUtilityIconsPanel() {
     }
 }
 
-function propertyTaxInfo(){
-    clearVertexLabels();
-    facilitiesMarkerSourceClear();
-    
-    enableSubPannelView();
- 
+
+
+(function(){
+  // ---------- Global state ----------
+  window._currentPropertyData = window._currentPropertyData || [];
+  window._defaultBuilding = window._defaultBuilding || null;
+  window._defaultAssessment = window._defaultAssessment || null;
+  window._mainClosesPanel = !!window._mainClosesPanel;
+  window._selectedAssessmentId = null;
+  window._selectedBuildingKey = null;
+  window._currentGisId = window._currentGisId || null;
+
+  // ---------- API / entry ----------
+
+  async function propertyTaxInfo(data){
+    if (typeof clearVertexLabels === 'function') clearVertexLabels();
+    if (typeof facilitiesMarkerSourceClear === 'function') facilitiesMarkerSourceClear();
+    if (typeof enableSubPannelView === 'function') enableSubPannelView();
+
+    const container = $(".propertyTaxContainer");
+    container.html('<div id="msgBox" class="message-box"></div><div id="parcelSubPanel111" class="parcel-tax-panel"></div>');
+    $("#parcelSubPanel111").show();
+
+    // reset selection
+    window._selectedAssessmentId = null;
+    window._selectedBuildingKey = null;
+    window._currentGisId = null;
+    window._currentPropertyData = [];
+
+    try {
+      const buildings = await loadPropertyTaxData(data);
+      if (!Array.isArray(buildings) || buildings.length === 0) {
+        showMessage('warning', 'No building data found for the selected location.');
+        $("#parcelSubPanel111").html('');
+        window._currentPropertyData = [];
+        return;
+      }
+
+      if (buildings.length === 1) {
+        const gisId = extractGisId(buildings[0]);
+        if (!gisId) {
+          showMessage('warning', 'Intersection returned a building record but no GIS ID could be extracted.');
+          $("#parcelSubPanel111").html('');
+          return;
+        }
+        await fetchAndRenderAssessmentsForGis(gisId);
+      } else {
+        showGisSelection(buildings);
+      }
+      setTimeout(() => {
+        
+          attachUtilityDropdownEvent("electricalDropdown", JSON.parse(data.geojson_geom), "consumer_location", "Electrical");
+      }, 9000);
+
+    } catch (err) {
+      console.error('propertyTaxInfo flow failed:', err);
+      showMessage('error', typeof err === 'string' ? err : 'Failed to fetch building data or GIS ID.');
+      $("#parcelSubPanel111").html('');
+      window._currentPropertyData = [];
+    }
 }
+    
+
+
+  function extractGisId(record) {
+    if (!record) return null;
+    return record.gis_id || record.gisId || record.GIS_ID || record.parcel_id || record.parcel || record.id || null;
+  }
+
+  // ---------- Intersection / fetch ----------
+
+  function loadPropertyTaxData(data) {
+    return new Promise(function(resolve, reject){
+      const container = $("#parcelSubPanel111");
+      let geojsonData = data && (data.geojson_geom || data.geojson) || null;
+
+      if (!geojsonData) {
+        showMessage('warning', 'No geojson provided for property search.');
+        if (container && container.length) container.html('');
+        return reject('No geojson provided for property search.');
+      }
+
+      const payload = {
+        type: "buildings",
+        geojson: (typeof geojsonData === 'string') ? JSON.parse(geojsonData) : geojsonData
+      };
+
+      $.ajax({
+        url: "https://tngis.tnega.org/generic_api/land_stack/intersection_api",
+        method: "POST",
+        headers: {
+          "Owner-Department": "GCC",
+          "Content-Type": "application/json"
+        },
+        data: JSON.stringify(payload),
+        dataType: "json",
+        success: function(response) {
+          if (!response || response.status !== 200 || !Array.isArray(response.data) || response.data.length === 0) {
+            showMessage('warning', 'No building data found for the selected location.');
+            if (container && container.length) container.html('');
+            return resolve([]);
+          }
+          
+          resolve(response.data);
+        },
+        error: function(xhr, status, error) {
+          console.error('intersection_api error', status, error);
+          showMessage('error', 'Failed to fetch building data from intersection API.');
+          if (container && container.length) container.html('');
+          reject('Failed to fetch building data from intersection API.');
+        }
+      });
+    });
+  }
+
+  function fetchAndRenderAssessmentsForGis(gisId) {
+    return new Promise(function(resolve, reject){
+      if (!gisId) {
+        reject('No GIS ID provided');
+        return;
+      }
+
+      window._currentGisId = gisId;
+      window._selectedAssessmentId = null;
+      window._selectedBuildingKey = null;
+
+      $("#parcelSubPanel111").html('');
+      renderBreadcrumbs([
+        {label: 'Main', id: 'main'},
+        {label: 'Buildings List', id: 'buildingslist'},
+        {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}}
+      ]);
+
+      $.ajax({
+        url: `https://tngis.tnega.org/generic_api/land_stack/gis_assessment_api?gis_id=${encodeURIComponent(gisId)}`,
+        method: "GET",
+        headers: { "Owner-Department": "GCC" },
+        dataType: "json",
+        success: function(response) {
+          if (response && (response.status === 404 || (response.message && /no records found/i.test(response.message)))) {
+            showMessage('warning', `No Property Tax Records Found for GIS ID: ${escapeHtml(gisId)}.`);
+            $("#parcelSubPanel111").html('');
+            window._currentPropertyData = [];
+            resolve();
+            return;
+          }
+
+          if (!response || response.status !== 200 || !Array.isArray(response.data) || response.data.length === 0) {
+            showMessage('info', `No buildings or assessments available for GIS ID: ${escapeHtml(gisId)}.`);
+            $("#parcelSubPanel111").html('');
+            window._currentPropertyData = [];
+            resolve();
+            return;
+          }
+
+          window._currentPropertyData = response.data;
+          renderPropertyTaxUIFromDataArray(response.data, gisId, {useDefaults: true});
+          resolve();
+        },
+        error: function(xhr, status, err) {
+          console.error('gis_assessment_api error', status, err);
+          showMessage('error', 'Failed to fetch property tax details.');
+          $("#parcelSubPanel111").html('');
+          window._currentPropertyData = [];
+          reject('Failed to fetch property tax details.');
+        }
+      });
+    });
+  }
+
+  // ---------- UI: selection when multiple buildings returned ----------
+
+  function showGisSelection(buildings) {
+    const container = $("#parcelSubPanel111");
+    container.empty();
+
+    renderBreadcrumbs([{label: 'Main', id: 'main'}, {label: 'Buildings List', id: 'buildingslist'}]);
+
+    const wrapper = $(`
+      <div class="gis-select-wrapper">
+        <h5>Select building / parcel</h5>
+        <p>Multiple buildings were found at the selected location. Choose one to load assessment details.</p>
+        <div id="gisSelectionList" class="gis-selection-list"></div>
+      </div>
+    `);
+    container.append(wrapper);
+
+    const listEl = $("#gisSelectionList");
+    buildings.forEach((b, idx) => {
+      const gid = extractGisId(b) || `unknown-${idx}`;
+      const metaParts = [];
+      if (b.parcel_number || b.parcel_no) metaParts.push(`Parcel: ${escapeHtml(b.parcel_number || b.parcel_no)}`);
+      if (b.address || b.addr) metaParts.push(`Address: ${escapeHtml(b.address || b.addr)}`);
+      if (b.building_id || b.building) metaParts.push(`Building: ${escapeHtml(b.building_id || b.building)}`);
+      const meta = metaParts.join(' • ');
+      const item = $(`<div class="gis-select-item" data-idx="${idx}" role="button"><strong>${escapeHtml(gid)}</strong><div class="meta">${escapeHtml(meta)}</div></div>`);
+      item.on('click', async function(){
+        const i = Number($(this).attr('data-idx'));
+        const rec = buildings[i];
+        const chosenGis = extractGisId(rec);
+        if (!chosenGis) {
+          showMessage('warning', 'Selected record has no GIS id.');
+          return;
+        }
+        container.html('<div id="msgBox" class="message-box"></div><div id="parcelSubPanel111" class="parcel-tax-panel"></div>');
+        await fetchAndRenderAssessmentsForGis(chosenGis);
+      });
+      listEl.append(item);
+    });
+  }
+
+  // ---------- Breadcrumbs (robust, delegated) ----------
+
+  function renderBreadcrumbs(trail){
+    const container = $("#parcelSubPanel111");
+    if (!container.length) return;
+
+    let bc = container.find('#breadcrumbContainer');
+    if (!bc.length) {
+      bc = $(`<nav id="breadcrumbContainer" class="breadcrumb-container" aria-label="breadcrumb"></nav>`);
+      container.prepend(bc);
+    }
+    bc.data('trail', trail);
+    bc.empty();
+
+    trail.forEach((t, i) => {
+      const isLast = i === trail.length - 1;
+      const pill = $(`<span class="bc-pill ${isLast ? 'bc-current' : ''}" role="button" data-id="${escapeHtml(String(t.id || ''))}">${escapeHtml(t.label)}</span>`);
+      pill.data('meta', t);
+      // visually mark clickable last crumbs
+      if (isLast && t.clickableLast) pill.addClass('bc-clickable-last');
+      bc.append(pill);
+      if (!isLast) bc.append(`<span class="breadcrumb-sep">›</span>`);
+    });
+
+    // delegated click handler so it is always wired
+    bc.off('click.breadcrumb').on('click.breadcrumb', '.bc-pill', function(e){
+      const $p = $(this);
+      const id = $p.attr('data-id');
+      const meta = $p.data('meta') || {};
+      const isLast = $p.hasClass('bc-current');
+      if (isLast && !meta.clickableLast) {
+        console.debug('Breadcrumb click: last and not clickable — ignored', id, meta);
+        return;
+      }
+      console.debug('Breadcrumb click ->', id, meta);
+      handleBreadcrumbClick(id, meta);
+    });
+  }
+
+  function handleBreadcrumbClick(id, meta){
+    if (!id) return;
+    console.debug('handleBreadcrumbClick', id, meta);
+
+    // assessment details crumb (special clickable last crumb)
+    if (String(id).startsWith('assessment_details_')) {
+      const aid = String(id).replace('assessment_details_', '');
+      console.debug('Breadcrumb -> assessment_details for', aid);
+
+      const found = (window._currentPropertyData || []).find(it => {
+        const a = String(it.assessment_id || it.assessment || it.id || '');
+        return a === String(aid);
+      });
+      const buildingKey = found && (found.building_id || found.building || found.block || found.structure);
+
+      // if we don't have data loaded for current GIS, fetch it first
+      if (!Array.isArray(window._currentPropertyData) || window._currentPropertyData.length === 0) {
+        if (window._currentGisId) {
+          fetchAndRenderAssessmentsForGis(window._currentGisId).then(()=> {
+            setTimeout(()=> openBuildingAndSelectAssessment(buildingKey, aid, true), 40);
+          });
+        }
+        return;
+      }
+
+      openBuildingAndSelectAssessment(buildingKey, aid, true);
+      return;
+    }
+
+    // MAIN breadcrumb: mimic original behavior
+    if (id === 'main') {
+      console.debug('Breadcrumb -> main');
+      if ($('#closeSubPanel').length) $('#closeSubPanel').trigger('click');
+      const closeBtnVisible = $('#closeSubPanel').length && $('#closeSubPanel').is(':visible');
+      if (!closeBtnVisible && $('#toggleFullPanel').length) $('#toggleFullPanel').trigger('click');
+      if (window._mainClosesPanel) {
+        setTimeout(function(){
+          if (_currentGisId && Array.isArray(window._currentPropertyData)) {
+            renderPropertyTaxUIFromDataArray(window._currentPropertyData || [], _currentGisId, {useDefaults: true});
+          }
+        }, 20);
+      }
+      return;
+    }
+
+    // BUILDINGS LIST breadcrumb: ensure tree view restored
+    if (id === 'buildingslist') {
+      console.debug('Breadcrumb -> buildingslist (restore tree)');
+      if (!_currentGisId) {
+        console.warn('No _currentGisId available; cannot restore buildings list.');
+        return;
+      }
+      // Render property UI with no selected assessment (overview)
+      renderPropertyTaxUIFromDataArray(window._currentPropertyData || [], _currentGisId, {useDefaults: false});
+      // hide details and show tree/header
+      $("#assessmentDetails").addClass('hidden');
+      $("#parcelSubPanel111 .property-tree").show();
+      $("#parcelSubPanel111 .property-header").show();
+      _selectedAssessmentId = null;
+
+      // rebuild breadcrumb to canonical form
+      renderBreadcrumbs([
+        {label: 'Main', id: 'main'},
+        {label: 'Buildings List', id: 'buildingslist'},
+        {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId: _currentGisId}}
+      ]);
+      return;
+    }
+
+    // property_<gis>
+    if (String(id).startsWith('property_')) {
+      const gisId = meta && meta.meta && meta.meta.gisId ? meta.meta.gisId : _currentGisId;
+      if (gisId && Array.isArray(window._currentPropertyData)) {
+        renderPropertyTaxUIFromDataArray(window._currentPropertyData || [], gisId, {useDefaults: true});
+        renderBreadcrumbs([{label: 'Main', id: 'main'}, {label: 'Buildings List', id: 'buildingslist'}, {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}}]);
+      }
+      return;
+    }
+
+    // building_<key>
+    if (String(id).startsWith('building_')) {
+      const buildingKey = id.replace('building_', '');
+      if (_currentGisId && Array.isArray(window._currentPropertyData)) {
+        renderPropertyTaxUIFromDataArray(window._currentPropertyData || [], _currentGisId, {openBuilding: buildingKey, useDefaults: true});
+        renderBreadcrumbs([
+          {label: 'Main', id: 'main'},
+          {label: 'Buildings List', id: 'buildingslist'},
+          {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId:_currentGisId}},
+          {label: `Building: ${escapeHtml(buildingKey)}`, id: `building_${escapeHtml(buildingKey)}`, meta:{buildingKey, gisId:_currentGisId}}
+        ]);
+      }
+      return;
+    }
+
+    // assessment_<id>
+    if (String(id).startsWith('assessment_')) {
+      const assessmentId = id.replace('assessment_', '');
+      console.debug('Breadcrumb -> assessment', assessmentId);
+
+      const found = (window._currentPropertyData || []).find(it => {
+        const aid = String(it.assessment_id || it.assessment || it.id || '');
+        return aid === String(assessmentId);
+      });
+      const buildingKey = found && (found.building_id || found.building || found.block || found.structure);
+
+      // open building and show details, keep tree visible
+      openBuildingAndSelectAssessment(buildingKey, assessmentId, true);
+      return;
+    }
+
+    console.debug('Unhandled breadcrumb id:', id, meta);
+  }
+
+  // ---------- Render property tree and assessments ----------
+
+  function renderPropertyTaxUIFromDataArray(dataArray, gisId, opts){
+    opts = opts || {};
+    _selectedAssessmentId = null;
+    _selectedBuildingKey = null;
+
+    $("#msgBox").hide();
+    const container = $("#parcelSubPanel111");
+    container.empty();
+
+    // breadcrumb placeholder
+    container.append(`<nav id="breadcrumbContainer" class="breadcrumb-container" aria-label="breadcrumb"></nav>`);
+
+    // header
+    const headerHtml = `
+      <div class="property-header">
+        <div class="property-info">
+          <i class="fa-solid fa-house-chimney"></i>
+          <div>
+            <h5>Property ID: ${escapeHtml(gisId || 'Unknown')}</h5>
+            <p>Contains <strong>${escapeHtml(String((dataArray || []).length))}</strong> assessment(s)</p>
+          </div>
+        </div>
+      </div>
+    `;
+    container.append(headerHtml);
+
+    // canonical breadcrumbs for property view
+    renderBreadcrumbs([{label: 'Main', id: 'main'}, {label: 'Buildings List', id: 'buildingslist'}, {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}}]);
+
+    // group by building
+    const byBuilding = {};
+    (dataArray || []).forEach(item => {
+      const possibleBuilding = item.building_id || item.building || item.block || item.structure || 'Building-1';
+      const key = String(possibleBuilding || 'Building-1');
+      if (!byBuilding[key]) byBuilding[key] = [];
+      byBuilding[key].push(item);
+    });
+
+    const treeWrapper = $('<div class="property-tree"></div>');
+    let idx = 0;
+    Object.keys(byBuilding).forEach(buildingKey => {
+      idx++;
+      const assessments = byBuilding[buildingKey];
+      const buildingIdAttr = `b${Date.now()}_${idx}`;
+
+      const buildingNode = $(`
+        <div class="building-node">
+          <div class="tree-connector"></div>
+          <div class="building-header" data-target="${buildingIdAttr}" data-building-key="${escapeHtml(buildingKey)}">
+            <div class="left">
+              <i class="fa-solid fa-building"></i>
+              <span class="building-title">Building ID: ${escapeHtml(buildingKey)}</span>
+            </div>
+            <div class="right">
+              <span class="badge">${assessments.length} Assessments</span>
+              <i class="fa-solid fa-chevron-down toggle-icon"></i>
+            </div>
+          </div>
+          <div id="${buildingIdAttr}" class="building-body collapse"></div>
+        </div>
+        
+
+      `);
+
+      if (opts.openBuilding && String(opts.openBuilding) === String(buildingKey)) {
+        buildingNode.find('.building-header').addClass('selected');
+        buildingNode.find('.building-body').removeClass('collapse');
+        buildingNode.find('.toggle-icon').addClass('rotated');
+        _selectedBuildingKey = buildingKey;
+      }
+
+      const list = $('<div class="assessment-list"></div>');
+      list.append('<div class="tree-branch"></div>');
+
+      assessments.forEach(it => {
+        const aid = String(it.assessment_id || it.assessment || it.id || '');
+        const itemEl = $(`<div class="assessment-item" data-assessment="${escapeHtml(aid)}" role="button">📋 Assessment ID: ${escapeHtml(aid)}</div>`);
+        itemEl.on('click', function(e){
+          e.stopPropagation();
+          _selectedAssessmentId = aid;
+          _selectedBuildingKey = buildingKey;
+
+          renderBreadcrumbs([
+            {label: 'Main', id: 'main'},
+            {label: 'Buildings List', id: 'buildingslist'},
+            {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
+            {label: `Building: ${escapeHtml(buildingKey)}`, id: `building_${escapeHtml(buildingKey)}`, meta:{buildingKey, gisId}},
+            {label: `Assessment: ${escapeHtml(aid)}`, id: `assessment_${escapeHtml(aid)}`, meta:{assessmentId: aid}},
+            // final clickable crumb to allow re-opening details
+            {label: 'Assessment Details', id: `assessment_details_${escapeHtml(aid)}`, clickableLast: true}
+          ]);
+
+          showAssessmentDetails(aid, {preserveTree:false});
+          container.find('.assessment-item.selected').removeClass('selected');
+          $(this).addClass('selected');
+          container.find('.building-header').removeClass('selected');
+          $(this).closest('.building-node').find('.building-header').addClass('selected');
+        });
+        list.append(itemEl);
+      });
+
+      buildingNode.find('.building-body').append(list);
+      treeWrapper.append(buildingNode);
+      
+    });
+
+    container.append(treeWrapper);
+    let utilities = `<div class="utilities-container">
+            <label class="form-label">Utilities</label>
+
+            <div class="mb-2">
+                <label for="waterDropdown" class="form-label">Water</label>
+                <select id="waterDropdown" class="form-select">
+                    <option value="">-- Select --</option>
+                </select>
+            </div>
+
+            <div class="mb-2">
+                <label for="sewerDropdown" class="form-label">Sewer</label>
+                <select id="sewerDropdown" class="form-select">
+                    <option value="">-- Select --</option>
+                </select>
+            </div>
+
+            <div class="mb-2">
+                <label for="electricalDropdown" class="form-label">Electrical (Service Number)</label>
+                <select id="electricalDropdown" class="form-select">
+                    <option value="">-- Select --</option>
+                </select>
+            </div>
+            </div>`;
+      container.append(utilities);
+
+    if ($("#assessmentDetails").length === 0) {
+      container.append(`
+        <div id="assessmentDetails" class="assessment-details hidden">
+          <div class="details-header">
+            <h6><i class="fa-solid fa-file-invoice"></i> Assessment ID: <span id="details-assessment-id"></span></h6>
+            <span id="details-status-badge" class="badge status-yes" style="display:none;"></span>
+          </div>
+          <div class="assessment-details-grid" id="details-grid"></div>
+        </div>
+      `);
+    } else {
+      $("#assessmentDetails").addClass('hidden');
+      $("#details-grid").empty();
+    }
+
+    // building header toggle
+    container.find('.building-header').off('click').on('click', function(){
+      const target = $(this).attr('data-target');
+      const buildingKey = $(this).attr('data-building-key');
+
+      _selectedAssessmentId = null;
+      _selectedBuildingKey = buildingKey;
+
+      renderBreadcrumbs([
+        {label: 'Main', id: 'main'},
+        {label: 'Buildings List', id: 'buildingslist'},
+        {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
+        {label: `Building: ${escapeHtml(buildingKey)}`, id: `building_${escapeHtml(buildingKey)}`, meta:{buildingKey, gisId}}
+      ]);
+
+      if (typeof toggleBuilding === 'function') {
+        toggleBuilding(target);
+      } else {
+        const body = $(`#${target}`);
+        if (!body.length) return;
+        body.toggleClass('collapse');
+        $(this).find('.toggle-icon').toggleClass('rotated');
+      }
+      container.find('.building-header').removeClass('selected');
+      $(this).addClass('selected');
+      container.find('.assessment-item').removeClass('selected');
+      _selectedAssessmentId = null;
+      $("#assessmentDetails").addClass('hidden');
+    });
+
+    // show default assessment if requested
+    if (opts.useDefaults) {
+      const foundAssessment = (dataArray || []).find(it => {
+        const aid = String(it.assessment_id || it.assessment || it.id || '');
+        return aid === String(window._defaultAssessment);
+      });
+
+      if (foundAssessment) {
+        const pb = foundAssessment.building_id || foundAssessment.building || foundAssessment.block || foundAssessment.structure || window._defaultBuilding;
+        _selectedBuildingKey = pb;
+        _selectedAssessmentId = window._defaultAssessment;
+        renderBreadcrumbs([
+          {label: 'Main', id: 'main'},
+          {label: 'Buildings List', id: 'buildingslist'},
+          {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
+          {label: `Building: ${escapeHtml(pb)}`, id: `building_${escapeHtml(pb)}`, meta:{buildingKey: pb, gisId}},
+          {label: `Assessment: ${escapeHtml(window._defaultAssessment)}`, id: `assessment_${escapeHtml(window._defaultAssessment)}`, meta:{assessmentId: window._defaultAssessment}},
+          {label: 'Assessment Details', id: `assessment_details_${escapeHtml(window._defaultAssessment)}`, clickableLast: true}
+        ]);
+        showAssessmentDetails(window._defaultAssessment, {preserveTree:false});
+        return;
+      }
+
+      const buildingItems = (dataArray || []).filter(it => {
+        const possibleBuilding = it.building_id || it.building || it.block || it.structure || '';
+        return String(possibleBuilding) === String(window._defaultBuilding);
+      });
+
+      if (buildingItems.length) {
+        const firstAid = String(buildingItems[0].assessment_id || buildingItems[0].assessment || buildingItems[0].id || '');
+        if (firstAid) {
+          _selectedBuildingKey = window._defaultBuilding;
+          _selectedAssessmentId = firstAid;
+          renderBreadcrumbs([
+            {label: 'Main', id: 'main'},
+            {label: 'Buildings List', id: 'buildingslist'},
+            {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
+            {label: `Building: ${escapeHtml(_selectedBuildingKey)}`, id: `building_${escapeHtml(_selectedBuildingKey)}`, meta:{buildingKey: _selectedBuildingKey, gisId}},
+            {label: `Assessment: ${escapeHtml(_selectedAssessmentId)}`, id: `assessment_${escapeHtml(_selectedAssessmentId)}`, meta:{assessmentId: _selectedAssessmentId}},
+            {label: 'Assessment Details', id: `assessment_details_${escapeHtml(_selectedAssessmentId)}`, clickableLast: true}
+          ]);
+          showAssessmentDetails(_selectedAssessmentId, {preserveTree:false});
+          return;
+        } else {
+          _selectedBuildingKey = window._defaultBuilding;
+          renderPropertyTaxUIFromDataArray(dataArray, gisId, {openBuilding: window._defaultBuilding, useDefaults:false});
+          return;
+        }
+      }
+      return;
+    }
+  }
+
+  // ---------- helpers to open building + assessment ----------
+
+  function openBuildingAndSelectAssessment(buildingKey, assessmentId, preserveTree){
+    if (!buildingKey && !assessmentId) return;
+    if (_currentGisId && Array.isArray(window._currentPropertyData)) {
+      renderPropertyTaxUIFromDataArray(window._currentPropertyData || [], _currentGisId, {openBuilding: buildingKey, useDefaults: false});
+      setTimeout(function(){
+        if (assessmentId) {
+          const el = $(`#parcelSubPanel111 .assessment-item[data-assessment="${escapeHtml(assessmentId)}"]`);
+          if (el.length) {
+            el.addClass('selected');
+            el.closest('.building-node').find('.building-header').addClass('selected');
+            if (preserveTree) {
+              $("#parcelSubPanel111 .property-tree").show();
+              $("#parcelSubPanel111 .property-header").show();
+            }
+            showAssessmentDetails(assessmentId, {preserveTree: !!preserveTree});
+            renderBreadcrumbs([
+              {label: 'Main', id: 'main'},
+              {label: 'Buildings List', id: 'buildingslist'},
+              {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId:_currentGisId}},
+              {label: `Building: ${escapeHtml(buildingKey || '')}`, id: `building_${escapeHtml(buildingKey || '')}`, meta:{buildingKey, gisId:_currentGisId}},
+              {label: `Assessment: ${escapeHtml(assessmentId)}`, id: `assessment_${escapeHtml(assessmentId)}`, meta:{assessmentId: assessmentId}},
+              {label: 'Assessment Details', id: `assessment_details_${escapeHtml(assessmentId)}`, clickableLast: true}
+            ]);
+            el.get(0).scrollIntoView({behavior: 'smooth', block: 'center'});
+          } else {
+            // fallback
+            showAssessmentDetails(assessmentId, {preserveTree: !!preserveTree});
+            renderBreadcrumbs([
+              {label: 'Main', id: 'main'},
+              {label: 'Buildings List', id: 'buildingslist'},
+              {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId:_currentGisId}},
+              {label: `Assessment: ${escapeHtml(assessmentId)}`, id: `assessment_${escapeHtml(assessmentId)}`, meta:{assessmentId: assessmentId}},
+              {label: 'Assessment Details', id: `assessment_details_${escapeHtml(assessmentId)}`, clickableLast: true}
+            ]);
+          }
+        }
+      }, 30);
+    } else {
+      if (window._currentGisId) {
+        fetchAndRenderAssessmentsForGis(window._currentGisId).then(()=> {
+          setTimeout(()=> openBuildingAndSelectAssessment(buildingKey, assessmentId, preserveTree), 40);
+        });
+      }
+    }
+  }
+
+  // ---------- assessment details ----------
+
+  function showAssessmentDetails(assessmentId, opts){
+    if (!assessmentId) return;
+    opts = opts || {};
+
+    const data = window._currentPropertyData || [];
+    const item = data.find(it => {
+      const aid = String(it.assessment_id || it.assessment || it.id || '');
+      return aid === String(assessmentId);
+    });
+
+    if ($("#assessmentDetails").length === 0) {
+      $("#parcelSubPanel111").append(`
+        <div id="assessmentDetails" class="assessment-details hidden">
+          <div class="details-header">
+            <h6><i class="fa-solid fa-file-invoice"></i> Assessment ID: <span id="details-assessment-id"></span></h6>
+            <span id="details-status-badge" class="badge status-yes" style="display:none;"></span>
+          </div>
+          <div class="assessment-details-grid" id="details-grid"></div>
+        </div>
+      `);
+    }
+
+    function esc(v){ return escapeHtml(v == null ? '' : String(v)); }
+
+    $("#details-assessment-id").text(esc(assessmentId));
+    $("#details-grid").empty();
+
+    if (!item) {
+      $("#details-grid").append(`<div class="span-2"><strong>No details available for ${esc(assessmentId)}</strong></div>`);
+      $("#details-status-badge").hide();
+      $("#assessmentDetails").removeClass('hidden');
+      $("#parcelSubPanel111 .property-tree").hide();
+      $("#parcelSubPanel111 .property-header").hide();
+      return;
+    }
+
+    let sampleResponse = {
+        "Status": "success",
+        "Message": "Bill details fetched successfully",
+        "Status Code": 200,
+        "Name": "K VASANTHI",
+        "Address": "3/5(-),MAGESH STREET,RAKKI THEATRE,LENIN NAGAR,CHENNAI,600053",
+        "YearlyTaxDetails": [
+            {
+            "HALF_YEAR": "II/25-26",
+            "DEMAND": 2215,
+            "AMT_COLTD": 0,
+            "DUE_AMT": 2215,
+            "ID_INSTALLMENT": 43265
+            }
+        ]
+    }
+
+    if (!Array.isArray(sampleResponse.YearlyTaxDetails) || sampleResponse.YearlyTaxDetails.length === 0) {
+      sampleResponse.YearlyTaxDetails = [{
+        HALF_YEAR: item.half_year || '',
+        DEMAND: item.demand || item.total_due || 0,
+        AMT_COLTD: item.collected || 0,
+        DUE_AMT: item.balance || item.total_due || 0,
+        ID_INSTALLMENT: item.installment_id || ''
+      }];
+    }
+
+    const formattedData = sampleResponse.YearlyTaxDetails.map(it => ({
+      owner_name: sampleResponse.Name,
+      half_year_tax: it.HALF_YEAR,
+      demand: it.DEMAND,
+      collection: it.AMT_COLTD,
+      balance: it.DUE_AMT,
+      total: it.DUE_AMT
+    }));
+
+    const $grid = $("#details-grid");
+    $grid.empty();
+
+    formattedData.forEach((itm, index) => {
+      $grid.append(`<div style="margin-bottom:0.5rem;"><strong>Installment ${index + 1} — ${esc(itm.half_year_tax)}</strong></div>`);
+      const rows = [
+        { label: 'Owner Name', value: itm.owner_name },
+        { label: 'Address', value: sampleResponse.Address },
+        { label: 'Half Year', value: itm.half_year_tax },
+        { label: 'Demand (₹)', value: itm.demand },
+        { label: 'Collection (₹)', value: itm.collection },
+        { label: 'Balance (₹)', value: itm.balance },
+        { label: 'Total (₹)', value: itm.total }
+      ];
+      rows.forEach(r => {
+        $grid.append(`<div><strong>${esc(r.label)}:</strong> <span>${esc(r.value)}</span></div>`);
+      });
+    });
+
+    const statusText = item.plan_status || item.status || item.plan || '';
+    if (statusText) {
+      $("#details-status-badge").text(esc(statusText)).show();
+    } else {
+      $("#details-status-badge").hide();
+    }
+
+    if (!(opts && opts.preserveTree)) {
+      $("#parcelSubPanel111 .property-tree").hide();
+      $("#parcelSubPanel111 .property-header").hide();
+    } else {
+      $("#parcelSubPanel111 .property-tree").show();
+      $("#parcelSubPanel111 .property-header").show();
+    }
+
+    $("#assessmentDetails").removeClass('hidden');
+
+    const offset = $("#assessmentDetails").offset();
+    if (offset && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: Math.max(0, offset.top - 60), behavior: 'smooth' });
+    }
+
+    _selectedAssessmentId = assessmentId;
+    $("#parcelSubPanel111").find('.assessment-item').removeClass('selected');
+    $(`#parcelSubPanel111 .assessment-item[data-assessment="${escapeHtml(assessmentId)}"]`).addClass('selected');
+    $("#parcelSubPanel111").find('.building-header').removeClass('selected');
+
+    if (_selectedBuildingKey) {
+      $(`#parcelSubPanel111 .building-header[data-building-key="${escapeHtml(_selectedBuildingKey)}"]`).addClass('selected');
+    } else {
+      const found = (window._currentPropertyData || []).find(it => {
+        const aid = String(it.assessment_id || it.assessment || it.id || '');
+        return aid === String(assessmentId);
+      });
+      const possibleBuilding = found && (found.building_id || found.building || found.block || found.structure);
+      if (possibleBuilding) {
+        _selectedBuildingKey = possibleBuilding;
+        $(`#parcelSubPanel111 .building-header[data-building-key="${escapeHtml(possibleBuilding)}"]`).addClass('selected');
+      }
+    }
+  }
+
+  // ---------- utilities ----------
+
+//   function escapeHtml(str){
+//     return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+//   }
+
+  if (typeof showMessage !== 'function') {
+    function showMessage(type, text){
+      const mb = $("#msgBox");
+      if (!mb.length) {
+        const c = $(".propertyTaxContainer");
+        if (!c.length) return alert(text);
+        c.prepend('<div id="msgBox" class="message-box"></div>');
+      }
+      $("#msgBox").show().html(`<div class="msg ${escapeHtml(type || '')}">${escapeHtml(String(text || ''))}</div>`);
+      setTimeout(()=> { $("#msgBox").fadeOut(300); }, 6000);
+    }
+  }
+
+  // expose entrypoint and helper
+  window.propertyTaxInfo = propertyTaxInfo;
+  window.openBuildingAndSelectAssessment = openBuildingAndSelectAssessment;
+
+  // debug helper, auto-enable console log prefix
+  console.debug('[property-tax-ui-fixed] loaded');
+
+})();
 
 function laoutApprovalInfo(){
     clearVertexLabels();
@@ -3767,8 +4602,7 @@ const layerControl = document.getElementById('accordionPanelsStayOpenExample');
 const layerControlThematic = document.getElementById('accordionPanelsStayOpenExampleThematic');
 const layers = {};
 
-
-// FULL script: supports WMS, XYZ, vector(url/geojson), vectortile(.pbf) + grouped categories
+// SIMPLIFIED script for your JSON data structure with vector support
 fetch(jsonFilePath)
   .then(response => {
     if (!response.ok) throw new Error('Failed to load JSON file');
@@ -3782,7 +4616,7 @@ fetch(jsonFilePath)
       return;
     }
 
-    // shorthand helpers
+    // helpers
     const sanitizeId = (s) => ('' + (s || '')).toString().replace(/\s+/g, '-').replace(/[^A-Za-z0-9-_:.]/g, '').toLowerCase();
 
     // create accordion container
@@ -3790,53 +4624,22 @@ fetch(jsonFilePath)
     layerAccordion.className = 'accordion';
     layerAccordion.id = 'layerAccordion';
 
-    // helper: UI block for a single layer item
-    function createLayerItemBlock(layerInfo, uniqueSuffix) {
-      const layerItem = document.createElement('div');
-      layerItem.className = 'layer-item';
+    // store created layers & metadata for legends
+    const layers = {};
+    const layerMetadata = {};
+    window.layers = layers;
+    window.layerMetadata = layerMetadata;
 
-      const safeIdBase = sanitizeId(layerInfo.id || layerInfo.title || layerInfo.name || 'layer');
-      const inputId = `${safeIdBase}-${uniqueSuffix}`;
+    // group display names
+    const groupTitles = {
+      tneb: "TNEB",
+      master_plan: "Master Plan",
+      waterbodies: "Waterbodies",
+      infrastructure: "Infrastructure",
+      admin_boundries: "Admin Boundaries",
+    };
 
-      const checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.className = 'layer-check';
-      checkbox.id = inputId;
-      checkbox.checked = !!layerInfo.defaultVisibility;
-
-      const label = document.createElement('label');
-      label.setAttribute('for', inputId);
-
-      const iconDiv = document.createElement('div');
-      iconDiv.className = 'layer-icon';
-      const iconI = document.createElement('i');
-      iconI.className = layerInfo.iconClass || 'fa-solid fa-map';
-      iconDiv.appendChild(iconI);
-
-      const infoDiv = document.createElement('div');
-      infoDiv.className = 'layer-info';
-
-      const titleDiv = document.createElement('div');
-      titleDiv.className = 'layer-title';
-      titleDiv.textContent = layerInfo.title || layerInfo.name || layerInfo.id || 'Untitled Layer';
-
-      const descDiv = document.createElement('div');
-      descDiv.className = 'layer-desc';
-      descDiv.textContent = layerInfo.description || layerInfo.desc || '';
-
-      infoDiv.appendChild(titleDiv);
-      if (descDiv.textContent) infoDiv.appendChild(descDiv);
-
-      label.appendChild(iconDiv);
-      label.appendChild(infoDiv);
-
-      layerItem.appendChild(checkbox);
-      layerItem.appendChild(label);
-
-      return { layerItem, checkbox };
-    }
-
-    // default style creator for vector layers (simple)
+    // default style creator for vector layers
     function createStyle(layerInfo) {
       const strokeWidth = (layerInfo.style && layerInfo.style.strokeWidth) || 2;
       const strokeColor = (layerInfo.style && layerInfo.style.strokeColor) || '#3388ff';
@@ -3847,71 +4650,57 @@ fetch(jsonFilePath)
         stroke: new ol.style.Stroke({ width: strokeWidth, color: strokeColor }),
         fill: new ol.style.Fill({ color: fillColor }),
         image: new ol.style.Circle({
-          radius: radius,
+          radius,
           stroke: new ol.style.Stroke({ color: strokeColor }),
           fill: new ol.style.Fill({ color: fillColor })
         })
       });
     }
 
-    // helper: create vector layer (handles GeoJSON and vectortiles (.pbf) automatically)
+    // create vector layer (for GeoJSON data and Vector Tiles)
     function createVectorLayer(layerInfo) {
-      const type = (layerInfo.type || '').toString().toLowerCase();
-      const url = layerInfo.url || '';
-      const looksLikeTileTemplate = /\{z\}|\{x\}|\{y\}|\.(pbf)(\?|$)/i.test(url);
-
-      // Simple styleFunction wrapper that returns either per-feature styleFunction or static style
-      const resolveStyle = (info) => {
-        if (typeof info.styleFunction === 'function') return info.styleFunction;
-        const fixedStyle = info.style ? createStyle(info) : createStyle(info);
-        // return a function that ignores the feature (or could read properties)
-        return (feature, resolution) => fixedStyle;
-      };
-
-      // VECTOR TILE (.pbf) -> ol.source.VectorTile + ol.format.MVT + ol.layer.VectorTile
-      if (looksLikeTileTemplate) {
-        // Use ol.source.VectorTile with MVT format; pass the template URL as-is (do NOT encode)
+      const type = layerInfo.type ? layerInfo.type.toString().toLowerCase() : null;
+      
+      // Handle Vector Tile layers (.pbf)
+      if (layerInfo.url && layerInfo.url.includes('.pbf')) {
         const vtSource = new ol.source.VectorTile({
           format: new ol.format.MVT(),
-          url: url,
-          // optional: set tileGrid or maxZoom if server expects a limit
-          // tileGrid: ol.tilegrid.createXYZ({ maxZoom: layerInfo.maxZoom || 22 })
+          url: layerInfo.url
         });
-
-        const vtLayer = new ol.layer.VectorTile({
+        return new ol.layer.VectorTile({
           source: vtSource,
-          style: resolveStyle(layerInfo),
+          style: typeof layerInfo.styleFunction === 'function' ? layerInfo.styleFunction : createStyle(layerInfo),
           visible: !!layerInfo.defaultVisibility,
           opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1
         });
-
-        return vtLayer;
       }
-
-      // FALLBACK -> GeoJSON remote or inline (ol.source.Vector + ol.layer.Vector)
+      
+      // Handle regular Vector layers (GeoJSON)
       const format = new ol.format.GeoJSON();
       let source;
-
-      // if URL provided and looks like JSON endpoint or .geojson, use remote vector source
-      if (type === 'vector' && url) {
+      
+      if (layerInfo.url) {
         source = new ol.source.Vector({
-          url: url,
+          url: layerInfo.url,
           format: format
         });
-      } else {
-        // inline data
-        const data = layerInfo.data || {};
+      } else if (layerInfo.data) {
+        // inline GeoJSON data
+        const data = layerInfo.data;
         const features = format.readFeatures(data, {
           featureProjection: map.getView().getProjection()
         });
         source = new ol.source.Vector({ features });
+      } else {
+        console.warn('No data or URL provided for vector layer:', layerInfo.id);
+        return null;
       }
 
-      // cluster not meaningful for vector tiles; only for ol.source.Vector
+      // Handle clustering if specified
       if (layerInfo.cluster) {
         const clusterSource = new ol.source.Cluster({
           distance: typeof layerInfo.clusterDistance === 'number' ? layerInfo.clusterDistance : 40,
-          source: source
+          source
         });
         return new ol.layer.Vector({
           source: clusterSource,
@@ -3921,20 +4710,16 @@ fetch(jsonFilePath)
         });
       }
 
-      // normal vector layer
       return new ol.layer.Vector({
-        source: source,
+        source,
         style: typeof layerInfo.styleFunction === 'function' ? layerInfo.styleFunction : (layerInfo.style ? createStyle(layerInfo) : undefined),
         visible: !!layerInfo.defaultVisibility,
         opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1
       });
     }
 
-    // store created layers for later control: key => ol.layer
-    const layers = {};
-
-    // function to create the appropriate OpenLayers layer and UI element, and register it
-    function createAndRegisterLayer(layerInfo, uniqueSuffix, fallbackLayerKey) {
+    // layer factory function
+    function createAndRegisterLayer(layerInfo, uniqueSuffix, fallbackKey) {
       let olLayer = null;
       const type = layerInfo && layerInfo.type ? layerInfo.type.toString().toLowerCase() : null;
 
@@ -3943,7 +4728,7 @@ fetch(jsonFilePath)
           olLayer = new ol.layer.Tile({
             source: new ol.source.TileWMS({
               url: layerInfo.url,
-              params: layerInfo.params || {},
+              params: layerInfo.params || { LAYERS: '', STYLES: '' },
               serverType: layerInfo.serverType || 'geoserver'
             }),
             opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1,
@@ -3951,86 +4736,150 @@ fetch(jsonFilePath)
           });
         } else if (type === 'xyz') {
           olLayer = new ol.layer.Tile({
-            source: new ol.source.XYZ({ url: layerInfo.url }),
+            source: new ol.source.XYZ({ 
+              url: layerInfo.url,
+              crossOrigin: 'anonymous'
+            }),
             opacity: typeof layerInfo.defaultOpacity === 'number' ? layerInfo.defaultOpacity : 1,
             visible: !!layerInfo.defaultVisibility
           });
-        } else if (type === 'vector' || type === 'geojson' || (layerInfo.url && /\{z\}|\{x\}|\{y\}|\.(pbf)(\?|$)/i.test(layerInfo.url))) {
-          // vector (GeoJSON) OR vector-tile (.pbf) will be handled by createVectorLayer which auto-detects
+        } else if (type === 'vector') {
           olLayer = createVectorLayer(layerInfo);
         } else {
-          // unsupported or missing type
+          console.warn('Unsupported layer type:', type, 'for layer:', layerInfo.id);
           olLayer = null;
         }
       } catch (err) {
-        console.error('Error creating layer for', layerInfo, err);
+        console.error('Error creating layer for', layerInfo.id, err);
         olLayer = null;
       }
 
-      // add to map & register
-      const layerKey = layerInfo.id || fallbackLayerKey || (`layer-${Math.random().toString(36).slice(2,9)}`);
+      const rawId = layerInfo.id || sanitizeId(fallbackKey || `layer-${Math.random().toString(36).slice(2,9)}`);
+
+      // Register layer
       if (olLayer) {
-        try {
-          map.addLayer(olLayer);
-        } catch (err) {
-          console.warn('Failed to add layer to map', layerKey, err);
+        try { 
+          map.addLayer(olLayer); 
+          layers[rawId] = olLayer;
+          layerMetadata[rawId] = { ...layerInfo, _idUsed: rawId };
+        } catch (err) { 
+          console.warn('Failed to add layer to map', rawId, err);
+          layerMetadata[rawId] = { ...layerInfo, _idUsed: rawId, _failed: true };
         }
-        layers[layerKey] = olLayer;
+      } else {
+        layerMetadata[rawId] = { ...layerInfo, _idUsed: rawId, _failed: true };
       }
 
-      // create UI
-      const { layerItem, checkbox } = createLayerItemBlock(layerInfo, uniqueSuffix);
+      // Build UI element
+      const layerItem = document.createElement('div');
+      layerItem.className = 'layer-item d-flex align-items-start mb-1';
 
-      // if layer missing or unsupported, disable checkbox
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.className = 'layer-check me-2';
+      checkbox.id = rawId;
+      checkbox.checked = !!(olLayer && olLayer.getVisible && olLayer.getVisible());
+      checkbox.style.marginTop = '6px';
+
+      const label = document.createElement('label');
+      label.setAttribute('for', rawId);
+      label.style.display = 'flex';
+      label.style.alignItems = 'center';
+      label.style.cursor = 'pointer';
+      label.style.flex = '1';
+
+      const iconDiv = document.createElement('div');
+      iconDiv.className = 'layer-icon me-2';
+      const iconI = document.createElement('i');
+      
+      // Use ONLY fa-solid fa-map for ALL layers
+      iconI.className = 'fa-solid fa-map';
+      
+      iconDiv.appendChild(iconI);
+
+      const infoDiv = document.createElement('div');
+      infoDiv.className = 'layer-info';
+
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'layer-title';
+      titleDiv.textContent = layerInfo.title || layerInfo.name || layerInfo.id || 'Untitled Layer';
+
+      const descDiv = document.createElement('div');
+      descDiv.className = 'layer-desc small text-muted';
+      descDiv.textContent = layerInfo.description || '';
+
+      infoDiv.appendChild(titleDiv);
+      if (descDiv.textContent) infoDiv.appendChild(descDiv);
+
+      label.appendChild(iconDiv);
+      label.appendChild(infoDiv);
+
+      layerItem.appendChild(checkbox);
+      layerItem.appendChild(label);
+
+      // Disable if layer creation failed
       if (!olLayer) {
         checkbox.disabled = true;
-        checkbox.title = 'Layer type unsupported or failed to create';
+        checkbox.title = 'Layer failed to load or unsupported type';
+        layerItem.style.opacity = '0.5';
+        layerItem.title = 'Layer unavailable';
       }
 
-      // wire checkbox: toggle visibility only (no remove/add)
+      // Checkbox change handler
       checkbox.addEventListener('change', (e) => {
-        if (!olLayer) return;
         const visible = !!e.target.checked;
-        olLayer.setVisible(visible);
-
-        // refresh source if available and turned on (useful for WMS/Vector)
-        try {
-          const src = olLayer.getSource && olLayer.getSource();
-          if (visible && src && typeof src.refresh === 'function') src.refresh();
-        } catch (err) {
-          // ignore
+        if (olLayer && typeof olLayer.setVisible === 'function') {
+          olLayer.setVisible(visible);
         }
 
-        // if vector was loaded lazily and zoom requested when first turned on, optionally fit
-        if (visible && (type === 'vector' || type === 'geojson') && layerInfo.zoomToExtentOnLoad) {
+        // Refresh source if available
+        try {
+          const src = olLayer && olLayer.getSource && olLayer.getSource();
+          if (visible && src && typeof src.refresh === 'function') {
+            src.refresh();
+          }
+        } catch (err) { /* ignore */ }
+
+        // Zoom to extent for vector layers if specified
+        if (visible && layerInfo.zoomToExtentOnLoad && olLayer && type === 'vector') {
           try {
             const src = olLayer.getSource();
             const extent = src && typeof src.getExtent === 'function' ? src.getExtent() : null;
             if (extent && !ol.extent.isEmpty(extent)) {
-              map.getView().fit(extent, { padding: [20,20,20,20], maxZoom: layerInfo.maxZoom || 16 });
+              map.getView().fit(extent, { 
+                padding: [20, 20, 20, 20], 
+                maxZoom: layerInfo.maxZoom || 16 
+              });
             }
-          } catch (err) {
-            // ignore
-          }
+          } catch (err) { /* ignore */ }
         }
 
-        // update legends or other UI
-        if (typeof updateAllLegends === 'function') updateAllLegends(jsonData);
+        // Update metadata and legends
+        if (layerMetadata[rawId]) {
+          layerMetadata[rawId]._visible = visible;
+        }
+
+        if (typeof updateAllLegends === 'function') {
+          try { 
+            updateAllLegends(jsonData); 
+          } catch (err) { 
+            console.warn('updateAllLegends error', err); 
+          }
+        }
       });
 
-      // return UI element wrapper for appending
-      return { olLayer, uiElement: layerItem };
+      return { olLayer, uiElement: layerItem, idUsed: rawId };
     }
 
-    // process JSON categories (with grouping support like Ramsar example)
+    // Process categories
     jsonData.forEach((category, cIdx) => {
       const accordionItem = document.createElement('div');
-      accordionItem.className = 'accordion-item animate-item show';
+      accordionItem.className = 'accordion-item';
 
       const headerId = `layerHeader-${cIdx}`;
       const collapseId = `layerCollapse-${cIdx}`;
 
-      // header
+      // Header
       const header = document.createElement('h2');
       header.className = 'accordion-header';
       header.id = headerId;
@@ -4046,7 +4895,7 @@ fetch(jsonFilePath)
 
       header.appendChild(button);
 
-      // collapse body
+      // Collapse content
       const collapse = document.createElement('div');
       collapse.id = collapseId;
       collapse.className = 'accordion-collapse collapse';
@@ -4054,12 +4903,12 @@ fetch(jsonFilePath)
       collapse.setAttribute('data-bs-parent', '#layerAccordion');
 
       const body = document.createElement('div');
-      body.className = 'accordion-body';
+      body.className = 'accordion-body p-2';
 
       const listings = document.createElement('div');
       listings.className = 'layer-list';
 
-      // support Ramsar-style grouping if present (groupby property)
+      // Handle grouped layers
       if (Array.isArray(category.layers) && category.layers.some(l => l.groupby)) {
         const grouped = category.layers.reduce((acc, layer) => {
           const key = layer.groupby || 'ungrouped';
@@ -4068,70 +4917,71 @@ fetch(jsonFilePath)
           return acc;
         }, {});
 
-        const groupTitles = category.groupTitles || {
-          marshland: "Marsh Land",
-          lrapm: "Land Records Around Pallikaranai Marshland",
-          waterbodies: "Waterbodies",
-          buffer_zone: "Buffer Zone",
-          cmwssb_sewer: "CMWSSB Sewer"
-        };
-
         Object.keys(grouped).forEach(groupKey => {
           const groupDiv = document.createElement('div');
           groupDiv.className = 'mb-2';
 
-          const groupHeader = document.createElement('h6');
-          groupHeader.style.fontWeight = 'bold';
-          groupHeader.style.marginBottom = '4px';
-          groupHeader.style.fontSize = '13px';
-          groupHeader.textContent = groupTitles[groupKey] || groupKey;
-          groupDiv.appendChild(groupHeader);
+          // Only show group header if there are multiple groups or it's not 'ungrouped'
+          if (Object.keys(grouped).length > 1 || groupKey !== 'ungrouped') {
+            const groupHeader = document.createElement('h6');
+            groupHeader.style.fontWeight = '600';
+            groupHeader.style.marginBottom = '8px';
+            groupHeader.style.fontSize = '14px';
+            groupHeader.style.color = '#555';
+            groupHeader.textContent = groupTitles[groupKey] || 
+              groupKey.replace(/[-_]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+            groupDiv.appendChild(groupHeader);
+          }
 
           grouped[groupKey].forEach((layerInfo, lIdx) => {
-            // create layer depending on type
-            const layer = createAndRegisterLayer(layerInfo, `${cIdx}-${groupKey}-${lIdx}`, `${category.category || 'cat'}-${groupKey}-${lIdx}`);
-            // UI wiring handled inside createAndRegisterLayer
-            groupDiv.appendChild(layer.uiElement);
+            const { uiElement } = createAndRegisterLayer(
+              layerInfo, 
+              `${cIdx}-${groupKey}-${lIdx}`, 
+              `${category.category || 'cat'}-${groupKey}-${lIdx}`
+            );
+            groupDiv.appendChild(uiElement);
           });
 
           listings.appendChild(groupDiv);
         });
       } else if (Array.isArray(category.layers)) {
-        // normal (non-grouped) rendering
+        // Ungrouped layers
         category.layers.forEach((layerInfo, lIdx) => {
-          const layer = createAndRegisterLayer(layerInfo, `${cIdx}-${lIdx}`, `${category.category || 'cat'}-${lIdx}`);
-          listings.appendChild(layer.uiElement);
+          const { uiElement } = createAndRegisterLayer(
+            layerInfo, 
+            `${cIdx}-${lIdx}`, 
+            `${category.category || 'cat'}-${lIdx}`
+          );
+          listings.appendChild(uiElement);
         });
       }
 
       body.appendChild(listings);
       collapse.appendChild(body);
-
       accordionItem.appendChild(header);
       accordionItem.appendChild(collapse);
-
       layerAccordion.appendChild(accordionItem);
     });
 
-    // replace existing accordion and append new
+    // Replace existing accordion
     const existing = document.getElementById('layerAccordion');
     if (existing) existing.remove();
     layerControl.appendChild(layerAccordion);
 
-    // small delay then update legends/UI
+    // Update legends after a short delay
     setTimeout(() => {
-      if (typeof updateAllLegends === 'function') updateAllLegends(jsonData);
-    }, 200);
+      
+          updateAllLegends(jsonData); 
+       
+      
+    }, 500);
 
-    // expose layers registry if other code wants to use it
+    // Expose layers globally
     if (!window.myAppLayers) window.myAppLayers = {};
     Object.assign(window.myAppLayers, layers);
+
   })
   .catch(error => console.error('Error loading JSON:', error));
-
-
-
-
 
 
 // Fetch the thematic JSON file and process its contents
@@ -4149,7 +4999,6 @@ fetch(thematicJsonFilePath)
             console.error('themeAccordion not found.');
             return;
         }
-
         // Optionally clear existing content (uncomment if you want fresh render each time)
         // accordionRoot.innerHTML = '';
 
@@ -4219,9 +5068,9 @@ fetch(thematicJsonFilePath)
                     }
 
                     // attach metadata and register
-                    layer.layer_id = layerInfo.id;
-                    layer.category = category.category;
-                    layer.view = layerInfo.view;
+                    // layer.layer_id = layerInfo.id;
+                    // layer.category = category.category;
+                    // layer.view = layerInfo.view;
                     map.addLayer(layer);
                     layers[layerInfo.id] = layer;
                 } catch (err) {
@@ -4296,8 +5145,6 @@ fetch(thematicJsonFilePath)
                     toggleLayer();
                 });
 
-                // optional: allow title click to behave same as card (uncomment if desired)
-                // titleDiv.addEventListener('click', (e) => { e.stopPropagation(); toggleLayer(); });
             });
 
             // append item to accordion
@@ -4330,19 +5177,20 @@ fetch(thematicJsonFilePath)
 
 
 function updateAllLegends(layerConfig) {
-  const legendContent = document.getElementById('legend-content');
+  const legendContent = document.getElementById('legendItems');
   legendContent.innerHTML = ''; // Clear previous legends
 
   layerConfig.forEach((category) => {
     category.layers.forEach((layerInfo) => {
       const layer = layers[layerInfo.id];
+    //   console.log(layers);
       if (!layer || !layer.getVisible()) return; // Show legend only if visible
 
       const legendDiv = document.createElement('div');
       legendDiv.style.marginBottom = '10px';
 
       const legendLabel = document.createElement('div');
-      legendLabel.style.color = '#fff';
+      legendLabel.style.color = '#3054e6';
       legendLabel.style.fontSize = '10px';
       legendLabel.style.marginBottom = '4px';
       legendLabel.textContent = layerInfo.title;
@@ -4389,7 +5237,7 @@ function updateAllLegends(layerConfig) {
             const text = document.createElement('span');
             text.textContent = label;
             text.style.fontSize = '10px';
-            text.style.color = '#fff';
+            text.style.color = '#3054e6';
 
             item.appendChild(swatch);
             item.appendChild(text);
@@ -4436,26 +5284,6 @@ function updateAllLegends(layerConfig) {
     });
   });
 }
-
-
-
-// =================== OPTIONAL BUTTON TRIGGER ===================
-document.getElementById('legend').addEventListener('click', function() {
-  const legendModal = new bootstrap.Modal(document.getElementById('legendModal'));
-  legendModal.show();
-});
-
-
-// Clear Legend
-function clearLegend() {
-    const legendContent = document.getElementById('legend-content');
-    legendContent.innerHTML = '';
-}
-
-
-
-
-
 
 // Populate District Dropdown
 async function loadDistrict(districtCode, talukCode = null, villageCode = null, surveyNumber = null, subdivision = null, areaType = null, townCode = null, wardCode = null, blockCode = null) {
@@ -5120,37 +5948,91 @@ navButtons.forEach(button => {
 
 function openECInfo(data){
     var result = data;
+    console.log("result", result);
+
+    // normalize area string
+    let selectedArea = (result.rural_urban || '').toString().toLowerCase();
+
+    // helper to safely get sub-division text (trimmed) or empty string
+    const subDivText = function() {
+        // try element first, fallback to result.sub_division_number or empty
+        let el = $("#subDivs");
+        if (el && el.length && $.trim(el.text()) !== '') return $.trim(el.text());
+        if (result.sub_division_number && result.sub_division_number.toString().trim() !== '') return result.sub_division_number.toString().trim();
+        return '';
+    };
+
+    // validate minimal required inputs
+    if (!result.district_code || !result.taluk_code || !result.survey_number) {
+        $(".ECContainer").html('<div id="msgBox" class="message-box"></div>');
+        showMessage('error', 'Missing required inputs (district/taluk/survey number).');
+        return;
+    }
+
+    let payloadObj = {
+        revDistrictCode: result.district_code,
+        revTalukCode: result.taluk_code,
+        survey_number: result.survey_number,
+        sub_division_number: subDivText(),
+        type: selectedArea
+    };
+
+    if (selectedArea === 'rural') {
+        // rural requires revVillageCode
+        if (!result.village_code) {
+            $(".ECContainer").html('<div id="msgBox" class="message-box"></div>');
+            showMessage('error', 'Missing village code for rural area.');
+            return;
+        }
+        payloadObj.revVillageCode = result.village_code;
+    } else if (selectedArea === 'urban') {
+        // urban requires revTownCode (revenue_town_code)
+        if (!result.revenue_town_code && !result.revTownCode) {
+            $(".ECContainer").html('<div id="msgBox" class="message-box"></div>');
+            showMessage('error', 'Missing revenue town code for urban area.');
+            return;
+        }
+        // support both possible property names
+        payloadObj.revTownCode = result.revenue_town_code || result.revTownCode;
+        payloadObj.revWardCode = result.firka_ward_number || '-';
+        payloadObj.revBlockCode = result.urban_block_number || '-';
+        // optional: if urban still has village_code provided, include it too
+        if (result.village_code) payloadObj.revVillageCode = result.village_code;
+    } else {
+        $(".ECContainer").html('<div id="msgBox" class="message-box"></div>');
+        showMessage('error', 'Unknown area type. Must be "rural" or "urban".');
+        return;
+    }
+
+    let payLoad = JSON.stringify(payloadObj);
+
     clearVertexLabels();
     facilitiesMarkerSourceClear();
     enableSubPannelView();
     $(".ECContainer").empty();
+    $(".appmenuLoader").show();
     $.ajax({
-        url: GI_VIEWER_API_URL + '/encumbrance_certificate',
+        url: 'https://tngis.tnega.org/generic_api/land_stack/encumbrance_certificate',
         type: "POST",
         headers: { 'X-APP-NAME': 'demo' },
         dataType: 'json', // Expected response type
         contentType: 'application/json', // Tell server you're sending JSON
-        data: JSON.stringify({
-            revDistrictCode: result.district_code,
-            revTalukCode: result.taluk_code,
-            revVillageCode: result.village_code,
-            survey_number: result.survey_number,
-            sub_division_number: $("#subDivs").text() ? $("#subDivs").text() : 'jjjj'
-        }),
-        beforeSend:function(){
+        data: payLoad,
+        beforeSend: function(){
+            // optionally show loading indicator
         },
         success: function(response) {
-            if(response.status == 'success'){
+            if (response && response.status == 'success' && response.EC) {
                 let ECBase64String = response.EC.Base64String;
                 let ec_status = response.EC.statusCode;
-                if(ec_status == 100){
+                if (ec_status == 100 && ECBase64String) {
                     displayEncumbranceCertificate(ECBase64String);
-                }else{
+                } else {
                     $(".ECContainer").html('<div id="msgBox" class="message-box"></div>');
                     showMessage('error', 'No Encumbrance Certificate data found for selected survey/subdivision');
                 }
-            }else{
-                console.log("response",response);
+            } else {
+                console.log("response", response);
                 $(".ECContainer").html('<div id="msgBox" class="message-box"></div>');
                 showMessage('error', 'Encumbrance Certificate data unable to fetch');
             }
@@ -5161,9 +6043,8 @@ function openECInfo(data){
             showMessage('error', 'No Encumbrance Certificate data found for selected survey/subdivision');
         }
     });
-    
-
 }
+
 
 function displayEncumbranceCertificate(base64String) {
 
@@ -5651,8 +6532,8 @@ function siteVisitorsCount(){
             var responseDetails = response.stats;
             let totalVisitors = formatIndianNumber(responseDetails.total_visitors);
             let OnlineUsers = formatIndianNumber(responseDetails.currently_online);
-            // $(".total_visitors").html("Total Unique users (IP): "+totalVisitors);
-            // $(".online_viewer").html("Online: "+OnlineUsers);
+            $("#total_visitors").html(totalVisitors);
+            $("#online_viewer").html(OnlineUsers);
         },
         error: function (xhr, status, error) {
             console.error('Error in fetching AREG - ', error);
@@ -5921,8 +6802,7 @@ function moveToCurrentLocation() {
         if (response.success === '1') {
                 const base64PDF = response.data;
                 if (!base64PDF) return console.error("Invalid base64 PDF");
-                viewPDF(base64PDF);
-
+                viewPattaPDF(base64PDF);
         } else if (response.success === '2') {
                 Swal.fire({ icon: 'error', title: 'Patta Details Not Found', text: response.message || 'Check patta number.' });
         } else if (response.success === '3') {
@@ -5937,6 +6817,21 @@ function moveToCurrentLocation() {
     });
   }
 
+  function viewPattaPDF(base64PDF){
+
+    let pattaDesignElement = `<div style="overflow:hidden">
+        <div class="col-lg-12 text-center py-4">
+            <button class="btn btn-sm btn-outline-primary" id="pattaViewDownload" onclick="viewPDF('${base64PDF}')">
+                <i class="fa-solid fa-file-pdf"></i> View & Download Patta (PDF)
+            </button>
+        </div>
+
+    
+    </div>`;
+    $("#patta").empty().append(pattaDesignElement);
+
+    
+  }
 function enableSubPannelView(){
     const subPanel = document.getElementById('parcelSubPanel');
     subPanel.classList.add('active');
@@ -6010,7 +6905,70 @@ function showMessage(type, text) {
 //   }, 30000);
 }
 
-
 // showMessage("info", "This is an info message");
 // showMessage("warning", "This is a warning message");
 // showMessage("error", "Something went wrong!");
+
+
+
+function attachUtilityDropdownEvent(dropdownId, geojson, apiType, label) {
+    // alert(dropdownId);
+  const dropdown = $("#" + dropdownId);
+//   if (!dropdown.length) {
+//     console.warn("No element with id:", dropdownId);
+//     return;
+//   }
+
+  // add a flag to the element to avoid re-loading repeatedly
+  dropdown.data("loaded", false);
+
+  // use mousedown (works more reliably on select) and focusin as fallback
+  dropdown.off("mousedown.utilityLoad focusin.utilityLoad").on("mousedown.utilityLoad focusin.utilityLoad", function (e) {
+    // if already loaded, skip
+    if (dropdown.data("loaded")) return;
+
+    // quick UX: disable & show loading
+    dropdown.prop("disabled", true);
+    dropdown.find("option").not(":first").remove();
+    dropdown.append('<option disabled>Loading...</option>');
+
+    const payload = { type: apiType, geojson: geojson };
+
+    $.ajax({
+      url: "https://tngis.tnega.org/generic_api/land_stack/intersection_api",
+      method: "POST",
+      contentType: "application/json; charset=utf-8",
+      data: JSON.stringify(payload),
+      dataType: "json",
+      headers: { "Owner-Department": "GCC" }, // keep custom headers if required by server
+      success: function (response) {
+        dropdown.empty().append('<option value="">-- Select --</option>');
+
+        if (!response || response.status !== 200 || !Array.isArray(response.data) || response.data.length === 0) {
+          dropdown.append('<option disabled>No records found</option>');
+          dropdown.prop("disabled", false);
+          dropdown.data("loaded", true); // mark loaded to avoid retry spam
+          return;
+        }
+
+        response.data.forEach((item, idx) => {
+          const lab = item.sc_no || item.sc_no;
+          dropdown.append(`<option value="${escapeHtml(String(item.sc_no ?? idx))}">${escapeHtml(lab)}</option>`);
+        });
+
+        dropdown.prop("disabled", false);
+        dropdown.data("loaded", true);
+      },
+      error: function (jqXHR, textStatus, errorThrown) {
+        console.error("AJAX error:", textStatus, errorThrown, jqXHR);
+        dropdown.empty().append('<option disabled>Error loading data</option>');
+        dropdown.prop("disabled", false);
+        // do NOT mark as loaded so user can try again later if desired
+      }
+    });
+  });
+}
+
+function escapeHtml(str){
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }

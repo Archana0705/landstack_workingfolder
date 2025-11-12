@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css">
     <link rel="stylesheet" href="vendor/openlayer/ol.css">
     <script src="https://cdn.jsdelivr.net/npm/ol@latest/dist/ol.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
     <!-- AOS (animation) -->
     <link href="vendor/aos/aos.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
@@ -44,6 +45,7 @@
             <input type="hidden" id="currentlocationlat" value="">
             <input type="hidden" id="currentlocationlong" value="">
             <input type="hidden" id="currentlocationname" value="">
+            <input type="hidden" id="getassesmentId" value="">
 
             <!-- Tour Button -->
             <button id="toggleTour" class="btn btn-sm btn-light">
@@ -505,7 +507,7 @@
 
             <!-- Example: Add below Bookmark button in parcel-header -->
             <button id="exportPassbookBtn" class="btn btn-outline-primary">
-                <i class="fa-solid fa-file-pdf me-1"></i> Export Passbook
+                <i class="fa-solid fa-file-pdf me-1"></i> Land Passbook
             </button>
 
             <!-- Scrollable content starts here -->
@@ -531,6 +533,15 @@
                     </div>
                 </div>
                 <div class="subpanel-body" id="subPanelContent">
+                    <div class="appmenuLoader">
+                        <div>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <div>Data Loading.....</div>
+                        </div>
+                        
+                    </div>
                     <div class="pattaContainer"></div>
                     <div class="fmbContainer"></div>
                     <div class="vertexContainer"></div>
@@ -826,9 +837,9 @@
                 </span>
             </div>
             <div class="footer-right">
-                <span><i class="fa-solid fa-user-group me-1"></i> Unique Users (IP): <strong>15,161</strong></span>
+                <span><i class="fa-solid fa-user-group me-1"></i> Unique Users (IP): <strong id="total_visitors">15,161</strong></span>
                 <span class="divider">|</span>
-                <span><i class="fa-solid fa-signal me-1"></i> Online: <strong class="text-success">62</strong></span>
+                <span><i class="fa-solid fa-signal me-1"></i> Online: <strong class="text-success" id="online_viewer">62</strong></span>
             </div>
         </div>
     </footer>
@@ -1500,22 +1511,23 @@
     <!-- tour -->
 
     <!-- Legend Modal (Bottom Positioned) -->
-    <div class="modal fade" id="legendModal" tabindex="-1" aria-labelledby="legendModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-scrollable modal-bottom">
-            <div class="modal-content bg-dark text-white">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title" id="legendModalLabel">
-                        <i class="fa-solid fa-list me-2"></i> Legend
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-                </div>
-                <div class="modal-body" id="legend-content">
-                    <!-- Legends dynamically inserted here -->
-                </div>
+    
+
+    <div id="LegendDrawer" class="bookmarks-drawer">
+        <div class="drawer-header">
+            <div class="drawer-title">
+                <i class="fa-solid fa-bookmark me-2"></i> Legend
             </div>
+            <button id="closeLegend" class="btn-icon">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <div class="bookmark-grid" id="legendItems"></div>
         </div>
     </div>
+
 
     <!-- layout approval pdf modal -->
     <div id="pdfModal" class="pdf-modal">
@@ -1595,7 +1607,10 @@
                 landDetailsShow(lat, lon);
                 $("#parcelPopup").show();
             });
-
+            $('#latitude_div').on('click', function () {
+                $(this).focus();
+                $('#latitude_div').css('pointer-events', 'auto');
+            });
 
 
         });
@@ -1801,6 +1816,45 @@
                 $('#result_search').addClass('d-none');
             }
         });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const openLegend = document.getElementById("legend"); // button to open legend (add this ID on your trigger)
+            const legendDrawer = document.getElementById("LegendDrawer");
+            const closeLegend = document.getElementById("closeLegend");
+
+            // Open legend drawer
+            if (openLegend) {
+                openLegend.addEventListener("click", () => {
+                legendDrawer?.classList.add("active");
+                });
+            }
+
+            // Close legend drawer
+            if (closeLegend) {
+                closeLegend.addEventListener("click", () => {
+                legendDrawer?.classList.remove("active");
+                });
+            }
+
+            // Close on outside click
+            document.addEventListener("click", (e) => {
+                if (
+                legendDrawer?.classList.contains("active") &&
+                !legendDrawer.contains(e.target) &&
+                e.target !== openLegend
+                ) {
+                legendDrawer.classList.remove("active");
+                }
+            });
+
+            // Close on ESC key
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                legendDrawer?.classList.remove("active");
+                }
+            });
+            });
+
 
 
     </script>
