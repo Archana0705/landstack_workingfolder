@@ -1491,7 +1491,7 @@ $(".parcel-info-mini").remove();
 
     // --- Info Hint ---
     const infoHint = document.createElement('div');
-    infoHint.className = 'info-hint';
+    infoHint.className = 'info-hint my-0';
     infoHint.innerHTML = `
       <i class="fa-solid fa-circle-info me-1"></i>
       Click on the icons below to view more details.
