@@ -3824,9 +3824,9 @@ function loadUtilityIconsPanel() {
         showGisSelection(buildings);
       }
       setTimeout(() => {
-        
-          attachUtilityDropdownEvent("electricalDropdown", JSON.parse(data.geojson_geom), "consumer_location", "Electrical");
-      }, 9000);
+        attachUtilityDropdownEvent("waterDropdown", JSON.parse(data.geojson_geom), "water_supply_consumer_location", "Water Supply");
+        attachUtilityDropdownEvent("electricalDropdown", JSON.parse(data.geojson_geom), "consumer_location", "Electrical");
+      }, 5000);
 
     } catch (err) {
       console.error('propertyTaxInfo flow failed:', err);
@@ -3904,7 +3904,7 @@ function loadUtilityIconsPanel() {
       renderBreadcrumbs([
         {label: 'Main', id: 'main'},
         {label: 'Buildings List', id: 'buildingslist'},
-        {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}}
+        // {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}}
       ]);
 
       $.ajax({
@@ -4058,6 +4058,7 @@ function loadUtilityIconsPanel() {
       console.debug('Breadcrumb -> main');
       if ($('#closeSubPanel').length) $('#closeSubPanel').trigger('click');
       const closeBtnVisible = $('#closeSubPanel').length && $('#closeSubPanel').is(':visible');
+      console.log("closeBtnVisible",closeBtnVisible);
       if (!closeBtnVisible && $('#toggleFullPanel').length) $('#toggleFullPanel').trigger('click');
       if (window._mainClosesPanel) {
         setTimeout(function(){
@@ -4088,7 +4089,7 @@ function loadUtilityIconsPanel() {
       renderBreadcrumbs([
         {label: 'Main', id: 'main'},
         {label: 'Buildings List', id: 'buildingslist'},
-        {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId: _currentGisId}}
+        // {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId: _currentGisId}}
       ]);
       return;
     }
@@ -4111,7 +4112,7 @@ function loadUtilityIconsPanel() {
         renderBreadcrumbs([
           {label: 'Main', id: 'main'},
           {label: 'Buildings List', id: 'buildingslist'},
-          {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId:_currentGisId}},
+        //   {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId:_currentGisId}},
           {label: `Building: ${escapeHtml(buildingKey)}`, id: `building_${escapeHtml(buildingKey)}`, meta:{buildingKey, gisId:_currentGisId}}
         ]);
       }
@@ -4166,7 +4167,11 @@ function loadUtilityIconsPanel() {
     container.append(headerHtml);
 
     // canonical breadcrumbs for property view
-    renderBreadcrumbs([{label: 'Main', id: 'main'}, {label: 'Buildings List', id: 'buildingslist'}, {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}}]);
+    renderBreadcrumbs([
+        {label: 'Main', id: 'main'}, 
+        {label: 'Buildings List', id: 'buildingslist'}, 
+        // {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}}
+    ]);
 
     // group by building
     const byBuilding = {};
@@ -4224,9 +4229,9 @@ function loadUtilityIconsPanel() {
           renderBreadcrumbs([
             {label: 'Main', id: 'main'},
             {label: 'Buildings List', id: 'buildingslist'},
-            {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
+            // {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
             {label: `Building: ${escapeHtml(buildingKey)}`, id: `building_${escapeHtml(buildingKey)}`, meta:{buildingKey, gisId}},
-            {label: `Assessment: ${escapeHtml(aid)}`, id: `assessment_${escapeHtml(aid)}`, meta:{assessmentId: aid}},
+            // {label: `Assessment: ${escapeHtml(aid)}`, id: `assessment_${escapeHtml(aid)}`, meta:{assessmentId: aid}},
             // final clickable crumb to allow re-opening details
             {label: 'Assessment Details', id: `assessment_details_${escapeHtml(aid)}`, clickableLast: true}
           ]);
@@ -4270,7 +4275,7 @@ function loadUtilityIconsPanel() {
                 </select>
             </div>
             </div>`;
-      container.append(utilities);
+      
 
     if ($("#assessmentDetails").length === 0) {
       container.append(`
@@ -4286,7 +4291,7 @@ function loadUtilityIconsPanel() {
       $("#assessmentDetails").addClass('hidden');
       $("#details-grid").empty();
     }
-
+    container.append(utilities);
     // building header toggle
     container.find('.building-header').off('click').on('click', function(){
       const target = $(this).attr('data-target');
@@ -4298,7 +4303,7 @@ function loadUtilityIconsPanel() {
       renderBreadcrumbs([
         {label: 'Main', id: 'main'},
         {label: 'Buildings List', id: 'buildingslist'},
-        {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
+        // {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
         {label: `Building: ${escapeHtml(buildingKey)}`, id: `building_${escapeHtml(buildingKey)}`, meta:{buildingKey, gisId}}
       ]);
 
@@ -4331,9 +4336,9 @@ function loadUtilityIconsPanel() {
         renderBreadcrumbs([
           {label: 'Main', id: 'main'},
           {label: 'Buildings List', id: 'buildingslist'},
-          {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
+        //   {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
           {label: `Building: ${escapeHtml(pb)}`, id: `building_${escapeHtml(pb)}`, meta:{buildingKey: pb, gisId}},
-          {label: `Assessment: ${escapeHtml(window._defaultAssessment)}`, id: `assessment_${escapeHtml(window._defaultAssessment)}`, meta:{assessmentId: window._defaultAssessment}},
+        //   {label: `Assessment: ${escapeHtml(window._defaultAssessment)}`, id: `assessment_${escapeHtml(window._defaultAssessment)}`, meta:{assessmentId: window._defaultAssessment}},
           {label: 'Assessment Details', id: `assessment_details_${escapeHtml(window._defaultAssessment)}`, clickableLast: true}
         ]);
         showAssessmentDetails(window._defaultAssessment, {preserveTree:false});
@@ -4353,9 +4358,9 @@ function loadUtilityIconsPanel() {
           renderBreadcrumbs([
             {label: 'Main', id: 'main'},
             {label: 'Buildings List', id: 'buildingslist'},
-            {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
+            // {label: `${escapeHtml(gisId)}`, id: `property_${escapeHtml(gisId)}`, meta:{gisId}},
             {label: `Building: ${escapeHtml(_selectedBuildingKey)}`, id: `building_${escapeHtml(_selectedBuildingKey)}`, meta:{buildingKey: _selectedBuildingKey, gisId}},
-            {label: `Assessment: ${escapeHtml(_selectedAssessmentId)}`, id: `assessment_${escapeHtml(_selectedAssessmentId)}`, meta:{assessmentId: _selectedAssessmentId}},
+            // {label: `Assessment: ${escapeHtml(_selectedAssessmentId)}`, id: `assessment_${escapeHtml(_selectedAssessmentId)}`, meta:{assessmentId: _selectedAssessmentId}},
             {label: 'Assessment Details', id: `assessment_details_${escapeHtml(_selectedAssessmentId)}`, clickableLast: true}
           ]);
           showAssessmentDetails(_selectedAssessmentId, {preserveTree:false});
@@ -4390,9 +4395,9 @@ function loadUtilityIconsPanel() {
             renderBreadcrumbs([
               {label: 'Main', id: 'main'},
               {label: 'Buildings List', id: 'buildingslist'},
-              {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId:_currentGisId}},
+            //   {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId:_currentGisId}},
               {label: `Building: ${escapeHtml(buildingKey || '')}`, id: `building_${escapeHtml(buildingKey || '')}`, meta:{buildingKey, gisId:_currentGisId}},
-              {label: `Assessment: ${escapeHtml(assessmentId)}`, id: `assessment_${escapeHtml(assessmentId)}`, meta:{assessmentId: assessmentId}},
+            //   {label: `Assessment: ${escapeHtml(assessmentId)}`, id: `assessment_${escapeHtml(assessmentId)}`, meta:{assessmentId: assessmentId}},
               {label: 'Assessment Details', id: `assessment_details_${escapeHtml(assessmentId)}`, clickableLast: true}
             ]);
             el.get(0).scrollIntoView({behavior: 'smooth', block: 'center'});
@@ -4402,8 +4407,8 @@ function loadUtilityIconsPanel() {
             renderBreadcrumbs([
               {label: 'Main', id: 'main'},
               {label: 'Buildings List', id: 'buildingslist'},
-              {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId:_currentGisId}},
-              {label: `Assessment: ${escapeHtml(assessmentId)}`, id: `assessment_${escapeHtml(assessmentId)}`, meta:{assessmentId: assessmentId}},
+            //   {label: `${escapeHtml(_currentGisId)}`, id: `property_${escapeHtml(_currentGisId)}`, meta:{gisId:_currentGisId}},
+            //   {label: `Assessment: ${escapeHtml(assessmentId)}`, id: `assessment_${escapeHtml(assessmentId)}`, meta:{assessmentId: assessmentId}},
               {label: 'Assessment Details', id: `assessment_details_${escapeHtml(assessmentId)}`, clickableLast: true}
             ]);
           }
@@ -4503,11 +4508,18 @@ function loadUtilityIconsPanel() {
         { label: 'Half Year', value: itm.half_year_tax },
         { label: 'Demand (₹)', value: itm.demand },
         { label: 'Collection (₹)', value: itm.collection },
-        { label: 'Balance (₹)', value: itm.balance },
+        { label: 'Balance (₹)', value: itm.balance},
         { label: 'Total (₹)', value: itm.total }
       ];
+      let paylink ='';
       rows.forEach(r => {
-        $grid.append(`<div><strong>${esc(r.label)}:</strong> <span>${esc(r.value)}</span></div>`);
+        // console.log(r.label);
+        if(r.label == 'Balance (₹)'){
+            paylink = '<span><a href="https://chennaicorporation.gov.in/gcc/online-payment/property-tax/property-tax-online-payment/" target="_blank">Pay</a></span>';
+        }else{
+            paylink ='';
+        }
+        $grid.append(`<div><strong>${esc(r.label)}:</strong> <span>${esc(r.value)}</span>${paylink}</div>`);
       });
     });
 
@@ -4637,6 +4649,7 @@ fetch(jsonFilePath)
       waterbodies: "Waterbodies",
       infrastructure: "Infrastructure",
       admin_boundries: "Admin Boundaries",
+      cmwssb: "CMWSSB",
     };
 
     // default style creator for vector layers

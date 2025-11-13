@@ -3958,7 +3958,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
       background: #f6f7ff;
       border-radius: 10px;
       padding: 10px 12px;
-      display: flex;
+      display: inline-block;
       flex-direction: column;
       box-shadow: 0 1px 4px rgba(47, 76, 193, 0.05);
       }
@@ -3971,6 +3971,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
       font-size: 14px;
       color: #333;
       margin-top: 3px;
+      margin-left: 10px;
       }
       .assessment-details-grid input {
       border: none;

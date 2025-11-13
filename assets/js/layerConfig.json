@@ -391,6 +391,21 @@
                 "groupby":"waterbodies"
             },
             {
+                "id": "water_supply_consumer_location",
+                "name": "Water Supply Consumer Location",
+                "title": "Water Supply Consumer Location",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/geoserver/wms",
+                "params": {
+                    "LAYERS": "land_stack:water_supply_consumer_location",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"waterbodies"
+            },
+            {
                 "id": "rural_cadastral",
                 "name": "Rural Cadastral",
                 "title": "Rural Cadastral",
@@ -557,6 +572,21 @@
                 "groupby":"tneb"
             },
             {
+                "id": "gcc_street_lights",
+                "name": "GCC Street Lights",
+                "title": "Consumer Service Line",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/geoserver/wms",
+                "params": {
+                    "LAYERS": "land_stack:gcc_street_lights",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"tneb"
+            },
+            {
                 "id": "kancheepuram_existing_master_plan",
                 "name": "Kanchipuram Existing Mplan",
                 "title": "Kanchipuram Existing Mplan",
@@ -585,6 +615,126 @@
                 },
                 "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
                 "groupby":"master_plan"
+            },
+            {
+                "id": "seweage_specials",
+                "name": "Seweage Specials",
+                "title": "Seweage Specials",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/geoserver/wms",
+                "params": {
+                    "LAYERS": "land_stack:seweage_specials",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"cmwssb"
+            },
+            {
+                "id": "seweage_valves",
+                "name": "Seweage Valves",
+                "title": "Seweage Valves",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/geoserver/wms",
+                "params": {
+                    "LAYERS": "land_stack:seweage_valves",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"cmwssb"
+            },
+            {
+                "id": "water_distribution_stations",
+                "name": "Water Distribution Stations",
+                "title": "Water Distribution Stations",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/geoserver/wms",
+                "params": {
+                    "LAYERS": "land_stack:water_distribution_stations",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"cmwssb"
+            },
+            {
+                "id": "water_house_service_connection_pipe",
+                "name": "Water House Service Connnection Pipe",
+                "title": "Water House Service Connnection Pipe",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/geoserver/wms",
+                "params": {
+                    "LAYERS": "land_stack:water_house_service_connection_pipe",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"cmwssb"
+            },
+            {
+                "id": "water_main_transmission",
+                "name": "Water Main Transmission",
+                "title": "Water Main Transmission",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/geoserver/wms",
+                "params": {
+                    "LAYERS": "land_stack:water_main_transmission",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"cmwssb"
+            },
+            {
+                "id": "water_supply_pumping_main",
+                "name": "Water Supply Pumping Main",
+                "title": "Water Supply Pumping Main",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/geoserver/wms",
+                "params": {
+                    "LAYERS": "land_stack:water_supply_pumping_main",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"cmwssb"
+            },
+            {
+                "id": "water_supply_specials",
+                "name": "Water Supply Specials",
+                "title": "Water Supply Specials",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/geoserver/wms",
+                "params": {
+                    "LAYERS": "land_stack:water_supply_specials",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"cmwssb"
+            },
+            {
+                "id": "sidco_plot_boundary",
+                "name": "Sidco Plot Boundary",
+                "title": "Sidco Plot Boundary",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/geoserver/wms",
+                "params": {
+                    "LAYERS": "land_stack:sidco_plot_boundary",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"infrastructure"
             }   
             
         ]
