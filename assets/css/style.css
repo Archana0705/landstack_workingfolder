@@ -1437,7 +1437,7 @@ grid-template-columns: 1fr 1fr 1fr !important;
       /* COMPACT GRID */
       .compact-theme {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(80px, 0.5fr));
       gap: 10px; /* reduced gap */
       }
       /* CARD BASE */
@@ -3072,7 +3072,7 @@ button#exportPassbookBtn {
 
 .animate-item.show {
   opacity: 1;
-  transform: translateY(0) scale(1.02);
+  transform: translateY(0) scale(1.002);
 }
 
 /* Common animation base */
@@ -4757,26 +4757,54 @@ tr:nth-child(odd) td {
     box-shadow: 0 4px 10px rgba(13,56,161,0.08);
 }
 
+/* loader container */
 .appmenuLoader {
-  display: flex;
+  position: absolute;
+  inset: 0; /* fill parent */
+  display: none; /* hidden by default */
   justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.7); /* semi-transparent overlay */
+  z-index: 10;
+}
+
+/* active (visible) state */
+.appmenuLoader.active {
+  display: flex !important;
+}
+
+/* dots row */
+.appmenuLoader .dots {
+  display: flex;
   gap: 8px;
 }
 
-.appmenuLoader span {
+/* dot style */
+.appmenuLoader .dots span {
   width: 12px;
   height: 12px;
-  background-color: #4b9cdb;
+  background-color: #324fc8;
   border-radius: 50%;
-  animation: bounce 0.6s infinite alternate;
+  display: inline-block;
+  animation: bounce 0.6s infinite ease-in-out;
 }
 
-.appmenuLoader span:nth-child(2) { animation-delay: 0.2s; }
-.appmenuLoader span:nth-child(3) { animation-delay: 0.4s; }
+/* stagger delay */
+.appmenuLoader .dots span:nth-child(2) { animation-delay: 0.12s; }
+.appmenuLoader .dots span:nth-child(3) { animation-delay: 0.24s; }
 
+/* bounce animation */
 @keyframes bounce {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-15px); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* text style */
+.appmenuLoader .loadingText {
+  font-size: 13px;
+  color: #333;
+  margin-top: 6px;
 }
 
 
@@ -4809,8 +4837,8 @@ tr:nth-child(odd) td {
   gap:8px;
   background:#f1f6ff;
   color:#0b3a92;
-  padding:6px 10px;
-  border-radius:999px;
+  /* padding:6px 10px; */
+  /* border-radius:999px; */
   font-size:13px;
   cursor:pointer;
   border:1px solid rgba(11,58,146,0.08);
@@ -4830,6 +4858,10 @@ tr:nth-child(odd) td {
   .assessment-item.selected { padding-left:6px; }
 }
 
-/*property tax tree*/
-
-/*property tac tree*/
+#thematic-info-container{
+   max-height: 400px;
+   overflow-y: auto;
+   background-color: #f9f9f9;
+   border: 1px solid #ddd;
+   margin-bottom: 8px;
+}

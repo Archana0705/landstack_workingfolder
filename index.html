@@ -3,8 +3,10 @@
 
 <head>
     <meta charset="utf-8">
+    <link href="assets/logo/tn-logo.png" rel="icon">
+    <link href="assets/logo/tn-logo.png" rel="apple-touch-icon">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tamil Nilam - GI Viewer (Redesign Prototype)</title>
+    <title>Tamil Nilam - Landstack GI Viewer</title>
     <!-- Bootstrap 5 -->
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -502,6 +504,14 @@
                 </button>
             </div>
         </div>
+        <div class="appmenuLoader" id="appmenuLoader1">
+                <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+                </div>
+                <div class="loadingText">Data Loading…</div>
+            </div>
         <!-- Administrative Info -->
         <div class="parcel-body">
 
@@ -509,7 +519,7 @@
             <button id="exportPassbookBtn" class="btn btn-outline-primary">
                 <i class="fa-solid fa-file-pdf me-1"></i> Land Passbook
             </button>
-
+            
             <!-- Scrollable content starts here -->
             <div class="parcel-content">
 
@@ -533,32 +543,65 @@
                     </div>
                 </div>
                 <div class="subpanel-body" id="subPanelContent">
-                    <div class="appmenuLoader">
-                        <div>
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                            <div>Data Loading.....</div>
+                    <div class="appmenuLoader" id="appmenuLoader">
+                        <div class="dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
                         </div>
-                        
+                        <div class="loadingText">Data Loading…</div>
                     </div>
                     <div class="pattaContainer"></div>
                     <div class="fmbContainer"></div>
                     <div class="vertexContainer"></div>
-                    <div class="gValueContainer"></div>
+                    <div class="gValueContainer">
+                        <ul class="nav nav-tabs" id="gValueTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="guideline-tab" data-bs-toggle="tab" data-bs-target="#guideline" type="button" role="tab" aria-controls="guideline" aria-selected="true">
+                                Guide Line Value
+                            </button>
+                            </li>
+                            <li class="nav-item mx-2" role="presentation">
+                            <button class="nav-link" id="ec-tab" data-bs-toggle="tab" data-bs-target="#ecview" type="button" role="tab" aria-controls="ecview" aria-selected="false">
+                                Encumbrance Certificate
+                            </button>
+                            </li>
+                        </ul>
+                        <div class="tab-content p-3 border border-top-0" id="gValueTabsContent">
+                            <div class="tab-pane fade show active" id="guideline" role="tabpanel" aria-labelledby="guideline-tab"></div>
+                            <div class="tab-pane fade" id="ecview" role="tabpanel" aria-labelledby="ec-tab"></div>
+                        </div>
+                    </div>
                     <div class="ECContainer"></div>
                     <div class="boundaryContainer"></div>
-                    <div class="thematicContainer"></div>
+                    <div class="thematicContainer">
+                        <ul class="nav nav-tabs" id="thematicTabs" role="tablist">
+                            <!-- Thematic tab -->
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="thematic-tab" data-bs-toggle="tab" data-bs-target="#thematicContainer" type="button" role="tab" aria-controls="thematicContainer" aria-selected="true">
+                                    Thematic
+                                </button>
+                            </li>
+
+                            <!-- Crop tab -->
+                            <li class="nav-item mx-2" role="presentation">
+                                <button class="nav-link" id="crop-tab" data-bs-toggle="tab" data-bs-target="#cropContainer" type="button" role="tab" aria-controls="cropContainer" aria-selected="false">
+                                    Crop
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content p-3 border border-top-0" id="thematicTabsContent">
+                            <div class="tab-pane fade show active" id="thematicContainer" role="tabpanel" aria-labelledby="thematic-tab"></div>
+                            <div class="tab-pane fade" id="cropContainer" role="tabpanel" aria-labelledby="crop-tab"></div>
+                        </div>
+                    </div>
                     <div class="cropContainer"></div>
                     <div class="mPlanContainer"></div>
                     <div class="nearbyfacilitiesContainer"></div>
                     <div class="utilitiesContainer"></div>
                     <div class="propertyTaxContainer">
-
-
-                         
-
-
+                        
                         <!-- property tax -->
                         <div id="parcelSubPanel111" class="parcel-tax-panel">
 
