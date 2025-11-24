@@ -614,7 +614,17 @@
                     "STYLES": ""
                 },
                 "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
-                "groupby":"master_plan"
+                "groupby":"master_plan",
+                "legend_color": {
+                    "Agriculture Use": "#33CC33",
+                    "Commercial": "#FFCC66",
+                    "Industrial": "#9966CC",
+                    "Institutional": "#66FFFF",
+                    "Non Urban use zone": "#CCFF66",
+                    "Residential": "#E69999",
+                    "Transportation": "#CCCCCC",
+                    "Water Bodies": "#0066FF"
+                }
             },
             {
                 "id": "kancheepuram_proposed_master_plan",
@@ -629,7 +639,20 @@
                     "STYLES": ""
                 },
                 "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
-                "groupby":"master_plan"
+                "groupby":"master_plan",
+                "legend_color": {
+                    "Commercial": "#FFCC66",
+                    "Industrial": "#E69999",
+                    "Institutional": "#9966CC",
+                    "Non Urban use zone": "#66FFFF",
+                    "Proposed Commercial": "#66CC66",
+                    "Proposed Industrial": "#D47AFF",
+                    "Proposed Institutional": "#E0BFFF",
+                    "Proposed Residential": "#FF3333",
+                    "Residential": "#E69999",
+                    "Transportation": "#CCCCCC",
+                    "Water Bodies": "#0066FF"
+                }
             },
             {
                 "id": "seweage_specials",

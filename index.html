@@ -48,6 +48,7 @@
             <input type="hidden" id="currentlocationlong" value="">
             <input type="hidden" id="currentlocationname" value="">
             <input type="hidden" id="getassesmentId" value="">
+            <input type="hidden" id="buildingOwnership" value="">
 
             <!-- Tour Button -->
             <button id="toggleTour" class="btn btn-sm btn-light">
@@ -521,7 +522,7 @@
             </button>
             
             <!-- Scrollable content starts here -->
-            <div class="parcel-content">
+            <div class="parcel-content mt-2">
 
             </div>
             <!-- Sub Panel -->
@@ -549,7 +550,7 @@
                         <span></span>
                         <span></span>
                         </div>
-                        <div class="loadingText">Data Loading…</div>
+                        <!-- <div class="loadingText">Data Loading…</div> -->
                     </div>
                     <div class="pattaContainer"></div>
                     <div class="fmbContainer"></div>
@@ -557,13 +558,13 @@
                     <div class="gValueContainer">
                         <ul class="nav nav-tabs" id="gValueTabs" role="tablist">
                             <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="guideline-tab" data-bs-toggle="tab" data-bs-target="#guideline" type="button" role="tab" aria-controls="guideline" aria-selected="true">
-                                Guide Line Value
+                            <button class="nav-link active px-3" id="guideline-tab" data-bs-toggle="tab" data-bs-target="#guideline" type="button" role="tab" aria-controls="guideline" aria-selected="true">
+                                <i class="fa-solid fa-map-location-dot me-2"></i> Guide Line Value
                             </button>
                             </li>
                             <li class="nav-item mx-2" role="presentation">
-                            <button class="nav-link" id="ec-tab" data-bs-toggle="tab" data-bs-target="#ecview" type="button" role="tab" aria-controls="ecview" aria-selected="false">
-                                Encumbrance Certificate
+                            <button class="nav-link px-3" id="ec-tab" data-bs-toggle="tab" data-bs-target="#ecview" type="button" role="tab" aria-controls="ecview" aria-selected="false">
+                                <i class="fa-solid fa-file-contract me-2"></i>Encumbrance Certificate
                             </button>
                             </li>
                         </ul>
@@ -598,118 +599,166 @@
                     </div>
                     <div class="cropContainer"></div>
                     <div class="mPlanContainer"></div>
-                    <div class="nearbyfacilitiesContainer"></div>
+                    <div class="nearbyfacilitiesContainer">
+                        <div class="parcel-actions1">
+    <div class="action-item1 show1">
+      <i class="fa-solid fa-landmark"></i>
+      <span>Patta/Sketch</span>
+    </div>
+
+    <div class="action-item1 show1">
+      <i class="fa-solid fa-map"></i>
+      <span>FMB</span>
+    </div>
+
+    <div class="action-item1 show1">
+      <i class="fa-solid fa-vector-square"></i>
+      <span>Vertex</span>
+    </div>
+
+    <div class="action-item1 show1">
+      <i class="fa-solid fa-coins"></i>
+      <span>G-Value</span>
+    </div>
+
+    <div class="action-item1 show1">
+      <i class="fa-solid fa-file-contract"></i>
+      <span>EC</span>
+    </div>
+
+    <div class="action-item1 show1">
+      <i class="fa-solid fa-border-all"></i>
+      <span>Boundary</span>
+    </div>
+</div>
+                    </div>
                     <div class="utilitiesContainer"></div>
                     <div class="propertyTaxContainer">
-                        
-                        <!-- property tax -->
-                        <div id="parcelSubPanel111" class="parcel-tax-panel">
-
-
-                            <!-- Property Header -->
-                            <div class="property-header">
-                                <div class="property-info">
-                                    <i class="fa-solid fa-house-chimney"></i>
-                                    <div>
-                                        <h5>Property ID: 633666 (Rural)</h5>
-                                        <p>Contains <strong>2 Buildings</strong></p>
+                        <ul class="nav nav-tabs" id="simpleTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active px-3" id="tab-tax" data-bs-toggle="tab" data-bs-target="#tax" type="button" role="tab"><i class="fa-solid fa-building-columns me-2"></i>Property Tax</button>
+                            </li>
+                            <li class="nav-item mx-2" role="presentation">
+                                <button class="nav-link px-3" id="tab-utilities" data-bs-toggle="tab" data-bs-target="#utilities" type="button" role="tab"><i class="fa-solid fa-lightbulb me-2"></i>Utilities</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content border p-3 mt-2">
+                            <div class="tab-pane fade show active" id="tax" role="tabpanel">
+                               <div id="parcelSubPanel111" class="parcel-tax-panel p-0">
+                                <!-- Property Header -->
+                                <div class="property-header">
+                                    <div class="property-info">
+                                        <i class="fa-solid fa-house-chimney"></i>
+                                        <div>
+                                            <h5>Property ID: 633666 (Rural)</h5>
+                                            <p>Contains <strong>2 Buildings</strong></p>
+                                        </div>
                                     </div>
+                                </div>
+                                <!-- Property Tree -->
+                                <div class="property-tree">
+                                    <!-- Building Node -->
+                                    <div class="building-node">
+                                        <div class="tree-connector"></div>
+                                        <div class="building-header" onclick="toggleBuilding('b112')">
+                                            <div class="left">
+                                                <i class="fa-solid fa-building"></i>
+                                                <span class="building-title">Building ID: 112</span>
+                                            </div>
+                                            <div class="right">
+                                                <span class="badge">3 Assessments</span>
+                                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div id="b112" class="building-body collapse">
+                                            <div class="assessment-list">
+                                                <div class="tree-branch"></div>
+                                                <div class="assessment-item panelInfoWrap"
+                                                    onclick="showAssessmentDetails('A-201')">📋 Assessment ID: A-201</div>
+                                                <div class="assessment-item panelInfoWrap"
+                                                    onclick="showAssessmentDetails('A-202')">📋 Assessment ID: A-202</div>
+                                                <div class="assessment-item panelInfoWrap"
+                                                    onclick="showAssessmentDetails('A-203')">📋 Assessment ID: A-203</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- More Buildings -->
+                                    <div class="building-node">
+                                        <div class="tree-connector"></div>
+                                        <div class="building-header" onclick="toggleBuilding('b113')">
+                                            <div class="left">
+                                                <i class="fa-solid fa-building"></i>
+                                                <span class="building-title">Building ID: 113</span>
+                                            </div>
+                                            <div class="right">
+                                                <span class="badge">2 Assessments</span>
+                                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                                            </div>
+                                        </div>
+                                        <div id="b113" class="building-body collapse">
+                                            <div class="assessment-list">
+                                                <div class="tree-branch"></div>
+                                                <div class="assessment-item panelInfoWrap"
+                                                    onclick="showAssessmentDetails('A-301')">📋 Assessment ID: A-301</div>
+                                                <div class="assessment-item panelInfoWrap"
+                                                    onclick="showAssessmentDetails('A-302')">📋 Assessment ID: A-302</div>
+                                            </div>
+                                        </div> 
+                                    </div>
+                                </div>
+                               </div>
+                            </div>
+
+                            <!-- Replace #utilities content with this -->
+                            <div class="tab-pane fade" id="utilities" role="tabpanel">
+                                <div class="utilities-container">
+
+                                    <nav aria-label="breadcrumb">
+                                        <ol class="breadcrumb">
+                                            <li class="breadcrumb-item" id="infoMain">Property Tax/Utility</li>
+                                            <li class="breadcrumb-item active" id="crumbList">Utility List</li>
+                                            <li class="breadcrumb-item" aria-current="page" id="crumbDetail">Utility Details</li>
+                                        </ol>
+                                    </nav>
+
+                                    <!-- LIST VIEW: dropdowns + (optional) list -->
+                                    <div id="utilityListView">
+                                        <div class="mb-2">
+                                            <label for="waterDropdown" class="form-label">Water</label>
+                                            <select id="waterDropdown" class="form-select">
+                                                <option value="">Select Water</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <label for="sewerDropdown" class="form-label">Sewer</label>
+                                            <select id="sewerDropdown" class="form-select">
+                                                <option value="">Select sewer</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <label for="electricalDropdown" class="form-label">Electrical (Service Number)</label>
+                                            <select id="electricalDropdown" class="form-select">
+                                                <option value="">Select service number</option>
+                                            </select>
+                                        </div>
+                                        
+                                    </div>
+
+                                    <!-- DETAILS VIEW: single container -->
+                                    <div id="utilityDetailsContainer" class="mt-3 d-none">
+                                        <div class="card">
+                                            <div class="card-body" id="utilityDetailsContent"></div>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
-                            <!-- Property Tree -->
-                            <div class="property-tree">
-                                <!-- Building Node -->
-                                <div class="building-node">
-                                    <div class="tree-connector"></div>
-                                    <div class="building-header" onclick="toggleBuilding('b112')">
-                                        <div class="left">
-                                            <i class="fa-solid fa-building"></i>
-                                            <span class="building-title">Building ID: 112</span>
-                                        </div>
-                                        <div class="right">
-                                            <span class="badge">3 Assessments</span>
-                                            <i class="fa-solid fa-chevron-down toggle-icon"></i>
-                                        </div>
-                                    </div>
-                                    <div id="b112" class="building-body collapse">
-                                        <div class="assessment-list">
-                                            <div class="tree-branch"></div>
-                                            <div class="assessment-item panelInfoWrap"
-                                                onclick="showAssessmentDetails('A-201')">📋 Assessment ID: A-201</div>
-                                            <div class="assessment-item panelInfoWrap"
-                                                onclick="showAssessmentDetails('A-202')">📋 Assessment ID: A-202</div>
-                                            <div class="assessment-item panelInfoWrap"
-                                                onclick="showAssessmentDetails('A-203')">📋 Assessment ID: A-203</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- More Buildings -->
-                                <div class="building-node">
-                                    <div class="tree-connector"></div>
-                                    <div class="building-header" onclick="toggleBuilding('b113')">
-                                        <div class="left">
-                                            <i class="fa-solid fa-building"></i>
-                                            <span class="building-title">Building ID: 113</span>
-                                        </div>
-                                        <div class="right">
-                                            <span class="badge">2 Assessments</span>
-                                            <i class="fa-solid fa-chevron-down toggle-icon"></i>
-                                        </div>
-                                    </div>
-                                    <div id="b113" class="building-body collapse">
-                                        <div class="assessment-list">
-                                            <div class="tree-branch"></div>
-                                            <div class="assessment-item panelInfoWrap"
-                                                onclick="showAssessmentDetails('A-301')">📋 Assessment ID: A-301</div>
-                                            <div class="assessment-item panelInfoWrap"
-                                                onclick="showAssessmentDetails('A-302')">📋 Assessment ID: A-302</div>
-                                        </div>
-                                    </div> 
-                                </div>
-                            </div>
-                            <!-- Assessment Details -->
-                            <!-- <div id="assessmentDetails" class="assessment-details hidden">
-                                <div class="details-header">
-                                    <h6><i class="fa-solid fa-file-invoice"></i> Assessment ID: A-201</h6>
-                                    <span class="badge status-yes">Plan Approved</span>
-                                </div>
-                                <div class="assessment-details-grid">
-                                    <div><strong>Old Door No</strong><span>23A</span></div>
-                                    <div><strong>New Door No</strong><span>45B</span></div>
-                                    <div><strong>Owner Name</strong><span>R. Kumar</span></div>
-                                    <div><strong>Usage</strong><span>Residential</span></div>
-                                    <div><strong>Plot Area</strong><span>2400 sqft</span></div>
-                                    <div><strong>Build Area</strong><span>1600 sqft</span></div>
-                                    <div><strong>Floor Count</strong><span>2</span></div>
-                                    <div><strong>Half Year Tax (₹)</strong><input type="number" value="2500"></div>
-                                    <div><strong>Demand (₹)</strong><span>12 000</span></div>
-                                    <div><strong>Collection (₹)</strong><span>10 000</span></div>
-                                    <div><strong>Balance (₹)</strong><span>2 000</span></div>
-                                    <div><strong>SUC Demand</strong><span>300</span></div>
-                                    <div><strong>SUC Collection</strong><span>250</span></div>
-                                    <div><strong>SUC Balance</strong><span>50</span></div>
-                                    <div><strong>Total (₹)</strong><span class="highlight">12 300</span></div>
-                                </div>
-                            </div> -->
                         </div>
-                        <!-- property tax -->
+                        
                     </div>
                     <div class="layoutApprovalContainer">
-
-                        <!-- error message -->
-                         <!-- <div id="msgBox1" class="message-box message-error show">
-                            <div class="msg-icon">
-                                <i class="fa-solid fa-triangle-exclamation"></i>
-                            </div>
-                            <div class="msg-content">
-                                <strong>Error:</strong> Unable to fetch data from <span class="highlight">NIC</span>.
-                            </div>
-                            <button class="msg-close" aria-label="Close">
-                                <i class="fa-solid fa-xmark"></i>
-                            </button>
-                        </div>  -->
-
-                         <!-- error message -->
                           
                         <!-- layout approval -->
                         <div class="layout-approval-card">
@@ -802,7 +851,7 @@
           <div class="subpanel-body"> 
             
 
-            <div class="parcel-info-mini">
+            <div class="parcel-info-mini mx-3">
             <div class="pim-grid">
               <div class="pim-item">
                 <label><i class="fa-solid fa-landmark"></i> District</label>
@@ -838,7 +887,6 @@
 
                 <div class="details-header1 header-flex">
                   <h6><i class="fa-solid fa-file-invoice"></i> Assessment ID: A-201</h6>
-                  <span class="badge status-yes">Plan Approved</span>
                 </div>
                 <div class="assessment-details-grid">
                   <div><strong>Old Door No</strong><span>23A</span></div>
@@ -1580,7 +1628,7 @@
 
 
     <!-- layout approval pdf modal -->
-    <div id="pdfModal" class="pdf-modal">
+    <!-- <div id="pdfModal" class="pdf-modal">
         <div class="pdf-overlay"></div>
         <div class="pdf-content">
             <button class="pdf-close" id="closePdfBtn" aria-label="Close PDF">
@@ -1588,7 +1636,50 @@
             </button>
             <iframe id="pdfViewer" src="" frameborder="0"></iframe>
         </div>
+    </div> -->
+
+
+    <div id="pdfModal" class="pdf-modal">
+        <div class="pdf-overlay"></div>
+
+        <div class="pdf-content">
+            <button class="pdf-close" id="closePdfBtn" aria-label="Close PDF">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Toolbar / header -->
+            <div class="pdf-toolbar">
+                <button id="pdfDownloadBtn" title="Download">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+                <button id="pdfPrintBtn" title="Print">
+                    <i class="fa-solid fa-print"></i>
+                </button>
+                <button id="pdfZoomInBtn" title="Zoom In">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+                <button id="pdfZoomOutBtn" title="Zoom Out">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </button>
+                <button id="pdfRotateLeftBtn" title="Rotate Left">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button id="pdfRotateRightBtn" title="Rotate Right">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+
+            <!-- Centered content area -->
+            <div class="pdf-canvas-wrapper">
+                
+                <canvas id="pdfCanvas"></canvas>
+            </div>
+        </div>
     </div>
+
+
+
+
     <!-- layout approval pdf modal -->
 
     <!-- 🌐 Smart Network Status Toast -->
@@ -1631,6 +1722,12 @@
     <script src="assets/js/config.js"></script>
     <script src="assets/js/scripts.js"></script>
     <script src="assets/js/ui_scripts.js"></script>
+    <script src="vendor/pdf/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf/pdf.worker.min.js";
+    </script>
+
+    
     <script>
         $(document).ready(function () {
             changeBasemap('basemap', 'satellite');
@@ -1868,42 +1965,31 @@
         });
 
         document.addEventListener("DOMContentLoaded", () => {
-            const openLegend = document.getElementById("legend"); // button to open legend (add this ID on your trigger)
+            const openLegend  = document.getElementById("legend");
             const legendDrawer = document.getElementById("LegendDrawer");
             const closeLegend = document.getElementById("closeLegend");
 
             // Open legend drawer
             if (openLegend) {
                 openLegend.addEventListener("click", () => {
-                legendDrawer?.classList.add("active");
+                    legendDrawer?.classList.add("active");
                 });
             }
 
             // Close legend drawer
             if (closeLegend) {
                 closeLegend.addEventListener("click", () => {
-                legendDrawer?.classList.remove("active");
+                    legendDrawer?.classList.remove("active");
                 });
             }
 
-            // Close on outside click
-            document.addEventListener("click", (e) => {
-                if (
-                legendDrawer?.classList.contains("active") &&
-                !legendDrawer.contains(e.target) &&
-                e.target !== openLegend
-                ) {
-                legendDrawer.classList.remove("active");
-                }
-            });
-
-            // Close on ESC key
+            // Close on ESC key only
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") {
-                legendDrawer?.classList.remove("active");
+                    legendDrawer?.classList.remove("active");
                 }
             });
-            });
+        });
 
 
 

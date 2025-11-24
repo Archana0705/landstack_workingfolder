@@ -2200,95 +2200,327 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // <!-- tolltip -->
 
+const pdfViewerState = {};
 
-    // <!-- pdf viewer -->
+// Helper: base64 -> Uint8Array (PDF.js expects typed array for data)
+function base64ToUint8Array(base64) {
+    const clean = base64.replace(/\s/g, '');
+    const raw = atob(clean);
+    const len = raw.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+        bytes[i] = raw.charCodeAt(i);
+    }
+    return bytes;
+}
 
-      // Universal PDF Viewer - Single function for all use cases
+// Main viewer
 function viewPDF(source, options = {}) {
-    // Default options
     const config = {
-        modalType: 'default', // 'patta', 'ec', 'fmb', etc.
+        modalType: 'default', // 'default', 'patta', 'ec', 'fmb', etc.
         onOpen: null,
         onClose: null,
         ...options
     };
 
-    // Get modal elements based on type
-    const modalId = config.modalType === 'default' ? 'pdfModal' : `${config.modalType}Modal`;
-    const viewerId = config.modalType === 'default' ? 'pdfViewer' : `${config.modalType}Viewer`;
-    const closeBtnId = config.modalType === 'default' ? 'closePdfBtn' : `close${config.modalType.charAt(0).toUpperCase() + config.modalType.slice(1)}Btn`;
+    // IDs based on modalType
+    const modalId   = config.modalType === 'default' ? 'pdfModal'   : `${config.modalType}Modal`;
+    const canvasId  = config.modalType === 'default' ? 'pdfCanvas'  : `${config.modalType}Canvas`;
+    const closeBtnId = config.modalType === 'default'
+        ? 'closePdfBtn'
+        : `close${config.modalType.charAt(0).toUpperCase() + config.modalType.slice(1)}Btn`;
 
-    const modal = document.getElementById(modalId);
-    const viewer = document.getElementById(viewerId);
+    const prefix = config.modalType === 'default' ? 'pdf' : config.modalType; // for toolbar buttons
+
+    const modal    = document.getElementById(modalId);
+    const canvas   = document.getElementById(canvasId);
     const closeBtn = document.getElementById(closeBtnId);
 
-    if (!modal || !viewer) {
-        console.error(`PDF modal not found: ${modalId}`);
+    const btnDownload     = document.getElementById(`${prefix}DownloadBtn`);
+    const btnPrint        = document.getElementById(`${prefix}PrintBtn`);
+    const btnZoomIn       = document.getElementById(`${prefix}ZoomInBtn`);
+    const btnZoomOut      = document.getElementById(`${prefix}ZoomOutBtn`);
+    const btnRotateLeft   = document.getElementById(`${prefix}RotateLeftBtn`);
+    const btnRotateRight  = document.getElementById(`${prefix}RotateRightBtn`);
+    const btnRotateReset  = document.getElementById(`${prefix}RotateResetBtn`); // NEW (optional)
+
+    if (!modal || !canvas) {
+        console.error(`PDF modal or canvas not found for type: ${config.modalType}`);
         return false;
     }
 
-    // Process PDF source (Base64 or URL)
-    let pdfData;
+    const overlay = modal.querySelector('.pdf-overlay');
+    const ctx = canvas.getContext('2d');
+
+    // ---------- Process source (Base64 or URL or object) ----------
+    let pdfDocInit;               // Passed into pdfjsLib.getDocument
+    let originalDataUrl = null;   // data:application/pdf;base64,...
+    let originalUrl = null;       // URL string
+
     if (typeof source === 'string') {
-        if (source.startsWith('data:application/pdf') || source.length > 1000) {
-            // Base64 data - clean and format
+        if (source.startsWith('data:application/pdf')) {
+            // Full data URL
+            originalDataUrl = source;
             const cleanBase64 = source.replace(/^data:application\/pdf;base64,/, '');
-            pdfData = `data:application/pdf;base64,${cleanBase64}`;
+            pdfDocInit = { data: base64ToUint8Array(cleanBase64) };
+        } else if (source.length > 1000) {
+            // Assume raw base64 string (no prefix)
+            originalDataUrl = 'data:application/pdf;base64,' + source;
+            pdfDocInit = { data: base64ToUint8Array(source) };
         } else {
-            // URL
-            pdfData = source;
+            // Treat as URL
+            originalUrl = source;
+            pdfDocInit = source;
         }
     } else if (source && typeof source === 'object') {
-        // Object with base64 or url property
+        // { base64: "...", url: "..." }
         if (source.base64) {
             const cleanBase64 = source.base64.replace(/^data:application\/pdf;base64,/, '');
-            pdfData = `data:application/pdf;base64,${cleanBase64}`;
+            originalDataUrl = 'data:application/pdf;base64,' + cleanBase64;
+            pdfDocInit = { data: base64ToUint8Array(cleanBase64) };
         } else if (source.url) {
-            pdfData = source.url;
+            originalUrl = source.url;
+            pdfDocInit = source.url;
         }
     }
 
-    if (!pdfData) {
+    if (!pdfDocInit) {
         console.error('Invalid PDF source');
         return false;
     }
 
-    // Set PDF source and show modal
-    viewer.src = pdfData;
+    // ---------- Initialize / get state object ----------
+    if (!pdfViewerState[config.modalType]) {
+        pdfViewerState[config.modalType] = {
+            pdfDoc: null,
+            pageNum: 1,
+            scale: 1,
+            rotation: 0,
+            originalDataUrl: null,
+            originalUrl: null,
+            userZoomed: false,
+            initialFitScale: 1
+        };
+    }
+
+    const state = pdfViewerState[config.modalType];
+    state.pageNum = 1;
+    state.scale = 1;
+    state.rotation = 0;
+    state.originalDataUrl = originalDataUrl;
+    state.originalUrl = originalUrl;
+    state.userZoomed = false;
+
+    // ---------- Render function (fit to view width, crisp, no blur) ----------
+    function renderPage() {
+        if (!state.pdfDoc) return;
+
+        state.pdfDoc.getPage(state.pageNum).then(page => {
+            // Get unscaled size
+            const unscaledViewport = page.getViewport({
+                scale: 1,
+                rotation: state.rotation
+            });
+
+            const wrapper = canvas.parentElement || canvas;
+            const containerWidth = wrapper.clientWidth || unscaledViewport.width;
+
+            // Fit-to-width only when user didn't zoom manually
+            if (!state.userZoomed) {
+                state.scale = containerWidth / unscaledViewport.width;
+                state.initialFitScale = state.scale;
+            }
+
+            const viewport = page.getViewport({
+                scale: state.scale,
+                rotation: state.rotation
+            });
+
+            // High DPI rendering to avoid blur
+            const outputScale = window.devicePixelRatio || 1;
+
+            canvas.width = viewport.width * outputScale;
+            canvas.height = viewport.height * outputScale;
+
+            canvas.style.width = viewport.width + 'px';
+            canvas.style.height = viewport.height + 'px';
+
+            ctx.setTransform(outputScale, 0, 0, outputScale, 0, 0);
+
+            const renderTask = page.render({
+                canvasContext: ctx,
+                viewport: viewport
+            });
+
+            return renderTask.promise;
+        }).catch(err => {
+            console.error('Error rendering page:', err);
+        });
+    }
+
+    // ---------- Open modal ----------
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
-
-    // Call onOpen callback
     if (config.onOpen) config.onOpen();
 
-    // Close function
+    // ---------- Load document ----------
+    const loadingTask = pdfjsLib.getDocument(pdfDocInit);
+
+    loadingTask.promise
+        .then(pdf => {
+            state.pdfDoc = pdf;
+            state.pageNum = 1;
+            renderPage();
+        })
+        .catch(err => {
+            console.error('Error loading PDF:', err);
+        });
+
+    // ---------- Toolbar controls ----------
+
+    // Zoom In
+    if (btnZoomIn) {
+        btnZoomIn.onclick = function () {
+            state.userZoomed = true;
+            state.scale = Math.min(state.scale * 1.2, 4); // zoom in
+            renderPage();
+        };
+    }
+
+    // Zoom Out
+    if (btnZoomOut) {
+        btnZoomOut.onclick = function () {
+            state.userZoomed = true;
+            state.scale = Math.max(state.scale / 1.2, 0.3); // zoom out, but not too tiny
+            renderPage();
+        };
+    }
+
+    // Rotate Left
+    if (btnRotateLeft) {
+        btnRotateLeft.onclick = function () {
+            state.rotation = (state.rotation - 90 + 360) % 360;
+            state.userZoomed = false; // re-fit after rotation
+            renderPage();
+        };
+    }
+
+    // Rotate Right
+    if (btnRotateRight) {
+        btnRotateRight.onclick = function () {
+            state.rotation = (state.rotation + 90) % 360;
+            state.userZoomed = false; // re-fit after rotation
+            renderPage();
+        };
+    }
+
+    // Rotate Reset (back to 0deg, fitted)
+    if (btnRotateReset) {
+        btnRotateReset.onclick = function () {
+            state.rotation = 0;
+            state.userZoomed = false;
+            renderPage();
+        };
+    }
+
+    // Download
+    if (btnDownload) {
+        btnDownload.onclick = function () {
+            let href;
+            const filename = 'document.pdf';
+
+            if (state.originalDataUrl) {
+                href = state.originalDataUrl;
+            } else if (state.originalUrl) {
+                href = state.originalUrl;
+            } else {
+                console.warn('No original source available for download');
+                return;
+            }
+
+            const a = document.createElement('a');
+            a.href = href;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        };
+    }
+
+    // Print
+    if (btnPrint) {
+        btnPrint.onclick = function () {
+            let src;
+
+            if (state.originalDataUrl) {
+                src = state.originalDataUrl;
+            } else if (state.originalUrl) {
+                src = state.originalUrl;
+            } else {
+                console.warn('No original source available for print');
+                return;
+            }
+
+            const iframe = document.createElement('iframe');
+            iframe.style.position = 'fixed';
+            iframe.style.right = '0';
+            iframe.style.bottom = '0';
+            iframe.style.width = '0';
+            iframe.style.height = '0';
+            iframe.style.border = '0';
+            iframe.src = src;
+
+            iframe.onload = function () {
+                try {
+                    iframe.contentWindow.focus();
+                    iframe.contentWindow.print();
+                } catch (err) {
+                    console.error('Print failed:', err);
+                }
+            };
+
+            document.body.appendChild(iframe);
+
+            // Clean up after some time
+            setTimeout(() => {
+                document.body.removeChild(iframe);
+            }, 10000);
+        };
+    }
+
+    // ---------- Close handling ----------
     function closeModal() {
         modal.classList.remove('active');
-        viewer.src = '';
         document.body.style.overflow = '';
+
+        // Clear canvas
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
         if (config.onClose) config.onClose();
-        
-        // Remove event listeners
-        closeBtn.removeEventListener('click', closeModal);
-        overlay.removeEventListener('click', closeModal);
+
+        if (closeBtn) closeBtn.removeEventListener('click', closeModal);
+        if (overlay) overlay.removeEventListener('click', closeModal);
         document.removeEventListener('keydown', handleEscape);
     }
 
-    // Setup event listeners
-    const overlay = modal.querySelector('.pdf-overlay');
-    
-    closeBtn.addEventListener('click', closeModal);
-    if (overlay) overlay.addEventListener('click', closeModal);
-    
     function handleEscape(e) {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
+        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
             closeModal();
         }
     }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (overlay)  overlay.addEventListener('click', closeModal);
     document.addEventListener('keydown', handleEscape);
 
-    return closeModal; // Return close function for manual control
+    // Return close function for manual control if needed
+    return closeModal;
 }
+
+
+
+
 
       
 

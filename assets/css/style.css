@@ -1743,7 +1743,7 @@ grid-template-columns: 1fr 1fr 1fr !important;
       color: #e63d3d;
       font-size: 13px;
       text-align: left;
-      margin: 10px 0 8px;
+      margin: 8px 0 8px;
       }
       /* ======== Actions Section ======== */
       .parcel-actions {
@@ -1916,7 +1916,7 @@ grid-template-columns: 1fr 1fr 1fr !important;
       }
       }
       .parcel-info-compact {
-      background: #fff;
+      background: #dceaff;
       border-radius: 12px;
       padding: 14px 16px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.05);
@@ -1934,7 +1934,7 @@ gap: 5px;
       .loc-item {
       flex: 1;
       min-width: 140px;
-      background: #f8faff;
+      background: #ffffff;
       border: 1px solid #e4e9f4;
       border-radius: 8px;
           padding: 3px 10px;
@@ -1969,6 +1969,9 @@ gap: 5px;
       }
       .urban_group .tam{
         display: inline-block !important;
+      }
+      .urban_group{
+        padding: 10px !important;
       }
       /* --- Metadata (LGD, ULPIN etc.) --- */
       .meta-compact {
@@ -2538,7 +2541,7 @@ gap: 5px;
   bottom: -100%;
   left: 50%; 
   transform: translateX(-50%);
-  width: 30%;
+  width: 18%;
   height: 40vh;
   background: #fff;
   border-radius: 16px 16px 0 0;
@@ -2705,6 +2708,7 @@ height: calc(100vh - 94px) !important;
 button#exportPassbookBtn {
     font-size: 14px;
     padding: 2px 14px;
+    width: 42%;
 }
 
 
@@ -3097,18 +3101,7 @@ button#exportPassbookBtn {
 
 /* Default subpanel style (normal mode) */
 #parcelSubPanel {
-  /* position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 380px; */
-  /* height: 75vh; */
-  /* height: 46vh;
-  background: #fff;
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-  transition: all 0.5s cubic-bezier(0.25, 1, 0.3, 1);
-  overflow: hidden;
-  z-index: 1000; */
+
 
   /* position: absolute; */
     position: fixed;
@@ -3351,7 +3344,8 @@ cubic-bezier(0.25, 1, 0.3, 1);
 
 /* Compact Parcel Info Block */
 .parcel-info-mini {
-  background: #f8f9ff;
+  /* background: #f8f9ff; */
+  background: #dceaff;
   border: 1px solid #e2e6ff;
   border-radius: 10px;
   padding: 10px 12px;
@@ -3360,7 +3354,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
   color: #1a2b6b;
   line-height: 1.4;
   box-shadow: 0 1px 6px rgba(47, 76, 193, 0.05);
-      margin-top: 48px;
+  margin-top: 58px;
 }
 
 /* Header */
@@ -3503,7 +3497,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
     border-radius: 0 0 10px 10px;
     max-height: 200px;
     overflow-y: auto;
-    position: absolute;
+    /* position: absolute; */
     z-index: 1000;
     top: 100%;
     width: 100%;
@@ -3511,13 +3505,15 @@ cubic-bezier(0.25, 1, 0.3, 1);
   }
 
   .search-result-item {
-    padding: 10px 15px;
-    cursor: pointer;
-    transition: all 0.25s ease;
+      padding: 5px 15px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border-bottom: 1px solid #e0dcdc;
+      font-size: 13.5px;
   }
 
   .search-result-item:hover {
-    background-color: #71a1e9;
+    background-color: #2258a9;
     padding: 10px 15px;
     color: #fff;
   }
@@ -3591,6 +3587,24 @@ cubic-bezier(0.25, 1, 0.3, 1);
     border-radius: 300px !important;
     padding: 4px !important;
 }
+
+.nearby-icon-card img {
+    padding: 2px;
+    margin: 0px;
+    border-radius: 10px;
+    background-color: #2f4cc1;
+}
+.nearby-icon-card:hover, .nearby-icon-card.active {
+    transform: scale(1.1);
+    transition: all 0.1s ease-in-out;
+    font-weight: 600 !important;
+}
+.nearby-icon-card-active {
+    background: #ff0000 !important;
+    border-radius: 300px !important;
+    padding: 4px !important;
+}
+
 .facility-action img{
   width: 20px;
   height: 20px;
@@ -3906,7 +3920,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
       margin-left: 18px;
       position: relative;
       overflow: auto;
-      height: 100px;
+      height: 190px;
       }
       .assessment-item {
       padding: 8px 12px;
@@ -4864,4 +4878,373 @@ tr:nth-child(odd) td {
    background-color: #f9f9f9;
    border: 1px solid #ddd;
    margin-bottom: 8px;
+}
+.gis-select-wrapper{
+    height: 360px;
+    overflow: auto;
+}
+
+/* Main grid wrapper */
+.parcel-actions1 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);   /* 5 items in one row */
+    gap: 10px;
+    padding: 8px 10px;
+    width: 100%;           /* auto-fit parent width */
+}
+
+/* Each box */
+.action-item1 {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 12px 2px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    border: 1px solid #eef1f7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.action-item1:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+/* Icon */
+.action-item1 i {
+    font-size: 20px;
+    color: #3054E6;
+    margin-bottom: 4px;
+}
+
+/* Label */
+.action-item1 span {
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.1;
+    display: block;
+    width: 100%;
+}
+
+/* Mobile optimization */
+@media (max-width: 430px) {
+    .action-item1 {
+        padding: 10px 2px;
+    }
+
+    .action-item1 i {
+        font-size: 18px;
+    }
+
+    .action-item1 span {
+        font-size: 10px;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ICON GRID CARDS */
+.JSB-icon-card {
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.JSB-icon-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.nearby-icon-card {
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nearby-icon-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* BACK TO TOP BUTTON */
+.back-top-btn {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #3054E6;
+    color: #fff;
+    border: none;
+    outline: none;
+    display: none;          /* hidden by default */
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    z-index: 9999;
+    transition: all .35s ease;
+}
+
+.back-top-btn.show {
+    display: flex;
+    animation: fadeInUp .4s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+#utilityListView label.form-label {
+    color: #2f4cc1;
+    font-weight: 600;
+}
+.infoMainLink{
+  text-decoration: none;
+  color: #2f4cc1;
+  font-weight: 600;
+}
+/* Panel container styling (matches your screenshot) */
+.thematic-info-panel {
+  background: #f7f9fb;         /* light panel background */
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: none;
+}
+
+/* Title */
+.thematic-info-panel .panel-title {
+  font-size: 1.05rem;
+  color: #374151;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* Grid: 5 columns */
+.thematic-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+/* Card */
+.thematic-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Hover */
+.thematic-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+}
+
+/* Icon rounded box */
+.thematic-card-icon {
+  width: 52px;
+  height: 52px;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 6px auto 8px auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* If using a pale blue background like screenshot (icon inset) */
+.thematic-card-icon .inner {
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  border-radius: 8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Image sizing inside icon box */
+.thematic-card-icon img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Label */
+.thematic-card-label {
+  font-size: 10px;
+  color: #243244;
+  line-height: 1.2rem;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Responsive fallback: fewer columns on small screens */
+@media (max-width: 1024px) {
+  .thematic-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 768px) {
+  .thematic-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 480px) {
+  .thematic-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.legend-category-title{
+    padding: 6px;
+    font-weight: 700;
+    margin: 6px 0px 4px;
+    font-size: 12px;
+    color: rgb(68, 68, 68);
+    background: #a2ffff;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* Full-screen modal */
+.pdf-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;                 /* hidden by default */
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.pdf-modal.active {
+    display: flex;
+}
+
+/* Dark transparent background behind the card */
+.pdf-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+/* White card container */
+.pdf-content {
+    position: relative;
+    z-index: 1;
+    width: 90vw;
+    max-width: 1100px;
+    height: 90vh;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;              /* toolbar & canvas stay inside */
+}
+
+/* Close button top-right */
+.pdf-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    background: #ffffff;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 4px rgba(0,0,0,0.2);
+}
+
+/* Header / toolbar area */
+.pdf-toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #f1f3f6;           /* consistent header background */
+    border-bottom: 1px solid #d7dce5;
+    justify-content: center;
+    background-color: #dceaff;
+}
+
+/* Toolbar buttons – keep them aligned */
+.pdf-toolbar button {
+    border: none;
+    background: #ffffff;
+    border-radius: 4px;
+    padding: 6px 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdf-toolbar button:hover {
+    background: #e8ecf3;
+}
+
+/* Scroll area with centered canvas */
+.pdf-canvas-wrapper {
+    flex: 1 1 auto;
+    padding: 16px;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.pdf-canvas-wrapper canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+.pdf-thumb-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.pdf-hover-text {
+    position: absolute;
+    bottom: 40%;
+    width: 100%;
+    background: rgb(48 84 230 / 62%);
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+    padding: 4px 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 0 0 6px 6px;
+    pointer-events: none;
+}
+
+.pdf-thumb-wrapper:hover .pdf-hover-text {
+    opacity: 1;
+}
+
+.pdf-thumb-wrapper:hover #pattaThumb {
+    filter: brightness(0.65);
+    transition: filter 0.3s ease;
+}
+#viewerTitle{
+  position: absolute;
 }
