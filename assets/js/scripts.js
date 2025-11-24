@@ -551,7 +551,7 @@ $(document).ready(function () {
                     const detailDiv = $('<div class="detail mt-2 p-2 border rounded" style="background:#fff;color:#1a3d5b;"></div>');
         
                     // Create a list of facilities
-                    const list = $('<ul class="facility-list" style="font-size:0.875rem;list-style:none; padding:0; margin:0;"></ul>');
+                    const list = $('<ul class="facility-list" style="font-size:12px;list-style:none; padding:0; margin:0;"></ul>');
                     if(layerType == 'assets'){
                         $("#selected-facilities").html("Nearby Facilities Information For <span style='font-size:10px'>("+selectedTitle+ ")</span");
                         facilitiesMarkerSourceClear();
@@ -1170,7 +1170,7 @@ $(".parcel-info-mini").remove();
         ['fa-coins', 'G-Value/EC', 'g-value', () => openIGRInfo?.(data, lat, long)],
         // ['fa-file-contract', 'EC', 'ec', () => openECInfo?.(data, lat, long)],
         ['fa-draw-polygon', 'Boundary', 'boundary', () => JSBIconInfo?.(data, lat, long)],
-        ['fa-chart-area', 'Thematic/Crop', 'thematic', () => loadThematicIconsFromJson?.(data, lat, long)],
+        ['fa-chart-area', 'Thematic / Crop', 'thematic', () => loadThematicIconsFromJson?.(data, lat, long)],
         // ['fa-seedling', 'Crop', 'crop', () => cropDetails?.(data)],
         ['fa-map', 'M Plan', 'm-plan', () => masterPlanView?.(data)],
         ['fa-hospital', 'N Facility', 'n-facility', () => nearByView?.(data, lat, long)],
@@ -2643,137 +2643,139 @@ function openIGRInfo(data, lat, long) {
 
 
 
-function loadThematicIconsFromJson() {
-    clearVertexLabels();
-    facilitiesMarkerSourceClear();
-    $(".error-message").empty().hide();
-    enableSubPannelView();
-    $("#thematicContainer").empty();
+    function loadThematicIconsFromJson() {
+        clearVertexLabels();
+        facilitiesMarkerSourceClear();
+        $(".error-message").empty().hide();
+        enableSubPannelView();
+        $("#thematicContainer").empty();
 
-    const iconSection = document.querySelector('.info-icons');
-    const thematicParent = document.querySelector('#thematicContainer');
-    userPermission = $("#permissionHandle").val();
+        const iconSection = document.querySelector('.info-icons');
+        const thematicParent = document.querySelector('#thematicContainer');
+        userPermission = $("#permissionHandle").val();
 
-    // Remove previous panel
-    document.getElementById('thematic-info-container')?.remove();
+        document.getElementById('thematic-info-container')?.remove();
 
-    const defaultTab = document.querySelector('#thematic-tab');
-    if (defaultTab) {
-        const tab = new bootstrap.Tab(defaultTab);
-        tab.show();
+        const defaultTab = document.querySelector('#thematic-tab');
+        if (defaultTab) {
+            const tab = new bootstrap.Tab(defaultTab);
+            tab.show();
+        }
+
+        fetch(thematicJsonFilePath)
+            .then(response => response.json())
+            .then(data => {
+
+                const thematicContainer = document.createElement('div');
+                thematicContainer.id = 'thematic-info-container';
+                thematicContainer.className = 'thematic-info-panel';
+
+                const panelTitle = document.createElement('div');
+                panelTitle.className = 'panel-title';
+                panelTitle.textContent = 'Boundary Information For';
+                thematicContainer.appendChild(panelTitle);
+
+                const grid = document.createElement('div');
+                grid.className = 'thematic-grid';
+
+                let hasValidData = false;
+
+                data.forEach(category => {
+                    if (!Array.isArray(category.layers)) return;
+
+                    category.layers.forEach(layer => {
+
+                        if (
+                            (layer.name === "Land Anomolies" ||
+                            layer.name === "TN-Land Type" ||
+                            layer.name === "TN-Land Ownership") &&
+                            userPermission != 3
+                        ) return;
+
+                        const excluded = ["Contours", "Land Type", "Land Anomolies", "Proposed", "existing",
+                            "IGR Land Type", "Soil Map", "Landuse 2016", "Landuse 2012", "Landuse 2006"
+                        ];
+                        if (excluded.includes(layer.name)) return;
+
+                        hasValidData = true;
+
+                        const card = document.createElement('div');
+                        card.className = 'thematic-icon-card';
+                        card.title = layer.title || layer.name;
+
+                        // STORE LAYER NAME IN ATTRIBUTE
+                        card.dataset.layername = layer.name;
+
+                        const iconBox = document.createElement('div');
+                        iconBox.className = 'thematic-card-icon';
+
+                        const inner = document.createElement('div');
+                        inner.className = 'inner';
+
+                        let isImage = false;
+                        if (typeof layer.icon === 'string') {
+                            if (layer.icon.match(/\.(png|jpg|jpeg|svg)$/i) || layer.icon.includes('/')) {
+                                isImage = true;
+                            }
+                        }
+
+                        if (isImage) {
+                            const img = document.createElement('img');
+                            img.src = layer.icon;
+                            img.alt = layer.name;
+                            inner.appendChild(img);
+                        } else if (layer.icon) {
+                            inner.innerHTML = `<span style="font-size:20px">${layer.icon}</span>`;
+                        }
+
+                        iconBox.appendChild(inner);
+
+                        const label = document.createElement('div');
+                        label.className = 'thematic-card-label';
+                        label.innerHTML = layer.name;
+
+                        card.appendChild(iconBox);
+                        card.appendChild(label);
+                        grid.appendChild(card);
+
+                        // 🔥 CLICK EVENT FOR ACTIVE HIGHLIGHT
+                        card.addEventListener('click', function () {
+
+                            document.querySelectorAll('.thematic-icon-card').forEach(el =>
+                                el.classList.remove('active')
+                            );
+
+                            this.classList.add('active');
+
+                            console.log("Selected Layer:", this.dataset.layername);
+                        });
+
+                    });
+                });
+
+                if (hasValidData) {
+                    thematicContainer.appendChild(grid);
+
+                    if (thematicParent) {
+                        thematicParent.appendChild(thematicContainer);
+                    } else if (iconSection) {
+                        iconSection.insertAdjacentElement('afterend', thematicContainer);
+                    } else {
+                        document.body.appendChild(thematicContainer);
+                    }
+
+                    thematicContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                } else {
+                    $(".error-message").text('No layer data available.').show();
+                }
+            })
+            .catch(err => {
+                console.error('Error loading thematic JSON:', err);
+                $(".error-message").text('Error loading thematic data.').show();
+            });
     }
 
-    fetch(thematicJsonFilePath)
-        .then(response => response.json())
-        .then(data => {
-
-            // Panel container
-            const thematicContainer = document.createElement('div');
-            thematicContainer.id = 'thematic-info-container';
-            thematicContainer.className = 'thematic-info-panel';
-
-            // Title
-            const panelTitle = document.createElement('div');
-            panelTitle.className = 'panel-title';
-            panelTitle.textContent = 'Boundary Information For';
-            thematicContainer.appendChild(panelTitle);
-
-            // Grid container
-            const grid = document.createElement('div');
-            grid.className = 'thematic-grid';
-
-            let hasValidData = false;
-
-            data.forEach(category => {
-                if (!Array.isArray(category.layers)) return;
-
-                category.layers.forEach(layer => {
-
-                    // Permission-based filtering
-                    if (
-                        (layer.name === "Land Anomolies" ||
-                         layer.name === "TN-Land Type" ||
-                         layer.name === "TN-Land Ownership") &&
-                        userPermission != 3
-                    ) return;
-
-                    // Excluded layer list
-                    const excluded = [
-                        "Contours", "Land Type", "Land Anomolies", "Proposed", "existing",
-                        "IGR Land Type", "Soil Map", "Landuse 2016", "Landuse 2012", "Landuse 2006"
-                    ];
-                    if (excluded.includes(layer.name)) return;
-
-                    hasValidData = true;
-
-                    // CARD
-                    const card = document.createElement('div');
-                    card.className = 'thematic-icon-card';
-                    card.title = layer.title || layer.name;
-
-                    // ICON WRAPPER
-                    const iconBox = document.createElement('div');
-                    iconBox.className = 'thematic-card-icon';
-
-                    const inner = document.createElement('div');
-                    inner.className = 'inner';
-
-                    // Determine if icon is an image
-                    let isImage = false;
-                    if (typeof layer.icon === 'string') {
-                        if (layer.icon.match(/\.(png|jpg|jpeg|svg)$/i) || layer.icon.includes('/')) {
-                            isImage = true;
-                        }
-                    }
-
-                    if (isImage) {
-                        const img = document.createElement('img');
-                        img.src = layer.icon;
-                        img.alt = layer.name;
-                        inner.appendChild(img);
-                    } else if (layer.icon) {
-                        // Emoji or text
-                        inner.innerHTML = `<span style="font-size:20px">${layer.icon}</span>`;
-                    }
-                    // If no icon provided: leave inner empty (NO fallback)
-
-                    iconBox.appendChild(inner);
-
-                    // LABEL
-                    const label = document.createElement('div');
-                    label.className = 'thematic-card-label';
-                    label.innerHTML = layer.name;
-
-                    // Append card
-                    card.appendChild(iconBox);
-                    card.appendChild(label);
-                    grid.appendChild(card);
-
-                });
-            });
-
-            if (hasValidData) {
-                thematicContainer.appendChild(grid);
-
-                if (thematicParent) {
-                    thematicParent.appendChild(thematicContainer);
-                } else if (iconSection) {
-                    iconSection.insertAdjacentElement('afterend', thematicContainer);
-                } else {
-                    document.body.appendChild(thematicContainer);
-                }
-
-                thematicContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            } else {
-                $(".error-message").text('No layer data available.').show();
-            }
-        })
-        .catch(err => {
-            console.error('Error loading thematic JSON:', err);
-            $(".error-message").text('Error loading thematic data.').show();
-        });
-}
 
 
     (function () {
@@ -4577,7 +4579,7 @@ function updateAllLegends(layerConfig) {
           fallbackImage.style.height = 'auto';
 
           if (fileName === imgMap['default']) {
-            fallbackImage.style.width = '180px';
+            fallbackImage.style.width = '190px';
           } else if (layerInfo.id === 'buffer') {
             fallbackImage.style.width = '48px';
           } else if (layerInfo.id === 'grazing_land_tile') {
@@ -7089,13 +7091,11 @@ function findFeaturesAtLatLon(layerOrNull, lat, lon, options = {}) {
     style.textContent = `
     .jsb-grid {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 8px;
-        padding: 8px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        padding: 6px;
     }
-    @media(min-width: 992px) {
-        .jsb-grid { grid-template-columns: repeat(5, 1fr); }
-    }
+    
     .jsb-grid .JSB-icon-card {
         display: flex;
         flex-direction: column;
@@ -7131,7 +7131,7 @@ function findFeaturesAtLatLon(layerOrNull, lat, lon, options = {}) {
         color: #fff;
     }
     .jsb-grid .card-title {
-        font-size: 10.5px;
+        font-size: 10px;
         text-align: center;
         color: #183b5a;
         line-height: 1.2;
