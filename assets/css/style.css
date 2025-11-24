@@ -5248,3 +5248,148 @@ html {
 #viewerTitle{
   position: absolute;
 }
+
+.section-header-tools {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.btn-icon-bookmark {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: none;
+    background: #f1f4ff;
+    color: #3054E6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: 0.25s ease;
+}
+
+.btn-icon-bookmark:hover {
+    background: #e4eaff;
+}
+
+.btn-split, .la-header {
+    display: flex;
+    justify-content: space-between;
+} 
+
+/*bookmark detials modal*/
+/* Overlay */
+.bm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  backdrop-filter: blur(4px);
+}
+
+/* Modal */
+.bm-modal {
+  width: 92%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+  animation: bmFadeIn 0.35s ease;
+}
+
+@keyframes bmFadeIn {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Header */
+.bm-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #e5e8f1;
+  padding-bottom: 12px;
+}
+
+.bm-modal-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #e7edff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3054e6;
+  font-size: 18px;
+}
+
+.bm-modal-close {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Accordion */
+.bm-accordion-item {
+  border-bottom: 1px solid #f0f0f5;
+}
+
+.bm-accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 6px;
+  cursor: pointer;
+}
+
+.bm-accordion-header i {
+  color: #3054e6;
+  font-size: 20px;
+}
+
+.bm-accordion-header span {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Content */
+.bm-accordion-content {
+  display: none;
+  padding: 14px 4px 20px 4px;
+  animation: bmSlide 0.3s ease;
+}
+
+@keyframes bmSlide {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Breadcrumb */
+.bm-breadcrumb {
+  font-size: 12px;
+  margin-bottom: 10px;
+  color: #777;
+}
+
+.bm-breadcrumb i {
+  margin: 0 5px;
+}
+
+/* Example content block */
+.bm-info-box {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f8faff;
+  border: 1px solid #e2e6f3;
+  font-size: 14px;
+}

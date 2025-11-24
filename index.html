@@ -634,6 +634,8 @@
                     </div>
                     <div class="utilitiesContainer"></div>
                     <div class="propertyTaxContainer">
+
+                      <div class="btn-split">
                         <ul class="nav nav-tabs" id="simpleTabs" role="tablist">
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link active px-3" id="tab-tax" data-bs-toggle="tab" data-bs-target="#tax" type="button" role="tab"><i class="fa-solid fa-building-columns me-2"></i>Property Tax</button>
@@ -642,6 +644,14 @@
                                 <button class="nav-link px-3" id="tab-utilities" data-bs-toggle="tab" data-bs-target="#utilities" type="button" role="tab"><i class="fa-solid fa-lightbulb me-2"></i>Utilities</button>
                             </li>
                         </ul>
+
+                            <div class="section-header-tools">
+                            <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button>
+                          </div>
+                        </div>
+
                         <div class="tab-content border p-3 mt-2">
                             <div class="tab-pane fade show active" id="tax" role="tabpanel">
                                <div id="parcelSubPanel111" class="parcel-tax-panel p-0">
@@ -765,6 +775,13 @@
                             <div class="la-header">
                                 <i class="fa-solid fa-file-signature"></i>
                                 <h5>Layout Approval Details</h5>
+
+                                <div class="section-header-tools">
+                                  <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
+                                      <i class="fa-solid fa-bookmark"></i>
+                                  </button>
+                                </div>
+
                             </div>
 
                             <div class="la-grid">
@@ -1495,6 +1512,37 @@
 
         </div>
     </div>
+
+
+
+    <!-- bookmark details modal -->
+    <div class="bm-modal-overlay" id="bmModal">
+  <div class="bm-modal">
+
+    <!-- HEADER -->
+    <div class="bm-modal-header">
+      <div class="bm-modal-icon"><i class="fa-solid fa-bookmark"></i></div>
+      <div>
+        <h4 id="bmTitle">Bookmark Details</h4>
+        <div id="bmCoords" class="bm-coords">12.135177, 79.876715</div>
+      </div>
+      <button class="bm-modal-close" id="closeBmModal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- ACCORDION WRAPPER -->
+    <div class="bm-accordion" id="bmAccordion">
+
+      <!-- Accordion Items (Dynamic Content) -->
+    </div>
+
+  </div>
+</div>
+
+    <!-- bookmark details modal -->
+
+
     <!-- === BOOKMARK PANEL === -->
 
 

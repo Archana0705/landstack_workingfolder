@@ -2868,3 +2868,90 @@ function viewPDF(source, options = {}) {
         setTimeout(() => loader.remove(), 1100);               // cleanup
       });
 {/* loader */}
+
+
+const bmModal = document.getElementById("bmModal");
+const closeBmModal = document.getElementById("closeBmModal");
+
+const accordionItems = [
+  { icon:'fa-landmark', name:'Patta / Sketch' },
+  { icon:'fa-vector-square', name:'Vertex' },
+  { icon:'fa-coins', name:'G-Value / EC' },
+  { icon:'fa-border-all', name:'Boundary' },
+  { icon:'fa-seedling', name:'Thematic / Crop' },
+  { icon:'fa-map', name:'M Plan' },
+  { icon:'fa-building-circle-check', name:'N Facility' },
+  { icon:'fa-file-invoice', name:'Property Tax / Utility' },
+  { icon:'fa-stamp', name:'Layout' }
+];
+
+/* CLICK Bookmark Card */
+document.querySelectorAll(".bookmark-card").forEach(card => {
+  card.addEventListener("click", function() {
+
+    document.getElementById("bmTitle").innerText = 
+        this.querySelector(".bm-title")?.innerText || "Bookmark";
+
+    document.getElementById("bmCoords").innerText =
+        this.querySelector(".bm-coords")?.innerText || "";
+
+    loadAccordion();  // Build accordions
+    bmModal.style.display = "flex";
+  });
+});
+
+/* Close Modal */
+closeBmModal.addEventListener("click", () => {
+  bmModal.style.display = "none";
+});
+
+/* Build Dynamic Accordions */
+function loadAccordion() {
+  const container = document.getElementById("bmAccordion");
+  container.innerHTML = "";
+
+  accordionItems.forEach((item, index) => {
+    container.innerHTML += `
+      <div class="bm-accordion-item">
+        <div class="bm-accordion-header" data-acc="${index}">
+          <div><i class="fa-solid ${item.icon}"></i> <span>${item.name}</span></div>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <div class="bm-accordion-content" id="acc-${index}">
+          <div class="bm-breadcrumb">
+            Home <i class="fa-solid fa-chevron-right"></i> 
+            Bookmarks <i class="fa-solid fa-chevron-right"></i>
+            ${item.name}
+          </div>
+
+          <div class="bm-info-box">
+            Demo UI content for <strong>${item.name}</strong> goes here.
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  // Default: Open first accordion
+  document.getElementById("acc-0").style.display = "block";
+
+  attachAccordionEvents();
+}
+
+/* Accordion Toggle Logic */
+function attachAccordionEvents() {
+  document.querySelectorAll(".bm-accordion-header").forEach(header => {
+    header.addEventListener("click", function () {
+      const id = this.getAttribute("data-acc");
+      const box = document.getElementById("acc-" + id);
+
+      // Collapse all
+      document.querySelectorAll(".bm-accordion-content")
+        .forEach(c => c.style.display = "none");
+
+      // Expand selected
+      box.style.display = "block";
+    });
+  });
+}
