@@ -2518,15 +2518,6 @@ function viewPDF(source, options = {}) {
     return closeModal;
 }
 
-
-
-
-
-      
-
- 
-
-
     // <!-- pdf viewer -->
 
 

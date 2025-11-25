@@ -245,20 +245,6 @@ function updateWMSLayerVisibility() {
 // Listen to the moveend event to detect when zoom changes
 map.on('moveend', updateWMSLayerVisibility);
 
-// Function to highlight the selected button
-// function highlightSelectedButton(selectedBasemap) {
-//     console.log("selectedBasemap",selectedBasemap);
-//     // Remove the 'selected' class from all buttons
-//     const buttons = document.querySelectorAll('.basemap-btn');
-//     buttons.forEach(button => {
-//         button.classList.remove('selected');
-//     });
-
-//     // Add the 'selected' class to the clicked button
-//     const selectedButton = document.getElementById(`${selectedBasemap}-btn`);
-//     selectedButton.classList.add('selected');
-// }
-
 // Add interactivity for navigation buttons
 document.getElementById('zoomIn').addEventListener('click', () => {
     const view = map.getView();
@@ -314,14 +300,6 @@ function toggleMenu() {
     menu.classList.toggle('hidden');
 }
 
-// // Update the info panel content
-// function updatePanelContent(content) {
-//     const panelContent = document.getElementById('panel-content');
-//     panelContent.innerHTML = content;
-
-//     const panel = document.getElementById('info-panel');
-//     panel.classList.add('show'); // Show the panel
-// }
 
 
 loadDistrict();
@@ -400,16 +378,11 @@ function landDetailsShow(lat,lon){
                     let areaType = response_data.rural_urban;
                     if(areaType == 'rural'){
                         loadDistrict(response_data.district_code,response_data.taluk_code,response_data.village_code,response_data.survey_number,response_data.sub_division,areaType);
-                        // document.querySelector('input[name="area-type"][value="rural"]').checked = true;
-                        // document.querySelector('input[name="area-type"][value="rural"]').dispatchEvent(new Event('change'));
 
                     }else if(areaType == 'urban'){
                         loadDistrict(response_data.district_code,response_data.taluk_code,response_data.village_code,response_data.survey_number,response_data.sub_division,areaType,response_data.revenue_town_code , response_data.firka_ward_number , response_data.urban_block_number); 
-                        // document.querySelector('input[name="area-type"][value="urban"]').checked = true;
-                        // document.querySelector('input[name="area-type"][value="urban"]').dispatchEvent(new Event('change'));
                     }else{
-                        // document.querySelector('input[name="area-type"][value="goto"]').checked = true;
-                        // document.querySelector('input[name="area-type"][value="goto"]').dispatchEvent(new Event('change'));
+                        
                     }
                     addGeoJsonLayer(response_data.geojson_geom)
                     displaySimplifiedInfo(response_data, lat, lon)
@@ -2536,9 +2509,6 @@ function displayFMBSketch(fmbSketchUrl) {
     });
 }
 
-
-
-
 /** IGR Info Panel */
 function openIGRInfo(data, lat, long) {
     const defaultTab = document.querySelector('#guideline-tab');
@@ -2649,23 +2619,19 @@ function openIGRInfo(data, lat, long) {
         $(".error-message").empty().hide();
         enableSubPannelView();
         $("#thematicContainer").empty();
-
         const iconSection = document.querySelector('.info-icons');
         const thematicParent = document.querySelector('#thematicContainer');
         userPermission = $("#permissionHandle").val();
 
         document.getElementById('thematic-info-container')?.remove();
-
         const defaultTab = document.querySelector('#thematic-tab');
         if (defaultTab) {
             const tab = new bootstrap.Tab(defaultTab);
             tab.show();
         }
-
         fetch(thematicJsonFilePath)
             .then(response => response.json())
             .then(data => {
-
                 const thematicContainer = document.createElement('div');
                 thematicContainer.id = 'thematic-info-container';
                 thematicContainer.className = 'thematic-info-panel';
@@ -3756,9 +3722,6 @@ function openIGRInfo(data, lat, long) {
     console.debug('[property-tax-ui-latest] loaded');
 })();
 
-
-
-
 function laoutApprovalInfo(){
     clearVertexLabels();
     facilitiesMarkerSourceClear();
@@ -4572,7 +4535,6 @@ function updateAllLegends(layerConfig) {
           };
 
           const fileName = imgMap[layerInfo.id] || imgMap['default'];
-
           const fallbackImage = document.createElement('img');
           fallbackImage.src = `assets/icons/${fileName}`;
           fallbackImage.alt = `${layerInfo.title || layerInfo.id} Legend`;
@@ -5432,10 +5394,6 @@ function displayEncumbranceCertificate(base64String) {
     });
 }
 
-
-
-
-
 function cropDetails() {
     clearVertexLabels();
     facilitiesMarkerSourceClear();
@@ -6263,18 +6221,7 @@ function showMessage(type, text) {
 
   msgBox.innerHTML = text;
   msgBox.style.display = "block";
-
-  // Auto hide after 30 seconds
-//   setTimeout(() => {
-//     msgBox.style.display = "none";
-//   }, 30000);
 }
-
-// showMessage("info", "This is an info message");
-// showMessage("warning", "This is a warning message");
-// showMessage("error", "Something went wrong!");
-
-
 
 function attachUtilityDropdownEvent(dropdownId, geojson, apiType, label) {
     // alert(dropdownId);
@@ -6552,11 +6499,6 @@ function landParcelToggleLoader(state) {
 
   // initialize to list view on load
   showListView();
-
-
-
-
-
 
 // Grid initial view -> click a card -> nearby list -> click facility -> redirect
 (function () {
@@ -6892,7 +6834,6 @@ function landParcelToggleLoader(state) {
     window.nearByView = nearByView;
 
 })(); // IIFE end
-
 
 function findFeaturesAtLatLon(layerOrNull, lat, lon, options = {}) {
   return new Promise(async (resolve, reject) => {

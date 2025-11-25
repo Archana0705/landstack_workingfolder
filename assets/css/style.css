@@ -3344,7 +3344,6 @@ cubic-bezier(0.25, 1, 0.3, 1);
 
 /* Compact Parcel Info Block */
 .parcel-info-mini {
-  /* background: #f8f9ff; */
   background: #dceaff;
   border: 1px solid #e2e6ff;
   border-radius: 10px;
@@ -4872,13 +4871,7 @@ tr:nth-child(odd) td {
   .assessment-item.selected { padding-left:6px; }
 }
 
-#thematic-info-container{
-   /* max-height: 400px;
-   overflow-y: auto; */
-   /* background-color: #f9f9f9;
-   border: 1px solid #ddd;
-   margin-bottom: 8px; */
-}
+
 .gis-select-wrapper{
     height: 360px;
     overflow: auto;
