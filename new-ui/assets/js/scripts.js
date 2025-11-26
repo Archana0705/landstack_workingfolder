@@ -1124,7 +1124,7 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
 
         // --- Info Hint ---
         const infoHint = document.createElement('div');
-        infoHint.className = 'info-hint';
+        infoHint.className = 'info-hint px-2';
         infoHint.innerHTML = `
         <i class="fa-solid fa-circle-info me-1"></i>
         Click on the icons below to view more details.
@@ -1134,7 +1134,7 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
 
         // --- Action Icons ---
         const actions = document.createElement('div');
-        actions.className = 'parcel-actions';
+        actions.className = 'parcel-actions px-2';
 
         const icons = [
             ['fa-landmark', 'Patta/Sketch', 'patta', () => openAregInfo?.(data, lat, long)],
