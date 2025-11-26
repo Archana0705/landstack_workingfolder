@@ -82,7 +82,7 @@
                                 <div class="bm-icon"><i class="fa-solid fa-house"></i></div>
                                 <div class="bm-info">
                                     <a href="#" class="bm-title">Home</a>
-                                    <div class="bm-coords">12.135177, 79.876715</div>
+                                    <div class="bm-coords">12.853568, 79.687258</div>
                                 </div>
                                 <button class="bm-delete"><i class="fa-solid fa-trash"></i></button>
                             </div>
@@ -594,43 +594,20 @@
 
                         <div class="tab-content p-3 border border-top-0" id="thematicTabsContent">
                             <div class="tab-pane fade show active" id="thematicContainer" role="tabpanel" aria-labelledby="thematic-tab"></div>
-                            <div class="tab-pane fade" id="cropContainer" role="tabpanel" aria-labelledby="crop-tab"></div>
+                            <div class="tab-pane fade" id="cropContainer" role="tabpanel" aria-labelledby="crop-tab">
+                                <h5 class="titleText">Crop Information for Selected Location</h5>
+                                <div id="cropContent">
+                                    
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="cropContainer"></div>
                     <div class="mPlanContainer"></div>
                     <div class="nearbyfacilitiesContainer">
                         <div class="parcel-actions1">
-    <div class="action-item1 show1">
-      <i class="fa-solid fa-landmark"></i>
-      <span>Patta/Sketch</span>
-    </div>
-
-    <div class="action-item1 show1">
-      <i class="fa-solid fa-map"></i>
-      <span>FMB</span>
-    </div>
-
-    <div class="action-item1 show1">
-      <i class="fa-solid fa-vector-square"></i>
-      <span>Vertex</span>
-    </div>
-
-    <div class="action-item1 show1">
-      <i class="fa-solid fa-coins"></i>
-      <span>G-Value</span>
-    </div>
-
-    <div class="action-item1 show1">
-      <i class="fa-solid fa-file-contract"></i>
-      <span>EC</span>
-    </div>
-
-    <div class="action-item1 show1">
-      <i class="fa-solid fa-border-all"></i>
-      <span>Boundary</span>
-    </div>
-</div>
+    
+                        </div>
                     </div>
                     <div class="utilitiesContainer"></div>
                     <div class="propertyTaxContainer">
@@ -736,21 +713,21 @@
                                         <div class="mb-2">
                                             <label for="waterDropdown" class="form-label">Water</label>
                                             <select id="waterDropdown" class="form-select">
-                                                <option value="">Select Water</option>
+                                                <option value=""> -- Select -- </option>
                                             </select>
                                         </div>
 
                                         <div class="mb-2">
                                             <label for="sewerDropdown" class="form-label">Sewer</label>
                                             <select id="sewerDropdown" class="form-select">
-                                                <option value="">Select sewer</option>
+                                                <option value=""> -- Select -- </option>
                                             </select>
                                         </div>
 
                                         <div class="mb-2">
                                             <label for="electricalDropdown" class="form-label">Electrical (Service Number)</label>
                                             <select id="electricalDropdown" class="form-select">
-                                                <option value="">Select service number</option>
+                                                <option value=""> -- Select -- </option>
                                             </select>
                                         </div>
                                         
@@ -1487,7 +1464,7 @@
                         </div>
                         <div class="bm-info">
                             <a href="#" class="bm-title">Home</a>
-                            <div class="bm-coords">12.135177, 79.876715</div>
+                            <div class="bm-coords">12.853568, 79.687258</div>
                         </div>
                         <button class="bm-delete">
                             <i class="fa-solid fa-trash"></i>
@@ -1524,7 +1501,7 @@
       <div class="bm-modal-icon"><i class="fa-solid fa-bookmark"></i></div>
       <div>
         <h4 id="bmTitle">Bookmark Details</h4>
-        <div id="bmCoords" class="bm-coords">12.135177, 79.876715</div>
+        <div id="bmCoords" class="bm-coords">12.853568, 79.687258</div>
       </div>
       <button class="bm-modal-close" id="closeBmModal">
         <i class="fa-solid fa-xmark"></i>
@@ -1703,23 +1680,36 @@
                 <button id="pdfPrintBtn" title="Print">
                     <i class="fa-solid fa-print"></i>
                 </button>
+                <button id="pdfPrevPageBtn" title="Previous Page">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <span id="pdfPageInfo">1 / 1</span>
+                <button id="pdfNextPageBtn" title="Next Page">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
                 <button id="pdfZoomInBtn" title="Zoom In">
                     <i class="fa-solid fa-magnifying-glass-plus"></i>
                 </button>
                 <button id="pdfZoomOutBtn" title="Zoom Out">
                     <i class="fa-solid fa-magnifying-glass-minus"></i>
                 </button>
+                <button id="pdfZoomResetBtn" title="Reset Zoom">
+                    <i class="fa-solid fa-compress"></i>
+                </button>
+
                 <button id="pdfRotateLeftBtn" title="Rotate Left">
                     <i class="fa-solid fa-rotate-left"></i>
                 </button>
                 <button id="pdfRotateRightBtn" title="Rotate Right">
                     <i class="fa-solid fa-rotate-right"></i>
                 </button>
+                <button id="pdfRotateResetBtn" title="Reset Rotation">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </button>
             </div>
 
             <!-- Centered content area -->
             <div class="pdf-canvas-wrapper">
-                
                 <canvas id="pdfCanvas"></canvas>
             </div>
         </div>

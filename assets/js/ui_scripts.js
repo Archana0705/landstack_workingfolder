@@ -2240,17 +2240,24 @@ function viewPDF(source, options = {}) {
     const btnPrint        = document.getElementById(`${prefix}PrintBtn`);
     const btnZoomIn       = document.getElementById(`${prefix}ZoomInBtn`);
     const btnZoomOut      = document.getElementById(`${prefix}ZoomOutBtn`);
+    const btnZoomReset    = document.getElementById(`${prefix}ZoomResetBtn`);   // optional
     const btnRotateLeft   = document.getElementById(`${prefix}RotateLeftBtn`);
     const btnRotateRight  = document.getElementById(`${prefix}RotateRightBtn`);
-    const btnRotateReset  = document.getElementById(`${prefix}RotateResetBtn`); // NEW (optional)
+    const btnRotateReset  = document.getElementById(`${prefix}RotateResetBtn`); // optional
+
+    // NEW: page navigation controls
+    const btnPrevPage     = document.getElementById(`${prefix}PrevPageBtn`);
+    const btnNextPage     = document.getElementById(`${prefix}NextPageBtn`);
+    const lblPageInfo     = document.getElementById(`${prefix}PageInfo`);
 
     if (!modal || !canvas) {
         console.error(`PDF modal or canvas not found for type: ${config.modalType}`);
         return false;
     }
 
-    const overlay = modal.querySelector('.pdf-overlay');
-    const ctx = canvas.getContext('2d');
+    const overlay  = modal.querySelector('.pdf-overlay');
+    const toolbar  = modal.querySelector('.pdf-toolbar');
+    const ctx      = canvas.getContext('2d');
 
     // ---------- Process source (Base64 or URL or object) ----------
     let pdfDocInit;               // Passed into pdfjsLib.getDocument
@@ -2259,21 +2266,17 @@ function viewPDF(source, options = {}) {
 
     if (typeof source === 'string') {
         if (source.startsWith('data:application/pdf')) {
-            // Full data URL
             originalDataUrl = source;
             const cleanBase64 = source.replace(/^data:application\/pdf;base64,/, '');
             pdfDocInit = { data: base64ToUint8Array(cleanBase64) };
         } else if (source.length > 1000) {
-            // Assume raw base64 string (no prefix)
             originalDataUrl = 'data:application/pdf;base64,' + source;
             pdfDocInit = { data: base64ToUint8Array(source) };
         } else {
-            // Treat as URL
             originalUrl = source;
             pdfDocInit = source;
         }
     } else if (source && typeof source === 'object') {
-        // { base64: "...", url: "..." }
         if (source.base64) {
             const cleanBase64 = source.base64.replace(/^data:application\/pdf;base64,/, '');
             originalDataUrl = 'data:application/pdf;base64,' + cleanBase64;
@@ -2290,10 +2293,12 @@ function viewPDF(source, options = {}) {
     }
 
     // ---------- Initialize / get state object ----------
+    if (!window.pdfViewerState) window.pdfViewerState = {};
     if (!pdfViewerState[config.modalType]) {
         pdfViewerState[config.modalType] = {
             pdfDoc: null,
             pageNum: 1,
+            totalPages: 1,
             scale: 1,
             rotation: 0,
             originalDataUrl: null,
@@ -2310,25 +2315,49 @@ function viewPDF(source, options = {}) {
     state.originalDataUrl = originalDataUrl;
     state.originalUrl = originalUrl;
     state.userZoomed = false;
+    state.initialFitScale = 1;
 
-    // ---------- Render function (fit to view width, crisp, no blur) ----------
+    // ---------- helper: update page label + enable/disable buttons ----------
+    function updatePageControls() {
+        if (lblPageInfo && state.pdfDoc) {
+            lblPageInfo.textContent = `${state.pageNum} / ${state.pdfDoc.numPages}`;
+        }
+        if (btnPrevPage) {
+            btnPrevPage.disabled = !state.pdfDoc || state.pageNum <= 1;
+        }
+        if (btnNextPage) {
+            btnNextPage.disabled = !state.pdfDoc || state.pageNum >= state.pdfDoc.numPages;
+        }
+    }
+
+    // ---------- Render function (fit full page into modal) ----------
     function renderPage() {
         if (!state.pdfDoc) return;
 
         state.pdfDoc.getPage(state.pageNum).then(page => {
-            // Get unscaled size
             const unscaledViewport = page.getViewport({
                 scale: 1,
                 rotation: state.rotation
             });
 
             const wrapper = canvas.parentElement || canvas;
+
             const containerWidth = wrapper.clientWidth || unscaledViewport.width;
 
-            // Fit-to-width only when user didn't zoom manually
+            const modalRect   = modal.getBoundingClientRect();
+            const toolbarRect = toolbar ? toolbar.getBoundingClientRect() : { height: 0 };
+            const availableHeight = Math.max(
+                0,
+                modalRect.height - toolbarRect.height - 32
+            ) || unscaledViewport.height;
+
+            const scaleToFitWidth  = containerWidth / unscaledViewport.width;
+            const scaleToFitHeight = availableHeight / unscaledViewport.height;
+            const fitScale = Math.min(scaleToFitWidth, scaleToFitHeight);
+
             if (!state.userZoomed) {
-                state.scale = containerWidth / unscaledViewport.width;
-                state.initialFitScale = state.scale;
+                state.scale = fitScale;
+                state.initialFitScale = fitScale;
             }
 
             const viewport = page.getViewport({
@@ -2336,13 +2365,12 @@ function viewPDF(source, options = {}) {
                 rotation: state.rotation
             });
 
-            // High DPI rendering to avoid blur
             const outputScale = window.devicePixelRatio || 1;
 
-            canvas.width = viewport.width * outputScale;
+            canvas.width  = viewport.width * outputScale;
             canvas.height = viewport.height * outputScale;
 
-            canvas.style.width = viewport.width + 'px';
+            canvas.style.width  = viewport.width + 'px';
             canvas.style.height = viewport.height + 'px';
 
             ctx.setTransform(outputScale, 0, 0, outputScale, 0, 0);
@@ -2353,6 +2381,8 @@ function viewPDF(source, options = {}) {
             });
 
             return renderTask.promise;
+        }).then(() => {
+            updatePageControls();
         }).catch(err => {
             console.error('Error rendering page:', err);
         });
@@ -2370,7 +2400,8 @@ function viewPDF(source, options = {}) {
         .then(pdf => {
             state.pdfDoc = pdf;
             state.pageNum = 1;
-            renderPage();
+            updatePageControls();
+            renderPage(); // initial page
         })
         .catch(err => {
             console.error('Error loading PDF:', err);
@@ -2382,7 +2413,7 @@ function viewPDF(source, options = {}) {
     if (btnZoomIn) {
         btnZoomIn.onclick = function () {
             state.userZoomed = true;
-            state.scale = Math.min(state.scale * 1.2, 4); // zoom in
+            state.scale = Math.min(state.scale * 1.2, 4);
             renderPage();
         };
     }
@@ -2391,7 +2422,15 @@ function viewPDF(source, options = {}) {
     if (btnZoomOut) {
         btnZoomOut.onclick = function () {
             state.userZoomed = true;
-            state.scale = Math.max(state.scale / 1.2, 0.3); // zoom out, but not too tiny
+            state.scale = Math.max(state.scale / 1.2, 0.3);
+            renderPage();
+        };
+    }
+
+    // Zoom Reset – back to fit full page
+    if (btnZoomReset) {
+        btnZoomReset.onclick = function () {
+            state.userZoomed = false;
             renderPage();
         };
     }
@@ -2400,7 +2439,6 @@ function viewPDF(source, options = {}) {
     if (btnRotateLeft) {
         btnRotateLeft.onclick = function () {
             state.rotation = (state.rotation - 90 + 360) % 360;
-            state.userZoomed = false; // re-fit after rotation
             renderPage();
         };
     }
@@ -2409,16 +2447,34 @@ function viewPDF(source, options = {}) {
     if (btnRotateRight) {
         btnRotateRight.onclick = function () {
             state.rotation = (state.rotation + 90) % 360;
-            state.userZoomed = false; // re-fit after rotation
             renderPage();
         };
     }
 
-    // Rotate Reset (back to 0deg, fitted)
+    // Rotate Reset
     if (btnRotateReset) {
         btnRotateReset.onclick = function () {
             state.rotation = 0;
-            state.userZoomed = false;
+            renderPage();
+        };
+    }
+
+    // NEW: Prev / Next page
+    if (btnPrevPage) {
+        btnPrevPage.onclick = function () {
+            if (!state.pdfDoc) return;
+            if (state.pageNum <= 1) return;
+            state.pageNum--;
+            // keep same zoom level
+            renderPage();
+        };
+    }
+
+    if (btnNextPage) {
+        btnNextPage.onclick = function () {
+            if (!state.pdfDoc) return;
+            if (state.pageNum >= state.pdfDoc.numPages) return;
+            state.pageNum++;
             renderPage();
         };
     }
@@ -2427,7 +2483,7 @@ function viewPDF(source, options = {}) {
     if (btnDownload) {
         btnDownload.onclick = function () {
             let href;
-            const filename = 'document.pdf';
+            const filename = 'TN-Landstack.pdf';
 
             if (state.originalDataUrl) {
                 href = state.originalDataUrl;
@@ -2472,19 +2528,22 @@ function viewPDF(source, options = {}) {
 
             iframe.onload = function () {
                 try {
-                    iframe.contentWindow.focus();
-                    iframe.contentWindow.print();
+                    const win = iframe.contentWindow;
+                    if (!win) return;
+
+                    win.focus();
+                    win.onafterprint = function () {
+                        if (iframe.parentNode) {
+                            iframe.parentNode.removeChild(iframe);
+                        }
+                    };
+                    win.print();
                 } catch (err) {
                     console.error('Print failed:', err);
                 }
             };
 
             document.body.appendChild(iframe);
-
-            // Clean up after some time
-            setTimeout(() => {
-                document.body.removeChild(iframe);
-            }, 10000);
         };
     }
 
@@ -2493,7 +2552,6 @@ function viewPDF(source, options = {}) {
         modal.classList.remove('active');
         document.body.style.overflow = '';
 
-        // Clear canvas
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -2514,7 +2572,6 @@ function viewPDF(source, options = {}) {
     if (overlay)  overlay.addEventListener('click', closeModal);
     document.addEventListener('keydown', handleEscape);
 
-    // Return close function for manual control if needed
     return closeModal;
 }
 
@@ -2861,88 +2918,3 @@ function viewPDF(source, options = {}) {
 {/* loader */}
 
 
-const bmModal = document.getElementById("bmModal");
-const closeBmModal = document.getElementById("closeBmModal");
-
-const accordionItems = [
-  { icon:'fa-landmark', name:'Patta / Sketch' },
-  { icon:'fa-vector-square', name:'Vertex' },
-  { icon:'fa-coins', name:'G-Value / EC' },
-  { icon:'fa-border-all', name:'Boundary' },
-  { icon:'fa-seedling', name:'Thematic / Crop' },
-  { icon:'fa-map', name:'M Plan' },
-  { icon:'fa-building-circle-check', name:'N Facility' },
-  { icon:'fa-file-invoice', name:'Property Tax / Utility' },
-  { icon:'fa-stamp', name:'Layout' }
-];
-
-/* CLICK Bookmark Card */
-document.querySelectorAll(".bookmark-card").forEach(card => {
-  card.addEventListener("click", function() {
-
-    document.getElementById("bmTitle").innerText = 
-        this.querySelector(".bm-title")?.innerText || "Bookmark";
-
-    document.getElementById("bmCoords").innerText =
-        this.querySelector(".bm-coords")?.innerText || "";
-
-    loadAccordion();  // Build accordions
-    bmModal.style.display = "flex";
-  });
-});
-
-/* Close Modal */
-closeBmModal.addEventListener("click", () => {
-  bmModal.style.display = "none";
-});
-
-/* Build Dynamic Accordions */
-function loadAccordion() {
-  const container = document.getElementById("bmAccordion");
-  container.innerHTML = "";
-
-  accordionItems.forEach((item, index) => {
-    container.innerHTML += `
-      <div class="bm-accordion-item">
-        <div class="bm-accordion-header" data-acc="${index}">
-          <div><i class="fa-solid ${item.icon}"></i> <span>${item.name}</span></div>
-          <i class="fa-solid fa-chevron-down"></i>
-        </div>
-
-        <div class="bm-accordion-content" id="acc-${index}">
-          <div class="bm-breadcrumb">
-            Home <i class="fa-solid fa-chevron-right"></i> 
-            Bookmarks <i class="fa-solid fa-chevron-right"></i>
-            ${item.name}
-          </div>
-
-          <div class="bm-info-box">
-            Demo UI content for <strong>${item.name}</strong> goes here.
-          </div>
-        </div>
-      </div>
-    `;
-  });
-
-  // Default: Open first accordion
-  document.getElementById("acc-0").style.display = "block";
-
-  attachAccordionEvents();
-}
-
-/* Accordion Toggle Logic */
-function attachAccordionEvents() {
-  document.querySelectorAll(".bm-accordion-header").forEach(header => {
-    header.addEventListener("click", function () {
-      const id = this.getAttribute("data-acc");
-      const box = document.getElementById("acc-" + id);
-
-      // Collapse all
-      document.querySelectorAll(".bm-accordion-content")
-        .forEach(c => c.style.display = "none");
-
-      // Expand selected
-      box.style.display = "block";
-    });
-  });
-}

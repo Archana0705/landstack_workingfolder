@@ -3353,7 +3353,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
   color: #1a2b6b;
   line-height: 1.4;
   box-shadow: 0 1px 6px rgba(47, 76, 193, 0.05);
-  margin-top: 58px;
+  margin-top: 47px;
 }
 
 /* Header */
@@ -3399,7 +3399,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
 }
 .pim-item span {
   margin-top: 1px;
-  font-size: 13px;
+  font-size: 11.5px;
   color: #222;
 }
 .pim-item small {
@@ -3963,50 +3963,50 @@ cubic-bezier(0.25, 1, 0.3, 1);
       }
       /* Details Grid */
       .assessment-details-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 6px 20px;
       }
       .assessment-details-grid div {
-      background: #f6f7ff;
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: inline-block;
-      flex-direction: column;
-      box-shadow: 0 1px 4px rgba(47, 76, 193, 0.05);
+        background: #f6f7ff;
+        border-radius: 10px;
+        /* padding: 10px 12px; */
+        display: inline-block;
+        flex-direction: column;
+        box-shadow: 0 1px 4px rgba(47, 76, 193, 0.05);
       }
       .assessment-details-grid strong {
-      font-size: 13px;
-      color: #2f4cc1;
+        font-size: 13px;
+        color: #2f4cc1;
       }
       .assessment-details-grid span,
       .assessment-details-grid input {
-      font-size: 14px;
-      color: #333;
-      margin-top: 3px;
-      margin-left: 10px;
+        font-size: 14px;
+        color: #333;
+        margin-top: 3px;
+        margin-left: 10px;
       }
       .assessment-details-grid input {
-      border: none;
-      border-radius: 8px;
-      padding: 5px 8px;
-      background: #fff;
-      box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
+        border: none;
+        border-radius: 8px;
+        padding: 5px 8px;
+        background: #fff;
+        box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.1);
       }
       .highlight {
-      font-weight: 700;
-      color: #2f4cc1;
+        font-weight: 700;
+        color: #2f4cc1;
       }
       /* Animations */
       @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: none; }
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: none; }
       }
       @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: none; }
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
       }
-      /*tax*/
+
 /* property tax */
 
 /* 3rd sub panel */
@@ -5193,6 +5193,8 @@ html {
     display: flex;
     justify-content: center;
     align-items: flex-start;
+    width: 100%;
+    max-width: 100%;
 }
 
 .pdf-canvas-wrapper canvas {
@@ -5227,6 +5229,13 @@ html {
 .pdf-thumb-wrapper:hover #pattaThumb {
     filter: brightness(0.65);
     transition: filter 0.3s ease;
+}
+#pdfCanvas,
+#pattaCanvas,
+#ecCanvas,
+#fmbCanvas {
+    display: block;
+    max-width: 100%;
 }
 #viewerTitle{
   position: absolute;
@@ -5447,4 +5456,123 @@ html {
 /* LABEL */
 .thematic-card-label {
     text-align: center;
+}
+
+
+/* Card container */
+.survey-card {
+  background: #e6f1ff;
+  border-radius: 18px;
+  padding: 16px 18px;
+  max-width: 520px;
+  box-shadow: 0 6px 18px rgba(15, 34, 80, 0.12);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: #1c2940;
+}
+
+/* Rows */
+.survey-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.survey-row-top {
+  margin-bottom: 12px;
+}
+
+.survey-row-bottom {
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+/* Small boxes on top */
+.field-box {
+  flex: 1 1 0;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.field-label {
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  color: #7c889e;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.field-value-en {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.field-value-ta {
+  font-size: 12px;
+}
+
+/* Town / Ward / Block line */
+.town-box {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8px 10px;
+  line-height: 1.4;
+}
+
+.town-label {
+  font-weight: 600;
+}
+
+.town-value {
+  font-weight: 500;
+}
+
+/* Bottom items */
+.bottom-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.bottom-label {
+  font-size: 12px;
+  color: #43516a;
+}
+
+.bottom-value {
+  font-size: 12px;
+}
+
+.bottom-value.strong {
+  font-weight: 700;
+}
+
+/* Tiny icon placeholders (you can replace with real icons) */
+.icon-dot,
+.icon-hash,
+.icon-sd {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(44, 92, 205, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+}
+
+.icon-dot::before {
+  content: "⛓";
+}
+.icon-hash::before {
+  content: "#";
+}
+.icon-sd::before {
+  content: "▤";
 }

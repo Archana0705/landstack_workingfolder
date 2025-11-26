@@ -1024,283 +1024,382 @@ map.on('pointermove', function (e) {
 let mapJsonData = {};
 function displaySimplifiedInfo(data = {}, lat = null, long = null) {
     mapJsonData = data;
-$(".parcel-info-mini").remove();
-  try {
-    // --- Clear any error messages or geojson layers ---
-    if (data.message != 'No valid land data found' && data.success != 0) {
-      $(".error-message").empty().hide();
-    } else if (typeof geojsonSource !== 'undefined' && geojsonSource?.clear) {
-      geojsonSource.clear();
-    }
+    $(".parcel-info-mini").remove();
+    try {
+        // --- Clear any error messages or geojson layers ---
+        if (data.message != 'No valid land data found' && data.success != 0) {
+        $(".error-message").empty().hide();
+        } else if (typeof geojsonSource !== 'undefined' && geojsonSource?.clear) {
+        geojsonSource.clear();
+        }
 
-    // --- Target static parcel-content container ---
-    const parcelContent = document.querySelector('.parcel-body .parcel-content');
-    if (!parcelContent) {
-      console.error('parcel-content element not found!');
-      return;
-    }
+        // --- Target static parcel-content container ---
+        const parcelContent = document.querySelector('.parcel-body .parcel-content');
+        if (!parcelContent) {
+        console.error('parcel-content element not found!');
+        return;
+        }
 
-    // --- 1️⃣ Empty previous dynamic content ---
-    parcelContent.innerHTML = '';
+        // --- 1️⃣ Empty previous dynamic content ---
+        parcelContent.innerHTML = '';
 
-    // --- 2️⃣ Prepare fresh content ---
-    const isUrban = String(data.rural_urban || '').toLowerCase() === 'urban';
+        // --- 2️⃣ Prepare fresh content ---
+        const isUrban = String(data.rural_urban || '').toLowerCase() === 'urban';
 
-    // --- Info Section ---
-    const infoDiv = document.createElement('div');
-    infoDiv.className = 'parcel-info-compact pb-0';
+        // --- Info Section ---
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'parcel-info-compact pb-0';
 
-    // Row 1: District & Taluk
-    const row1 = document.createElement('div');
-    row1.className = 'loc-row';
-    row1.innerHTML = `
-      <div class="loc-item">
-        <label>District</label>
-        <div>${data.district_name || '-'} <span class="tam">${data.district_tamil_name || ''}</span></div>
-      </div>
-      <div class="loc-item">
-        <label>Taluk</label>
-        <div>${data.taluk_name || '-'} <span class="tam">${data.taluk_tamil_name || ''}</span></div>
-      </div>
-    `;
-    infoDiv.appendChild(row1);
-
-    // Row 2: Village or Town/Ward/Block
-    const row2 = document.createElement('div');
-    row2.className = 'loc-row';
-    if (!isUrban) {
-      row2.innerHTML = `
-        <div class="loc-item full">
-          <label>Village</label>
-          <div>${data.village_name || '-'} <span class="tam">${data.village_tamil_name || ''}</span></div>
+        // Row 1: District & Taluk
+        const row1 = document.createElement('div');
+        row1.className = 'loc-row';
+        row1.innerHTML = `
+        <div class="loc-item">
+            <label>District</label>
+            <div>${data.district_name || '-'} <span class="tam">${data.district_tamil_name || ''}</span></div>
         </div>
-      `;
-    } else {
-      row2.innerHTML = `
-        <div class="loc-item full urban_group">
-          <div>
-            Town: ${data.revenue_town_name || '-'} <span class="tam">${data.revenue_town_tamil_name || ''}</span>/
-            R.Ward: <span class="tam">${data.revenue_ward_name || ''}</span>/
-            R.Block: <span class="tam">${data.revenue_block_name || '-'}</span></div>
+        <div class="loc-item">
+            <label>Taluk</label>
+            <div>${data.taluk_name || '-'} <span class="tam">${data.taluk_tamil_name || ''}</span></div>
         </div>
-      `;
-    }
-    infoDiv.appendChild(row2);
-
-    // Meta Info Section
-    const meta = document.createElement('div');
-    meta.className = 'meta-compact';
-    meta.innerHTML = `
-        <div>
-            <i class="fa-solid fa-code-branch"></i> 
-            <span>Village LGD Code:</span>
-            <strong>${data.lgd_village_code || '-'}</strong> 
-            <small>(${data.rural_urban || '-'})</small>
-        </div>
-
-        <div style="display:flex; gap:12px; align-items:center;">
-            
-            <div>
-            <i class="fa-solid fa-hashtag"></i> 
-            <span>Survey No:</span> 
-            <strong>${data.survey_number || '-'}</strong>
-            </div>
-
-            <div id='subdivisionid'>
-            <i class="fa-solid fa-diagram-next"></i> 
-            <span>Sub Division:</span> 
-            <strong id="subDivs">${data.sub_division || '-'}</strong>
-            </div>
-
-        </div>
-
-        <div id="subdivision_info" class="info-warning"></div>
         `;
+        infoDiv.appendChild(row1);
 
-    infoDiv.appendChild(meta);
+        // Row 2: Village or Town/Ward/Block
+        const row2 = document.createElement('div');
+        row2.className = 'loc-row';
+        if (!isUrban) {
+        row2.innerHTML = `
+            <div class="loc-item full">
+            <label>Village</label>
+            <div>${data.village_name || '-'} <span class="tam">${data.village_tamil_name || ''}</span></div>
+            </div>
+        `;
+        } else {
+        row2.innerHTML = `
+            <div class="loc-item full urban_group">
+            <div>
+                Town: ${data.revenue_town_name || '-'} <span class="tam">${data.revenue_town_tamil_name || ''}</span>/
+                R.Ward: ${data.revenue_ward_name || '-'}<span class="tam">${data.revenue_ward_tamil_name || ''}</span>/
+                R.Block: ${data.revenue_block_name}<span class="tam">${data.revenue_block_tamil_name || '-'}</span></div>
+            </div>
+        `;
+        }
+        infoDiv.appendChild(row2);
 
-    // Add infoDiv to parcel-content
-    parcelContent.appendChild(infoDiv);
+        // Meta Info Section
+        const meta = document.createElement('div');
+        meta.className = 'meta-compact';
+        meta.innerHTML = `
+            <div>
+                <i class="fa-solid fa-code-branch"></i> 
+                <span>Village LGD Code:</span>
+                <strong>${data.lgd_village_code || '-'}</strong> 
+                <small>(${data.rural_urban || '-'})</small>
+            </div>
 
-    // --- Info Hint ---
-    const infoHint = document.createElement('div');
-    infoHint.className = 'info-hint';
-    infoHint.innerHTML = `
-      <i class="fa-solid fa-circle-info me-1"></i>
-      Click on the icons below to view more details.
-    `;
-    // parcelContent.appendChild(document.createElement('hr'));
-    parcelContent.appendChild(infoHint);
+            <div style="display:flex; gap:12px; align-items:center;">
+                
+                <div>
+                <i class="fa-solid fa-hashtag"></i> 
+                <span>Survey No:</span> 
+                <strong>${data.survey_number || '-'}</strong>
+                </div>
 
-    // --- Action Icons ---
-    const actions = document.createElement('div');
-    actions.className = 'parcel-actions';
+                <div id='subdivisionid'>
+                <i class="fa-solid fa-diagram-next"></i> 
+                <span>Sub Division:</span> 
+                <strong id="subDivs">${data.sub_division || '-'}</strong>
+                </div>
 
-    const icons = [
-        ['fa-landmark', 'Patta/Sketch', 'patta', () => openAregInfo?.(data, lat, long)],
-        // ['fa-map-location-dot', 'FMB', 'fmb', () => openFMBSketchInfo?.(data, lat, long)],
-        ['fa-vector-square', 'Vertex', 'vertex', () => highlightVertices?.(data.geojson_geom, data)],
-        ['fa-coins', 'G-Value/EC', 'g-value', () => openIGRInfo?.(data, lat, long)],
-        // ['fa-file-contract', 'EC', 'ec', () => openECInfo?.(data, lat, long)],
-        ['fa-draw-polygon', 'Boundary', 'boundary', () => JSBIconInfo?.(data, lat, long)],
-        ['fa-chart-area', 'Thematic / Crop', 'thematic', () => loadThematicIconsFromJson?.(data, lat, long)],
-        // ['fa-seedling', 'Crop', 'crop', () => cropDetails?.(data)],
-        ['fa-map', 'M Plan', 'm-plan', () => masterPlanView?.(data)],
-        ['fa-hospital', 'N Facility', 'n-facility', () => nearByView?.(data, lat, long)],
-        // ['fa-plug-circle-bolt', 'Utilities', 'utilities', () => loadUtilityIconsPanel?.(data, lat, long)],
-        ['fa-solid fa-file-invoice-dollar', 'Property Tax/Utility', 'properties', () => propertyTaxInfo?.(data, lat, long)],
-        ['fa-solid fa-stamp', 'Layout', 'layout', () => laoutApprovalInfo?.(data, lat, long)],
-    ];
+            </div>
 
-    icons.forEach(([icon, label, panel, handler]) => {
+            <div id="subdivision_info" class="info-warning"></div>
+            `;
+
+        infoDiv.appendChild(meta);
+
+        // Add infoDiv to parcel-content
+        parcelContent.appendChild(infoDiv);
+
+        // --- Info Hint ---
+        const infoHint = document.createElement('div');
+        infoHint.className = 'info-hint';
+        infoHint.innerHTML = `
+        <i class="fa-solid fa-circle-info me-1"></i>
+        Click on the icons below to view more details.
+        `;
+        // parcelContent.appendChild(document.createElement('hr'));
+        parcelContent.appendChild(infoHint);
+
+        // --- Action Icons ---
+        const actions = document.createElement('div');
+        actions.className = 'parcel-actions';
+
+        const icons = [
+            ['fa-landmark', 'Patta/Sketch', 'patta', () => openAregInfo?.(data, lat, long)],
+            ['fa-coins', 'G-Value/EC', 'g-value', () => openIGRInfo?.(data, lat, long)],
+            ['fa-solid fa-file-invoice-dollar', 'Property Tax/Utility', 'properties', () => propertyTaxInfo?.(data, lat, long)],
+            ['fa-map', 'M Plan', 'm-plan', () => masterPlanView?.(data)],
+            ['fa-chart-area', 'Thematic / Crop', 'thematic', () => loadThematicIconsFromJson?.(data, lat, long)],
+            ['fa-solid fa-stamp', 'Layout', 'layout', () => laoutApprovalInfo?.(data, lat, long)],
+            ['fa-vector-square', 'Vertex', 'vertex', () => highlightVertices?.(data.geojson_geom, data)],
+            ['fa-hospital', 'N Facility', 'n-facility', () => nearByView?.(data, lat, long)],
+            ['fa-draw-polygon', 'Boundary', 'boundary', () => JSBIconInfo?.(data, lat, long)],
+            // ['fa-map-location-dot', 'FMB', 'fmb', () => openFMBSketchInfo?.(data, lat, long)],
+            // ['fa-file-contract', 'EC', 'ec', () => openECInfo?.(data, lat, long)],
+            // ['fa-seedling', 'Crop', 'crop', () => cropDetails?.(data)],
+            // ['fa-plug-circle-bolt', 'Utilities', 'utilities', () => loadUtilityIconsPanel?.(data, lat, long)],
+        ];
+
+        icons.forEach(([icon, label, panel, handler]) => {
+            const item = document.createElement('div');
+            item.className = 'action-item';
+            item.dataset.panel = panel; // <-- ✅ set data-panel attribute
+            item.innerHTML = `<i class="fa-solid ${icon}"></i><span>${label}</span>`;
+            item.addEventListener('click', handler);
+            actions.appendChild(item);
+        });
+
+
+        parcelContent.appendChild(actions);
+
+        // --- Animate newly added icons ---
+        animateParcelItems(parcelContent);
+
+        // --- Show panel (if Bootstrap Offcanvas used) ---
+        if ($('#offcanvasScrolling-left').length) {
+        $('#offcanvasScrolling-left').offcanvas('show');
+        }
+
+
+
+        // Create subpanel element (DOM approach - safe)
+        const subPanelEl = document.createElement('div');
+        subPanelEl.className = 'parcel-info-mini mx-3';
+
+        // helper to safe-text a value
+        const safe = v =>
+        (v === null || v === undefined || v === '') ? '-' : String(v);
+
+        // grid
+        const grid = document.createElement('div');
+        grid.className = 'pim-grid';
+
+        const makeItem = (labelHtml, value, extraClass = '') => {
         const item = document.createElement('div');
-        item.className = 'action-item';
-        item.dataset.panel = panel; // <-- ✅ set data-panel attribute
-        item.innerHTML = `<i class="fa-solid ${icon}"></i><span>${label}</span>`;
-        item.addEventListener('click', handler);
-        actions.appendChild(item);
-    });
+        item.className = 'pim-item' + (extraClass ? ' ' + extraClass : '');
+
+        const label = document.createElement('label');
+        label.innerHTML = labelHtml;
+
+        const span = document.createElement('span');
+        // value can be a Node (for rich formatting) or plain text
+        if (value instanceof Node) {
+            span.appendChild(value);
+        } else {
+            span.textContent = safe(value);
+        }
+
+        item.appendChild(label);
+        item.appendChild(span);
+        return item;
+        };
+
+        // ⭐ helper creates DOM node with English bold + Tamil normal (single line)
+        const strongBi = (eng, tam) => {
+        const node = document.createElement('span');
+        const e = safe(eng).trim();
+        const t = (tam || '').trim();
+
+        if (!e && !t) {
+            node.textContent = '-';
+            return node;
+        }
+
+        if (e) {
+            const s = document.createElement('strong');
+            s.textContent = e;
+            node.appendChild(s);
+        }
+
+        if (e && t) {
+            node.appendChild(document.createTextNode(' / '));
+        }
+
+        if (t) {
+            node.appendChild(document.createTextNode(t));
+        }
+
+        return node;
+        };
+
+        if (!isUrban) {
+            // Rural: also use strong for English
+            grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District',strongBi(data.district_name, data.district_tamil_name)));
+            grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk',strongBi(data.taluk_name, data.taluk_tamil_name)));
+            grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Village',strongBi(data.village_name, null),'full'));
+        } else {
+            // Urban
+            grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District',strongBi(data.district_name, data.district_tamil_name)));
+            grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk',strongBi(data.taluk_name, data.taluk_tamil_name)));
+
+            grid.appendChild(
+  makeItem(
+    '',
+    (() => {
+      const node = document.createElement('span');
+
+      // Town
+      const townLabel = document.createElement('span');
+      townLabel.textContent = 'Town: ';
+      townLabel.style.color = '#2f4cc1';
+      townLabel.style.fontWeight = '700';
+      node.appendChild(townLabel);
+      node.appendChild(
+        strongBi(
+          data.revenue_town_name,
+          data.revenue_town_tamil_name
+        )
+      );
+
+      // Ward
+      const wardLabel = document.createElement('span');
+      wardLabel.textContent = ' R.Ward: ';
+      wardLabel.style.color = '#2f4cc1';
+      wardLabel.style.fontWeight = '700';
+      node.appendChild(wardLabel);
+      node.appendChild(
+        strongBi(
+          data.revenue_ward_name,
+          data.revenue_ward_tamil_name
+        )
+      );
+
+      // Block
+      const blockLabel = document.createElement('span');
+      blockLabel.textContent = ' R.Block: ';
+      blockLabel.style.color = '#2f4cc1';
+      blockLabel.style.fontWeight = '700';
+      node.appendChild(blockLabel);
+      node.appendChild(
+        strongBi(
+          data.revenue_block_name,
+          data.revenue_block_tamil_name
+        )
+      );
+
+      return node;
+    })(),
+    'full'
+  )
+);
+
+        }
+
+        subPanelEl.appendChild(grid);
+
+        // meta area
+        const meta1 = document.createElement('div');
+        meta1.className = 'pim-meta';
+
+        const metaRow = (iconHtml, labelText, value) => {
+        const row = document.createElement('div');
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'meta-icon';
+        iconSpan.innerHTML = iconHtml || '';
+        row.appendChild(iconSpan);
+
+        row.appendChild(document.createTextNode(' '));
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = labelText + ':';
+        row.appendChild(labelSpan);
+
+        row.appendChild(document.createTextNode(' '));
+
+        const strong = document.createElement('strong');
+        if (value instanceof Node) {
+            strong.appendChild(value);
+        } else {
+            strong.textContent = safe(value);
+        }
+        row.appendChild(strong);
+
+        return row;
+        };
+
+        meta1.appendChild(
+        metaRow(
+            '<i class="fa-solid fa-code-branch"></i>',
+            'LGD',
+            data.lgd_village_code
+        )
+        );
+        meta1.appendChild(
+        metaRow(
+            '<i class="fa-solid fa-hashtag"></i>',
+            'Survey',
+            data.survey_number
+        )
+        );
+
+        const subDivSpan = document.createElement('span');
+        subDivSpan.id = 'subdivelement';
+        subDivSpan.style.color = '#111';
+        subDivSpan.style.fontWeight = '800';
+        subDivSpan.textContent = data.sub_division ?? '-';
+
+        meta1.appendChild(
+        metaRow(
+            '<i class="fa-solid fa-diagram-next"></i>',
+            'Sub Div',
+            subDivSpan
+        )
+        );
+
+        subPanelEl.appendChild(meta1);
 
 
-    parcelContent.appendChild(actions);
+        // insert above the subPanelContent element (outside + above)
+        const subPanelContentEl = document.getElementById('subPanelContent');
+        if (subPanelContentEl) {
+            
+            subPanelContentEl.before(subPanelEl);
+        } else {
+        console.warn('No #subPanelContent found to insert before');
+        }
 
-    // --- Animate newly added icons ---
-    animateParcelItems(parcelContent);
 
-    // --- Show panel (if Bootstrap Offcanvas used) ---
-    if ($('#offcanvasScrolling-left').length) {
-      $('#offcanvasScrolling-left').offcanvas('show');
+
+    } catch (err) {
+        console.error('displaySimplifiedInfo() error:', err);
     }
 
-
-
-    // Create subpanel element (DOM approach - safe)
-    const subPanelEl = document.createElement('div');
-    subPanelEl.className = 'parcel-info-mini mx-3';
-
-    // helper to safe-text a value
-    const safe = v => (v === null || v === undefined || v === '') ? '-' : String(v);
-
-    // grid
-    const grid = document.createElement('div');
-    grid.className = 'pim-grid';
-
-    const makeItem = (labelHtml, valueText, extraClass='') => {
-    const item = document.createElement('div');
-    item.className = 'pim-item' + (extraClass ? ' ' + extraClass : '');
-    const label = document.createElement('label');
-    // labelHtml may contain an <i> icon tag — insert as HTML for label only
-    label.innerHTML = labelHtml;
-    const span = document.createElement('span');
-    span.textContent = safe(valueText);
-    item.appendChild(label);
-    item.appendChild(span);
-    return item;
-    };
-    if (!isUrban) {
-        grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District', data.district_name || data.district_name_en || '-'));
-        grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk', data.taluk_name || '-'));
-        grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Village', isUrban ? (data.revenue_town_name || '-') : (data.village_name || '-'), 'full'));
-    }else {
-        grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District', data.district_name || data.district_name_en || '-'));
-        grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk', data.taluk_name || '-'));
-
-        // Combine Town + Ward + Block
-        const town = data.revenue_town_name || data.revenue_town_tamil_name || '-';
-        const ward = data.revenue_ward_name || '-';
-        const block = data.revenue_block_name || '-';
-        const townWardBlock = `${town} / ${ward} / ${block}`;
-
-        grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Town / Ward / Block', townWardBlock, 'full'));
-    }
-
-    subPanelEl.appendChild(grid);
-
-    // meta area
-    const meta1 = document.createElement('div');
-    meta1.className = 'pim-meta';
-
-    const metaRow = (iconHtml, labelText, value) => {
-    const row = document.createElement('div');
-
-    const iconSpan = document.createElement('span');
-    iconSpan.className = 'meta-icon';
-    iconSpan.innerHTML = iconHtml || '';
-    row.appendChild(iconSpan);
-
-    row.appendChild(document.createTextNode(' '));
-
-    const labelSpan = document.createElement('span');
-    labelSpan.textContent = labelText + ':';
-    row.appendChild(labelSpan);
-
-    row.appendChild(document.createTextNode(' '));
-
-    const strong = document.createElement('strong');
-    if (value instanceof Node) {
-        strong.appendChild(value);
-    } else {
-        const text = (typeof safe === 'function') ? safe(value ?? '-') : String(value ?? '-');
-        strong.textContent = text;
-    }
-    row.appendChild(strong);
-
-    return row;
-    };
-
-    meta1.appendChild(metaRow('<i class="fa-solid fa-code-branch"></i>', 'LGD', data.lgd_village_code));
-    meta1.appendChild(metaRow('<i class="fa-solid fa-hashtag"></i>', 'Survey', data.survey_number));
-
-    const subDivSpan = document.createElement('span');
-    subDivSpan.id = 'subdivelement';
-    subDivSpan.style.color = '#111';
-    subDivSpan.style.fontWeight = "800";
-    subDivSpan.textContent = data.sub_division ?? '-';
-
-    meta1.appendChild(metaRow('<i class="fa-solid fa-diagram-next"></i>', 'Sub Div', subDivSpan));
-
-    subPanelEl.appendChild(meta1);
-
-
-    // insert above the subPanelContent element (outside + above)
-    const subPanelContentEl = document.getElementById('subPanelContent');
-    if (subPanelContentEl) {
-        
-        subPanelContentEl.before(subPanelEl);
-    } else {
-    console.warn('No #subPanelContent found to insert before');
-    }
-
-
-
-  } catch (err) {
-    console.error('displaySimplifiedInfo() error:', err);
-  }
-
-    findFeaturesAtLatLon(
-  null,
-  parseFloat(lat),
-  parseFloat(long),
-  {
-    tileUrlTemplate: "https://tngis.tnega.org/vector-tiles/utilities/building/{z}/{x}/{y}.pbf",
-    gisIdProp: "gis_id",
-    tileSize: 512,
-    tryTMS: true,
-    debug: true
-  }
-)
-.then(res => {
-  console.log("Result:", res);
-  if (res.length > 0) {
-    console.log(res[0].props.owner_department);
-    $("#buildingOwnership").val(res[0].props.owner_department);
-  } else {
-    console.log('No feature found');
-  }
-})
-.catch(err => {
-  console.error(err);
-});
+        findFeaturesAtLatLon(
+            null,
+            parseFloat(lat),
+            parseFloat(long),
+            {
+                tileUrlTemplate: "https://tngis.tnega.org/vector-tiles/utilities/building/{z}/{x}/{y}.pbf",
+                gisIdProp: "gis_id",
+                tileSize: 512,
+                tryTMS: true,
+                debug: true
+            }
+            )
+            .then(res => {
+            if (res.length > 0) {
+                console.log(res[0].props.owner_department);
+                $("#buildingOwnership").val(res[0].props.owner_department);
+            } else {
+                // console.log('No feature found');
+            }
+            })
+            .catch(err => {
+                console.error(err);
+            });
 
 }
 
@@ -2022,19 +2121,7 @@ function populateInfoPanel(response, landType) {
       pattaTabPane.className = 'tab-pane fade';
       pattaTabPane.id = 'patta';
       pattaTabPane.role = 'tabpanel';
-    //   pattaTabPane.innerHTML = `
-    //     <div style="overflow:hidden">
-    //         <div class="col-lg-12 text-center py-4">
-    //             <button class="btn btn-sm btn-outline-primary" id="pattaViewDownload" onclick="searchPattaNumber()">
-    //                 <i class="fa-solid fa-file-pdf"></i> View & Download Patta (PDF)
-    //             </button>
-    //         </div>
-
-            
-    //     </div>
-        
-    //   `;
-
+    
       // Append elements
 
       const fmbTabPane = document.createElement('div');
@@ -2156,6 +2243,7 @@ function populateInfoPanel(response, landType) {
     } else {
       $(".error-message").empty().text('No Ownership Details Found for the Selected Land Parcel').show();
     }
+    $("#subdivelement").html(response.data.land_detail.subdivNo);
   } else {
     // urban branch (unchanged behavior aside from placing into pattaContainer if present)
     $(".error-message").empty();
@@ -2322,8 +2410,9 @@ function populateInfoPanel(response, landType) {
     } else {
       $(".error-message").empty().text('No Ownership Details Found for the Selected Land Parcel').show();
     }
+    $("#subdivelement").html(response.data.UaregData.subdivNo);
   }
-    $("#subdivelement").html(response.data.land_detail.subdivNo);
+    
 }
 
 /** FMB Sketch Info Panel Creation Start*/
@@ -2659,7 +2748,7 @@ function openIGRInfo(data, lat, long) {
                         ) return;
 
                         const excluded = ["Contours", "Land Type", "Land Anomolies", "Proposed", "existing",
-                            "IGR Land Type", "Soil Map", "Landuse 2016", "Landuse 2012", "Landuse 2006"
+                            "IGR Land Type", "Soil Map", "Landuse 2016", "Landuse 2012", "Landuse 2006","Rabi","Kharif"
                         ];
                         if (excluded.includes(layer.name)) return;
 
@@ -2813,7 +2902,7 @@ function openIGRInfo(data, lat, long) {
 
         try {
             const buildings = await loadPropertyTaxData(data);
-
+            console.log(buildings);
             // NO BUILDINGS (intersection_api: status=200, data=[])
             if (!Array.isArray(buildings) || buildings.length === 0) {
                 ensureNoBuildingsStyles();
@@ -2864,12 +2953,7 @@ function openIGRInfo(data, lat, long) {
             console.error('propertyTaxInfo flow failed:', err);
             panel.html('<div id="msgBox" class="message-box"></div>');
             showMessage('error', typeof err === 'string' ? err : 'Failed to fetch building data or GIS ID.');
-            panel.append(`
-                <div class="no-buildings-card">
-                    <h6>Unable to load property tax information</h6>
-                    <p>Please try again by re-selecting the property on the map.</p>
-                </div>
-            `);
+            
             window._currentPropertyData = [];
         }
     }
@@ -3069,7 +3153,7 @@ function openIGRInfo(data, lat, long) {
                         box-shadow: 0 6px 14px rgba(15,30,80,0.04);
                     }
                     .gis-top {
-                        display:flex;
+                        display:none;
                         gap:0.8rem;
                         align-items:center;
                         padding:0.5rem 0.75rem;
@@ -3135,7 +3219,7 @@ function openIGRInfo(data, lat, long) {
                 <div class="gis-property" role="article" aria-labelledby="prop-${idx}">
                     <div class="gis-top">
                         <div class="prop-info">
-                            <h6 id="prop-${idx}">Property ID: ${escapeHtml(gid)}</h6>
+                            <h6 id="prop-${idx}"></h6>
                         </div>
                     </div>
 
@@ -3326,7 +3410,6 @@ function openIGRInfo(data, lat, long) {
             container.append(`
                 <div class="no-buildings-card">
                     <h6>No buildings found for this property</h6>
-                    <p>Property ID: ${escapeHtml(gisId || 'Unknown')} does not have any building / assessment records.</p>
                 </div>
             `);
             return;
@@ -3337,8 +3420,7 @@ function openIGRInfo(data, lat, long) {
                 <div class="property-info">
                     <i class="fa-solid fa-house-chimney"></i>
                     <div>
-                        <h5>Property ID: ${escapeHtml(gisId || 'Unknown')}</h5>
-                        <p>Contains <strong>${escapeHtml(String(buildingCount))}</strong> Building${buildingCount === 1 ? '' : 's'}</p>
+                        <h5>Building:${escapeHtml(String(buildingCount))} (${escapeHtml(gisId || 'Unknown')})</h5>
                     </div>
                 </div>
             </div>
@@ -5394,45 +5476,39 @@ function displayEncumbranceCertificate(base64String) {
     });
 }
 
+// Per-season cache + loading flags
+const cropSeasonData = {
+    rabi: null,
+    kharif: null
+};
+const cropSeasonLoading = {
+    rabi: false,
+    kharif: false
+};
+
 function cropDetails() {
     clearVertexLabels();
     facilitiesMarkerSourceClear();
 
     enableSubPannelView();
-    $("#cropContainer").empty();
-    const iconSection = document.querySelector('.info-icons');
-    const cropParent = document.querySelector('#cropContainer'); // preferred parent
+    $("#cropContent").empty();
 
-    // Create container
+    const cropParent = document.querySelector('#cropContent');
+    const iconSection = document.querySelector('.info-icons');
+
+    // Create main container
     const cropContainer = document.createElement('div');
     cropContainer.id = 'crop-info-container';
     cropContainer.className = 'position-relative bg-white';
-    cropContainer.style.maxHeight = '60vh';
-    cropContainer.style.overflow = 'auto';
-    cropContainer.style.border = '1px solid #ddd';
-    cropContainer.style.borderRadius = '15px';
-    cropContainer.style.marginBottom = '8px';
+    Object.assign(cropContainer.style, {
+        maxHeight: '60vh',
+        overflow: 'auto',
+        border: '1px solid #ddd',
+        borderRadius: '15px',
+        marginBottom: '8px',
+        padding: '8px 10px'
+    });
 
-    // Header with close button (using jQuery for existing style)
-    const closeBtn = $('<button>')
-        .addClass('btn-close ms-2')
-        .attr('aria-label', 'Close')
-        .on('click', () => {
-            cropContainer.remove();
-            if (window.$) $('.district-icon img').removeClass('district-icon-active');
-        });
-    const headerRow = $('<div>')
-        .addClass('d-flex justify-content-end align-items-start mb-2')
-        .append(closeBtn);
-    // $(cropContainer).append(headerRow);
-
-    // Title
-    const heading = $('<h5>')
-        .addClass('titleText')
-        .text('Crop Information for Selected Location');
-    $(cropContainer).append(heading);
-
-    // Insert into preferred parent (cropContainer) or fallback
     if (cropParent) {
         cropParent.appendChild(cropContainer);
         cropContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -5442,95 +5518,175 @@ function cropDetails() {
         document.body.appendChild(cropContainer);
     }
 
-    const lat = parseFloat($("#latitude").val());
-    const lon = parseFloat($("#longitude").val());
-    $.ajax({
-        url: 'https://tngis.tnega.org/gi_viewer_api/api/crop_details',
-        type: "POST",
-        headers: { 'X-APP-NAME': 'demo' },
-        data: { latitude: lat, longitude: lon },
-        beforeSend: function () {
-            toggleLoader("active");
-        },
-        success: function (response) {
-            const safe = (v) => (v !== null && v !== undefined && v !== '') ? v : '-';
+    // Rabi & Kharif rows
+    const seasons = [
+        { key: 'rabi', label: 'RABI - 2024' },
+        { key: 'kharif', label: 'KHARIF - 2024' }
+    ];
 
-            if (response.success === 1) {
-                const data = response.data;
-                let hasDetail = false;
+    seasons.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'border rounded mb-2';
 
-                const renderCrop = (season, crop) => {
-                    if (!crop) return;
+        const header = document.createElement('div');
+        header.className = 'd-flex justify-content-between align-items-center px-3 py-2 bg-light';
 
-                    hasDetail = true;
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'fw-bold';
+        nameSpan.textContent = s.label;
+        header.appendChild(nameSpan);
 
-                    // Wrap each season in a card-style div
-                    const seasonBlock = $('<div>')
-                        .addClass('border rounded p-2 mb-3 bg-light');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-sm btn-link text-decoration-none season-toggle';
+        btn.setAttribute('data-season', s.key); // 'rabi' | 'kharif'
+        btn.innerHTML = `<i class="bi bi-eye me-1"></i><span>View</span>`;
+        header.appendChild(btn);
 
-                    $('<h6>')
-                        .addClass('fw-bold mb-2')
-                        .text(season.toUpperCase())
-                        .appendTo(seasonBlock);
+        const body = document.createElement('div');
+        body.className = 'px-3 py-2 d-none season-body';
+        body.id = `crop-${s.key}-body`;
 
-                    $('<div>')
-                        .addClass('crop-item mb-1')
-                        .html(`<span class="fw-bold">Classification:</span> ${safe(crop.crop_classification_type)}`)
-                        .appendTo(seasonBlock);
+        card.appendChild(header);
+        card.appendChild(body);
+        cropContainer.appendChild(card);
+    });
 
-                    $('<div>')
-                        .addClass('crop-item mb-1')
-                        .html(`<span class="fw-bold">Crop Name:</span> ${safe(crop.crop_name)}`)
-                        .appendTo(seasonBlock);
+    // Click handler
+    $(cropContainer).on('click', '.season-toggle', function () {
+        const season = $(this).data('season'); // 'rabi' / 'kharif'
+        const $btn  = $(this);
+        const $icon = $btn.find('i');
+        const $text = $btn.find('span:last');
+        const $body = $(`#crop-${season}-body`);
 
-                    $('<div>')
-                        .addClass('crop-item mb-1')
-                        .html(`<span class="fw-bold">Crop Area:</span> ${safe(crop.crop_area)}`)
-                        .appendTo(seasonBlock);
-
-                    $('<div>')
-                        .addClass('crop-item mb-1')
-                        .html(`<span class="fw-bold">Land Area:</span> ${safe(crop.land_area)}`)
-                        .appendTo(seasonBlock);
-
-                    if (safe(crop.data_source) !== '-') {
-                        $('<div>')
-                            .addClass('text-muted font12 mt-1')
-                            .text(`Source: ${crop.data_source}`)
-                            .appendTo(seasonBlock);
-                    }
-
-                    $(cropContainer).append(seasonBlock);
-                };
-
-                // Render separately
-                renderCrop('Rabi', data.rabi);
-                renderCrop('Kharif', data.kharif);
-
-                if (!hasDetail) {
-                    $('<div>')
-                        .addClass('alert-warning text-center p-3')
-                        .text('No crop data found for the selected location.')
-                        .appendTo(cropContainer);
-                }
-
-            } else {
-                $('<div>')
-                    .addClass('alert-danger text-center p-3')
-                    .text('Failed to fetch crop data for this location.')
-                    .appendTo(cropContainer);
-            }
-            toggleLoader("inactive");
-        },
-        error: function () {
-            $('<div>')
-                .addClass('alert-danger text-center p-3')
-                .text('Failed to fetch crop data from the server.')
-                .appendTo(cropContainer);
-            toggleLoader("inactive");
+        // If visible -> hide
+        if ($body.is(':visible')) {
+            $body.addClass('d-none');
+            $icon.removeClass('bi-eye-slash').addClass('bi-eye');
+            $text.text('View');
+            return;
         }
+
+        // Already loaded for this season? just show
+        if ($body.data('loaded')) {
+            $body.removeClass('d-none');
+            $icon.removeClass('bi-eye').addClass('bi-eye-slash');
+            $text.text('Hide');
+            return;
+        }
+
+        // Prevent double request for this season
+        if (cropSeasonLoading[season]) return;
+
+        const lat = parseFloat($("#latitude").val());
+        const lon = parseFloat($("#longitude").val());
+
+        cropSeasonLoading[season] = true;
+        toggleLoader("active");
+        $btn.prop('disabled', true);
+
+        $.ajax({
+            // TODO: update to your actual PHP path
+            url: 'https://tngis.tnega.org/gi_viewer_api/api/crop_details1',
+            type: "POST",
+            headers: { 'X-APP-NAME': 'demo' },
+            dataType: "json",
+            data: {
+                latitude: lat,
+                longitude: lon,
+                type: season   // <--- 'rabi' or 'kharif'
+            },
+            success: function (response) {
+                cropSeasonLoading[season] = false;
+                toggleLoader("inactive");
+                $btn.prop('disabled', false);
+
+                if (response.success === 1 && response.data) {
+                    // cache and render this season
+                    cropSeasonData[season] = response.data;
+                    renderSeasonDetails(cropSeasonData[season], $body);
+                    $body.data('loaded', true);
+                    $body.removeClass('d-none');
+                    $icon.removeClass('bi-eye').addClass('bi-eye-slash');
+                    $text.text('Hide');
+                } else if (response.success === 2) {
+                    // no data for this season
+                    $body.html('<div class="text-muted">No data available for this season.</div>');
+                    $body.data('loaded', true);
+                    $body.removeClass('d-none');
+                    $icon.removeClass('bi-eye').addClass('bi-eye-slash');
+                    $text.text('Hide');
+                } else {
+                    const alert = document.createElement('div');
+                    alert.className = 'alert alert-danger text-center p-2 mt-2';
+                    alert.textContent = response.message || 'Failed to fetch crop data.';
+                    cropContainer.appendChild(alert);
+                }
+            },
+            error: function () {
+                cropSeasonLoading[season] = false;
+                toggleLoader("inactive");
+                $btn.prop('disabled', false);
+
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-danger text-center p-2 mt-2';
+                alert.textContent = 'Failed to fetch crop data from the server.';
+                cropContainer.appendChild(alert);
+            }
+        });
     });
 }
+
+
+function renderSeasonDetails(cropData, $body) {
+    $body.empty();
+
+    const safe = (v) => (v !== null && v !== undefined && v !== '') ? v : '-';
+
+    if (!cropData) {
+        $body.append('<div class="text-muted">No data available for this season.</div>');
+        return;
+    }
+
+    const html = `
+        <div class="border rounded p-2 mb-3 bg-light">
+            <!-- Classification line (no box, top) -->
+            <div class="crop-item mb-1">
+                <span class="fw-bold">Classification:</span>
+                <span>${safe(cropData.crop_classification_type)}</span>
+            </div>
+
+            <!-- Crop Name row -->
+            <div class="crop-item mb-1">
+                <span class="fw-bold">Crop Name:</span>
+                <span>${safe(cropData.crop_name)}</span>
+            </div>
+
+            <!-- Crop Area row -->
+            <div class="crop-item mb-1">
+                <span class="fw-bold">Crop Area:</span>
+                <span>${safe(cropData.crop_area)}</span>
+            </div>
+
+            <!-- Land Area row -->
+            <div class="crop-item mb-1">
+                <span class="fw-bold">Land Area:</span>
+                <span>${safe(cropData.land_area)}</span>
+            </div>
+
+            ${
+                cropData.data_source
+                    ? `<div class="text-muted font12 mt-1">Source: ${safe(cropData.data_source)}</div>`
+                    : ''
+            }
+        </div>
+    `;
+
+    $body.append(html);
+}
+
+
 
 function masterPlanView(){
     clearVertexLabels();
@@ -5972,21 +6128,21 @@ function getLocation() {
           }, 400);
 
             // Reverse geocode and store location data
-            getLocationName(lat, lon, (locationName) => {
-                const storedLat = localStorage.getItem("storedLat");
-                const storedLon = localStorage.getItem("storedLon");
-                const storedName = localStorage.getItem("storedLocationName");
+            // getLocationName(lat, lon, (locationName) => {
+            //     const storedLat = localStorage.getItem("storedLat");
+            //     const storedLon = localStorage.getItem("storedLon");
+            //     const storedName = localStorage.getItem("storedLocationName");
 
-                if (
-                    storedLat !== lat.toString() ||
-                    storedLon !== lon.toString() ||
-                    storedName !== locationName
-                ) {
-                    localStorage.setItem("storedLat", lat);
-                    localStorage.setItem("storedLon", lon);
-                    localStorage.setItem("storedLocationName", locationName);
-                }
-            });
+            //     if (
+            //         storedLat !== lat.toString() ||
+            //         storedLon !== lon.toString() ||
+            //         storedName !== locationName
+            //     ) {
+            //         localStorage.setItem("storedLat", lat);
+            //         localStorage.setItem("storedLon", lon);
+            //         localStorage.setItem("storedLocationName", locationName);
+            //     }
+            // });
         },
         function (error) {
           console.warn("Geolocation failed:", error.message);
@@ -6189,7 +6345,7 @@ $(document).on('click', '.parcel-actions .action-item', function (e) {
     };
     const lat = parseFloat($("#latitude").val());
     const lon = parseFloat($("#longitude").val());
-    $("#subPanelTitle").text(panelKey.charAt(0).toUpperCase() + panelKey.slice(1) + " Information ("+lat+", "+lon+")");
+    $("#subPanelTitle").html(panelKey.charAt(0).toUpperCase() + panelKey.slice(1) + " Information <span style='font-size:12px;'>("+lat+", "+lon+")</span>");
 
     // 4. Hide all sub panels, then show the matched one (if any)
     const $subPanels = $('#subPanelContent').children();
@@ -6230,7 +6386,7 @@ function attachUtilityDropdownEvent(dropdownId, geojson, apiType, label) {
 //     console.warn("No element with id:", dropdownId);
 //     return;
 //   }
-
+    dropdown.empty().append('<option value=""> -- Select -- </option>');  
   // add a flag to the element to avoid re-loading repeatedly
   dropdown.data("loaded", false);
 
@@ -6242,7 +6398,7 @@ function attachUtilityDropdownEvent(dropdownId, geojson, apiType, label) {
     // quick UX: disable & show loading
     dropdown.prop("disabled", true);
     dropdown.find("option").not(":first").remove();
-    dropdown.append('<option disabled>Loading...</option>');
+    // dropdown.append('<option disabled>Loading...</option>');
 
     const payload = { type: apiType, geojson: geojson };
     buildingOwnership = $("#buildingOwnership").val();
@@ -6255,18 +6411,27 @@ function attachUtilityDropdownEvent(dropdownId, geojson, apiType, label) {
       dataType: "json",
       headers: { "Owner-Department": buildingOwnership }, // keep custom headers if required by server
       success: function (response) {
-        dropdown.empty().append('<option value="">-- Select --</option>');
-
         if (!response || response.status !== 200 || !Array.isArray(response.data) || response.data.length === 0) {
-          dropdown.append('<option disabled>No records found</option>');
+          dropdown.empty().append('<option disabled selected>No records found</option>');
           dropdown.prop("disabled", false);
           dropdown.data("loaded", true); // mark loaded to avoid retry spam
           return;
         }
-
+        if(response.data.length ==0){
+            dropdown.empty().append('<option disabled selected>No records found</option>');
+        }
+        console.log(dropdownId);
         response.data.forEach((item, idx) => {
-          const lab = item.sc_no || item.sc_no;
-          dropdown.append(`<option value="${escapeHtml(String(item.sc_no ?? idx))}">${escapeHtml(lab)}</option>`);
+            if(dropdownId == 'waterDropdown'){
+                const lab = item.consumer_id || item.consumer_id;
+                dropdown.append(`<option value="${escapeHtml(String(item.consumer_id ?? idx))}">${escapeHtml(lab)}</option>`);
+            }else if(dropdownId == 'sewerDropdown'){
+                const lab = item.sewer_consumer_id || item.sewer_consumer_id;
+                dropdown.append(`<option value="${escapeHtml(String(item.sewer_consumer_id ?? idx))}">${escapeHtml(lab)}</option>`); 
+            }else{
+                const lab = item.sc_no || item.sc_no;
+                dropdown.append(`<option value="${escapeHtml(String(item.sc_no ?? idx))}">${escapeHtml(lab)}</option>`);   
+            }
         });
 
         dropdown.prop("disabled", false);
@@ -6443,7 +6608,7 @@ function landParcelToggleLoader(state) {
     const val = $(this).val();
     clearOther('#waterDropdown');
     if (!val) { showListView(); return; }
-    const html = '<div class="p-3">Water: ' + $('<div>').text(val).html() + '</div>';
+    const html = '<div class="p-3">Water Connection No: ' + $('<div>').text(val).html() + '</div><div class="p-3">Water Connection: Yes</div>';
     showDetailsView('Water', html);
   });
 
@@ -6858,7 +7023,11 @@ function findFeaturesAtLatLon(layerOrNull, lat, lon, options = {}) {
       const viewProj = map.getView().getProjection();
       const coord = ol.proj.fromLonLat([lon, lat], viewProj);
 
-      function log(...args) { if (debug) console.log('[findFeaturesAtLatLon]', ...args); }
+      function log(...args) { 
+        if (debug) {
+            // console.log('[findFeaturesAtLatLon]', ...args); 
+        }
+    }
 
       function geomContains(feature, c) {
         try {
@@ -7217,4 +7386,197 @@ function JSBIconInfo(data, lat, long) {
 }
 
 
+const bmModal = document.getElementById("bmModal");
+const closeBmModal = document.getElementById("closeBmModal");
 
+const accordionItems = [
+  // { icon:'fa-landmark', name:'Patta / Sketch' },
+  // { icon:'fa-vector-square', name:'Vertex' },
+  // { icon:'fa-coins', name:'G-Value / EC' },
+  // { icon:'fa-border-all', name:'Boundary' },
+  // { icon:'fa-seedling', name:'Thematic / Crop' },
+  // { icon:'fa-map', name:'M Plan' },
+  // { icon:'fa-building-circle-check', name:'N Facility' },
+  { icon:'fa-file-invoice', name:'Property Tax / Utility' },
+  // { icon:'fa-stamp', name:'Layout' }
+];
+
+/* CLICK Bookmark Card */
+document.querySelectorAll(".bookmark-card").forEach(card => {
+  card.addEventListener("click", function() {
+
+    document.getElementById("bmTitle").innerText = 
+        this.querySelector(".bm-title")?.innerText || "Bookmark";
+
+    document.getElementById("bmCoords").innerText =
+        this.querySelector(".bm-coords")?.innerText || "";
+
+    loadAccordion();  // Build accordions
+    bmModal.style.display = "flex";
+  });
+});
+
+/* Close Modal */
+closeBmModal.addEventListener("click", () => {
+  bmModal.style.display = "none";
+});
+
+/* Build Dynamic Accordions */
+function loadAccordion() {
+  const container = document.getElementById("bmAccordion");
+  container.innerHTML = "";
+
+  accordionItems.forEach((item, index) => {
+    container.innerHTML += `
+      <div class="bm-accordion-item">
+        <div class="bm-accordion-header" data-acc="${index}">
+          <div><i class="fa-solid ${item.icon}"></i> <span>${item.name}</span></div>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <div class="bm-accordion-content" id="acc-${index}">
+          <!--<div class="bm-breadcrumb">
+            Home <i class="fa-solid fa-chevron-right"></i> 
+            Bookmarks <i class="fa-solid fa-chevron-right"></i>
+            ${item.name}
+          </div> -->
+
+          <div class="bm-info-box">
+                <!-- Card -->
+            <div class="survey-card">
+            <p class="mb-1" style="text-align:right;">
+                <i class="fa fa-eye" id="landview" title="View Land"></i>
+            </p>
+            <!-- First row: District / Taluk -->
+            <div class="survey-row survey-row-top">
+                <div class="field-box">
+                <div class="field-label">DISTRICT</div>
+                <div class="field-value-en">Kancheepuram</div>
+                <div class="field-value-ta">காஞ்சீபுரம்</div>
+                </div>
+
+                <div class="field-box">
+                <div class="field-label">TALUK</div>
+                <div class="field-value-en">Kancheepuram</div>
+                <div class="field-value-ta">காஞ்சீபுரம்</div>
+                </div>
+            </div>
+
+            <!-- Second row: Town / Ward / Block -->
+            <div class="survey-row">
+                <div class="town-box">
+                <span class="town-label">Town:</span>
+                <span class="town-value">Kancheepuram காஞ்சீபுரம்</span>
+                <span class="town-label">&nbsp;/ R.Ward:</span>
+                <span class="town-value">netteri நெட்டேரி</span>
+                <span class="town-label">&nbsp;/ R.Block:</span>
+                <span class="town-value">Block-2 பிளாக்-2</span>
+                </div>
+            </div>
+
+            <!-- Bottom row -->
+            <div class="survey-row survey-row-bottom">
+                <div class="bottom-item">
+                <span class="icon-dot"></span>
+                <span class="bottom-label">Village LGD Code:</span>
+                <span class="bottom-value">-(urban)</span>
+                </div>
+
+                <div class="bottom-item">
+                <span class="icon-hash"></span>
+                <span class="bottom-label">Survey No:</span>
+                <span class="bottom-value strong">73</span>
+                </div>
+
+                <div class="bottom-item">
+                <span class="icon-sd"></span>
+                <span class="bottom-label">Sub Division:</span>
+                <span class="bottom-value strong">2</span>
+                </div>
+            </div>
+            </div>
+            <div class="property-tax field-box mt-3">
+            <label>Property Details:</label>
+                <div id="gisSelectionList" class="gis-selection-grid" role="list"><div class="gis-property" role="article" aria-labelledby="prop-0">
+                    <div class="gis-top">
+                        <div class="prop-info">
+                            <h6 id="prop-0"></h6>
+                        </div>
+                    </div>
+
+                    <div class="gis-building-row" role="button" tabindex="0" data-idx="0">
+                        <div class="gis-building-left">
+                            <div class="b-icon"><i class="fa-solid fa-building"></i></div>
+                            <div class="b-title">Building ID: Building-1</div>
+                        </div>
+                    </div>
+                </div><div class="gis-property" role="article" aria-labelledby="prop-1">
+                    <div class="gis-top">
+                        <div class="prop-info">
+                            <h6 id="prop-1"></h6>
+                        </div>
+                    </div>
+
+                    <div class="gis-building-row" role="button" tabindex="0" data-idx="1">
+                        <div class="gis-building-left">
+                            <div class="b-icon"><i class="fa-solid fa-building"></i></div>
+                            <div class="b-title">Building ID: Building-2</div>
+                        </div>
+                    </div>
+                </div><div class="gis-property" role="article" aria-labelledby="prop-2">
+                    <div class="gis-top">
+                        <div class="prop-info">
+                            <h6 id="prop-2"></h6>
+                        </div>
+                    </div>
+
+                    <div class="gis-building-row" role="button" tabindex="0" data-idx="2">
+                        <div class="gis-building-left">
+                            <div class="b-icon"><i class="fa-solid fa-building"></i></div>
+                            <div class="b-title">Building ID: Building-3</div>
+                        </div>
+                    </div>
+                </div><div class="gis-property" role="article" aria-labelledby="prop-3">
+                    <div class="gis-top">
+                        <div class="prop-info">
+                            <h6 id="prop-3"></h6>
+                        </div>
+                    </div>
+
+                </div></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  // Default: Open first accordion
+  document.getElementById("acc-0").style.display = "block";
+
+  attachAccordionEvents();
+}
+
+/* Accordion Toggle Logic */
+function attachAccordionEvents() {
+  document.querySelectorAll(".bm-accordion-header").forEach(header => {
+    header.addEventListener("click", function () {
+      const id = this.getAttribute("data-acc");
+      const box = document.getElementById("acc-" + id);
+
+      // Collapse all
+      document.querySelectorAll(".bm-accordion-content")
+        .forEach(c => c.style.display = "none");
+
+      // Expand selected
+      box.style.display = "block";
+    });
+  });
+}
+
+$(document).on("click", "#landview", function () {
+    landDetailsShow(12.853568,79.687258);
+    $("#closeBmModal").trigger("click");
+    $("#parcelPopup").show();
+});
