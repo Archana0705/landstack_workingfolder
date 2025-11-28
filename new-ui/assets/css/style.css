@@ -233,7 +233,7 @@ border-radius: 7px 11px;
       width: 34px;
       height: 60px;
 /*      background: var(--primary);*/
-background: #2563EB;
+      background: #2563EB;
       border-radius: 8px 0 0 8px;
       display: flex;
       align-items: center;

@@ -25,7 +25,61 @@
         rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+/* FINAL OVERRIDE – NOTHING CAN OVERRIDE THIS */
+#bm2Popover.bm2-active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(0) !important;
+}
+</style>
+<!-- now add your script here (bottom only!) -->
 
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const openBtn = document.querySelector(".btn-icon-bookmark");
+        const pop = document.getElementById("bm2Popover");
+        const overlay = document.getElementById("bm2Overlay");
+        // const arrow = document.querySelector(".bm2-arrow");
+
+        const closeBtn = document.getElementById("bm2Close");
+        const cancelBtn = document.getElementById("bm2Cancel");
+
+        function positionPopover() {
+            const btnRect = openBtn.getBoundingClientRect();
+            const popRect = pop.getBoundingClientRect();
+
+            // Popover should appear ABOVE the icon (so icon is below arrow)
+            const topPos = btnRect.top - popRect.height + 20;
+            pop.style.top = `${topPos}px`;
+
+            // Arrow should vertically match the icon position
+            // const arrowOffset = btnRect.top - topPos - 6;
+            // arrow.style.top = `${arrowOffset}px`;
+        }
+
+        function openPopover() {
+            pop.classList.add("bm2-active");
+            overlay.classList.add("bm2-active");
+
+            setTimeout(positionPopover, 10);
+        }
+
+        function closePopover() {
+            pop.classList.remove("bm2-active");
+            overlay.classList.remove("bm2-active");
+        }
+
+        openBtn.addEventListener("click", openPopover);
+        closeBtn.addEventListener("click", closePopover);
+        cancelBtn.addEventListener("click", closePopover);
+        overlay.addEventListener("click", closePopover);
+
+        window.addEventListener("scroll", positionPopover);
+        window.addEventListener("resize", positionPopover);
+    });
+
+</script>
 
 </head>
 
@@ -36,7 +90,7 @@
             <img src="assets/img/tn-logo.png" alt="tn emblem">
             <div>
                 <div style="font-size:18px">Tamil Nilam</div>
-                <div class="mobfont" style="font-size:16px; opacity:0.9;font-weight: normal;">Landstack GI Viewer</div>
+                <div class="mobfont" style="font-size:13px; opacity:0.9;font-weight: normal;">Landstack GI Viewer</div>
             </div>
         </div>
         <div class="ms-auto d-flex align-items-center gap-3 header-panel">
@@ -260,23 +314,26 @@
                 <i class="fa-solid fa-chevron-left"></i>
             </div>
             <div class="panel-card">
-                <div class="panel-header">
-                    <div><strong>Filter</strong></div>
+                <div class="panel-header py-1">
+                    <div><strong><i class="fa-solid fa-filter"></i> Filter</strong></div>
                     <button class="btn btn-sm btn-outline-secondary" id="closeFilter"><i
                             class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
-            <div class="panel-body">
+            <div class="panel-body pt-2">
                 <!-- === Filter Tabs === -->
-                <div class="filter-mode-toggle mb-3">
-                    <button class="filter-btn active" data-mode="rural">
-                        <i class="fa-solid fa-tree-city me-1"></i> Rural
-                    </button>
-                    <button class="filter-btn" data-mode="urban">
-                        <i class="fa-solid fa-city me-1"></i> Urban
-                    </button>
-                    <button class="filter-btn" data-mode="goto">
-                        <i class="fa-solid fa-location-dot me-1"></i> Goto
+                
+                <div class="filter-mode-toggle mb-1">
+    <button class="filter-btn active" data-mode="rural" data-bs-toggle="tooltip" data-bs-placement="top" title="Rural">
+        <i class="fa-solid fa-tree-city"></i>
+    </button>
+
+    <button class="filter-btn" data-mode="urban" data-bs-toggle="tooltip" data-bs-placement="top" title="Urban">
+        <i class="fa-solid fa-city"></i>
+    </button>
+
+    <button class="filter-btn" data-mode="goto" data-bs-toggle="tooltip" data-bs-placement="top" title="Goto">
+        <i class="fa-solid fa-location-dot"></i>
                     </button>
                 </div>
                 <!-- === TAB CONTENTS === -->
@@ -285,13 +342,13 @@
 
                     <div class="mainWrap">
                         <div class="filter-field show">
-                            <label>Select District</label>
+                            <label>District</label>
                             <select class="form-select form-select-sm" id="district-dropdown">
                                 <option>Select District</option>
                             </select>
                         </div>
                         <div class="filter-field show">
-                            <label>Select Taluk</label>
+                            <label>Taluk</label>
                             <select class="form-select form-select-sm" id="taluk-dropdown">
                                 <option>Select Taluk</option>
                             </select>
@@ -305,19 +362,19 @@
                         <div class="filter-tab active" id="filterRural">
 
                             <div class="filter-field">
-                                <label>Select Village</label>
+                                <label>Village</label>
                                 <select class="form-select form-select-sm" id="village-dropdown">
                                     <option>Select Village</option>
                                 </select>
                             </div>
                             <div class="filter-field">
-                                <label>Select Survey Number</label>
+                                <label>Survey Number</label>
                                 <select class="form-select form-select-sm" id="survey-number-dropdown">
                                     <option>Select Survey Number</option>
                                 </select>
                             </div>
                             <div class="filter-field">
-                                <label>Select Sub Division</label>
+                                <label>Sub Division</label>
                                 <select class="form-select form-select-sm" id="sub-division-dropdown">
                                     <option>Select Sub Division</option>
                                 </select>
@@ -338,31 +395,31 @@
                             </select>
                         </div> -->
                             <div class="filter-field">
-                                <label>Select Town</label>
+                                <label>Town</label>
                                 <select class="form-select form-select-sm" id="town-dropdown">
                                     <option>Select Town</option>
                                 </select>
                             </div>
                             <div class="filter-field">
-                                <label>Select Ward</label>
+                                <label>Ward</label>
                                 <select class="form-select form-select-sm" id="ward-dropdown">
                                     <option>Select Ward</option>
                                 </select>
                             </div>
                             <div class="filter-field">
-                                <label>Select Block</label>
+                                <label>Block</label>
                                 <select class="form-select form-select-sm" id="block-dropdown">
                                     <option>Select Block</option>
                                 </select>
                             </div>
                             <div class="filter-field">
-                                <label>Select Survey Number</label>
+                                <label>Survey Number</label>
                                 <select class="form-select form-select-sm" id="urban-survey-number-dropdown">
                                     <option>Select Survey Number</option>
                                 </select>
                             </div>
                             <div class="filter-field">
-                                <label>Select Sub Division</label>
+                                <label>Sub Division</label>
                                 <select class="form-select form-select-sm" id="urban-sub-division-dropdown">
                                     <option>Select Sub Division</option>
                                 </select>
@@ -418,7 +475,7 @@
                 <i class="fa-solid fa-chevron-left"></i>
             </div>
             <div class="panel-card">
-                <div class="panel-header">
+                <div class="panel-header py-1">
                     <div>
                         <strong>Layers & Tools</strong>
                         <div style="font-size:12px;color:var(--muted)">Show / hide map layers</div>
@@ -428,19 +485,20 @@
                     </button>
                 </div>
             </div>
-            <div class="panel-body">
-                <div class="basemap-toggle mb-3 d-flex justify-content-between gap-2 text-center">
-                    <button class="basemap-btn w-100 active" data-section="basemaps">
-                        <i class="fa-solid fa-map mb-1"></i>
-                        <span>Basemaps</span>
-                    </button>
-                    <button class="basemap-btn w-100" data-section="thematic">
-                        <i class="fa-solid fa-layer-group mb-1"></i>
-                        <span>Thematic Maps</span>
-                    </button>
-                    <button class="basemap-btn w-100" data-section="layers">
-                        <i class="fa-solid fa-vector-square mb-1"></i>
-                        <span>Layers</span>
+            <div class="panel-body pt-2">
+                
+
+                <div class="basemap-toggle mb-1 d-flex justify-content-between gap-2 text-center">
+    <button class="basemap-btn w-100 active" data-section="basemaps" data-bs-toggle="tooltip" data-bs-placement="top" title="Basemaps">
+        <i class="fa-solid fa-map mb-1"></i>
+    </button>
+
+    <button class="basemap-btn w-100" data-section="thematic" data-bs-toggle="tooltip" data-bs-placement="top" title="Thematic Maps">
+        <i class="fa-solid fa-layer-group mb-1"></i>
+    </button>
+
+    <button class="basemap-btn w-100" data-section="layers" data-bs-toggle="tooltip" data-bs-placement="top" title="Layers">
+        <i class="fa-solid fa-vector-square mb-1"></i>
                     </button>
                 </div>
 
@@ -517,15 +575,15 @@
                 <div class="loadingText">Data Loading…</div>
             </div>
         <!-- Administrative Info -->
-        <div class="parcel-body">
+        <div class="parcel-body pt-0 px-0">
 
             <!-- Example: Add below Bookmark button in parcel-header -->
-            <button id="exportPassbookBtn" class="btn btn-outline-primary">
+            <!-- <button id="exportPassbookBtn" class="btn btn-outline-primary">
                 <i class="fa-solid fa-file-pdf me-1"></i> Land Passbook
-            </button>
+            </button> -->
             
             <!-- Scrollable content starts here -->
-            <div class="parcel-content mt-2">
+            <div class="parcel-content mt-0 px-0">
 
             </div>
             <!-- Sub Panel -->
@@ -626,9 +684,14 @@
                         </ul>
 
                             <div class="section-header-tools">
-                            <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
+                            <!-- <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button> -->
+
+                            <button class="btn-icon-bookmark">
                                 <i class="fa-solid fa-bookmark"></i>
                             </button>
+
                           </div>
                         </div>
 
@@ -757,9 +820,14 @@
                                 <h5>Layout Approval Details</h5>
 
                                 <div class="section-header-tools">
-                                  <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
+                                  <!-- <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
                                       <i class="fa-solid fa-bookmark"></i>
-                                  </button>
+                                  </button> -->
+
+                                 <!--  <button class="btn-icon-bookmark">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button> -->
+
                                 </div>
 
                             </div>
@@ -1733,6 +1801,48 @@
       </div>
     </div>
     <!-- loader -->
+
+
+
+<!-- PREMIUM BOOKMARK POPOVER -->
+<div id="bm2Popover" class="bm2-popover compact py-2">
+
+    <!-- Arrow -->
+    <!-- <div class="bm2-arrow"></div> -->
+
+    <div class="bm2-header py-1">
+        <span>Add Bookmark</span>
+        <button id="bm2Close" class="bm2-close">
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+    </div>
+
+    <div class="bm2-body pt-1 pb-2">
+        <label class="form-label bm2-label">Name</label>
+        <input type="text" class="form-control bm2-input" id="bm2Name" placeholder="Enter name">
+
+        <label class="form-label bm2-label mt-2">Description</label>
+        <textarea class="form-control bm2-input" id="bm2Desc" rows="2" placeholder="Optional"></textarea>
+
+        <!-- <div class="form-check mt-1 mb-1">
+            <input class="form-check-input" type="checkbox" id="bm2Default">
+            <label class="form-check-label bm2-small">Default View</label>
+        </div> -->
+
+        <div class="d-flex justify-content-between gap-2 mt-1">
+            <button class="btn bm2-btn-light w-50" id="bm2Cancel">Cancel</button>
+            <button class="btn bm2-btn-primary w-50" id="bm2Save">Save</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- OVERLAY -->
+<div id="bm2Overlay" class="bm2-overlay"></div>
+
+
+
 
 
     <script src="vendor/jquery/jquery-3.7.1.min.js"></script>

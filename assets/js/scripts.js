@@ -1144,7 +1144,7 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
 
         // --- Info Hint ---
         const infoHint = document.createElement('div');
-        infoHint.className = 'info-hint';
+        infoHint.className = 'info-hint px-2';
         infoHint.innerHTML = `
         <i class="fa-solid fa-circle-info me-1"></i>
         Click on the icons below to view more details.
@@ -1154,7 +1154,7 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
 
         // --- Action Icons ---
         const actions = document.createElement('div');
-        actions.className = 'parcel-actions';
+        actions.className = 'parcel-actions px-2';
 
         const icons = [
             ['fa-landmark', 'Patta/Sketch', 'patta', () => openAregInfo?.(data, lat, long)],
@@ -2308,6 +2308,11 @@ function populateInfoPanel(response, landType) {
               <i class="fa-solid fa-map-location-dot me-1"></i> FMB
           </button>
         </li>
+        <li class="nav-item mx-2">
+          <button class="nav-link" id="tslr-download-tab" data-bs-toggle="tab" data-bs-target="#tslr" type="button" role="tab" aria-controls="tslr" aria-selected="false" data-details='${JSON.stringify(landDetail)}'onclick='openTslrInfo(${JSON.stringify(mapJsonData)})'>
+              <i class="fa-solid fa-map-location-dot me-1"></i> TSLR Extract
+          </button>
+        </li>
       `;
 
       // Create the tab content container
@@ -2350,6 +2355,11 @@ function populateInfoPanel(response, landType) {
       fmbUrbanTabPane.className = 'tab-pane fade';
       fmbUrbanTabPane.id = 'fmb';
       fmbUrbanTabPane.role = 'tabpanel';
+
+      const tslrUrbanTabPane = document.createElement('div');
+      tslrUrbanTabPane.className = 'tab-pane fade';
+      tslrUrbanTabPane.id = 'tslr';
+      tslrUrbanTabPane.role = 'tabpanel';
       
       // Append all
       tabContainer.appendChild(tabNav);
@@ -2357,6 +2367,7 @@ function populateInfoPanel(response, landType) {
       tabContent.appendChild(ownershipTabPane);
       tabContent.appendChild(landTabPane);
       tabContent.appendChild(fmbUrbanTabPane);
+      tabContent.appendChild(tslrUrbanTabPane);
 
       // Prefer inserting into the pattaContainer if present, else after .info-icons
       const pattaContainer = findPattaContainer();
@@ -2623,6 +2634,184 @@ function displayFMBSketch(fmbSketchUrl) {
         viewPDF(pdfSrc);
     });
 }
+
+
+// global flag to avoid duplicate calls (similar to fmbViewstatus)
+let tslrViewStatus = false;
+
+function openTSLRInfo(data) {
+    if (tslrViewStatus) {
+        return;
+    }
+
+    clearVertexLabels();
+    facilitiesMarkerSourceClear();
+    $(".error-message").empty().hide();
+
+    // Pad codes like in your FMB function
+    const lapad_taluk_codes = LpadAdding(data.taluk_code, 'taluk');
+    const lapad_town_codes  = LpadAdding(data.revenue_town_code, 'town');
+    const lapad_ward_codes  = LpadAdding(data.firka_ward_number, 'ward');
+    const lapad_block_codes = LpadAdding(data.urban_block_number, 'block');
+
+    // TSLR is urban-only service (urbantamilnilam)
+    if (data.rural_urban !== 'urban') {
+        $(".error-message")
+            .text('TSLR extract is available only for urban records.')
+            .show();
+        return;
+    }
+
+    // Build params based exactly on PHP TSLR API input
+    const params = {
+        district:  data.district_code,
+        taluk:     lapad_taluk_codes,
+        town:      lapad_town_codes,
+        ward:      lapad_ward_codes,
+        block:     lapad_block_codes,
+        surveyno:  data.survey_number,
+        subdivno:  data.is_fmb == 1
+            ? ($("#subDivs").text() != null ? $("#subDivs").text() : '')
+            : ''
+    };
+
+    // Your own API endpoint (PHP file that calls urbantamilnilam)
+    // e.g. const TSLR_EXTRACT_URL = '/api/tslr_extract_api.php';
+    enableSubPannelView();
+    $(".fmbContainer").empty(); // or use a separate .tslrContainer if you prefer
+
+    $.ajax({
+        url: TSLR_EXTRACT_URL,  // <-- set this constant in your JS
+        method: 'POST',
+        data: params,
+        dataType: 'json',
+        beforeSend: function () {
+            toggleLoader('active');
+        },
+        success: function (response) {
+            // Adjust based on your PHP response shape
+            // From previous sample: { status: 1, message: "...", data: ... }
+            if (response.status === 1 || response.success === 1) {
+
+                // You decide how to render it:
+                //   - If `response.data` is already JSON from NIC: show in table
+                //   - If raw HTML: inject into container
+                // Example: pass it to a renderer
+                displayTSLRExtract(response.data || response);
+
+            } else {
+                $(".error-message")
+                    .text(response.message || 'Unable to fetch TSLR Extract.')
+                    .show();
+            }
+            toggleLoader('inactive');
+            tslrViewStatus = true;
+        },
+        error: function (xhr, status, error) {
+            console.error('TSLR error:', error);
+            $(".error-message")
+                .text('Unable to fetch TSLR Extract from NIC.')
+                .show();
+
+            // Optional: pass error payload to a viewer
+            const tslrPayload = {
+                message: 'Unable to fetch TSLR Extract from NIC.',
+                success: 0
+            };
+            if (typeof displayTSLRExtract === 'function') {
+                displayTSLRExtract(tslrPayload);
+            }
+
+            toggleLoader('inactive');
+            tslrViewStatus = true;
+        }
+    });
+}
+
+function displayTSLRView(tslrPayload) {
+
+    // change this container ID if your HTML uses a different one
+    $("#tslr").empty();
+
+    let pdfSrc = null;
+
+    // If backend directly sends a string (URL or base64)
+    if (typeof tslrPayload === 'string' && tslrPayload.trim() !== '') {
+        pdfSrc = tslrPayload;
+    }
+    // If backend sends an object like { success:1, url: '...', data: '...' }
+    else if (tslrPayload && typeof tslrPayload === 'object' && Number(tslrPayload.success) === 1) {
+        if (typeof tslrPayload.url === 'string' && tslrPayload.url.trim() !== '') {
+            pdfSrc = tslrPayload.url;
+        } else if (typeof tslrPayload.data === 'string' && tslrPayload.data.trim() !== '') {
+            pdfSrc = tslrPayload.data;
+        }
+    }
+
+    if (!pdfSrc) {
+        $("#tslr").html('<div id="msgBoxTSLR" class="message-box"></div>');
+        const msg = (tslrPayload && typeof tslrPayload === 'object' && tslrPayload.message)
+            ? String(tslrPayload.message)
+            : 'TSLR extract not found.';
+        
+        try { showMessage('error', msg); }
+        catch { $('#msgBoxTSLR').text(msg); }
+        return;
+    }
+
+    // Thumbnail structure (same as FMB)
+    $("#tslr").html(`
+        <div class="text-center" style="padding:30px;">
+            <div class="pdf-thumb-wrapper text-center">
+                <canvas id="tslrThumb" style="cursor:pointer; border: 4px solid #2f4cc1b3; border-radius:6px;"></canvas>
+                <div class="pdf-hover-text">Click to View / Download</div>
+            </div>
+        </div>
+    `);
+
+    let pdfDocPromise;
+
+    // data:application/pdf;base64,...
+    if (pdfSrc.startsWith('data:application/pdf;base64,')) {
+        const clean = pdfSrc.replace(/^data:application\/pdf;base64,/, '');
+        const pdfBytes = base64ToUint8Array(clean);
+        pdfDocPromise = pdfjsLib.getDocument({ data: pdfBytes }).promise;
+    }
+    // Raw base64 (no http)
+    else if (/^[A-Za-z0-9+/=]+$/.test(pdfSrc) && !pdfSrc.startsWith('http')) {
+        const pdfBytes = base64ToUint8Array(pdfSrc);
+        pdfDocPromise = pdfjsLib.getDocument({ data: pdfBytes }).promise;
+    }
+    // URL
+    else {
+        pdfDocPromise = pdfjsLib.getDocument({ url: pdfSrc }).promise;
+    }
+
+    // Render first page as thumbnail
+    pdfDocPromise
+        .then(pdf => pdf.getPage(1))
+        .then(page => {
+            const canvas = document.getElementById('tslrThumb');
+            const context = canvas.getContext('2d');
+            const viewport = page.getViewport({ scale: 0.25 });
+
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            page.render({
+                canvasContext: context,
+                viewport: viewport
+            });
+        });
+
+    // Click → open full viewer
+    $("#tslrThumb").on("click", function () {
+        viewPDF(pdfSrc); // reuse your existing viewPDF
+    });
+}
+
+
+
 
 /** IGR Info Panel */
 function openIGRInfo(data, lat, long) {
@@ -7039,7 +7228,7 @@ $(document).ready(function () {
         const list = $('<ul class="facility-list" style="font-size:0.95rem;list-style:none; padding:0; margin:0;"></ul>');
 
         // Title stays "Facility List"
-        $('#selected-facilities').text('Facility List');
+        $('#selected-facilities').html(`Nearby Facilities For <span style='font-size:10px'>(${selectedTitle})</span`);
 
         // breadcrumb: N-Facilities → Facility List → <selected facility type name>
         renderBreadcrumb(['N-Facilities', 'Facility List', selectedTitle || 'Details']);
@@ -7102,7 +7291,7 @@ $(document).ready(function () {
         const header = document.createElement("div");
         header.className = "d-flex justify-content-between align-items-center";
         header.style.marginTop = '4px';
-        header.innerHTML = `<h6 class="m-0" id="selected-facilities">Facility List</h6>`;
+        header.innerHTML = `<h6 class="m-0" id="selected-facilities">Nearby Facility List</h6>`;
         JSBContainer.appendChild(header);
 
         try {
