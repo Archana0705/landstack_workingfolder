@@ -24,6 +24,91 @@
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Inter:wght@400;600&family=Roboto:wght@400;700&family=Noto+Sans+Tamil&display=swap"
         rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
+
+    <style>
+/* FINAL OVERRIDE – NOTHING CAN OVERRIDE THIS */
+#bm2Popover.bm2-active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(0) !important;
+}
+</style>
+<!-- now add your script here (bottom only!) -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const openBtn = document.querySelector(".btn-icon-bookmark");
+    const pop = document.getElementById("bm2Popover");
+    const overlay = document.getElementById("bm2Overlay");
+
+    const closeBtn = document.getElementById("bm2Close");
+    const cancelBtn = document.getElementById("bm2Cancel");
+
+    function openPopover() {
+        pop.classList.add("bm2-active");
+        overlay.classList.add("bm2-active");
+    }
+
+    function closePopover() {
+        pop.classList.remove("bm2-active");
+        overlay.classList.remove("bm2-active");
+    }
+
+    openBtn?.addEventListener("click", openPopover);
+    closeBtn?.addEventListener("click", closePopover);
+    cancelBtn?.addEventListener("click", closePopover);
+    overlay?.addEventListener("click", closePopover);
+
+});
+
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const openBtn = document.querySelector(".btn-icon-bookmark");
+    const pop = document.getElementById("bm2Popover");
+    const overlay = document.getElementById("bm2Overlay");
+    const arrow = document.querySelector(".bm2-arrow");
+
+    const closeBtn = document.getElementById("bm2Close");
+    const cancelBtn = document.getElementById("bm2Cancel");
+
+    function positionPopover() {
+        const btnRect = openBtn.getBoundingClientRect();
+        const popRect = pop.getBoundingClientRect();
+
+        // Popover should appear ABOVE the icon (so icon is below arrow)
+        const topPos = btnRect.top - popRect.height + 20;
+        pop.style.top = `${topPos}px`;
+
+        // Arrow should vertically match the icon position
+        const arrowOffset = btnRect.top - topPos - 6;
+        arrow.style.top = `${arrowOffset}px`;
+    }
+
+    function openPopover() {
+        pop.classList.add("bm2-active");
+        overlay.classList.add("bm2-active");
+
+        setTimeout(positionPopover, 10);
+    }
+
+    function closePopover() {
+        pop.classList.remove("bm2-active");
+        overlay.classList.remove("bm2-active");
+    }
+
+    openBtn.addEventListener("click", openPopover);
+    closeBtn.addEventListener("click", closePopover);
+    cancelBtn.addEventListener("click", closePopover);
+    overlay.addEventListener("click", closePopover);
+
+    window.addEventListener("scroll", positionPopover);
+    window.addEventListener("resize", positionPopover);
+});
+
+</script>
+
 </head>
 
 <body>
@@ -33,7 +118,7 @@
             <img src="assets/img/tn-logo.png" alt="tn emblem">
             <div>
                 <div style="font-size:18px">Tamil Nilam</div>
-                <div class="mobfont" style="font-size:16px; opacity:0.9;font-weight: normal;">Landstack GI Viewer</div>
+                <div class="mobfont" style="font-size:13px; opacity:0.9;font-weight: normal;">Landstack GI Viewer</div>
             </div>
         </div>
         <div class="ms-auto d-flex align-items-center gap-3 header-panel">
@@ -652,9 +737,14 @@
                         </ul>
 
                             <div class="section-header-tools">
-                            <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
+                            <!-- <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button> -->
+
+                            <button class="btn-icon-bookmark">
                                 <i class="fa-solid fa-bookmark"></i>
                             </button>
+
                           </div>
                         </div>
 
@@ -783,9 +873,14 @@
                                 <h5>Layout Approval Details</h5>
 
                                 <div class="section-header-tools">
-                                  <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
+                                  <!-- <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
                                       <i class="fa-solid fa-bookmark"></i>
-                                  </button>
+                                  </button> -->
+
+                                 <!--  <button class="btn-icon-bookmark">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button> -->
+
                                 </div>
 
                             </div>
@@ -1776,6 +1871,48 @@
       </div>
     </div>
     <!-- loader -->
+
+
+
+<!-- PREMIUM BOOKMARK POPOVER -->
+<div id="bm2Popover" class="bm2-popover compact py-2">
+
+    <!-- Arrow -->
+    <!-- <div class="bm2-arrow"></div> -->
+
+    <div class="bm2-header py-1">
+        <span>Save Map View</span>
+        <button id="bm2Close" class="bm2-close">
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+    </div>
+
+    <div class="bm2-body pt-1 pb-2">
+        <label class="form-label bm2-label">Name</label>
+        <input type="text" class="form-control bm2-input" id="bm2Name" placeholder="Enter name">
+
+        <label class="form-label bm2-label mt-2">Description</label>
+        <textarea class="form-control bm2-input" id="bm2Desc" rows="2" placeholder="Optional"></textarea>
+
+        <div class="form-check mt-1 mb-1">
+            <input class="form-check-input" type="checkbox" id="bm2Default">
+            <label class="form-check-label bm2-small">Default View</label>
+        </div>
+
+        <div class="d-flex justify-content-between gap-2 mt-1">
+            <button class="btn bm2-btn-light w-50" id="bm2Cancel">Cancel</button>
+            <button class="btn bm2-btn-primary w-50" id="bm2Save">Save</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- OVERLAY -->
+<!-- <div id="bm2Overlay" class="bm2-overlay"></div> -->
+
+
+
 
 
     <script src="vendor/jquery/jquery-3.7.1.min.js"></script>
