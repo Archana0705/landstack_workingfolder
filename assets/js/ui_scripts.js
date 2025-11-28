@@ -181,6 +181,7 @@
               map.getView().animate({ center: ol.proj.fromLonLat([lon, lat]), zoom: 14 });
               // addMarker(lon, lat);
               $('#parcelPopup').css({ left: '60px', top: '140px' }).show();
+              
               $('#popupCoords').text(`${lat.toFixed(6)}, ${lon.toFixed(6)}`);
               $('#pulseMarker').show();
             },
@@ -892,8 +893,10 @@
           } else {
             // desktop behavior (position near click)
             $('#parcelPopup').css({ left: evt.pixel[0] + 40 + 'px', top: evt.pixel[1] - 60 + 'px' }).show();
+            $('#panelHandleleft').show();
             $('#popupCoords').text(`${lat}, ${lon}`);
           }
+          resetUtilityDropdowns();
         });
       
         // allow header handle click to expand/collapse when mobile
@@ -2916,5 +2919,43 @@ function viewPDF(source, options = {}) {
         setTimeout(() => loader.remove(), 1100);               // cleanup
       });
 {/* loader */}
+
+
+$(document).on('click', '#panelHandleleft', function () {
+    const $panel = $('#parcelPopup');
+    const panelWidth = $panel.outerWidth();
+    const $icon = $(this).find('i');
+
+    if ($panel.hasClass('is-collapsed')) {
+
+        // Expand panel → move left to panel width
+        $panel.removeClass('is-collapsed').animate({ left: panelWidth + 'px' }, 300);
+        $('#panelHandleleft').animate({ left: panelWidth + 'px' }, 300);
+
+        $icon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
+
+    } else {
+
+        // Collapse panel → move left to 0
+        $panel.addClass('is-collapsed').animate({ left: '0px' }, 300);
+        $('#panelHandleleft').animate({ left: '0px' }, 300);
+
+        $icon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
+    }
+});
+
+
+function openParcelPopup() {
+    const $panel = $('#parcelPopup');
+    const panelWidth = $panel.outerWidth();
+
+    $panel.show().removeClass('is-collapsed').css({ left: panelWidth + 'px' });
+    $('#panelHandleleft').css({ left: panelWidth + 'px' });
+
+    $('#panelHandleleft i')
+        .removeClass('fa-chevron-left')
+        .addClass('fa-chevron-right');
+}
+
 
 

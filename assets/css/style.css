@@ -208,26 +208,47 @@ body {
       transform: translateX(calc(100% - 0px)) !important; /* only handle remains visible */
       } 
       .panel-handle {
-      position: absolute;
-      left: -34px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
-      height: 60px;
-      background: var(--primary);
-      border-radius: 8px 0 0 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: #fff;
-      font-size: 18px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      transition: background 0.3s ease;
-      z-index: 1600;
+        position: absolute;
+        left: -34px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 34px;
+        height: 60px;
+        background: var(--primary);
+        border-radius: 8px 0 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #fff;
+        font-size: 18px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        transition: background 0.3s ease;
+        z-index: 1600;
+      }
+      .panel-handle-left {
+        position: absolute;
+        left: 0px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 34px;
+        height: 60px;
+        background: var(--primary);
+        border-radius: 8px 0 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #fff;
+        font-size: 18px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        transition: background 0.3s ease;
+        z-index: 1600;
       }
       .panel-handle:hover { background: #4058e6; }
       .panel-handle i { transition: transform 0.3s ease; }
+      .panel-handle-left:hover { background: #4058e6; }
+      .panel-handle-left i { transition: transform 0.3s ease; }
       .panel-right.dragging { opacity: 0.9; cursor: move; }
       .ol-zoom { 
       display: none;
@@ -842,7 +863,7 @@ th {
       border-radius: 12px 12px 0 0;
       }
       /* the visible handle for mobile - reuse panel-handle but place top center */
-      .panel-right .panel-handle, #filterPanel .panel-handle, #parcelPopup .panel-handle {
+      .panel-right .panel-handle, #filterPanel .panel-handle, #parcelPopup .panel-handle,#parcelPopup .panel-handle-left {
       left: 50%;
       transform: translate(-50%, -50%);
       top: -18px;
@@ -5575,4 +5596,43 @@ html {
 }
 .icon-sd::before {
   content: "▤";
+}
+
+/* panel animation */
+#parcelPopup {
+    transition: transform 0.3s ease;
+}
+
+/* collapsed: slide panel to the left, but keep handler visible */
+#parcelPopup.is-collapsed {
+    transform: translateX(calc(-100% + 0px));
+}
+
+/* handler tab on right edge */
+#panelHandleleft {
+    position: absolute;
+    top: 50%;
+    left: 430px;             /* outside the panel */
+    transform: translateY(-50%);
+    width: 28px;
+    height: 60px;
+    padding: 16px 7px;
+    background: #1c5fd7;
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(0,0,0,.25);
+    z-index: 1451;
+    color: #fff;
+    font-size: 18px;
+    display: none;
+}
+.select2-container {
+   z-index: 999999 !important;
+}
+
+.select2-dropdown {
+   z-index: 999999 !important;
 }

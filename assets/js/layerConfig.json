@@ -392,8 +392,8 @@
             },
             {
                 "id": "kancheepuram_water_supply_valves",
-                "name": "Water Supply Value",
-                "title": "Water Supply Value",
+                "name": "Water Supply Valve",
+                "title": "Water Supply Valve",
                 "type": "wms",
                 "defaultOpacity": 1,
                 "defaultVisibility": false,

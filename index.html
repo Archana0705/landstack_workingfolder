@@ -24,6 +24,9 @@
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Inter:wght@400;600&family=Roboto:wght@400;700&family=Noto+Sans+Tamil&display=swap"
         rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+
 </head>
 
 <body>
@@ -480,10 +483,13 @@
 
         </div>
     </div>
+    <div class="panel-handle-left" id="panelHandleleft">
+        <i class="fa-solid fa-chevron-right"></i>
+    </div>
     <!-- Parcel popup container (hidden until click) -->
-    <div id="parcelPopup" class="parcel-card"
-        style="position:absolute; left:60px; top:140px; z-index:1450; display:none;">
+    <div id="parcelPopup" class="parcel-card" style="position:absolute; left:60px; top:140px; z-index:1450; display:none;">
         <!-- Header -->
+        
         <div class="parcel-header">
             <div class="parcel-title">
                 <div>
@@ -496,9 +502,6 @@
                     <i class="fa-solid fa-bookmark"></i>
                     <span>Bookmark</span>
                 </button>
-
-
-
 
                 <button class="btn-close" id="closeParcel">
                     <i class="fa-solid fa-xmark"></i>
@@ -712,21 +715,21 @@
                                     <div id="utilityListView">
                                         <div class="mb-2">
                                             <label for="waterDropdown" class="form-label">Water</label>
-                                            <select id="waterDropdown" class="form-select">
+                                            <select id="waterDropdown" class="form-select utilities-filters">
                                                 <option value=""> -- Select -- </option>
                                             </select>
                                         </div>
 
                                         <div class="mb-2">
                                             <label for="sewerDropdown" class="form-label">Sewer</label>
-                                            <select id="sewerDropdown" class="form-select">
+                                            <select id="sewerDropdown" class="form-select utilities-filters">
                                                 <option value=""> -- Select -- </option>
                                             </select>
                                         </div>
 
                                         <div class="mb-2">
                                             <label for="electricalDropdown" class="form-label">Electrical (Service Number)</label>
-                                            <select id="electricalDropdown" class="form-select">
+                                            <select id="electricalDropdown" class="form-select utilities-filters">
                                                 <option value=""> -- Select -- </option>
                                             </select>
                                         </div>
@@ -1494,28 +1497,28 @@
 
     <!-- bookmark details modal -->
     <div class="bm-modal-overlay" id="bmModal">
-  <div class="bm-modal">
+        <div class="bm-modal">
 
-    <!-- HEADER -->
-    <div class="bm-modal-header">
-      <div class="bm-modal-icon"><i class="fa-solid fa-bookmark"></i></div>
-      <div>
-        <h4 id="bmTitle">Bookmark Details</h4>
-        <div id="bmCoords" class="bm-coords">12.853568, 79.687258</div>
-      </div>
-      <button class="bm-modal-close" id="closeBmModal">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+            <!-- HEADER -->
+            <div class="bm-modal-header">
+            <div class="bm-modal-icon"><i class="fa-solid fa-bookmark"></i></div>
+            <div>
+                <h4 id="bmTitle">Bookmark Details</h4>
+                <div id="bmCoords" class="bm-coords">12.853568, 79.687258</div>
+            </div>
+            <button class="bm-modal-close" id="closeBmModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            </div>
+
+            <!-- ACCORDION WRAPPER -->
+            <div class="bm-accordion" id="bmAccordion">
+
+            <!-- Accordion Items (Dynamic Content) -->
+            </div>
+
+        </div>
     </div>
-
-    <!-- ACCORDION WRAPPER -->
-    <div class="bm-accordion" id="bmAccordion">
-
-      <!-- Accordion Items (Dynamic Content) -->
-    </div>
-
-  </div>
-</div>
 
     <!-- bookmark details modal -->
 
@@ -1651,19 +1654,6 @@
         </div>
     </div>
 
-
-    <!-- layout approval pdf modal -->
-    <!-- <div id="pdfModal" class="pdf-modal">
-        <div class="pdf-overlay"></div>
-        <div class="pdf-content">
-            <button class="pdf-close" id="closePdfBtn" aria-label="Close PDF">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <iframe id="pdfViewer" src="" frameborder="0"></iframe>
-        </div>
-    </div> -->
-
-
     <div id="pdfModal" class="pdf-modal">
         <div class="pdf-overlay"></div>
 
@@ -1714,10 +1704,6 @@
             </div>
         </div>
     </div>
-
-
-
-
     <!-- layout approval pdf modal -->
 
     <!-- 🌐 Smart Network Status Toast -->
@@ -1764,7 +1750,7 @@
     <script>
         pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf/pdf.worker.min.js";
     </script>
-
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     
     <script>
         $(document).ready(function () {
