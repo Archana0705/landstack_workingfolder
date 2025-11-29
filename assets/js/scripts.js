@@ -1118,7 +1118,7 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
                 <small>(${data.rural_urban || '-'})</small>
             </div>
 
-            <div style="display:flex; gap:12px; align-items:center;">
+            <div style="display:flex; gap:4px; align-items:center;">
                 
                 <div>
                 <i class="fa-solid fa-hashtag"></i> 
@@ -1196,7 +1196,7 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
 
         // Create subpanel element (DOM approach - safe)
         const subPanelEl = document.createElement('div');
-        subPanelEl.className = 'parcel-info-mini mx-3';
+        subPanelEl.className = 'parcel-info-mini';
 
         // helper to safe-text a value
         const safe = v =>
