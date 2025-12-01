@@ -37,47 +37,79 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
-        const openBtn = document.querySelector(".btn-icon-bookmark");
-        const pop = document.getElementById("bm2Popover");
-        const overlay = document.getElementById("bm2Overlay");
-        // const arrow = document.querySelector(".bm2-arrow");
+    const triggerButtons = document.querySelectorAll(".btn-icon-bookmark"); // ALL bookmark icons
+    const pop = document.getElementById("bm2Popover");
+    const overlay = document.getElementById("bm2Overlay");
+    const closeBtn = document.getElementById("bm2Close");
+    const cancelBtn = document.getElementById("bm2Cancel");
 
-        const closeBtn = document.getElementById("bm2Close");
-        const cancelBtn = document.getElementById("bm2Cancel");
+    let currentAnchor = null; // which button opened the popover
 
-        function positionPopover() {
-            const btnRect = openBtn.getBoundingClientRect();
-            const popRect = pop.getBoundingClientRect();
+    function positionPopover() {
+        if (!currentAnchor) return;
 
-            // Popover should appear ABOVE the icon (so icon is below arrow)
-            const topPos = btnRect.top - popRect.height + 20;
-            pop.style.top = `${topPos}px`;
+        const btnRect = currentAnchor.getBoundingClientRect();
+        const popRect = pop.getBoundingClientRect();
 
-            // Arrow should vertically match the icon position
-            // const arrowOffset = btnRect.top - topPos - 6;
-            // arrow.style.top = `${arrowOffset}px`;
+        // Position above & centered on the clicked icon
+        const topPos = window.scrollY + btnRect.top - popRect.height - 8; // 8px gap
+        const leftPos = window.scrollX + btnRect.left + (btnRect.width - popRect.width) / 2;
+
+        pop.style.top = `${topPos}px`;
+        pop.style.left = `${leftPos}px`;
+    }
+
+    function openPopoverFor(btn) {
+        currentAnchor = btn;
+
+        // Optional: pre-fill name based on button data (property / utilities / land, etc.)
+        const bmNameInput = document.getElementById("bm2Name");
+        if (bmNameInput) {
+            // You can define different data attributes on each button
+            // e.g. data-section="Property / Utilities / Land Details"
+            const label =
+                btn.dataset.section ||
+                btn.dataset.propertytax ||
+                btn.getAttribute("title") ||
+                "";
+            if (label) bmNameInput.value = label;
         }
 
-        function openPopover() {
-            pop.classList.add("bm2-active");
-            overlay.classList.add("bm2-active");
+        pop.classList.add("bm2-active");
+        overlay.classList.add("bm2-active");
 
-            setTimeout(positionPopover, 10);
-        }
+        // Wait for CSS to apply then position
+        requestAnimationFrame(positionPopover);
+    }
 
-        function closePopover() {
-            pop.classList.remove("bm2-active");
-            overlay.classList.remove("bm2-active");
-        }
+    function closePopover() {
+        pop.classList.remove("bm2-active");
+        overlay.classList.remove("bm2-active");
+        currentAnchor = null;
+    }
 
-        openBtn.addEventListener("click", openPopover);
-        closeBtn.addEventListener("click", closePopover);
-        cancelBtn.addEventListener("click", closePopover);
-        overlay.addEventListener("click", closePopover);
+    // Click on any bookmark button
+    triggerButtons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
 
-        window.addEventListener("scroll", positionPopover);
-        window.addEventListener("resize", positionPopover);
+            // If already open for same button, toggle close
+            if (pop.classList.contains("bm2-active") && currentAnchor === btn) {
+                closePopover();
+            } else {
+                openPopoverFor(btn);
+            }
+        });
     });
+
+    closeBtn.addEventListener("click", closePopover);
+    cancelBtn.addEventListener("click", closePopover);
+    overlay.addEventListener("click", closePopover);
+
+    window.addEventListener("scroll", positionPopover);
+    window.addEventListener("resize", positionPopover);
+});
+
 
 </script>
 
@@ -156,7 +188,7 @@
 
                         <div class="drawer-footer">
                             <button id="openBookmarkPanel" class="btn btn-primary w-100">
-                                <i class="fa-solid fa-plus me-1"></i> Add New Bookmark
+                                <i class="fa-solid fa-plus me-1"></i> Add Bookmark
                             </button>
                         </div>
                     </div>
@@ -556,9 +588,8 @@
                 </div>
             </div>
             <div class="header-actions">
-                <button class="bookmark-btn">
-                    <i class="fa-solid fa-bookmark"></i>
-                    <span>Bookmark</span>
+                <button class="btn-icon-bookmark bookmark-btn" data-section="Land Info" title="Add Bookmark">
+                    <i class="fa-solid fa-bookmark"></i>Bookmark
                 </button>
 
                 <button class="btn-close" id="closeParcel">
@@ -683,20 +714,14 @@
                             </li>
                         </ul>
 
-                            <div class="section-header-tools">
-                            <!-- <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
-                                <i class="fa-solid fa-bookmark"></i>
-                            </button> -->
-
-                            <button class="btn-icon-bookmark">
-                                <i class="fa-solid fa-bookmark"></i>
-                            </button>
-
-                          </div>
+                            <div class="section-header-tools"></div>
                         </div>
 
                         <div class="tab-content border p-3 mt-2">
                             <div class="tab-pane fade show active" id="tax" role="tabpanel">
+                                <button class="btn-icon-bookmark proptaxBookmark" data-section="property Tax Info" title="Add Bookmark">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </button>
                                <div id="parcelSubPanel111" class="parcel-tax-panel p-0">
                                 <!-- Property Header -->
                                 <div class="property-header">
@@ -820,13 +845,6 @@
                                 <h5>Layout Approval Details</h5>
 
                                 <div class="section-header-tools">
-                                  <!-- <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
-                                      <i class="fa-solid fa-bookmark"></i>
-                                  </button> -->
-
-                                 <!--  <button class="btn-icon-bookmark">
-                                <i class="fa-solid fa-bookmark"></i>
-                            </button> -->
 
                                 </div>
 
@@ -1480,88 +1498,6 @@
 
     </div>
     <!-- all HTML above -->
-
-
-    <!-- === BOOKMARK PANEL === -->
-    <div id="bookmarkPanel" class="bookmark-panel">
-        <div class="bookmark-header">
-            <div class="bookmark-title">
-                <i class="fa-solid fa-bookmark me-2"></i>
-                Add Bookmark
-            </div>
-            <button class="btn-icon" id="closeBookmark"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-
-        <div class="bookmark-body">
-            <div class="form-card">
-                <div class="form-group">
-                    <label>Current Latitude</label>
-                    <input type="text" class="form-control form-control-sm" id="bmLat" value="12.135177">
-                </div>
-                <div class="form-group">
-                    <label>Current Longitude</label>
-                    <input type="text" class="form-control form-control-sm" id="bmLon" value="79.876715">
-                </div>
-                <div class="form-group">
-                    <label>Bookmark Name</label>
-                    <input type="text" class="form-control form-control-sm" id="bmName" placeholder="Enter a name...">
-                </div>
-                <div class="form-group">
-                    <label>Type</label>
-                    <select class="form-select form-select-sm" id="bmType">
-                        <option>Home</option>
-                        <option>Work</option>
-                        <option>Others</option>
-                    </select>
-                </div>
-                <button class="btn btn-primary w-100 mt-2">
-                    <i class="fa-solid fa-plus-circle me-1"></i> Add place to Bookmark
-                </button>
-            </div>
-
-            <hr class="my-3">
-
-            <div class="bookmark-list">
-                <div class="list-header">
-                    <i class="fa-solid fa-bookmark me-2 text-primary"></i>
-                    <span>Saved Bookmarks</span>
-                </div>
-
-                <div class="bookmark-grid" id="bookmarkItems">
-                    <!-- Example Item -->
-                    <div class="bookmark-card" data-type="home">
-                        <div class="bm-icon">
-                            <i class="fa-solid fa-house"></i>
-                        </div>
-                        <div class="bm-info">
-                            <a href="#" class="bm-title">Home</a>
-                            <div class="bm-coords">12.853568, 79.687258</div>
-                        </div>
-                        <button class="bm-delete">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-
-                    <div class="bookmark-card" data-type="work">
-                        <div class="bm-icon">
-                            <i class="fa-solid fa-building"></i>
-                        </div>
-                        <div class="bm-info">
-                            <a href="#" class="bm-title">TNeGA</a>
-                            <div class="bm-coords">12.135177, 79.876715</div>
-                        </div>
-                        <button class="bm-delete">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-
-        </div>
-    </div>
-
-
 
     <!-- bookmark details modal -->
     <div class="bm-modal-overlay" id="bmModal">

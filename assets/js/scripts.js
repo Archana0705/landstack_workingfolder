@@ -142,6 +142,8 @@ const cropSeasonLoading = {
     rabi: false,
     kharif: false
 };
+let CURRENT_USER_ID = '1';
+const STORAGE_KEY = 'APP_BOOKMARKS';
 let theGeomData = {};
 var layerConfig = {};
 var geojsonSource = new ol.source.Vector();
@@ -374,7 +376,7 @@ function landDetailsShow(lat,lon){
     allowRequest = true;
     currentRequest = $.ajax({
         // url: `${GI_VIEWER_API_URL}/rate_limit_land_details`,
-        url: `${BASE_URL}/v2/land_details`,
+        url: `https://tngis.tnega.org/api-gateway/public/api/tngis/land-details`,
         method: 'POST',
         headers: {
             'X-APP-NAME': 'demo'
@@ -2636,10 +2638,9 @@ function displayFMBSketch(fmbSketchUrl) {
 }
 
 
-// global flag to avoid duplicate calls (similar to fmbViewstatus)
 let tslrViewStatus = false;
 
-function openTSLRInfo(data) {
+function openTslrInfo(data) {
     if (tslrViewStatus) {
         return;
     }
@@ -2648,7 +2649,6 @@ function openTSLRInfo(data) {
     facilitiesMarkerSourceClear();
     $(".error-message").empty().hide();
 
-    // Pad codes like in your FMB function
     const lapad_taluk_codes = LpadAdding(data.taluk_code, 'taluk');
     const lapad_town_codes  = LpadAdding(data.revenue_town_code, 'town');
     const lapad_ward_codes  = LpadAdding(data.firka_ward_number, 'ward');
@@ -2662,7 +2662,6 @@ function openTSLRInfo(data) {
         return;
     }
 
-    // Build params based exactly on PHP TSLR API input
     const params = {
         district:  data.district_code,
         taluk:     lapad_taluk_codes,
@@ -2675,35 +2674,47 @@ function openTSLRInfo(data) {
             : ''
     };
 
-    // Your own API endpoint (PHP file that calls urbantamilnilam)
-    // e.g. const TSLR_EXTRACT_URL = '/api/tslr_extract_api.php';
     enableSubPannelView();
-    $(".fmbContainer").empty(); // or use a separate .tslrContainer if you prefer
+    $(".fmbContainer").empty();
 
     $.ajax({
-        url: TSLR_EXTRACT_URL,  // <-- set this constant in your JS
+        url: 'https://tngis.tnega.org/generic_api/v2/urbanTslrExtract',
         method: 'POST',
+        headers: { 'X-APP-NAME': 'demo' },
         data: params,
         dataType: 'json',
         beforeSend: function () {
             toggleLoader('active');
         },
         success: function (response) {
-            // Adjust based on your PHP response shape
-            // From previous sample: { status: 1, message: "...", data: ... }
-            if (response.status === 1 || response.success === 1) {
+            // --- NORMALIZE NIC FORMAT HERE ---
+            let normalized = null;
 
-                // You decide how to render it:
-                //   - If `response.data` is already JSON from NIC: show in table
-                //   - If raw HTML: inject into container
-                // Example: pass it to a renderer
-                displayTSLRExtract(response.data || response);
+            // Case 1: NIC format { status:1, data:[{ Filevalue, Title, ... }] }
+            if (response && response.status === 1 && Array.isArray(response.data) && response.data.length) {
+                const item = response.data[0] || {};
+                normalized = {
+                    success: 1,
+                    data: item.Filevalue || '',
+                    title: item.Title || 'TSLR Extract'
+                };
+            }
+            // Case 2: Old style { success:1, url: '...', data: '...' }
+            else if (response && (response.status === 1 || response.success === 1)) {
+                normalized = response.data || response;
+                if (normalized && typeof normalized === 'object' && !('success' in normalized)) {
+                    normalized.success = 1;
+                }
+            }
 
+            if (normalized) {
+                displayTSLRView(normalized);
             } else {
                 $(".error-message")
                     .text(response.message || 'Unable to fetch TSLR Extract.')
                     .show();
             }
+
             toggleLoader('inactive');
             tslrViewStatus = true;
         },
@@ -2713,13 +2724,12 @@ function openTSLRInfo(data) {
                 .text('Unable to fetch TSLR Extract from NIC.')
                 .show();
 
-            // Optional: pass error payload to a viewer
             const tslrPayload = {
                 message: 'Unable to fetch TSLR Extract from NIC.',
                 success: 0
             };
-            if (typeof displayTSLRExtract === 'function') {
-                displayTSLRExtract(tslrPayload);
+            if (typeof displayTSLRView === 'function') {
+                displayTSLRView(tslrPayload);
             }
 
             toggleLoader('inactive');
@@ -2728,26 +2738,42 @@ function openTSLRInfo(data) {
     });
 }
 
+
 function displayTSLRView(tslrPayload) {
 
-    // change this container ID if your HTML uses a different one
     $("#tslr").empty();
 
     let pdfSrc = null;
 
-    // If backend directly sends a string (URL or base64)
+    // 1. If backend directly sends a string (URL or base64)
     if (typeof tslrPayload === 'string' && tslrPayload.trim() !== '') {
-        pdfSrc = tslrPayload;
+        pdfSrc = tslrPayload.trim();
     }
-    // If backend sends an object like { success:1, url: '...', data: '...' }
-    else if (tslrPayload && typeof tslrPayload === 'object' && Number(tslrPayload.success) === 1) {
-        if (typeof tslrPayload.url === 'string' && tslrPayload.url.trim() !== '') {
-            pdfSrc = tslrPayload.url;
-        } else if (typeof tslrPayload.data === 'string' && tslrPayload.data.trim() !== '') {
-            pdfSrc = tslrPayload.data;
+    // 2. Object handling (success/url/data OR NIC status/data[0].Filevalue)
+    else if (tslrPayload && typeof tslrPayload === 'object') {
+
+        // 2a. New NIC format: { status:1, data:[{ Filevalue, Title, ... }] }
+        if (!pdfSrc && tslrPayload.status === 1 &&
+            Array.isArray(tslrPayload.data) && tslrPayload.data.length) {
+
+            const item = tslrPayload.data[0] || {};
+
+            if (typeof item.Filevalue === 'string' && item.Filevalue.trim() !== '') {
+                pdfSrc = item.Filevalue.trim();
+            }
+        }
+
+        // 2b. Old/normalized format: { success:1, url:'...', data:'...' }
+        if (!pdfSrc && Number(tslrPayload.success) === 1) {
+            if (typeof tslrPayload.url === 'string' && tslrPayload.url.trim() !== '') {
+                pdfSrc = tslrPayload.url.trim();
+            } else if (typeof tslrPayload.data === 'string' && tslrPayload.data.trim() !== '') {
+                pdfSrc = tslrPayload.data.trim();
+            }
         }
     }
 
+    // If still no pdfSrc → show message and exit
     if (!pdfSrc) {
         $("#tslr").html('<div id="msgBoxTSLR" class="message-box"></div>');
         const msg = (tslrPayload && typeof tslrPayload === 'object' && tslrPayload.message)
@@ -2787,7 +2813,6 @@ function displayTSLRView(tslrPayload) {
         pdfDocPromise = pdfjsLib.getDocument({ url: pdfSrc }).promise;
     }
 
-    // Render first page as thumbnail
     pdfDocPromise
         .then(pdf => pdf.getPage(1))
         .then(page => {
@@ -2802,13 +2827,18 @@ function displayTSLRView(tslrPayload) {
                 canvasContext: context,
                 viewport: viewport
             });
+        })
+        .catch(err => {
+            console.error('PDF render error (TSLR):', err);
+            $('#tslr').html('<div class="message-box">Unable to render TSLR PDF.</div>');
         });
 
-    // Click → open full viewer
+    $("#tslr").off('click', '#tslrThumb'); // safety
     $("#tslrThumb").on("click", function () {
         viewPDF(pdfSrc); // reuse your existing viewPDF
     });
 }
+
 
 
 
@@ -8144,3 +8174,91 @@ $(document).on("click", "#landview", function () {
     $("#parcelPopup").show();
 });
 
+function getBookmarks() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveBookmarks(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+function addBookmark({ userId, name, description }) {
+    const bookmarks = getBookmarks();
+
+    bookmarks.push({
+        id: 'bm_' + Date.now(),
+        userId: userId || CURRENT_USER_ID,
+        name,
+        description,
+        createdAt: new Date().toISOString(),
+        lat: $("#latitude").val() || '',
+        long: $("#longitude").val() || ''
+    });
+
+    saveBookmarks(bookmarks);
+}
+
+function deleteBookmark(id) {
+    const bookmarks = getBookmarks();
+    const filtered = bookmarks.filter(bm => bm.id !== id);
+    saveBookmarks(filtered);
+}
+function renderBookmarksDropdown() {
+    const bookmarks = getBookmarks().filter(bm => bm.userId === CURRENT_USER_ID);
+    const $container = $('#bookmarkItems');
+    $container.empty();
+
+    if (!bookmarks.length) {
+        $container.append(`<div class="p-2 text-muted small">No bookmarks saved.</div>`);
+        return;
+    }
+
+    bookmarks.forEach(bm => {
+        $container.append(`
+            <div class="bookmark-card" data-id="${bm.id}">
+                <div class="bm-icon"><i class="fa-solid fa-bookmark"></i></div>
+                <div class="bm-info">
+                    <a href="#" class="bm-title js-bookmark-goto">${bm.name}</a>
+                    <div class="bm-coords">${bm.lat}, ${bm.long}</div>
+                    ${bm.description ? `<div class="bm-desc small text-muted">${bm.description}</div>` : ''}
+                </div>
+                <button class="bm-delete"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        `);
+    });
+}
+$(document).on('click', '#bm2Save', function () {
+    const name = $('#bm2Name').val().trim();
+    const description = $('#bm2Desc').val().trim();
+
+    if (!name) {
+        alert('Please enter a name for the bookmark.');
+        return;
+    }
+
+    addBookmark({
+        userId: CURRENT_USER_ID,
+        name,
+        description
+    });
+
+    $('#bm2Name').val('');
+    $('#bm2Desc').val('');
+    $('#bookmarkPanel').hide();
+
+    renderBookmarksDropdown();
+});
+
+$(document).on('click', '.bm-delete', function () {
+    const id = $(this).closest('.bookmark-card').data('id');
+    deleteBookmark(id);
+    renderBookmarksDropdown();
+});
+$(document).ready(function () {
+    renderBookmarksDropdown();
+});

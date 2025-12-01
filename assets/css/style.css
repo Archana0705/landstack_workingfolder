@@ -5343,12 +5343,11 @@ html {
     margin-bottom: 8px;
 }
 
-.btn-icon-bookmark {
-    width: 36px;
-    height: 36px;
+.proptaxBookmark {
+    width: 20px;
+    height: 20px;
     border-radius: 8px;
     border: none;
-    background: #f1f4ff;
     color: #3054E6;
     display: flex;
     align-items: center;
@@ -5357,10 +5356,13 @@ html {
     cursor: pointer;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     transition: 0.25s ease;
+    position: absolute;
+    right: 0px;
+    margin: -24px 8px;
 }
 
-.btn-icon-bookmark:hover {
-    background: #e4eaff;
+.proptaxBookmark:hover {
+    color: #3054E6;
 }
 
 .btn-split, .la-header {
