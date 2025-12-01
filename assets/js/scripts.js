@@ -6113,10 +6113,20 @@ function masterPlanView(){
     // headerRow.append(sourceText, closeBtn);
     $(masterContainer).append(headerRow);
 
+    // const heading = $('<h6>')
+    //     .addClass('text-center mb-2 mp-header')
+    //     .text('Master Plan Information for selected location');
+    // $(masterContainer).append(heading);
+
     const heading = $('<h6>')
-        .addClass('text-center mb-2 font12 fw-bold')
-        .text('Master Plan Information for selected location');
+    .addClass('text-center mb-2 mp-header position-relative')
+    .html(`
+        <i class="fa-solid fa-diagram-project"></i>
+        Master Plan Information for selected location
+    `);
+
     $(masterContainer).append(heading);
+
 
     // Insert into preferred parent (.mPlanContainer) or fallback
     if (mPlanParent) {
@@ -6148,10 +6158,22 @@ function masterPlanView(){
                 const lpaName = safe(lpa.planning_authority || lpa.lpa_name || lpa.local_body);
                 const lpaSource = safe(lpa.source);
 
+                // $('<div>')
+                //     .addClass('masterplan-item mb-1')
+                //     .html(`<span class="fw-bold">Local Planning Authority:</span> ${lpaName}`)
+                //     .appendTo(masterContainer);
+
                 $('<div>')
-                    .addClass('masterplan-item mb-1')
-                    .html(`<span class="fw-bold">Local Planning Authority:</span> ${lpaName}`)
-                    .appendTo(masterContainer);
+                    .addClass('mp-item mb-2')
+                    .html(`
+                        <div class="mp-icon"><i class="fa-solid fa-building-circle-check"></i></div>
+                        <div class="mp-text">
+                            <div class="mp-title">Local Planning Authority</div>
+                            <div class="mp-value">${lpaName}</div>
+                        </div>
+                    `)
+                    .appendTo(masterContainer);   
+
 
                 if (lpaSource !== '-') {
                     sourceText.text(`Source: ${lpaSource}`).css('visibility', 'visible');
@@ -6168,15 +6190,39 @@ function masterPlanView(){
                     const year = safe(proposed.year);
                     const statusYear = (status !== '-' || year !== '-') ? `${status}/${year}` : '-';
 
-                    $('<div>')
-                        .addClass('masterplan-item mb-1')
-                        .html(`<span class="fw-bold">Proposed Land Use:</span> ${landuse}`)
-                        .appendTo(masterContainer);
+                    // $('<div>')
+                    //     .addClass('masterplan-item mb-1')
+                    //     .html(`<span class="fw-bold">Proposed Land Use:</span> ${landuse}`)
+                    //     .appendTo(masterContainer);
 
                     $('<div>')
-                        .addClass('masterplan-item mb-1')
-                        .html(`<span class="fw-bold">Stages/Year:</span> ${statusYear}`)
-                        .appendTo(masterContainer);
+                    .addClass('mp-item mb-2')
+                    .html(`
+                        <div class="mp-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <div class="mp-text">
+                            <div class="mp-title">Proposed Land Use</div>
+                            <div class="mp-value">${landuse}</div>
+                        </div>
+                    `)
+                    .appendTo(masterContainer);
+
+
+                    // $('<div>')
+                    //     .addClass('masterplan-item mb-1')
+                    //     .html(`<span class="fw-bold">Stages/Year:</span> ${statusYear}`)
+                    //     .appendTo(masterContainer);
+
+                    $('<div>')
+                    .addClass('mp-item mb-2')
+                    .html(`
+                        <div class="mp-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div class="mp-text">
+                            <div class="mp-title">Stages / Year</div>
+                            <div class="mp-value">${statusYear}</div>
+                        </div>
+                    `)
+                    .appendTo(masterContainer);   
+
                 }
 
                 // Existing Layer
@@ -6188,10 +6234,22 @@ function masterPlanView(){
                     const year = safe(existing.year);
                     const statusYear = (status !== '-' || year !== '-') ? `${status}/${year}` : '-';
 
+                    // $('<div>')
+                    //     .addClass('masterplan-item mb-1')
+                    //     .html(`<span class="fw-bold">Existing Land Use:</span> ${landuse}`)
+                    //     .appendTo(masterContainer);
+
                     $('<div>')
-                        .addClass('masterplan-item mb-1')
-                        .html(`<span class="fw-bold">Existing Land Use:</span> ${landuse}`)
-                        .appendTo(masterContainer);
+                    .addClass('mp-item mb-2')
+                    .html(`
+                        <div class="mp-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="mp-text">
+                            <div class="mp-title">Existing Land Use</div>
+                            <div class="mp-value">${landuse}</div>
+                        </div>
+                    `)
+                    .appendTo(masterContainer);   
+
 
                     // $('<div>')
                     //     .addClass('masterplan-item mb-1')
