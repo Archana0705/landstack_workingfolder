@@ -4338,7 +4338,7 @@ tr:nth-child(odd) td {
 
 .igr-card-header 
  {
-    font-size: 15px;
+    font-size: 13.5px;
     color: #1e3a8a;
     font-weight: 600;
     margin-bottom: 10px;
@@ -6129,4 +6129,240 @@ table thead th {
     opacity: 1;
     transition: opacity 0.3s ease-in-out;
 }
- 
+
+
+/* Base container */
+.message-box {
+    display: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 4px solid #d9534f;
+    background: #fff7f7;
+    color: #b30000;
+    font-size: 14px;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 15px 0 15px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); 
+}
+
+/* Add Icon using CSS ONLY */
+.message-box::before {
+    content: "\f071"; /* FA exclamation-circle */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #d9534f;
+}
+
+/* Extra polish */
+.message-box.message-error {
+    border-color: #ffcccc;
+    background: #fff2f2;
+}   
+
+/* Icon */
+.message-box .message-icon {
+    font-size: 20px;
+    opacity: 0.85;
+}
+
+/* Text */
+.message-box .message-text {
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+/* Variants */
+
+.message-error {
+    background: #fff6f6;
+    border-left-color: #d64545;
+    color: #b12929;
+}
+
+.message-warning {
+    background: #fffbe5;
+    border-left-color: #e7b63a;
+    color: #9a7000;
+}
+
+.message-success {
+    background: #f1fff3;
+    border-left-color: #4CAF50;
+    color: #27692b;
+}
+
+/* Hide if truly empty */
+.message-box:empty {
+    display: none !important;
+}
+
+
+.igr-item {
+    animation: fadeIn .3s ease;   
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.igr-item:last-child {
+    border-bottom: none;
+}
+
+.igr-icon {
+    width: 32px;
+    height: 32px;
+    background: #eef3ff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3963ff;
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+.igr-text {
+    flex: 1;
+}
+
+.igr-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 2px;
+}
+
+.igr-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
+}
+/* Disable old icon system */
+.igr-card::before {
+    content: none !important;
+}
+
+/* New item layout */
+.igr-item {
+    border-left: 3px solid #2f4cc1;
+    padding-left: 12px !important;
+    display: flex; 
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.igr-item:hover {
+    background: #f8faff;
+}
+
+
+.igr-item:last-child {
+    border-bottom: none;
+}
+
+.igr-icon {
+    width: 26px;
+    height: 26px;
+    background: rgba(47, 76, 193, 0.08);
+    border-radius: 6px;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    color: #2f4cc1;
+    flex-shrink: 0;
+    font-size: 14px;
+}
+
+.igr-text {
+    flex: 1;
+}
+
+.igr-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #667085;
+    margin-bottom: 3px;
+}
+
+.igr-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+/*message warning*/
+/* Base alert box */
+.message-box {
+    position: relative;
+    padding: 14px 16px 14px 48px;
+    background: #fffef6;
+    border: 1px solid #f1e4b8;
+    border-left: 5px solid #e9b842;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #6a5500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    margin: 10px 0 20px;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+/*    animation: msgSlideIn 0.35s ease-out;*/
+}
+
+/* Icon using ::before (auto-inject, no HTML change) */
+.message-box.message-warning::before {
+    content: "\f071";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 18px;
+    color: #d98c00;
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Softer yellow gradient (optional aesthetic) */
+.message-warning {
+    background: linear-gradient(135deg, #fffdf3 0%, #fff7da 100%);
+}
+
+/* Slide-in animation */
+/*@keyframes msgSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}*/
+.message-success {
+    background: #f1fff4;
+    border-left: 5px solid #4caf50;
+    color: #1f6b2e;
+}
+.message-success::before {
+    content: "\f00c";
+    color: #4caf50;
+}
+.message-error {
+    background: #fff5f5;
+    border-left: 5px solid #e63e3e;
+    color: #7a1313;
+}
+.message-error::before {
+    content: "\f06a";
+    color: #e63e3e;
+}

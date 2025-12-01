@@ -2575,7 +2575,7 @@ function displayFMBSketch(fmbSketchUrl) {
         }
     }
 
-    if (!pdfSrc) {
+    if (!pdfSrc) {   
         $("#fmb").html('<div id="msgBox" class="message-box"></div>');
         const msg = (fmbSketchUrl && typeof fmbSketchUrl === 'object' && fmbSketchUrl.message)
             ? String(fmbSketchUrl.message)
@@ -2875,15 +2875,63 @@ function openIGRInfo(data, lat, long) {
             };
             let streetName = '';
             let hectare = '';
-            if(data.rural_urban == 'urban'){
-                streetName = `<div class="igr-card">
-                                <b>Street Name:</b> ${item.road_name ?? "-"}
-                            </div>`;
-            }else{
-                hectare = `<div class="igr-card">
-                        <b>Price per Hectare:</b> ${item.price_per_hect != null ? formatRupees(item.price_per_hect) : "-"}
-                    </div>`;
-            }
+            // if(data.rural_urban == 'urban'){
+            //     streetName = `<div class="igr-card">
+            //                     <b>Street Name:</b> ${item.road_name ?? "-"}
+            //                 </div>`;
+            // }else{
+            //     hectare = `<div class="igr-card">
+            //             <b>Price per Hectare:</b> ${item.price_per_hect != null ? formatRupees(item.price_per_hect) : "-"}
+            //         </div>`;
+            // }
+
+            if (data.rural_urban == 'urban') {
+                streetName = `
+                    <div class="igr-item">
+                        <div class="igr-icon"><i class="fa-solid fa-road"></i></div>
+                        <div class="igr-text">
+                            <div class="igr-title">Street Name</div>
+                            <div class="igr-value">${item.road_name ?? "-"}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                hectare = `
+                    <div class="igr-item">
+                        <div class="igr-icon"><i class="fa-solid fa-landmark"></i></div>
+                        <div class="igr-text">
+                            <div class="igr-title">Price per Hectare</div>
+                            <div class="igr-value">${item.price_per_hect != null ? formatRupees(item.price_per_hect) : "-"}</div>
+                        </div>
+                    </div>
+                `;
+            }   
+ 
+
+
+            // const cardHTML = `
+            //     <div class="igr-card-wrapper">
+            //         <div class="igr-card-header d-flex align-items-center">
+            //             <i class="fa-solid fa-file-lines igr-header-icon me-2"></i>
+            //             Guide Line Value from Registration Department
+            //         </div>
+            //         ${streetName}
+            //         <div class="igr-card">
+            //             <b>Land Type:</b> ${item.land_name ?? "-"}
+            //         </div>
+
+            //         <div class="igr-card">
+            //             <b>Classification of Land Type:</b> ${item.land_name_type ?? "-"}
+            //         </div>
+
+            //         <div class="igr-card">
+            //             <b>Metric Rate:</b> ${item.metric_rate != null ? formatRupees(item.metric_rate) : "-"}
+            //         </div>
+            //         ${hectare}
+                    
+            //     </div>
+            // `;
+
 
             const cardHTML = `
                 <div class="igr-card-wrapper">
@@ -2891,22 +2939,37 @@ function openIGRInfo(data, lat, long) {
                         <i class="fa-solid fa-file-lines igr-header-icon me-2"></i>
                         Guide Line Value from Registration Department
                     </div>
+
                     ${streetName}
-                    <div class="igr-card">
-                        <b>Land Type:</b> ${item.land_name ?? "-"}
+
+                    <div class="igr-item">
+                        <div class="igr-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <div class="igr-text">
+                            <div class="igr-title">Land Type</div>
+                            <div class="igr-value">${item.land_name ?? "-"}</div>
+                        </div>
                     </div>
 
-                    <div class="igr-card">
-                        <b>Classification of Land Type:</b> ${item.land_name_type ?? "-"}
+                    <div class="igr-item">
+                        <div class="igr-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="igr-text">
+                            <div class="igr-title">Classification of Land Type</div>
+                            <div class="igr-value">${item.land_name_type ?? "-"}</div>
+                        </div>
                     </div>
 
-                    <div class="igr-card">
-                        <b>Metric Rate:</b> ${item.metric_rate != null ? formatRupees(item.metric_rate) : "-"}
+                    <div class="igr-item">
+                        <div class="igr-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <div class="igr-text">
+                            <div class="igr-title">Metric Rate</div>
+                            <div class="igr-value">${item.metric_rate != null ? formatRupees(item.metric_rate) : "-"}</div>
+                        </div>
                     </div>
+
                     ${hectare}
-                    
                 </div>
-            `;
+            `;   
+
 
             $("#guideline").append(cardHTML);
             toggleLoader("inactive");
