@@ -3676,7 +3676,8 @@ cubic-bezier(0.25, 1, 0.3, 1);
     font-weight: 600 !important;
 }
 .JSB-icon-card-active {
-    background: #ff0000 !important;
+/*    background: #ff0000 !important;*/
+    background: #ffffff !important; 
     border-radius: 300px !important;
     padding: 4px !important;
 }
@@ -6651,3 +6652,10 @@ table thead {
 
 
 /*tabel*/
+
+#selected-boundary {
+    font-size: 13.5px;
+    color: #1e3a8a;
+    font-weight: 600;
+    margin-bottom: 10px;
+}

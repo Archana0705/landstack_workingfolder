@@ -7863,7 +7863,7 @@ function findFeaturesAtLatLon(layerOrNull, lat, lon, options = {}) {
     style.textContent = `
     .jsb-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 6px;
         padding: 6px;
     }
@@ -7940,7 +7940,7 @@ function JSBIconInfo(data, lat, long) {
     // Panel title (kept)
     const panelTitle = document.createElement('div');
     panelTitle.className = 'd-flex justify-content-between align-items-center';
-    panelTitle.innerHTML = `<h6 class="m-0" id="selected-boundary">Boundary Information For</h6>`;
+    panelTitle.innerHTML = `<h6 class="m-0" id="selected-boundary"><i class="fa-solid fa-draw-polygon"></i> Boundary Information For</h6>`;
     JSBContainer.appendChild(panelTitle);
 
     // Grid container
