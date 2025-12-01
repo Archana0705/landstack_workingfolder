@@ -4660,11 +4660,17 @@ tr:nth-child(odd) td {
 
 /* Container */
 #masterplan-info-container {
-  background: linear-gradient(180deg, #f9fbff 0%, #f1f4ff 100%) !important;
-  border: 1px solid #e1e6ff !important;
+
+    background: #ffffff !important;
+border: 1px solid #e4e8f5 !important;
+box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+
+
+/*  background: linear-gradient(180deg, #f9fbff 0%, #f1f4ff 100%) !important;*/
+/*  border: 1px solid #e1e6ff !important;*/
   border-radius: 14px !important;
   padding: 16px 18px !important;
-  box-shadow: 0 6px 20px rgba(47, 76, 193, 0.07);
+/*  box-shadow: 0 6px 20px rgba(47, 76, 193, 0.07);*/
   transition: all 0.3s ease-in-out;
   overflow: hidden;
   position: relative;
@@ -6446,4 +6452,18 @@ table thead th {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* Smooth transition */
+.mp-item {
+    transition: background-color 0.25s ease, transform 0.2s ease;
+    border-radius: 6px; /* to avoid sharp hover corners */
+}
+
+/* Desktop hover effect */
+@media (hover: hover) and (pointer: fine) {
+    .mp-item:hover {
+        background: #f5f8ff; /* ultra-soft blue */
+        transform: translateX(2px);
+    }
 }
