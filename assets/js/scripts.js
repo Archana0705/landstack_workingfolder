@@ -1577,12 +1577,23 @@ function displayVertexDetails(vertices) {
     vertexContainer.style.background = '#f9f9f9';
     vertexContainer.style.border = '1px solid #ddd';
 
-    // Add the title with a close button
+    // // Add the title with a close button
+    // const panelTitle = document.createElement('div');
+    // panelTitle.className = 'd-flex justify-content-between align-items-center';
+    // panelTitle.innerHTML = `
+    //     <h6 class="m-0"><i class="fa-solid fa-vector-square"></i> Vertex Information (${vertices.length} Vertices)</h6>
+    // `;
+
     const panelTitle = document.createElement('div');
-    panelTitle.className = 'd-flex justify-content-between align-items-center';
+    panelTitle.className = 'vertex-header-container';
+
     panelTitle.innerHTML = `
-        <h6 class="m-0"><i class="fa-solid fa-vector-square"></i> Vertex Information (${vertices.length} Vertices)</h6>
-    `;
+        <h6 class="vertex-header position-relative ps-4 m-0">
+            <i class="fa-solid fa-vector-square vertex-header-icon"></i>
+            Vertex Information (${vertices.length} Vertices)
+        </h6>
+    `;   
+
     // Create the table content
     let vertexTableContent = `
         <table class="table table-bordered table-striped mt-2">
