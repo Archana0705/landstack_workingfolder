@@ -143,8 +143,9 @@ const cropSeasonLoading = {
     kharif: false
 };
 let CURRENT_USER_ID = '1';
-const STORAGE_KEY = 'APP_BOOKMARKS';
+const STORAGE_KEY = window.STORAGE_KEY || "APP_BOOKMARKS";
 let theGeomData = {};
+let theLandDetails = {};
 var layerConfig = {};
 var geojsonSource = new ol.source.Vector();
 var selectionGeojsonSource = new ol.source.Vector(); // Create new source
@@ -405,6 +406,7 @@ function landDetailsShow(lat,lon){
                     }
                     addGeoJsonLayer(response_data.geojson_geom)
                     theGeomData = response_data.geojson_geom;
+                    theLandDetails = response_data;
                     displaySimplifiedInfo(response_data, lat, lon)
                     $(".error-message").empty().hide();
                 }else{
@@ -2027,7 +2029,7 @@ function fetchAregForUrban(urbanParams){
     enableSubPannelView();
     $(".pattaContainer").empty();
     $.ajax({
-            url: `${BASE_URL}/v1/tamil_nillam_urban_ownership`,
+            url: `${apiGateway}/v1/tamil_nillam_urban_ownership`,
         method: 'POST',
         headers: { 'X-APP-NAME': 'demo' },
             data: urbanParams,
@@ -3268,6 +3270,14 @@ function openIGRInfo(data, lat, long) {
     // ---------- ENTRY API ----------
 
     async function propertyTaxInfo(data) {
+
+        document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active', 'show'));
+        document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+
+        const defaultTab = document.querySelector('#tab-tax');
+        if (defaultTab) {
+            new bootstrap.Tab(defaultTab).show();
+        }
         if (typeof clearVertexLabels === 'function') clearVertexLabels();
         if (typeof facilitiesMarkerSourceClear === 'function') facilitiesMarkerSourceClear();
         if (typeof enableSubPannelView === 'function') enableSubPannelView();
@@ -3285,7 +3295,7 @@ function openIGRInfo(data, lat, long) {
             const buildings = await loadPropertyTaxData(data);
             console.log(buildings);
 
-            if (!Array.isArray(buildings) || buildings.length === 0) {
+            if (buildings.length === 0) {
                 ensureNoBuildingsStyles();
                 panel.html(`<div id="msgBox" class="message-box"></div>`);
                 showMessage('info', 'No building data found for the selected location.');
@@ -3316,15 +3326,6 @@ function openIGRInfo(data, lat, long) {
             } else {
                 showGisSelection(buildings);
             }
-
-            // setTimeout(() => {
-            //     try {
-            //         attachUtilityDropdownEvent("waterDropdown", JSON.parse(data.geojson_geom), "water_supply_consumer_location", "Water Supply");
-            //         attachUtilityDropdownEvent("sewerDropdown", JSON.parse(data.geojson_geom), "sewer_consumer_connection", "Sewer Consumer");
-            //         attachUtilityDropdownEvent("electricalDropdown", JSON.parse(data.geojson_geom), "consumer_location", "Electrical");
-            //     } catch (e) { console.debug('attachUtilityDropdownEvent skipped:', e); }
-            // }, 4000);
-
         } catch (err) {
             console.error('propertyTaxInfo flow failed:', err);
             panel.html('<div id="msgBox" class="message-box"></div>');
@@ -5070,7 +5071,7 @@ function updateAllLegends(layerConfig) {
 async function loadDistrict(districtCode, talukCode = null, villageCode = null, surveyNumber = null, subdivision = null, areaType = null, townCode = null, wardCode = null, blockCode = null) {
     try {
         const response = await ajaxPromise({
-            url: `${BASE_URL}/v2/admin_master_district`,
+            url: `${apiGateway}/district-dropdown`,
             method: 'GET',
             data: { 'request_type': 'district' },
             headers: { 'X-APP-NAME': 'demo' },
@@ -5088,7 +5089,7 @@ async function loadDistrict(districtCode, talukCode = null, villageCode = null, 
                 if (!districtCode) return;
 
                 const talukResponse = await ajaxPromise({
-                    url: `${BASE_URL}/v2/admin_master_taluk`,
+                    url: `${apiGateway}/taluk-dropdown`,
                     method: 'GET',
                     data: { district_code: districtCode, request_type: 'taluk' },
                     headers: { 'X-APP-NAME': 'demo' },
@@ -5107,7 +5108,7 @@ async function loadDistrict(districtCode, talukCode = null, villageCode = null, 
 
                         if (areaType === 'rural') {
                             const villageResponse = await ajaxPromise({
-                                url: `${BASE_URL}/v2/admin_master_village`,
+                                url: `${apiGateway}/village-dropdown`,
                                 method: 'GET',
                                 data: {
                                     district_code: districtCode,
@@ -5129,7 +5130,7 @@ async function loadDistrict(districtCode, talukCode = null, villageCode = null, 
                                     if (!villageCode) return;
 
                                     const surveyResponse = await ajaxPromise({
-                                        url: `${BASE_URL}/v2/admin_master_survey_number`,
+                                        url: `${apiGateway}/survey-dropdown`,
                                         method: 'GET',
                                         data: {
                                             district_code: districtCode,
@@ -5154,7 +5155,7 @@ async function loadDistrict(districtCode, talukCode = null, villageCode = null, 
                                             if (!surveyNumber) return;
 
                                             const subdivResponse = await ajaxPromise({
-                                                url: checkAregUrl,
+                                                url: `${apiGateway}/subdivision-dropdown`,
                                                 method: 'GET',
                                                 data: {
                                                     district_code: districtCode,
@@ -5183,7 +5184,7 @@ async function loadDistrict(districtCode, talukCode = null, villageCode = null, 
 
                         } else if (areaType === 'urban') {
                             const townResponse = await ajaxPromise({
-                                url: `${BASE_URL}/v2/admin_master_revenue_town`,
+                                url: `${apiGateway}/town-dropdown`,
                                 method: 'GET',
                                 data: { request_type: 'town', district_code: districtCode, taluk_code: talukCode },
                                 headers: { 'X-APP-NAME': 'demo' },
@@ -5201,7 +5202,7 @@ async function loadDistrict(districtCode, talukCode = null, villageCode = null, 
                                     if (!townCode) return;
 
                                     const wardResponse = await ajaxPromise({
-                                        url: `${BASE_URL}/v2/admin_master_revenue_ward`,
+                                        url: `${apiGateway}/ward-dropdown`,
                                         method: 'GET',
                                         data: { request_type: 'ward', district_code: districtCode, taluk_code: talukCode, town_code: townCode },
                                         headers: { 'X-APP-NAME': 'demo' },
@@ -5219,7 +5220,7 @@ async function loadDistrict(districtCode, talukCode = null, villageCode = null, 
                                             if (!wardCode) return;
 
                                             const blockResponse = await ajaxPromise({
-                                                url: `${BASE_URL}/v2/admin_master_revenue_block`,
+                                                url: `${apiGateway}/block-dropdown`,
                                                 method: 'GET',
                                                 data: {
                                                     request_type: 'revenue_block',
@@ -5243,7 +5244,7 @@ async function loadDistrict(districtCode, talukCode = null, villageCode = null, 
                                                     if (!blockCode) return;
 
                                                     const surveyResponse = await ajaxPromise({
-                                                        url: `${BASE_URL}/v2/admin_master_survey_number`,
+                                                        url: `${apiGateway}/survey-dropdown`,
                                                         method: 'GET',
                                                         data: {
                                                             request_type: 'survey_number',
@@ -5269,7 +5270,7 @@ async function loadDistrict(districtCode, talukCode = null, villageCode = null, 
                                                             if (!surveyNumber) return;
 
                                                             const subdivResponse = await ajaxPromise({
-                                                                url: checkAregUrl,
+                                                                url: `${apiGateway}/subdivision-dropdown`,
                                                                 method: 'GET',
                                                                 data: {
                                                                     district_code: districtCode,
@@ -5312,19 +5313,13 @@ async function loadDistrict(districtCode, talukCode = null, villageCode = null, 
     }
 }
 
-
-
-
-
-
-
 // Update Taluks based on District
 $('#district-dropdown').change(async function () {
     try {
         var districtCode = $(this).val();
         if (districtCode) {
             const response = await ajaxPromise({
-                url: `${BASE_URL}/v2/admin_master_taluk`,
+                url: `${apiGateway}/taluk-dropdown`,
                 method: 'GET',
                 data: { 'district_code': districtCode, 'request_type': 'taluk' },
                 headers: { 'X-APP-NAME': 'demo' },
@@ -5370,7 +5365,7 @@ $('#taluk-dropdown').change(async function () {
 async function loadTown(district_code,taluk_code) {
     try {
         const response = await ajaxPromise({
-            url: `${BASE_URL}/v2/admin_master_revenue_town`,
+            url: `${apiGateway}/town-dropdown`,
             method: 'GET',
             data: { 'request_type': 'town','district_code':district_code,'taluk_code':taluk_code },
             headers: { 'X-APP-NAME': 'demo' },
@@ -5412,7 +5407,7 @@ $('#town-dropdown').change(async function () {
 async function urbanWardRevenueCode(district_code, taluk_code,town_code,area_type) {
     try {
         const response = await ajaxPromise({
-            url: `${BASE_URL}/v2/admin_master_revenue_ward`,
+            url: `${apiGateway}/ward-dropdown`,
             method: 'GET',
             data: { 'request_type': 'ward','district_code':district_code,'taluk_code':taluk_code,'town_code':town_code },
             headers: { 'X-APP-NAME': 'demo' },
@@ -5456,7 +5451,7 @@ $('#ward-dropdown').change(async function () {
 async function urbanBlockRevenueCode(district_code, taluk_code,town_code,ward_code) {
     try {
         const response = await ajaxPromise({
-            url: `${BASE_URL}/v2/admin_master_revenue_block`,
+            url: `${apiGateway}/block-dropdown`,
             method: 'GET',
             data: { 'request_type': 'revenue_block','district_code':district_code,'taluk_code':taluk_code,'town_code':town_code,'ward_code':ward_code },
             headers: { 'X-APP-NAME': 'demo' },
@@ -5501,7 +5496,7 @@ $('#block-dropdown').change(async function () {
 async function urbanSurveyNumberRevenueCode(district_code, taluk_code,town_code,ward_code,block_code,area_type) {
     try {
         const response = await ajaxPromise({
-            url: `${BASE_URL}/v2/admin_master_survey_number`,
+            url: `${apiGateway}/survey-dropdown`,
             method: 'GET',
             data: { 'request_type': 'survey_number','district_code':district_code,'taluk_code':taluk_code,'town_code':town_code,'ward_code':ward_code,'block_code':block_code,'area_type':area_type },
             headers: { 'X-APP-NAME': 'demo' },
@@ -5546,7 +5541,7 @@ async function loadRevenueVillage(district_code, taluk_code, area_type) {
     try {
         if (district_code && taluk_code) {
             const response = await ajaxPromise({
-                url: `${BASE_URL}/v2/admin_master_village`,
+                url: `${apiGateway}/village-dropdown`,
                 method: 'GET',
                 data: { 'district_code': district_code, 'taluk_code': taluk_code, 'request_type': 'revenue_village' },
                 headers: { 'X-APP-NAME': 'demo' },
@@ -5581,7 +5576,7 @@ $('#village-dropdown').change(async function () {
         // var data_type = getDataFetchType();
         if (district_code && taluk_code && village_code && area_type ) {
             const response = await ajaxPromise({
-                url: `${BASE_URL}/v2/admin_master_survey_number`,
+                url: `${apiGateway}/survey-dropdown`,
                 method: 'GET',
                 data: { 'district_code': district_code, 'taluk_code': taluk_code, 'revenue_village_code': village_code, 'area_type': area_type, 'data_type': 'cadastral', 'request_type': 'survey_number' },
                 headers: { 'X-APP-NAME': 'demo' },
@@ -5617,7 +5612,7 @@ $('#survey-number-dropdown').change(async function () {
         // var data_type = getDataFetchType();
         if (district_code && taluk_code && village_code && survey_number && area_type ) {
             const response = await ajaxPromise({
-                url: checkAregUrl,
+                url: `${apiGateway}/subdivision-dropdown`,
                 method: 'GET',
                 data: { 'district_code': district_code, 'taluk_code': taluk_code, 'village_code': village_code, 'survey_number': survey_number, 'sub_division_number':'jjj',area_type:area_type },
                 headers: { 'X-APP-NAME': 'demo' },
@@ -8097,47 +8092,230 @@ function JSBIconInfo(data, lat, long) {
 }
 
 
+// ---- Config / constants ----
 const bmModal = document.getElementById("bmModal");
 const closeBmModal = document.getElementById("closeBmModal");
 
-const accordionItems = [
-  // { icon:'fa-landmark', name:'Patta / Sketch' },
-  // { icon:'fa-vector-square', name:'Vertex' },
-  // { icon:'fa-coins', name:'G-Value / EC' },
-  // { icon:'fa-border-all', name:'Boundary' },
-  // { icon:'fa-seedling', name:'Thematic / Crop' },
-  // { icon:'fa-map', name:'M Plan' },
-  // { icon:'fa-building-circle-check', name:'N Facility' },
-  { icon:'fa-file-invoice', name:'Property Tax / Utility' },
-  // { icon:'fa-stamp', name:'Layout' }
-];
+// store coords & id of the currently opened bookmark
+let currentBookmarkLat = null;
+let currentBookmarkLng = null;
+let currentBookmarkId = null;
 
-/* CLICK Bookmark Card */
-document.querySelectorAll(".bookmark-card").forEach(card => {
-  card.addEventListener("click", function() {
+// which section this bookmark belongs to (taken from data-section of clicked button)
+let lastBookmarkSection = null;
 
-    document.getElementById("bmTitle").innerText = 
-        this.querySelector(".bm-title")?.innerText || "Bookmark";
+/* Small helper to safely read values */
+function safe(val, fallback = "-") {
+  if (val === null || val === undefined || val === "") return fallback;
+  return String(val);
+}
 
-    document.getElementById("bmCoords").innerText =
-        this.querySelector(".bm-coords")?.innerText || "";
+/* ---- LocalStorage helpers ---- */
+function getBookmarks() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
 
-    loadAccordion();  // Build accordions
-    bmModal.style.display = "flex";
+function saveBookmarks(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+/* Get the bookmark object from localStorage by id */
+function getCurrentBookmark() {
+  if (!currentBookmarkId) return null;
+  try {
+    const all = getBookmarks();
+    return all.find((b) => b.id === currentBookmarkId) || null;
+  } catch (err) {
+    console.error("Error reading bookmarks from localStorage", err);
+    return null;
+  }
+}
+
+/* Update button & list state based on current lat/long */
+function updateBookmarkButtonState() {
+  const lat = $("#latitude").val() || "";
+  const long = $("#longitude").val() || "";
+  const bookmarks = getBookmarks().filter((bm) => bm.userId === CURRENT_USER_ID);
+
+  const bm = bookmarks.find(
+    (b) => String(b.lat) === String(lat) && String(b.long) === String(long)
+  );
+
+  // Toggle button color/state
+  document.querySelectorAll(".btn-icon-bookmark").forEach((btn) => {
+    btn.classList.remove("bookmarked");
+
+    if (!bm) return;
+
+    const section = (btn.dataset.section || "").toLowerCase().trim();
+
+    if (section === "land info" && bm.landDetails) {
+      btn.classList.add("bookmarked");
+    }
+    if (section === "property tax info" && bm.propertyTax) {
+      btn.classList.add("bookmarked");
+    }
+    if (
+      (section === "utilities info" || section === "utility info") &&
+      bm.utilities
+    ) {
+      btn.classList.add("bookmarked");
+    }
   });
-});
 
-/* Close Modal */
-closeBmModal.addEventListener("click", () => {
-  bmModal.style.display = "none";
-});
+  // Highlight matching card in bookmark list
+  $("#bookmarkItems .bookmark-card").each(function () {
+    const $card = $(this);
+    const clat = $card.data("lat");
+    const clong = $card.data("long");
+    if (String(clat) === String(lat) && String(clong) === String(long)) {
+      $card.addClass("bm-current");
+    } else {
+      $card.removeClass("bm-current");
+    }
+  });
+}
 
-/* Build Dynamic Accordions */
+/* Build Dynamic Accordions (based on available data in bookmark) */
 function loadAccordion() {
   const container = document.getElementById("bmAccordion");
   container.innerHTML = "";
 
+  const bookmark = getCurrentBookmark();
+  if (!bookmark) {
+    container.innerHTML = `<p class="p-2">No bookmark data found.</p>`;
+    return;
+  }
+
+  // Parse landDetails JSON if present
+  let landDetails = null;
+  if (bookmark.landDetails) {
+    try {
+      landDetails =
+        typeof bookmark.landDetails === "string"
+          ? JSON.parse(bookmark.landDetails)
+          : bookmark.landDetails;
+    } catch (err) {
+      console.error("Error parsing landDetails", err);
+    }
+  }
+
+  // Build accordion items list based on data presence
+  const accordionItems = [];
+
+  if (landDetails) {
+    accordionItems.push({
+      key: "land",
+      icon: "fa-map-location-dot",
+      name: "Land Details",
+    });
+  }
+
+  if (bookmark.propertyTax) {
+    accordionItems.push({
+      key: "pt",
+      icon: "fa-file-invoice",
+      name: "Property Tax",
+    });
+  }
+
+  if (bookmark.utilities) {
+    accordionItems.push({
+      key: "util",
+      icon: "fa-bolt",
+      name: "Utilities",
+    });
+  }
+
+  if (!accordionItems.length) {
+    container.innerHTML = `<p class="p-2">No details to display for this bookmark.</p>`;
+    return;
+  }
+
+  // Build HTML for each accordion item
   accordionItems.forEach((item, index) => {
+    let bodyHtml = "";
+
+    if (item.key === "land" && landDetails) {
+      const d = landDetails;
+
+      const districtEn = safe(d.district_name);
+      const districtTa = safe(d.district_tamil_name);
+      const talukEn = safe(d.taluk_name);
+      const talukTa = safe(d.taluk_tamil_name);
+      const villageEn = safe(d.village_name);
+      const villageTa = safe(d.village_tamil_name);
+      const lgdVillageCode = safe(d.lgd_village_code);
+      const surveyNo = safe(d.survey_number);
+      const subDiv = safe(d.sub_division);
+
+      bodyHtml = `
+        <div class="bm-info-box">
+          <!-- Land details card -->
+          <div class="survey-card">
+            <p class="mb-1" style="text-align:right;">
+              <i class="fa fa-eye js-landview" title="View Land"></i>
+            </p>
+
+            <!-- First row: District / Taluk -->
+            <div class="survey-row survey-row-top">
+              <div class="field-box">
+                <div class="field-label">DISTRICT</div>
+                <div class="field-value-en">${districtEn}</div>
+                <div class="field-value-ta">${districtTa}</div>
+              </div>
+
+              <div class="field-box">
+                <div class="field-label">TALUK</div>
+                <div class="field-value-en">${talukEn}</div>
+                <div class="field-value-ta">${talukTa}</div>
+              </div>
+            </div>
+
+            <!-- Second row: Village -->
+            <div class="survey-row">
+              <div class="town-box">
+                <span class="town-label">Village:</span>
+                <span class="town-value">${villageEn} ${villageTa}</span>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      `;
+    }
+
+    if (item.key === "pt") {
+      bodyHtml = `
+        <div class="bm-info-box">
+          <h6>Property Tax Details</h6>
+          <pre class="small mb-0">${
+            bookmark.propertyTax
+              ? safe(JSON.stringify(bookmark.propertyTax, null, 2))
+              : "No property tax data saved for this bookmark."
+          }</pre>
+        </div>
+      `;
+    }
+
+    if (item.key === "util") {
+      bodyHtml = `
+        <div class="bm-info-box">
+          <h6>Utilities Details</h6>
+          <pre class="small mb-0">${
+            bookmark.utilities
+              ? safe(JSON.stringify(bookmark.utilities, null, 2))
+              : "No utilities data saved for this bookmark."
+          }</pre>
+        </div>
+      `;
+    }
+
     container.innerHTML += `
       <div class="bm-accordion-item">
         <div class="bm-accordion-header" data-acc="${index}">
@@ -8145,238 +8323,373 @@ function loadAccordion() {
           <i class="fa-solid fa-chevron-down"></i>
         </div>
 
-        <div class="bm-accordion-content" id="acc-${index}">
-          <!--<div class="bm-breadcrumb">
-            Home <i class="fa-solid fa-chevron-right"></i> 
-            Bookmarks <i class="fa-solid fa-chevron-right"></i>
-            ${item.name}
-          </div> -->
-
-          <div class="bm-info-box">
-                <!-- Card -->
-            <div class="survey-card">
-            <p class="mb-1" style="text-align:right;">
-                <i class="fa fa-eye" id="landview" title="View Land"></i>
-            </p>
-            <!-- First row: District / Taluk -->
-            <div class="survey-row survey-row-top">
-                <div class="field-box">
-                <div class="field-label">DISTRICT</div>
-                <div class="field-value-en">Kancheepuram</div>
-                <div class="field-value-ta">காஞ்சீபுரம்</div>
-                </div>
-
-                <div class="field-box">
-                <div class="field-label">TALUK</div>
-                <div class="field-value-en">Kancheepuram</div>
-                <div class="field-value-ta">காஞ்சீபுரம்</div>
-                </div>
-            </div>
-
-            <!-- Second row: Town / Ward / Block -->
-            <div class="survey-row">
-                <div class="town-box">
-                <span class="town-label">Town:</span>
-                <span class="town-value">Kancheepuram காஞ்சீபுரம்</span>
-                <span class="town-label">&nbsp;/ R.Ward:</span>
-                <span class="town-value">netteri நெட்டேரி</span>
-                <span class="town-label">&nbsp;/ R.Block:</span>
-                <span class="town-value">Block-2 பிளாக்-2</span>
-                </div>
-            </div>
-
-            <!-- Bottom row -->
-            <div class="survey-row survey-row-bottom">
-                <div class="bottom-item">
-                <span class="icon-dot"></span>
-                <span class="bottom-label">Village LGD Code:</span>
-                <span class="bottom-value">-(urban)</span>
-                </div>
-
-                <div class="bottom-item">
-                <span class="icon-hash"></span>
-                <span class="bottom-label">Survey No:</span>
-                <span class="bottom-value strong">73</span>
-                </div>
-
-                <div class="bottom-item">
-                <span class="icon-sd"></span>
-                <span class="bottom-label">Sub Division:</span>
-                <span class="bottom-value strong">2</span>
-                </div>
-            </div>
-            </div>
-            <div class="property-tax field-box mt-3">
-            <label>Property Details:</label>
-                <div id="gisSelectionList" class="gis-selection-grid" role="list"><div class="gis-property" role="article" aria-labelledby="prop-0">
-                    <div class="gis-top">
-                        <div class="prop-info">
-                            <h6 id="prop-0"></h6>
-                        </div>
-                    </div>
-
-                    <div class="gis-building-row" role="button" tabindex="0" data-idx="0">
-                        <div class="gis-building-left">
-                            <div class="b-icon"><i class="fa-solid fa-building"></i></div>
-                            <div class="b-title">Building ID: Building-1</div>
-                        </div>
-                    </div>
-                </div><div class="gis-property" role="article" aria-labelledby="prop-1">
-                    <div class="gis-top">
-                        <div class="prop-info">
-                            <h6 id="prop-1"></h6>
-                        </div>
-                    </div>
-
-                    <div class="gis-building-row" role="button" tabindex="0" data-idx="1">
-                        <div class="gis-building-left">
-                            <div class="b-icon"><i class="fa-solid fa-building"></i></div>
-                            <div class="b-title">Building ID: Building-2</div>
-                        </div>
-                    </div>
-                </div><div class="gis-property" role="article" aria-labelledby="prop-2">
-                    <div class="gis-top">
-                        <div class="prop-info">
-                            <h6 id="prop-2"></h6>
-                        </div>
-                    </div>
-
-                    <div class="gis-building-row" role="button" tabindex="0" data-idx="2">
-                        <div class="gis-building-left">
-                            <div class="b-icon"><i class="fa-solid fa-building"></i></div>
-                            <div class="b-title">Building ID: Building-3</div>
-                        </div>
-                    </div>
-                </div><div class="gis-property" role="article" aria-labelledby="prop-3">
-                    <div class="gis-top">
-                        <div class="prop-info">
-                            <h6 id="prop-3"></h6>
-                        </div>
-                    </div>
-
-                </div></div>
-            </div>
-
-          </div>
+        <div class="bm-accordion-content" id="acc-${index}" style="display:none;">
+          ${bodyHtml}
         </div>
       </div>
     `;
   });
 
   // Default: Open first accordion
-  document.getElementById("acc-0").style.display = "block";
+  const first = document.getElementById("acc-0");
+  if (first) first.style.display = "block";
 
   attachAccordionEvents();
 }
 
 /* Accordion Toggle Logic */
 function attachAccordionEvents() {
-  document.querySelectorAll(".bm-accordion-header").forEach(header => {
+  document.querySelectorAll(".bm-accordion-header").forEach((header) => {
     header.addEventListener("click", function () {
       const id = this.getAttribute("data-acc");
       const box = document.getElementById("acc-" + id);
 
       // Collapse all
-      document.querySelectorAll(".bm-accordion-content")
-        .forEach(c => c.style.display = "none");
+      document
+        .querySelectorAll(".bm-accordion-content")
+        .forEach((c) => (c.style.display = "none"));
 
       // Expand selected
-      box.style.display = "block";
+      if (box) box.style.display = "block";
     });
   });
 }
 
-$(document).on("click", "#landview", function () {
-    landDetailsShow(12.853568,79.687258);
-    $("#closeBmModal").trigger("click");
-    $("#parcelPopup").show();
+/* Eye click -> go to saved bookmark location */
+$(document).on("click", ".js-landview", function () {
+  if (currentBookmarkLat != null && currentBookmarkLng != null) {
+        // Clear existing markers
+        markerSource.clear();
+
+        // Project coordinates and create marker
+        const coord = ol.proj.fromLonLat([currentBookmarkLng, currentBookmarkLat]);
+        const markerFeature = new ol.Feature({
+            geometry: new ol.geom.Point(coord)
+        });
+        markerSource.addFeature(markerFeature);
+        landDetailsShow(currentBookmarkLat, currentBookmarkLng);
+  }
+  $("#closeBmModal").trigger("click");
+  $("#parcelPopup").show();
 });
 
-function getBookmarks() {
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-    } catch {
-        return [];
+/**
+ * Add or update bookmark
+ * If same (lat, long) exists -> update that record (merge sections)
+ */
+function addBookmark({ userId, name, description, section }) {
+  const bookmarks = getBookmarks();
+
+  const lat = $("#latitude").val() || "";
+  const long = $("#longitude").val() || "";
+  const uid = userId || CURRENT_USER_ID;
+
+  const sectionRaw = (section || lastBookmarkSection || "").toLowerCase().trim();
+
+  // Find existing bookmark with same user + lat + long
+  let bm = bookmarks.find(
+    (b) =>
+      b.userId === uid &&
+      String(b.lat) === String(lat) &&
+      String(b.long) === String(long)
+  );
+
+  if (!bm) {
+    // create new
+    bm = {
+      id: "bm_" + Date.now(),
+      userId: uid,
+      name,
+      description,
+      createdAt: new Date().toISOString(),
+      lat,
+      long,
+      landDetails: null,
+      propertyTax: null,
+      utilities: null,
+      section: [], // list of sections used
+    };
+    bookmarks.push(bm);
+  } else {
+    // update name/desc only if provided
+    if (name) bm.name = name;
+    if (description) bm.description = description;
+    if (!Array.isArray(bm.section)) {
+      bm.section = bm.section ? [bm.section] : [];
     }
+  }
+
+  // Land details – usually available for any section
+  if (typeof theLandDetails !== "undefined" && theLandDetails) {
+    bm.landDetails = JSON.stringify(theLandDetails);
+  }
+
+  // Section-specific data
+  if (sectionRaw === "property tax info") {
+    if (typeof window.currentPropertyTax !== "undefined") {
+      bm.propertyTax = window.currentPropertyTax;
+    }
+  } else if (sectionRaw === "utilities info" || sectionRaw === "utility info") {
+    if (typeof window.currentUtilities !== "undefined") {
+      bm.utilities = window.currentUtilities;
+    }
+  } else if (sectionRaw === "land info") {
+    // nothing extra; only landDetails
+  }
+
+  // Track sections used
+  const originalLabel = section || lastBookmarkSection;
+  if (originalLabel) {
+    if (!Array.isArray(bm.section)) bm.section = [];
+    if (!bm.section.includes(originalLabel)) {
+      bm.section.push(originalLabel);
+    }
+  }
+
+  saveBookmarks(bookmarks);
 }
 
-function saveBookmarks(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-}
-
-function addBookmark({ userId, name, description }) {
-    const bookmarks = getBookmarks();
-
-    bookmarks.push({
-        id: 'bm_' + Date.now(),
-        userId: userId || CURRENT_USER_ID,
-        name,
-        description,
-        createdAt: new Date().toISOString(),
-        lat: $("#latitude").val() || '',
-        long: $("#longitude").val() || ''
-    });
-
-    saveBookmarks(bookmarks);
-}
-
+/* Delete bookmark */
 function deleteBookmark(id) {
-    const bookmarks = getBookmarks();
-    const filtered = bookmarks.filter(bm => bm.id !== id);
-    saveBookmarks(filtered);
+  const bookmarks = getBookmarks();
+  const filtered = bookmarks.filter((bm) => bm.id !== id);
+  saveBookmarks(filtered);
 }
+
+/* ---- Render bookmark list ---- */
 function renderBookmarksDropdown() {
-    const bookmarks = getBookmarks().filter(bm => bm.userId === CURRENT_USER_ID);
-    const $container = $('#bookmarkItems');
-    $container.empty();
+  const bookmarks = getBookmarks().filter(
+    (bm) => bm.userId === CURRENT_USER_ID
+  );
+  const $container = $("#bookmarkItems");
+  $container.empty();
 
-    if (!bookmarks.length) {
-        $container.append(`<div class="p-2 text-muted small">No bookmarks saved.</div>`);
-        return;
-    }
+  const currentLat = $("#latitude").val() || "";
+  const currentLong = $("#longitude").val() || "";
 
-    bookmarks.forEach(bm => {
-        $container.append(`
-            <div class="bookmark-card" data-id="${bm.id}">
-                <div class="bm-icon"><i class="fa-solid fa-bookmark"></i></div>
-                <div class="bm-info">
-                    <a href="#" class="bm-title js-bookmark-goto">${bm.name}</a>
-                    <div class="bm-coords">${bm.lat}, ${bm.long}</div>
-                    ${bm.description ? `<div class="bm-desc small text-muted">${bm.description}</div>` : ''}
-                </div>
-                <button class="bm-delete"><i class="fa-solid fa-trash"></i></button>
-            </div>
-        `);
-    });
+  if (!bookmarks.length) {
+    $container.append(
+      `<div class="p-2 text-muted small">No bookmarks saved.</div>`
+    );
+    updateBookmarkButtonState();
+    return;
+  }
+
+  bookmarks.forEach((bm) => {
+    const isCurrent =
+      String(bm.lat) === String(currentLat) &&
+      String(bm.long) === String(currentLong);
+
+    $container.append(`
+      <div class="bookmark-card ${isCurrent ? "bm-current" : ""}" 
+           data-id="${bm.id}"
+           data-lat="${bm.lat}"
+           data-long="${bm.long}">
+        <div class="bm-icon"><i class="fa-solid fa-bookmark"></i></div>
+        <div class="bm-info">
+          <a href="#" class="bm-title js-bookmark-goto">${bm.name}</a>
+          <div class="bm-coords">${bm.lat}, ${bm.long}</div>
+          ${
+            bm.description
+              ? `<div class="bm-desc small text-muted">${bm.description}</div>`
+              : ""
+          }
+        </div>
+        <button class="bm-delete" type="button">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </div>
+    `);
+  });
+
+  updateBookmarkButtonState();
 }
-$(document).on('click', '#bm2Save', function () {
-    const name = $('#bm2Name').val().trim();
-    const description = $('#bm2Desc').val().trim();
 
-    if (!name) {
-        alert('Please enter a name for the bookmark.');
-        return;
+/* ---- Save new bookmark (from popover) ---- */
+$(document).on("click", "#bm2Save", function () {
+  const name = $("#bm2Name").val().trim();
+  const description = $("#bm2Desc").val().trim();
+
+  if (!name) {
+    alert("Please enter a name for the bookmark.");
+    return;
+  }
+
+  addBookmark({
+    userId: CURRENT_USER_ID,
+    name,
+    description,
+    section: lastBookmarkSection, // from data-section of the clicked button
+  });
+
+  $("#bm2Name").val("");
+  $("#bm2Desc").val("");
+  $("#bookmarkPanel").hide();
+
+  renderBookmarksDropdown();
+
+  const pop = document.getElementById("bm2Popover");
+  const overlay = document.getElementById("bm2Overlay");
+  pop.classList.remove("bm2-active");
+  overlay.classList.remove("bm2-active");
+});
+
+/* ---- Delete bookmark ---- */
+$(document).on("click", ".bm-delete", function (e) {
+  e.stopPropagation(); // prevent card click from firing
+
+  const id = $(this).closest(".bookmark-card").data("id");
+  deleteBookmark(id);
+  renderBookmarksDropdown();
+
+  // If deleted bookmark is currently open in modal, close the modal
+  if (currentBookmarkId && currentBookmarkId === String(id)) {
+    $("#closeBmModal").trigger("click");
+  }
+});
+
+/* CLICK Bookmark Card (open modal) */
+document.addEventListener("click", function (e) {
+  // if click is on delete button or its children, ignore (delete handler will handle)
+  if (e.target.closest(".bm-delete")) return;
+
+  const card = e.target.closest(".bookmark-card");
+  if (!card) return;
+
+  currentBookmarkId = card.dataset.id || null;
+
+  // title & coords display
+  document.getElementById("bmTitle").innerText =
+    card.querySelector(".bm-title")?.innerText || "Bookmark";
+
+  const coordText = card.querySelector(".bm-coords")?.innerText || "";
+  document.getElementById("bmCoords").innerText = coordText;
+
+  // get coords from data attributes
+  currentBookmarkLat = parseFloat(card.dataset.lat || "");
+  currentBookmarkLng = parseFloat(card.dataset.long || "");
+
+  // build accordion + open modal
+  loadAccordion();
+  bmModal.style.display = "flex";
+});
+
+/* Close Modal */
+closeBmModal.addEventListener("click", () => {
+  bmModal.style.display = "none";
+  currentBookmarkId = null;
+});
+
+$(document).ready(function () {
+  renderBookmarksDropdown();
+  updateBookmarkButtonState();
+
+  // if lat/long fields change, refresh bookmark state
+  $(document).on("change", "#latitude, #longitude", updateBookmarkButtonState);
+});
+
+/* Popover / Bookmark icon click handling */
+document.addEventListener("DOMContentLoaded", () => {
+  const triggerButtons = document.querySelectorAll(".btn-icon-bookmark"); // ALL bookmark icons
+  const pop = document.getElementById("bm2Popover");
+  const overlay = document.getElementById("bm2Overlay");
+  const closeBtn = document.getElementById("bm2Close");
+  const cancelBtn = document.getElementById("bm2Cancel");
+
+  let currentAnchor = null; // which button opened the popover
+
+  function positionPopover() {
+    if (!currentAnchor) return;
+
+    const btnRect = currentAnchor.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+
+    // Position above & centered on the clicked icon
+    const topPos = window.scrollY + btnRect.top - popRect.height - 8; // 8px gap
+    const leftPos =
+      window.scrollX + btnRect.left + (btnRect.width - popRect.width) / 2;
+
+    pop.style.top = `${topPos}px`;
+    pop.style.left = `${leftPos}px`;
+  }
+
+  function openPopoverFor(btn) {
+    currentAnchor = btn;
+
+    // Save section from data-section of clicked button
+    lastBookmarkSection = btn.dataset.section || null; // "Land Info", "Property Tax Info", etc.
+
+    // Optional: pre-fill name based on button data
+    const bmNameInput = document.getElementById("bm2Name");
+    if (bmNameInput) {
+      const label =
+        btn.dataset.section ||
+        btn.dataset.propertytax ||
+        btn.getAttribute("title") ||
+        "";
+      if (label) bmNameInput.value = label;
     }
 
-    addBookmark({
-        userId: CURRENT_USER_ID,
-        name,
-        description
+    pop.classList.add("bm2-active");
+    overlay.classList.add("bm2-active");
+
+    // Wait for CSS to apply then position
+    requestAnimationFrame(positionPopover);
+  }
+
+  function closePopover() {
+    pop.classList.remove("bm2-active");
+    overlay.classList.remove("bm2-active");
+    currentAnchor = null;
+  }
+
+  // Click on any bookmark button
+  triggerButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+
+      const section = btn.dataset.section || null;
+      lastBookmarkSection = section;
+
+      const lat = $("#latitude").val() || "";
+      const long = $("#longitude").val() || "";
+      const bookmarks = getBookmarks().filter(
+        (bm) => bm.userId === CURRENT_USER_ID
+      );
+      const existing = bookmarks.find(
+        (b) =>
+          String(b.lat) === String(lat) && String(b.long) === String(long)
+      );
+
+      if (existing) {
+        // Same lat/long already bookmarked → don't ask name, just update existing
+        addBookmark({
+          userId: CURRENT_USER_ID,
+          name: null, // don't override
+          description: null,
+          section: section,
+        });
+        renderBookmarksDropdown();
+        updateBookmarkButtonState();
+        return; // no popover
+      }
+
+      // If already open for same button, toggle close
+      if (pop.classList.contains("bm2-active") && currentAnchor === btn) {
+        closePopover();
+      } else {
+        openPopoverFor(btn);
+      }
     });
+  });
 
-    $('#bm2Name').val('');
-    $('#bm2Desc').val('');
-    $('#bookmarkPanel').hide();
+  closeBtn.addEventListener("click", closePopover);
+  cancelBtn.addEventListener("click", closePopover);
+  overlay.addEventListener("click", closePopover);
 
-    renderBookmarksDropdown();
+  window.addEventListener("scroll", positionPopover);
+  window.addEventListener("resize", positionPopover);
 });
 
-$(document).on('click', '.bm-delete', function () {
-    const id = $(this).closest('.bookmark-card').data('id');
-    deleteBookmark(id);
-    renderBookmarksDropdown();
-});
-$(document).ready(function () {
-    renderBookmarksDropdown();
-});
+
+
