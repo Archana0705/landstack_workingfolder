@@ -4401,7 +4401,7 @@ tr:nth-child(odd) td {
 
 
 /* Enhanced Section Header */
-.titleText {
+/*.titleText {
   position: relative;
   font-size: 14px;
   font-weight: 700;
@@ -4415,30 +4415,27 @@ tr:nth-child(odd) td {
   -webkit-text-fill-color: transparent;
   letter-spacing: 0.2px;
   text-shadow: 0 1px 1px rgba(0,0,0,0.05);
-}
+}*/
 
-/* Icon before heading */
-.titleText::before {
-  content: "\f51e"; /* Font Awesome: fa-coins */
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
-  color: #2f4cc1;
-  background: rgba(47, 76, 193, 0.1);
-  border-radius: 8px;
-  width: 26px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%) rotate(0deg);
-  transition: all 0.3s ease;
-}
 
 /* Subtle animation when section appears */
 .titleText {
-  animation: fadeInSlide 0.5s ease-out both;
+    animation: fadeInSlide 0.5s ease-out both;
+    position: relative;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+}   
+
+.titleText .title-icon {
+    background: rgba(47, 76, 193, 0.1);
+    color: #2f4cc1;
+    padding: 6px;
+    border-radius: 8px;
+    font-size: 16px;
 }
 
 @keyframes fadeInSlide {
@@ -6658,4 +6655,160 @@ table thead {
     color: #1e3a8a;
     font-weight: 600;
     margin-bottom: 10px;
+}
+
+/*thematic*/
+/* Card container */
+.crop-premium-card {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e1e5ef;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+/* Premium Header Wrapper */
+.crop-header-premium {
+    background: linear-gradient(90deg, #f7faff, #eef2ff);
+    padding: 10px 12px; 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #dfe4f2;
+}
+
+/* Left side (icon + title) */
+.crop-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Title text */
+.crop-header-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a2a3a;
+}
+
+/* Header Icon */
+.crop-header-icon {
+    font-size: 16px;
+    color: #4169e1;
+    background: #e7edff;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+/* Toggle Button (same functionality, better design) */
+.crop-header-toggle {
+    background: linear-gradient(145deg, #2f4cc1, #1c3bb3);
+/*    background: #4169e1;*/
+    color: #fff !important;
+    border: none;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+/*    transition: 0.25s ease;*/
+}
+
+.crop-season-card:hover {
+    transform: translateY(-2px);
+    transition: 0.2s ease;
+}
+
+
+.crop-header-toggle:hover {
+    background: #2e4cca;
+    transform: translateY(-1px);
+}
+
+.crop-header-toggle i {
+    font-size: 14px;
+}
+
+/*thematic*/
+
+/* PREMIUM INNER DETAILS CARD */
+.crop-inner-card {
+    background: linear-gradient(145deg, #fdfcff, #f4f6ff);
+    border: 1px solid #e3e7ff;
+    border-radius: 14px;
+    padding: 14px 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(47, 76, 193, 0.08);
+    animation: cropCardFadeIn 0.4s ease both;
+}
+
+/* Left blue accent bar ONLY for inner crop card */
+.crop-inner-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #2f4cc1;
+    border-radius: 14px 0 0 14px;
+}
+
+/* Rows inside card */
+.crop-inner-card .crop-item {
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(47, 76, 193, 0.12);
+    display: flex;
+    justify-content: space-between;
+}
+
+.crop-inner-card .crop-item:last-child {
+    border-bottom: none;
+}
+
+.crop-inner-card .crop-item span:first-child {
+    color: #6c7a91;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.crop-inner-card .crop-item span:last-child {
+    color: #1b2b5d;
+    font-weight: 600;
+}
+
+.crop-inner-card .crop-source {
+    font-size: 12px;
+    color: #7f8bad;
+    margin-top: 6px;
+}
+/* Classification block (only this row uses vertical layout) */
+.crop-classification {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+/* Label */
+.crop-classification .crop-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #1a3d5b;
+    margin-bottom: 4px;
+}
+
+/* Value with pill background */
+.crop-classification .crop-value {
+    font-size: 13px;
+    line-height: 1.35;
+    color: #333;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #f5f8ff;
+    border: 1px solid #e2e8ff;
+    display: inline-block;
+    max-width: 100%;
+    word-break: break-word; /* important for long classification text */
 }

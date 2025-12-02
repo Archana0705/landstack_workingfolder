@@ -5933,33 +5933,76 @@ function cropDetails() {
         { key: 'kharif', label: 'KHARIF - 2024' }
     ];
 
+    // seasons.forEach(s => {
+    //     const card = document.createElement('div');
+    //     card.className = 'border rounded mb-2';
+
+    //     const header = document.createElement('div');
+    //     header.className = 'd-flex justify-content-between align-items-center px-3 py-2 bg-light';
+
+    //     const nameSpan = document.createElement('span');
+    //     nameSpan.className = 'fw-bold';
+    //     nameSpan.textContent = s.label;
+    //     header.appendChild(nameSpan);
+
+    //     const btn = document.createElement('button');
+    //     btn.type = 'button';
+    //     btn.className = 'btn btn-sm btn-link text-decoration-none season-toggle';
+    //     btn.setAttribute('data-season', s.key); // 'rabi' | 'kharif'
+    //     btn.innerHTML = `<i class="bi bi-eye me-1"></i><span>View</span>`;
+    //     header.appendChild(btn);
+
+    //     const body = document.createElement('div');
+    //     body.className = 'px-3 py-2 d-none season-body';
+    //     body.id = `crop-${s.key}-body`;
+
+    //     card.appendChild(header);
+    //     card.appendChild(body);
+    //     cropContainer.appendChild(card);
+    // });
+
+
     seasons.forEach(s => {
-        const card = document.createElement('div');
-        card.className = 'border rounded mb-2';
+    const card = document.createElement('div');
+    card.className = 'crop-premium-card mb-2';
 
-        const header = document.createElement('div');
-        header.className = 'd-flex justify-content-between align-items-center px-3 py-2 bg-light';
+    // Premium Header
+    const header = document.createElement('div');
+    header.className = 'crop-header-premium';
 
-        const nameSpan = document.createElement('span');
-        nameSpan.className = 'fw-bold';
-        nameSpan.textContent = s.label;
-        header.appendChild(nameSpan);
+    // Left section (icon + title)
+    const left = document.createElement('div');
+    left.className = 'crop-header-left';
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn btn-sm btn-link text-decoration-none season-toggle';
-        btn.setAttribute('data-season', s.key); // 'rabi' | 'kharif'
-        btn.innerHTML = `<i class="bi bi-eye me-1"></i><span>View</span>`;
-        header.appendChild(btn);
+    const icon = document.createElement('i');
+    icon.className = 'fa-solid fa-wheat-awn crop-header-icon';
+    left.appendChild(icon);
 
-        const body = document.createElement('div');
-        body.className = 'px-3 py-2 d-none season-body';
-        body.id = `crop-${s.key}-body`;
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'crop-header-title';
+    nameSpan.textContent = s.label;
+    left.appendChild(nameSpan);
 
-        card.appendChild(header);
-        card.appendChild(body);
-        cropContainer.appendChild(card);
-    });
+    header.appendChild(left);
+
+    // Toggle button (kept same functionality)
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'crop-header-toggle season-toggle';
+    btn.setAttribute('data-season', s.key);
+    btn.innerHTML = `<i class="bi bi-eye me-1"></i><span>View</span>`;
+    header.appendChild(btn);
+
+    // Body (unchanged)
+    const body = document.createElement('div');
+    body.className = 'px-3 py-2 d-none season-body';
+    body.id = `crop-${s.key}-body`;
+
+    card.appendChild(header);
+    card.appendChild(body);
+    cropContainer.appendChild(card);
+});
+
     
 
     // Click handler
@@ -6060,12 +6103,18 @@ function renderSeasonDetails(cropData, $body) {
     }
 
     const html = `
-        <div class="border rounded p-2 mb-3 bg-light">
-            <!-- Classification line (no box, top) -->
-            <div class="crop-item mb-1">
-                <span class="fw-bold">Classification:</span>
-                <span>${safe(cropData.crop_classification_type)}</span>
-            </div>
+        <div class="crop-premium-card mb-3">
+            <!-- Classification line (no box, top) 
+             <div class="crop-item mb-1">
+                 <span class="fw-bold d-block w-100">Classification:</span>
+                 <span>${safe(cropData.crop_classification_type)}</span>
+             </div> --> 
+
+            <div class="crop-item crop-classification mb-2">
+                <div class="crop-label">Classification:</div>
+                <div class="crop-value">${safe(cropData.crop_classification_type)}</div>
+            </div> 
+
 
             <!-- Crop Name row -->
             <div class="crop-item mb-1">
@@ -6087,7 +6136,7 @@ function renderSeasonDetails(cropData, $body) {
 
             ${
                 cropData.data_source
-                    ? `<div class="text-muted font12 mt-1">Source: ${safe(cropData.data_source)}</div>`
+                    ? `<div class="crop-source text-center py-2">Source: ${safe(cropData.data_source)}</div>`
                     : ''
             }
         </div>
