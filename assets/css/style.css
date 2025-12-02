@@ -3292,6 +3292,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
     z-index: 0 !important;
     position: absolute;
     width: 100%;
+     border-radius: 0 !important;
 }
 
 #parcelPopup.fullscreen {
@@ -3465,7 +3466,8 @@ cubic-bezier(0.25, 1, 0.3, 1);
 /* Grid for Location Info */
 .pim-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+/*  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));*/
+  grid-template-columns: 1fr 1fr; /* 2-column fixed grid */ 
   gap: 6px 10px;
 }
 .pim-item {
@@ -6957,4 +6959,16 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
     width: 32.33%;
     float: left;
     margin: 5px;
+}
+
+  .panel-maximized-view  .pim-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.parcel-card,
+.parcel-subpanel {
+    background: #ffffff;
+}
+.parcel-card {
+    overflow: hidden;
 }

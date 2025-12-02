@@ -2915,3 +2915,4 @@ document.getElementById("toggleFullPanel").addEventListener("click", function ()
         btn.setAttribute("aria-label", "Maximize");
     }
 });
+
