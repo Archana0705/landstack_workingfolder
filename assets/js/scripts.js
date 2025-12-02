@@ -6231,7 +6231,7 @@ function renderSeasonDetails(cropData, $body) {
     }
 
     const html = `
-        <div class="crop-premium-card mb-3">
+        <div class="crop-premium-card mb-3 fullwidthbox">
             <!-- Classification line (no box, top) 
              <div class="crop-item mb-1">
                  <span class="fw-bold d-block w-100">Classification:</span>

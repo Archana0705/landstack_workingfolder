@@ -2892,3 +2892,26 @@ function openParcelPopup() {
 
 
 
+// panel maximize
+document.getElementById("toggleFullPanel").addEventListener("click", function () {
+    const body = document.body;
+    const btn = this;
+    const icon = btn.querySelector("i");
+
+    // Toggle class on body
+    body.classList.toggle("panel-maximized-view");
+
+    // If class was added
+    if (body.classList.contains("panel-maximized-view")) {
+        // Change to Restore icon
+        icon.className = "fa-solid fa-down-left-and-up-right-to-center";
+        btn.title = "Restore";
+        btn.setAttribute("aria-label", "Restore");
+    } 
+    else {
+        // Change to Maximize icon
+        icon.className = "fa-solid fa-up-right-and-down-left-from-center";
+        btn.title = "Maximize";
+        btn.setAttribute("aria-label", "Maximize");
+    }
+});
