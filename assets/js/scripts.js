@@ -878,7 +878,7 @@ $(document).on('click', '.thematic-icon-card', function () {
     const showError = msg => {
         $('#thematic-info-container .detail').remove();
         $('#thematic-info-container').append(`
-            <div class="detail mt-2 p-2 border rounded" style="background:#a94442;color: #fff;">
+            <div class="detail mt-2 p-2 border rounded" style="background: #fff2f2;color: #7a1313;border-color: #ffcccc;border-left: 2px solid #e63e3e;">
                 <b>Error:</b> ${msg}
             </div>
         `);
@@ -886,7 +886,8 @@ $(document).on('click', '.thematic-icon-card', function () {
 
     const showResult = html => {
         $('#thematic-info-container').append(`
-            <div class="detail mt-2 p-2 bgcolordiv" style="color:#212529;">
+            <div class="detail mt-3 p-2 bgcolordiv" style="padding: 6px 14px;border-radius: 14px;border: 1px solid #dbe3ff;background: linear-gradient(135deg, #f8fbff 0%, #edf2ff 100%);box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    transition: 0.25s ease;">
                 ${html}
             </div>
         `);

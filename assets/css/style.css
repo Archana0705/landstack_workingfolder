@@ -6873,3 +6873,15 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
     font-weight: 500;
     color: #212529;
 }
+
+/*#thematic-info-container .detail {
+    border-color: #ffcccc !important;
+    background: #fff2f2 !important;
+    border-left: 2px solid #e63e3e !important;
+    color: #7a1313 !important;
+}*/
+
+.wrapHighlights {
+        padding: 6px 14px;border-radius: 14px;border: 1px solid #dbe3ff;background: linear-gradient(135deg, #f8fbff 0%, #edf2ff 100%);box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    transition: 0.25s ease;
+}
