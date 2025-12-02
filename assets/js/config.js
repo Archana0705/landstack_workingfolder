@@ -14,6 +14,7 @@ const IGR_URL = 'https://tngis.tnega.org/generic_api/land_stack/guideline_value_
 const POPULATION_URL = 'https://tngis.tn.gov.in/apps/thematic_viewer_api/v1/getfeatureinfo_population';
 const jsonFilePath = './assets/js/layerConfig.json';
 const thematicJsonFilePath = './assets/js/thematicLayerConfig.json';
+const apiGateway = 'https://tngis.tnega.org/api-gateway/public/api/tngis'
 
 function ajaxPromise(options) {
     return new Promise((resolve, reject) => {

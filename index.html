@@ -36,79 +36,7 @@
 <!-- now add your script here (bottom only!) -->
 
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-    const triggerButtons = document.querySelectorAll(".btn-icon-bookmark"); // ALL bookmark icons
-    const pop = document.getElementById("bm2Popover");
-    const overlay = document.getElementById("bm2Overlay");
-    const closeBtn = document.getElementById("bm2Close");
-    const cancelBtn = document.getElementById("bm2Cancel");
-
-    let currentAnchor = null; // which button opened the popover
-
-    function positionPopover() {
-        if (!currentAnchor) return;
-
-        const btnRect = currentAnchor.getBoundingClientRect();
-        const popRect = pop.getBoundingClientRect();
-
-        // Position above & centered on the clicked icon
-        const topPos = window.scrollY + btnRect.top - popRect.height - 8; // 8px gap
-        const leftPos = window.scrollX + btnRect.left + (btnRect.width - popRect.width) / 2;
-
-        pop.style.top = `${topPos}px`;
-        pop.style.left = `${leftPos}px`;
-    }
-
-    function openPopoverFor(btn) {
-        currentAnchor = btn;
-
-        // Optional: pre-fill name based on button data (property / utilities / land, etc.)
-        const bmNameInput = document.getElementById("bm2Name");
-        if (bmNameInput) {
-            // You can define different data attributes on each button
-            // e.g. data-section="Property / Utilities / Land Details"
-            const label =
-                btn.dataset.section ||
-                btn.dataset.propertytax ||
-                btn.getAttribute("title") ||
-                "";
-            if (label) bmNameInput.value = label;
-        }
-
-        pop.classList.add("bm2-active");
-        overlay.classList.add("bm2-active");
-
-        // Wait for CSS to apply then position
-        requestAnimationFrame(positionPopover);
-    }
-
-    function closePopover() {
-        pop.classList.remove("bm2-active");
-        overlay.classList.remove("bm2-active");
-        currentAnchor = null;
-    }
-
-    // Click on any bookmark button
-    triggerButtons.forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-
-            // If already open for same button, toggle close
-            if (pop.classList.contains("bm2-active") && currentAnchor === btn) {
-                closePopover();
-            } else {
-                openPopoverFor(btn);
-            }
-        });
-    });
-
-    closeBtn.addEventListener("click", closePopover);
-    cancelBtn.addEventListener("click", closePopover);
-    overlay.addEventListener("click", closePopover);
-
-    window.addEventListener("scroll", positionPopover);
-    window.addEventListener("resize", positionPopover);
-});
+   
 
 
 </script>
@@ -186,11 +114,11 @@
                             </div>
                         </div>
 
-                        <div class="drawer-footer">
+                        <!-- <div class="drawer-footer">
                             <button id="openBookmarkPanel" class="btn btn-primary w-100">
                                 <i class="fa-solid fa-plus me-1"></i> Add Bookmark
                             </button>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
@@ -2061,7 +1989,7 @@
             });
         });
 
-
+         
 
     </script>
 </body>
