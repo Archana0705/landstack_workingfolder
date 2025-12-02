@@ -886,7 +886,7 @@ $(document).on('click', '.thematic-icon-card', function () {
 
     const showResult = html => {
         $('#thematic-info-container').append(`
-            <div class="detail mt-3 p-2 bgcolordiv" style="padding: 6px 14px;border-radius: 14px;border: 1px solid #dbe3ff;background: linear-gradient(135deg, #f8fbff 0%, #edf2ff 100%);box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            <div class="detail mt-3 p-2 bgcolordiv" style="padding: 6px 14px;border-radius: 14px;border: 1px solid #dbe3ff;background: #fff;
     transition: 0.25s ease;">
                 ${html}
             </div>
