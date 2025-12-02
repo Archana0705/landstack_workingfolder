@@ -2185,6 +2185,7 @@ gap: 5px;
       color: #2563eb;
       }
       .subpanel-body {
+            height: 63vh;
 /*            margin-top: 5rem;*/
       /* flex: 1;
       padding: 14px;
@@ -6828,4 +6829,47 @@ table thead {
 .bookmark-card.bm-current {
   border-color: #0d6efd;
   background: rgba(13, 110, 253, 0.05);
+}
+
+/* Entire container */
+.premium-info-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 16px;
+    border: 1px solid #e5e8f0;
+}
+
+/* Each card */
+.premium-info-card {
+    padding: 6px 14px;
+    border-radius: 14px;
+    border: 1px solid #dbe3ff;
+    background: linear-gradient(135deg, #f8fbff 0%, #edf2ff 100%);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    transition: 0.25s ease;
+}
+
+/* Hover lift */
+.premium-info-card:hover {
+    transform: translateY(-2px);
+/*    box-shadow: 0 6px 14px rgba(0,0,0,0.07);*/
+box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12); 
+}
+
+/* Label */
+.premium-info-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #324b9a;
+    margin-bottom: 1px;
+}
+
+/* Value */
+.premium-info-value {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #212529;
 }

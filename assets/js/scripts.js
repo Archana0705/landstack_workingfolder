@@ -832,6 +832,24 @@ function formatKeyName(key) {
         .replace(/\b\w/g, char => char.toUpperCase()); // Capitalize first letter of each word
 }
 
+
+function makePremiumInfoCard(items){
+    let html = `<div class="premium-info-wrap">`;
+
+    items.forEach(it => {
+        html += `
+        <div class="premium-info-card">
+            <div class="premium-info-label">${it.label}</div>
+            <div class="premium-info-value">${it.value}</div>
+        </div>`;
+    });
+
+    html += `</div>`;
+    return html;
+}
+
+
+
 $(document).on('click', '.thematic-icon-card', function () {
     let currentController = null;
     let currentPopulationRequest = null;
@@ -868,7 +886,7 @@ $(document).on('click', '.thematic-icon-card', function () {
 
     const showResult = html => {
         $('#thematic-info-container').append(`
-            <div class="detail mt-2 p-2 border rounded bgcolordiv" style="color:#212529;">
+            <div class="detail mt-2 p-2 bgcolordiv" style="color:#212529;">
                 ${html}
             </div>
         `);
@@ -972,62 +990,142 @@ $(document).on('click', '.thematic-icon-card', function () {
 
                 let content = '';
                 const data = response.data;
-                    if (selectedLayerTitle === 'TN-Land Type') {
-                    content = `<div><strong>Land Type:</strong> ${data.type_cate || '-'}</div>`;
-                    } else if (selectedLayerTitle === 'TN-Land Ownership') {
-                    content = `
-                        <div><strong>Government Land Type:</strong> ${data.government_land_type || '-'}</div>
-                        <div><strong>Classified Land Type:</strong> ${data.classified_land_type || '-'}</div>`;
-                    } else if (selectedLayerTitle === 'Population Theme') {
-                    const d = data[0];
-                    content = `
-                        <div class="text-center">Population statistics for 2011 - 
-                            <strong style='color:red'>${d.vill_name || '-'} (${d.type || '-'})</strong>
-                            </div>
-                        <div><strong>Total Population:</strong> ${d.tot_p || '-'}</div>
-                        <div><strong>No. of Households:</strong> ${d.no_hh || '-'}</div>
-                        <div><strong>Male Population:</strong> ${d.tot_m || '-'}</div>
-                        <div><strong>Female Population:</strong> ${d.tot_f || '-'}</div>`;
-                }else if (selectedLayerTitle === 'Soil Map') {
-                    const d = data[0];
-                    content = `
-                        <div><strong>Description:</strong> ${d.descriptio || '-'}</div>
-                        <div><strong>Taxonomic:</strong> ${d.taxonomic_ || '-'}</div>
-                        <div><strong>Area:</strong> ${d.area__in__ || '-'}</div>`;
-                }else if (selectedLayerTitle === 'Geology') {
-                    const d = data[0];
-                    content = `
-                        <div><strong>Rock Type:</strong> ${d.rock_type || '-'}</div>
-                        <div><strong>Rock gr:</strong> ${d.rock_gr || '-'}</div>
-                        <div><strong>Lith Unit:</strong> ${d.lith_unit || '-'}</div>
-                        <div><strong>Stratigraphy:</strong> ${d.stratigrap || '-'}</div>`;
-                }else if (selectedLayerTitle === 'Geo morphology') {
-                    const d = data[0];
-                    content = `
-                        <div><strong>Description 1:</strong> ${d.descr_l1 || '-'}</div>
-                        <div><strong>Description 2:</strong> ${d.descr_l2 || '-'}</div>
-                        <div><strong>Description 3:</strong> ${d.descr_l3 || '-'}</div>
-                        <div><strong>Description 4:</strong> ${d.descr_l4 || '-'}</div>
-                        <div><strong>Description 5:</strong> ${d.descr_l5 || '-'}</div>`;
-                }else if (selectedLayerTitle === 'Landuse 2019') {
-                    const d = data[0];
-                    content = `
-                        <div><strong>Land Use:</strong> ${d.level_iv || '-'}</div>
-                        <div><strong>Area:</strong> ${d.area_sqkm || '-'}</div>`;
-                }else if (selectedLayerTitle === 'Cattle Population') {
-                    const d = data[0];
-                    content = `
-                        <div class="text-center">Population statistics for 2011 - 
-                            <strong style='color:red'>${d.village_name || '-'} (Village)</strong>
-                        </div>
-                        <div><strong>Cattle:</strong> ${d.cattle || '-'}</div>
-                        <div><strong>Buffalo:</strong> ${d.buffalo || '-'}</div>
-                        <div><strong>Sheep:</strong> ${d.sheep || '-'}</div>
-                        <div><strong>Goat:</strong> ${d.goat || '-'}</div>
-                        <div><strong>Pig:</strong> ${d.pig || '-'}</div>
-                        <div><strong>Poultry</strong> ${d.poultry || '-'}</div>
-                        <div><strong>Total Live:</strong> ${d.total_live || '-'}</div>`;
-                }
+                //     if (selectedLayerTitle === 'TN-Land Type') {
+                //     content = `<div><strong>Land Type:</strong> ${data.type_cate || '-'}</div>`;
+                //     } else if (selectedLayerTitle === 'TN-Land Ownership') {
+                //     content = `
+                //         <div><strong>Government Land Type:</strong> ${data.government_land_type || '-'}</div>
+                //         <div><strong>Classified Land Type:</strong> ${data.classified_land_type || '-'}</div>`;
+                //     } else if (selectedLayerTitle === 'Population Theme') {
+                //     const d = data[0];
+                //     content = `
+                //         <div class="text-center">Population statistics for 2011 - 
+                //             <strong style='color:red'>${d.vill_name || '-'} (${d.type || '-'})</strong>
+                //             </div>
+                //         <div><strong>Total Population:</strong> ${d.tot_p || '-'}</div>
+                //         <div><strong>No. of Households:</strong> ${d.no_hh || '-'}</div>
+                //         <div><strong>Male Population:</strong> ${d.tot_m || '-'}</div>
+                //         <div><strong>Female Population:</strong> ${d.tot_f || '-'}</div>`;
+                // }else if (selectedLayerTitle === 'Soil Map') {
+                //     const d = data[0];
+                //     content = `
+                //         <div><strong>Description:</strong> ${d.descriptio || '-'}</div>
+                //         <div><strong>Taxonomic:</strong> ${d.taxonomic_ || '-'}</div>
+                //         <div><strong>Area:</strong> ${d.area__in__ || '-'}</div>`;
+                // }else if (selectedLayerTitle === 'Geology') {
+                //     const d = data[0];
+                //     content = `
+                //         <div><strong>Rock Type:</strong> ${d.rock_type || '-'}</div>
+                //         <div><strong>Rock gr:</strong> ${d.rock_gr || '-'}</div>
+                //         <div><strong>Lith Unit:</strong> ${d.lith_unit || '-'}</div>
+                //         <div><strong>Stratigraphy:</strong> ${d.stratigrap || '-'}</div>`;
+                // }else if (selectedLayerTitle === 'Geo morphology') {
+                //     const d = data[0];
+                //     content = `
+                //         <div><strong>Description 1:</strong> ${d.descr_l1 || '-'}</div>
+                //         <div><strong>Description 2:</strong> ${d.descr_l2 || '-'}</div>
+                //         <div><strong>Description 3:</strong> ${d.descr_l3 || '-'}</div>
+                //         <div><strong>Description 4:</strong> ${d.descr_l4 || '-'}</div>
+                //         <div><strong>Description 5:</strong> ${d.descr_l5 || '-'}</div>`;
+                // }else if (selectedLayerTitle === 'Landuse 2019') {
+                //     const d = data[0];
+                //     content = `
+                //         <div><strong>Land Use:</strong> ${d.level_iv || '-'}</div>
+                //         <div><strong>Area:</strong> ${d.area_sqkm || '-'}</div>`;
+                // }else if (selectedLayerTitle === 'Cattle Population') {
+                //     const d = data[0];
+                //     content = `
+                //         <div class="text-center">Population statistics for 2011 - 
+                //             <strong style='color:red'>${d.village_name || '-'} (Village)</strong>
+                //         </div>
+                //         <div><strong>Cattle:</strong> ${d.cattle || '-'}</div>
+                //         <div><strong>Buffalo:</strong> ${d.buffalo || '-'}</div>
+                //         <div><strong>Sheep:</strong> ${d.sheep || '-'}</div>
+                //         <div><strong>Goat:</strong> ${d.goat || '-'}</div>
+                //         <div><strong>Pig:</strong> ${d.pig || '-'}</div>
+                //         <div><strong>Poultry</strong> ${d.poultry || '-'}</div>
+                //         <div><strong>Total Live:</strong> ${d.total_live || '-'}</div>`;
+                // }
+
+                if (selectedLayerTitle === 'TN-Land Type') {
+    const items = [
+        { label: "Land Type", value: data.type_cate || "-" }
+    ];
+    content = makePremiumInfoCard(items);
+}
+else if (selectedLayerTitle === 'TN-Land Ownership') {
+    const items = [
+        { label: "Government Land Type", value: data.government_land_type || "-" },
+        { label: "Classified Land Type", value: data.classified_land_type || "-" }
+    ];
+    content = makePremiumInfoCard(items);
+}
+else if (selectedLayerTitle === 'Population Theme') {
+    const d = data[0];
+    const items = [
+        { label: "Village", value: `${d.vill_name || '-'} (${d.type || '-'})` },
+        { label: "Total Population", value: d.tot_p || "-" },
+        { label: "Households", value: d.no_hh || "-" },
+        { label: "Male Population", value: d.tot_m || "-" },
+        { label: "Female Population", value: d.tot_f || "-" }
+    ];
+    content = makePremiumInfoCard(items);
+}
+else if (selectedLayerTitle === 'Soil Map') {
+    const d = data[0];
+    const items = [
+        { label: "Description", value: d.descriptio || "-" },
+        { label: "Taxonomic", value: d.taxonomic_ || "-" },
+        { label: "Area", value: d.area__in__ || "-" }
+    ];
+    content = makePremiumInfoCard(items);
+}
+else if (selectedLayerTitle === 'Geology') {
+    const d = data[0];
+    const items = [
+        { label: "Rock Type", value: d.rock_type || "-" },
+        { label: "Rock Group", value: d.rock_gr || "-" },
+        { label: "Lith Unit", value: d.lith_unit || "-" },
+        { label: "Stratigraphy", value: d.stratigrap || "-" }
+    ];
+    content = makePremiumInfoCard(items);
+}
+else if (selectedLayerTitle === 'Geo morphology') {
+    const d = data[0];
+
+    const items = [
+        { label: "Description 1", value: d.descr_l1 || "-" },
+        { label: "Description 2", value: d.descr_l2 || "-" },
+        { label: "Description 3", value: d.descr_l3 || "-" },
+        { label: "Description 4", value: d.descr_l4 || "-" },
+        { label: "Description 5", value: d.descr_l5 || "-" }
+    ];
+
+    content = makePremiumInfoCard(items);
+}
+else if (selectedLayerTitle === 'Landuse 2019') {
+    const d = data[0];
+    const items = [
+        { label: "Land Use", value: d.level_iv || "-" },
+        { label: "Area (sq.km)", value: d.area_sqkm || "-" }
+    ];
+    content = makePremiumInfoCard(items);
+}
+else if (selectedLayerTitle === 'Cattle Population') {
+    const d = data[0];
+    const items = [
+        { label: "Village", value: d.village_name || "-" },
+        { label: "Cattle", value: d.cattle || "-" },
+        { label: "Buffalo", value: d.buffalo || "-" },
+        { label: "Sheep", value: d.sheep || "-" },
+        { label: "Goat", value: d.goat || "-" },
+        { label: "Pig", value: d.pig || "-" },
+        { label: "Poultry", value: d.poultry || "-" },
+        { label: "Total Live", value: d.total_live || "-" }
+    ];
+    content = makePremiumInfoCard(items);
+}
+
 
                 showResult(content);
             },
@@ -3055,7 +3153,7 @@ function openIGRInfo(data, lat, long) {
                 thematicContainer.className = 'thematic-info-panel';
 
                 const panelTitle = document.createElement('div');
-                panelTitle.className = 'panel-title';
+                panelTitle.className = 'panel-title mb-2';
                 panelTitle.textContent = 'Boundary Information For';
                 thematicContainer.appendChild(panelTitle);
 
@@ -5916,7 +6014,7 @@ function cropDetails() {
     if (cropParent) {
         cropParent.appendChild(cropContainer);
         cropContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } else if (iconSection) {
+    } else if (iconSection) { 
         iconSection.insertAdjacentElement('afterend', cropContainer);
     } else {
         document.body.appendChild(cropContainer);
