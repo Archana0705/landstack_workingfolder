@@ -6836,10 +6836,7 @@ table thead {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    background: #fff;
-    padding: 10px;
     border-radius: 16px;
-    border: 1px solid #e5e8f0;
 }
 
 /* Each card */
