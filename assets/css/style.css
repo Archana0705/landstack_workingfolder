@@ -6823,7 +6823,7 @@ table thead {
     word-break: break-word; /* important for long classification text */
 }
 .btn-icon-bookmark.bookmarked {
-  color: #0d6efd; /* or whatever color */
+  color: #00ff37; /* or whatever color */
 }
 
 .bookmark-card.bm-current {
@@ -6884,4 +6884,41 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
 .wrapHighlights {
         padding: 6px 14px;border-radius: 14px;border: 1px solid #dbe3ff;background: linear-gradient(135deg, #f8fbff 0%, #edf2ff 100%);box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
     transition: 0.25s ease;
+}
+
+.bm-section-list {
+  margin-top: 4px;
+}
+
+.bm-saved-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  background: #f3f6fa;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.bm-saved-item:hover {
+  background: #e4ebf6;
+  transform: translateY(-1px);
+}
+
+.bm-saved-icon i {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.bm-saved-label {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.bm-saved-eye i {
+  font-size: 16px;
+  opacity: 0.8;
 }

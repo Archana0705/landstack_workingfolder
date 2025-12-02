@@ -2128,7 +2128,7 @@ function fetchAregForUrban(urbanParams){
     enableSubPannelView();
     $(".pattaContainer").empty();
     $.ajax({
-            url: `${apiGateway}/v1/tamil_nillam_urban_ownership`,
+            url: `${BASE_URL}/v1/tamil_nillam_urban_ownership`,
         method: 'POST',
         headers: { 'X-APP-NAME': 'demo' },
             data: urbanParams,
@@ -3261,7 +3261,7 @@ function openIGRInfo(data, lat, long) {
 
 
 
-    (function () {
+(function () {
     // ---------- Global state ----------
     window._currentPropertyData = window._currentPropertyData || [];
     window._defaultBuilding = window._defaultBuilding || null;
@@ -3421,8 +3421,10 @@ function openIGRInfo(data, lat, long) {
             }
 
             if (uniqueGisIds.length === 1) {
+                // single GIS – no UI building label override
                 await fetchAndRenderAssessmentsForGis(uniqueGisIds[0]);
             } else {
+                // multi-GIS – show building selection
                 showGisSelection(buildings);
             }
         } catch (err) {
@@ -3506,7 +3508,11 @@ function openIGRInfo(data, lat, long) {
         });
     }
 
-    function fetchAndRenderAssessmentsForGis(gisId) {
+    // Now accepts second argument: options (e.g., { buildingLabel: 'Building-1' })
+    function fetchAndRenderAssessmentsForGis(gisId, options) {
+        options = options || {};
+        const buildingLabel = options.buildingLabel || '';
+        
         return new Promise(function (resolve, reject) {
             const panel = $("#parcelSubPanel111");
 
@@ -3522,14 +3528,31 @@ function openIGRInfo(data, lat, long) {
 
             window._currentGisId = gisId;
             window._selectedAssessmentId = null;
-            window._selectedBuildingKey = null;
+            window._selectedBuildingKey = buildingLabel || null;
 
             panel.html('');
             panel.append('<nav id="breadcrumbContainer" class="breadcrumb-container" aria-label="breadcrumb"></nav>');
-            renderBreadcrumbs([
+
+            // Breadcrumb for this view (will be overwritten by renderPropertyTaxUIFromDataArray
+            // when there is assessment data)
+            const trail = [
                 { label: 'PropertyTax/Utility', id: 'main' },
                 { label: 'Buildings List', id: 'buildingslist' }
-            ]);
+            ];
+
+            if (buildingLabel) {
+                trail.push({
+                    label: `Building: ${escapeHtml(String(buildingLabel))}`,
+                    id: `building_${escapeHtml(String(buildingLabel))}`,
+                    meta: { buildingKey: buildingLabel, gisId }
+                });
+            }
+
+            renderBreadcrumbs(trail);
+
+            // Content section where messages / assessments will appear in this view
+            const contentSection = $('<div id="assessmentSelectedSection"></div>');
+            panel.append(contentSection);
 
             let buildingOwnership = $("#buildingOwnership").val();
             buildingOwnership = buildingOwnership === '' ? 'GCC' : buildingOwnership;
@@ -3544,49 +3567,54 @@ function openIGRInfo(data, lat, long) {
                 },
                 success: function (response) {
 
+                    // Helper: show message INSIDE the selected section
+                    function showNoAssessmentsMessage() {
+                        ensureNoBuildingsStyles();
+
+                        contentSection.html(`
+                            <div class="no-buildings-card">
+                                <div id="msgBox" class="message-box"></div>
+                            </div>
+                        `);
+
+                        showMessage('info', 'No assessment details are available for the selected building.');
+
+                        window._currentPropertyData = [];
+                    }
+
+                    // Case 1: explicit 404 / "no records found"
                     if (response && (response.status === 404 || (response.message && /no records found/i.test(response.message)))) {
-                        ensureNoBuildingsStyles();
-                        panel.append('<div id="msgBox" class="message-box"></div>');
-                        panel.append(`
-                            <div class="no-buildings-card">
-                                <h6>No property tax records found</h6>
-                                <p>No buildings / assessments are available for GIS ID: ${escapeHtml(gisId)}.</p>
-                            </div>
-                        `);
-                        window._currentPropertyData = [];
-                        if (Array.isArray(window._intersectionBuildings) && window._intersectionBuildings.length) {
-                            showGisSelection(window._intersectionBuildings);
-                        }
+                        showNoAssessmentsMessage();
+                        toggleLoader("inactive");
                         resolve();
                         return;
                     }
 
+                    // Case 2: invalid / empty data
                     if (!response || response.status !== 200 || !Array.isArray(response.data) || response.data.length === 0) {
-                        ensureNoBuildingsStyles();
-                        panel.append('<div id="msgBox" class="message-box"></div>');
-                        panel.append(`
-                            <div class="no-buildings-card">
-                                <h6>No property tax records found</h6>
-                                <p>No buildings / assessments are available for GIS ID: ${escapeHtml(gisId)}.</p>
-                            </div>
-                        `);
-                        window._currentPropertyData = [];
-                        if (Array.isArray(window._intersectionBuildings) && window._intersectionBuildings.length) {
-                            showGisSelection(window._intersectionBuildings);
-                        }
+                        showNoAssessmentsMessage();
+                        toggleLoader("inactive");
                         resolve();
                         return;
                     }
 
+                    // Case 3: we have assessment data – normal rendering
                     window._currentPropertyData = response.data;
-                    renderPropertyTaxUIFromDataArray(response.data, gisId, { useDefaults: false });
-                    toggleLoader("inactive");
+                    // 🔹 Pass overrideBuildingKey so building label matches clicked card
+                    renderPropertyTaxUIFromDataArray(response.data, gisId, {
+                        useDefaults: false,
+                        overrideBuildingKey: buildingLabel || null
+                    });
+
                     resolve();
+                    toggleLoader("inactive");
                 },
                 error: function (xhr, status, err) {
                     console.error('gis_assessment_api error', status, err);
-                    panel.append('<div id="msgBox" class="message-box"></div>');
+
+                    contentSection.html('<div id="msgBox" class="message-box"></div>');
                     showMessage('error', 'Failed to fetch property tax details.');
+
                     window._currentPropertyData = [];
                     if (Array.isArray(window._intersectionBuildings) && window._intersectionBuildings.length) {
                         showGisSelection(window._intersectionBuildings);
@@ -3725,7 +3753,11 @@ function openIGRInfo(data, lat, long) {
                     showMessage('warning', 'Selected record has no GIS ID. Please choose another building.');
                     return;
                 }
-                await fetchAndRenderAssessmentsForGis(chosenGis);
+
+                // Pass building label so selected section and breadcrumbs show "Building: <buildingVal>"
+                await fetchAndRenderAssessmentsForGis(chosenGis, {
+                    buildingLabel: buildingVal
+                });
             });
 
             listEl.append(propertyBlock);
@@ -3864,6 +3896,8 @@ function openIGRInfo(data, lat, long) {
 
     function renderPropertyTaxUIFromDataArray(dataArray, gisId, opts) {
         opts = opts || {};
+        const overrideBuildingKey = opts.overrideBuildingKey || null;
+
         _selectedAssessmentId = null;
         _selectedBuildingKey = null;
 
@@ -3875,7 +3909,7 @@ function openIGRInfo(data, lat, long) {
         const byBuilding = {};
         (dataArray || []).forEach(item => {
             const possibleBuilding = item.building_id || item.building || item.block || item.structure || 'Building-1';
-            const key = String(possibleBuilding || 'Building-1');
+            const key = String(overrideBuildingKey || possibleBuilding || 'Building-1');
             if (!byBuilding[key]) byBuilding[key] = [];
             byBuilding[key].push(item);
         });
@@ -4284,11 +4318,10 @@ function openIGRInfo(data, lat, long) {
             $("#details-status-badge").hide();
         }
 
-        // *** KEY PART: when showing details, hide ALL assessment lists ***
         if (!(opts && opts.preserveTree)) {
-            $("#parcelSubPanel111 .property-layout").hide();          // multi-building layout
+            $("#parcelSubPanel111 .property-layout").hide();
             $("#parcelSubPanel111 .property-header").hide();
-            $("#parcelSubPanel111 .assessment-only-wrapper").hide();  // single-building assessment list
+            $("#parcelSubPanel111 .assessment-only-wrapper").hide();
         } else {
             $("#parcelSubPanel111 .property-layout").show();
             $("#parcelSubPanel111 .property-header").show();
@@ -4313,6 +4346,7 @@ function openIGRInfo(data, lat, long) {
 
     console.debug('[property-tax-ui-details-only] loaded');
 })();
+
 
 
 function laoutApprovalInfo(){
@@ -7340,8 +7374,8 @@ $(document).ready(function () {
 
     const safeVal = escapeHtml(String(val));
     const html =
-      '<div class="p-3">Water Connection No: ' + safeVal + '</div>' +
-      '<div class="p-3">Water Connection: Yes</div>';
+      '<div class="p-1">Water Connection No: ' + safeVal + '</div>' +
+      '<div class="p-1">Water Connection: Yes</div> <div class="p-1">Consumer Name: Raja</div></div> <div class="p-1">Charges Amount: 300</div><div class="p-1">Address: 126, north street, padi, chennai</div>';
 
     showDetailsView('Water', html);
   });
@@ -7359,7 +7393,7 @@ $(document).ready(function () {
     }
 
     const safeVal = escapeHtml(String(val));
-    const html = '<div class="p-3">Sewer: ' + safeVal + '</div>';
+    const html = '<div class="p-3">Sewer: ' + safeVal + '</div><div class="p-1">Consumer Name: Raja</div></div> <div class="p-1s">Address: 126, north street, padi, chennai</div>';
 
     showDetailsView('Sewer', html);
   });
@@ -8280,6 +8314,15 @@ function updateBookmarkButtonState() {
   });
 }
 
+/* Icon helper for Saved Items */
+function getSectionIcon(label) {
+  const l = (label || "").toLowerCase();
+  if (l.includes("property")) return "fa-file-invoice";
+  if (l.includes("utility")) return "fa-plug";
+  if (l.includes("tax")) return "fa-file-invoice-dollar";
+  return "fa-file-lines";
+}
+
 /* Build Dynamic Accordions (based on available data in bookmark) */
 function loadAccordion() {
   const container = document.getElementById("bmAccordion");
@@ -8331,12 +8374,16 @@ function loadAccordion() {
     });
   }
 
-  if (!accordionItems.length) {
+  // If no main details at all AND no sections
+  if (
+    !accordionItems.length &&
+    (!Array.isArray(bookmark.section) || !bookmark.section.length)
+  ) {
     container.innerHTML = `<p class="p-2">No details to display for this bookmark.</p>`;
     return;
   }
 
-  // Build HTML for each accordion item
+  // ----- MAIN ACCORDION ITEMS -----
   accordionItems.forEach((item, index) => {
     let bodyHtml = "";
 
@@ -8349,9 +8396,6 @@ function loadAccordion() {
       const talukTa = safe(d.taluk_tamil_name);
       const villageEn = safe(d.village_name);
       const villageTa = safe(d.village_tamil_name);
-      const lgdVillageCode = safe(d.lgd_village_code);
-      const surveyNo = safe(d.survey_number);
-      const subDiv = safe(d.sub_division);
 
       bodyHtml = `
         <div class="bm-info-box">
@@ -8383,7 +8427,6 @@ function loadAccordion() {
                 <span class="town-value">${villageEn} ${villageTa}</span>
               </div>
             </div>
-            
           </div>
         </div>
       `;
@@ -8429,6 +8472,56 @@ function loadAccordion() {
     `;
   });
 
+  // ----- EXTRA ACCORDION ITEM: SAVED ITEMS (SECTION LIST) -----
+  if (Array.isArray(bookmark.section) && bookmark.section.length > 0) {
+    const sectionObj =
+      bookmark.section[0] && typeof bookmark.section[0] === "object"
+        ? bookmark.section[0]
+        : {};
+
+    // skip land info in the list
+    const sectionKeys = Object.keys(sectionObj).filter(
+      (label) => !label.toLowerCase().includes("land")
+    );
+
+    if (sectionKeys.length) {
+      const itemsHtml = sectionKeys
+        .map((label) => {
+          const text = safe(label);
+          const iconClass = getSectionIcon(text);
+          return `
+            <div class="bm-saved-item js-section-view" data-section="${text}">
+              <span class="bm-saved-icon">
+                <i class="fa-solid ${iconClass}"></i>
+              </span>
+              <span class="bm-saved-label">${text}</span>
+              <span class="bm-saved-eye">
+                <i class="fa-regular fa-eye"></i>
+              </span>
+            </div>
+          `;
+        })
+        .join("");
+
+      const idx = accordionItems.length;
+
+      container.innerHTML += `
+        <div class="bm-accordion-item">
+          <div class="bm-accordion-header" data-acc="${idx}">
+            <div><i class="fa-solid fa-list"></i> <span>Saved Items</span></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+
+          <div class="bm-accordion-content" id="acc-${idx}" style="display:none;">
+            <div class="bm-section-list">
+              ${itemsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
   // Default: Open first accordion
   const first = document.getElementById("acc-0");
   if (first) first.style.display = "block";
@@ -8454,22 +8547,41 @@ function attachAccordionEvents() {
   });
 }
 
-/* Eye click -> go to saved bookmark location */
+/* Eye click -> go to saved bookmark location (land) */
 $(document).on("click", ".js-landview", function () {
   if (currentBookmarkLat != null && currentBookmarkLng != null) {
-        // Clear existing markers
-        markerSource.clear();
+    markerSource.clear();
 
-        // Project coordinates and create marker
-        const coord = ol.proj.fromLonLat([currentBookmarkLng, currentBookmarkLat]);
-        const markerFeature = new ol.Feature({
-            geometry: new ol.geom.Point(coord)
-        });
-        markerSource.addFeature(markerFeature);
-        landDetailsShow(currentBookmarkLat, currentBookmarkLng);
+    const coord = ol.proj.fromLonLat([currentBookmarkLng, currentBookmarkLat]);
+    const markerFeature = new ol.Feature({
+      geometry: new ol.geom.Point(coord),
+    });
+    markerSource.addFeature(markerFeature);
+    landDetailsShow(currentBookmarkLat, currentBookmarkLng);
   }
   $("#closeBmModal").trigger("click");
   $("#parcelPopup").show();
+});
+
+/* Saved Items click -> open live view by section label */
+$(document).on("click", ".js-section-view", function () {
+  const label = ($(this).data("section") || "").toLowerCase().trim();
+
+  // property tax
+  if (label.includes("property")) {
+    // TODO: call your property tax view function
+    // openPropertyTaxForBookmark(getCurrentBookmark());
+    $("#closeBmModal").trigger("click");
+    return;
+  }
+
+  // utilities
+  if (label.includes("utility")) {
+    // TODO: call your utilities view function
+    // openUtilitiesForBookmark(getCurrentBookmark());
+    $("#closeBmModal").trigger("click");
+    return;
+  }
 });
 
 /**
@@ -8506,16 +8618,12 @@ function addBookmark({ userId, name, description, section }) {
       landDetails: null,
       propertyTax: null,
       utilities: null,
-      section: [], // list of sections used
+      section: [], // e.g. [ { 'Land Info':'Land Info', 'property Tax Info':'property Tax Info' } ]
     };
     bookmarks.push(bm);
   } else {
-    // update name/desc only if provided
     if (name) bm.name = name;
     if (description) bm.description = description;
-    if (!Array.isArray(bm.section)) {
-      bm.section = bm.section ? [bm.section] : [];
-    }
   }
 
   // Land details – usually available for any section
@@ -8533,15 +8641,21 @@ function addBookmark({ userId, name, description, section }) {
       bm.utilities = window.currentUtilities;
     }
   } else if (sectionRaw === "land info") {
-    // nothing extra; only landDetails
+    // nothing extra; only landDetails already set
   }
 
-  // Track sections used
+  // Track sections in object form
   const originalLabel = section || lastBookmarkSection;
   if (originalLabel) {
     if (!Array.isArray(bm.section)) bm.section = [];
-    if (!bm.section.includes(originalLabel)) {
-      bm.section.push(originalLabel);
+
+    if (!bm.section.length || typeof bm.section[0] !== "object") {
+      bm.section[0] = {};
+    }
+
+    const sectionObj = bm.section[0];
+    if (!Object.prototype.hasOwnProperty.call(sectionObj, originalLabel)) {
+      sectionObj[originalLabel] = originalLabel;
     }
   }
 
@@ -8618,7 +8732,7 @@ $(document).on("click", "#bm2Save", function () {
     userId: CURRENT_USER_ID,
     name,
     description,
-    section: lastBookmarkSection, // from data-section of the clicked button
+    section: lastBookmarkSection,
   });
 
   $("#bm2Name").val("");
@@ -8635,13 +8749,12 @@ $(document).on("click", "#bm2Save", function () {
 
 /* ---- Delete bookmark ---- */
 $(document).on("click", ".bm-delete", function (e) {
-  e.stopPropagation(); // prevent card click from firing
+  e.stopPropagation();
 
   const id = $(this).closest(".bookmark-card").data("id");
   deleteBookmark(id);
   renderBookmarksDropdown();
 
-  // If deleted bookmark is currently open in modal, close the modal
   if (currentBookmarkId && currentBookmarkId === String(id)) {
     $("#closeBmModal").trigger("click");
   }
@@ -8649,7 +8762,6 @@ $(document).on("click", ".bm-delete", function (e) {
 
 /* CLICK Bookmark Card (open modal) */
 document.addEventListener("click", function (e) {
-  // if click is on delete button or its children, ignore (delete handler will handle)
   if (e.target.closest(".bm-delete")) return;
 
   const card = e.target.closest(".bookmark-card");
@@ -8657,18 +8769,15 @@ document.addEventListener("click", function (e) {
 
   currentBookmarkId = card.dataset.id || null;
 
-  // title & coords display
   document.getElementById("bmTitle").innerText =
     card.querySelector(".bm-title")?.innerText || "Bookmark";
 
   const coordText = card.querySelector(".bm-coords")?.innerText || "";
   document.getElementById("bmCoords").innerText = coordText;
 
-  // get coords from data attributes
   currentBookmarkLat = parseFloat(card.dataset.lat || "");
   currentBookmarkLng = parseFloat(card.dataset.long || "");
 
-  // build accordion + open modal
   loadAccordion();
   bmModal.style.display = "flex";
 });
@@ -8683,19 +8792,18 @@ $(document).ready(function () {
   renderBookmarksDropdown();
   updateBookmarkButtonState();
 
-  // if lat/long fields change, refresh bookmark state
   $(document).on("change", "#latitude, #longitude", updateBookmarkButtonState);
 });
 
 /* Popover / Bookmark icon click handling */
 document.addEventListener("DOMContentLoaded", () => {
-  const triggerButtons = document.querySelectorAll(".btn-icon-bookmark"); // ALL bookmark icons
+  const triggerButtons = document.querySelectorAll(".btn-icon-bookmark");
   const pop = document.getElementById("bm2Popover");
   const overlay = document.getElementById("bm2Overlay");
   const closeBtn = document.getElementById("bm2Close");
   const cancelBtn = document.getElementById("bm2Cancel");
 
-  let currentAnchor = null; // which button opened the popover
+  let currentAnchor = null;
 
   function positionPopover() {
     if (!currentAnchor) return;
@@ -8703,8 +8811,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnRect = currentAnchor.getBoundingClientRect();
     const popRect = pop.getBoundingClientRect();
 
-    // Position above & centered on the clicked icon
-    const topPos = window.scrollY + btnRect.top - popRect.height - 8; // 8px gap
+    const topPos = window.scrollY + btnRect.top - popRect.height - 8;
     const leftPos =
       window.scrollX + btnRect.left + (btnRect.width - popRect.width) / 2;
 
@@ -8715,10 +8822,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function openPopoverFor(btn) {
     currentAnchor = btn;
 
-    // Save section from data-section of clicked button
-    lastBookmarkSection = btn.dataset.section || null; // "Land Info", "Property Tax Info", etc.
+    lastBookmarkSection = btn.dataset.section || null;
 
-    // Optional: pre-fill name based on button data
     const bmNameInput = document.getElementById("bm2Name");
     if (bmNameInput) {
       const label =
@@ -8732,7 +8837,6 @@ document.addEventListener("DOMContentLoaded", () => {
     pop.classList.add("bm2-active");
     overlay.classList.add("bm2-active");
 
-    // Wait for CSS to apply then position
     requestAnimationFrame(positionPopover);
   }
 
@@ -8742,7 +8846,6 @@ document.addEventListener("DOMContentLoaded", () => {
     currentAnchor = null;
   }
 
-  // Click on any bookmark button
   triggerButtons.forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -8752,28 +8855,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const lat = $("#latitude").val() || "";
       const long = $("#longitude").val() || "";
+
       const bookmarks = getBookmarks().filter(
         (bm) => bm.userId === CURRENT_USER_ID
       );
       const existing = bookmarks.find(
-        (b) =>
-          String(b.lat) === String(lat) && String(b.long) === String(long)
+        (b) => String(b.lat) === String(lat) && String(b.long) === String(long)
       );
 
       if (existing) {
-        // Same lat/long already bookmarked → don't ask name, just update existing
+        currentBookmarkId = existing.id;
+
         addBookmark({
           userId: CURRENT_USER_ID,
-          name: null, // don't override
+          name: null,
           description: null,
           section: section,
         });
+
         renderBookmarksDropdown();
         updateBookmarkButtonState();
-        return; // no popover
+        return;
       }
 
-      // If already open for same button, toggle close
       if (pop.classList.contains("bm2-active") && currentAnchor === btn) {
         closePopover();
       } else {
@@ -8789,6 +8893,8 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", positionPopover);
   window.addEventListener("resize", positionPopover);
 });
+
+
 
 
 
