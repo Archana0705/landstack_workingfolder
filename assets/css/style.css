@@ -5115,11 +5115,20 @@ html {
 
 /* Title */
 .thematic-info-panel .panel-title {
-  font-size: 1.05rem;
+/*  font-size: 1.05rem;
   color: #374151;
   margin-bottom: 12px;
-  font-weight: 600;
-}
+  font-weight: 600;*/
+      animation: fadeInSlide 0.5s 
+ease-out both;
+    position: relative;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+} 
 
 /* Grid: 5 columns */
 .thematic-grid {

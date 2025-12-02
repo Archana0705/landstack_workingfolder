@@ -5910,13 +5910,13 @@ function cropDetails() {
     cropContainer.id = 'crop-info-container';
     cropContainer.className = 'position-relative bg-white';
     Object.assign(cropContainer.style, {
-        maxHeight: '60vh',
+        maxHeight: '48vh',
         overflow: 'auto',
         border: '1px solid #ddd',
         borderRadius: '15px',
         marginBottom: '8px',
-        padding: '8px 10px'
-    });
+        padding: '6px 4px'
+    });   
 
     if (cropParent) {
         cropParent.appendChild(cropContainer);
