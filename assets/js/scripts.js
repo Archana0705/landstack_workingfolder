@@ -832,7 +832,7 @@ function formatKeyName(key) {
         .replace(/\b\w/g, char => char.toUpperCase()); // Capitalize first letter of each word
 }
 
-
+// thematic boundary information
 function makePremiumInfoCard(items){
     let html = `<div class="premium-info-wrap">`;
 
@@ -847,7 +847,7 @@ function makePremiumInfoCard(items){
     html += `</div>`;
     return html;
 }
-
+// thematic boundary information 
 
 
 $(document).on('click', '.thematic-icon-card', function () {
