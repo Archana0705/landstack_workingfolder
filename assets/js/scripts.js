@@ -7151,7 +7151,7 @@ $(document).ready(function () {
   };
 
   // render mapped consumer details into a formal table
- function renderConsumerDetails(obj) {
+function renderConsumerDetails(obj) {
     let html = '<div class="utility-services">';
 
     Object.keys(labelMapping).forEach(function (key) {
@@ -7161,9 +7161,9 @@ $(document).ready(function () {
         if (value === null || value === undefined || value === '') return;
 
         html += `
-            <div class="thematic-block">
-                <div class="thematic-label">${labelMapping[key]}</div>
-                <div class="thematic-value">${escapeHtml(String(value))}</div>
+            <div class="utility-block">
+                <div class="utility-label">${labelMapping[key]}</div>
+                <div class="utility-value">${escapeHtml(String(value))}</div>
             </div>
         `;
     });
@@ -7171,6 +7171,7 @@ $(document).ready(function () {
     html += '</div>';
     return html;
 }
+
 
   // helper to create Main link inside the first breadcrumb li
   function makeMainLink() {
