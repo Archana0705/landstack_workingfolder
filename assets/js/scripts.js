@@ -275,7 +275,7 @@ const kanchee_rural_view = new ol.layer.Tile({
     zIndex: 9,
     displayInLayerSwitcher: false,
 });
-map.addLayer(kanchee_rural_view);
+// map.addLayer(kanchee_rural_view);
 
 let kanchee_urban_source = new ol.source.TileWMS({
     url: `${GEOSERVER_URL}`,
@@ -294,7 +294,7 @@ const kanchee_urban_view = new ol.layer.Tile({
     zIndex: 9,
     displayInLayerSwitcher: false,
 });
-map.addLayer(kanchee_urban_view);
+// map.addLayer(kanchee_urban_view);
 
 // Listen to the moveend event to detect when zoom changes
 map.on('moveend', updateWMSLayerVisibility);
@@ -1218,11 +1218,11 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
         row1.innerHTML = `
         <div class="loc-item">
             <label>District</label>
-            <div>${data.district_name || '-'} <span class="tam">${data.district_tamil_name || ''}</span></div>
+            <div>${data.district_name || '-'} <span class="tam"> / ${data.district_tamil_name || ''}</span></div>
         </div>
         <div class="loc-item">
             <label>Taluk</label>
-            <div>${data.taluk_name || '-'} <span class="tam">${data.taluk_tamil_name || ''}</span></div>
+            <div>${data.taluk_name || '-'} <span class="tam"> / ${data.taluk_tamil_name || ''}</span></div>
         </div>
         `;
         infoDiv.appendChild(row1);
@@ -1234,16 +1234,16 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
         row2.innerHTML = `
             <div class="loc-item full">
             <label>Village</label>
-            <div>${data.village_name || '-'} <span class="tam">${data.village_tamil_name || ''}</span></div>
+            <div>${data.village_name || '-'} <span class="tam"> / ${data.village_tamil_name || ''}</span></div>
             </div>
         `;
         } else {
         row2.innerHTML = `
             <div class="loc-item full urban_group">
             <div>
-                Town: ${data.revenue_town_name || '-'} <span class="tam">${data.revenue_town_tamil_name || ''}</span>/
-                R.Ward: ${data.revenue_ward_name || '-'}<span class="tam">${data.revenue_ward_tamil_name || ''}</span>/
-                R.Block: ${data.revenue_block_name}<span class="tam">${data.revenue_block_tamil_name || '-'}</span></div>
+                <span class="colorspan">Town:</span> ${data.revenue_town_name || '-'} <span class="tam"> / ${data.revenue_town_tamil_name || ''}</span>
+                <span class="colorspan">R.Ward:</span> ${data.revenue_ward_name || '-'}<span class="tam"> / ${data.revenue_ward_tamil_name || ''}</span>
+                <span class="colorspan">R.Block:</span> ${data.revenue_block_name}<span class="tam"> / ${data.revenue_block_tamil_name || '-'}</span></div>
             </div>
         `;
         }
@@ -1400,7 +1400,7 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
             // Rural: also use strong for English
             grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District',strongBi(data.district_name, data.district_tamil_name)));
             grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk',strongBi(data.taluk_name, data.taluk_tamil_name)));
-            grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Village',strongBi(data.village_name, null),'full'));
+            grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Village',strongBi(data.village_name, data.village_tamil_name),'full'));
         } else {
             // Urban
             grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District',strongBi(data.district_name, data.district_tamil_name)));
@@ -2257,7 +2257,7 @@ function populateInfoPanel(response, landType) {
       // Create the tab content container with scrollable area
       const tabContent = document.createElement('div');
       tabContent.className = 'tab-content mt-2';
-      tabContent.style.maxHeight = '50vh'; // Set max height
+      tabContent.style.maxHeight = '55vh'; // Set max height
       tabContent.style.overflowY = 'auto'; // Add vertical scroll bar
       tabContent.style.background = '#f9f9f9';
       tabContent.style.border = '1px solid #ddd';
@@ -2418,6 +2418,7 @@ function populateInfoPanel(response, landType) {
       $(".error-message").empty().text('No Ownership Details Found for the Selected Land Parcel').show();
     }
     $("#subdivelement").html(response.data.land_detail.subdivNo);
+    $("#subdivelement").css("color","red");
   } else {
     // urban branch (unchanged behavior aside from placing into pattaContainer if present)
     $(".error-message").empty();
@@ -2471,7 +2472,7 @@ function populateInfoPanel(response, landType) {
       // Create the tab content container
       const tabContent = document.createElement('div');
       tabContent.className = 'tab-content mt-2';
-      tabContent.style.maxHeight = '50vh';
+      tabContent.style.maxHeight = '55vh';
       tabContent.style.overflowY = 'auto';
       tabContent.style.background = '#f9f9f9';
       tabContent.style.border = '1px solid #ddd';
@@ -2596,6 +2597,7 @@ function populateInfoPanel(response, landType) {
       $(".error-message").empty().text('No Ownership Details Found for the Selected Land Parcel').show();
     }
     $("#subdivelement").html(response.data.UaregData.subdivNo);
+    $("#subdivelement").css("color","red");
   }
     
 }
@@ -7149,20 +7151,26 @@ $(document).ready(function () {
   };
 
   // render mapped consumer details into a formal table
-  function renderConsumerDetails(obj) {
-    let html = '<div class="table-responsive"><table class="table table-bordered" style="font-size:14px;"><tbody>';
+ function renderConsumerDetails(obj) {
+    let html = '<div class="utility-services">';
+
     Object.keys(labelMapping).forEach(function (key) {
-      if (!obj.hasOwnProperty(key)) return;
-      const value = obj[key];
-      if (value === null || value === undefined || value === '') return;
-      html += '<tr>' +
-        '<th style="width:30%; background:#f8f9fa; font-weight:600;color:#fff;">' + labelMapping[key] + '</th>' +
-        '<td>' + escapeHtml(String(value)) + '</td>' +
-        '</tr>';
+        if (!obj.hasOwnProperty(key)) return;
+
+        const value = obj[key];
+        if (value === null || value === undefined || value === '') return;
+
+        html += `
+            <div class="thematic-block">
+                <div class="thematic-label">${labelMapping[key]}</div>
+                <div class="thematic-value">${escapeHtml(String(value))}</div>
+            </div>
+        `;
     });
-    html += '</tbody></table></div>';
+
+    html += '</div>';
     return html;
-  }
+}
 
   // helper to create Main link inside the first breadcrumb li
   function makeMainLink() {
@@ -7435,7 +7443,7 @@ $(document).ready(function () {
     }
 
     const safeVal = escapeHtml(String(val));
-    const html = '<div class="p-3">Sewer: ' + safeVal + '</div><div class="p-1">Consumer Name: Raja</div></div> <div class="p-1s">Address: 126, north street, padi, chennai</div>';
+    const html = '<div class="p-1">Sewer: ' + safeVal + '</div><div class="p-1">Consumer Name: Raja</div></div> <div class="p-1">Address: 126, north street, padi, chennai</div>';
 
     showDetailsView('Sewer', html);
   });
@@ -8406,7 +8414,7 @@ function loadAccordion() {
     const villageTa = safe(d.village_tamil_name);
 
     html += `
-      <div class="bm-info-box bm-land-block mb-3">
+      <div class="bm-info-box bm-land-block mb-1">
         <div class="d-flex justify-content-between align-items-center mb-1">
           <h6 class="mb-0">
             <i class="fa-solid fa-map-location-dot me-1"></i>
@@ -8657,7 +8665,7 @@ function renderBookmarksDropdown() {
           <div class="bm-coords">${bm.lat}, ${bm.long}</div>
           ${
             bm.description
-              ? `<div class="bm-desc small text-muted">${safe(bm.description)}</div>`
+              ? `<div class="bm-desc text-muted">${safe(bm.description)}</div>`
               : ""
           }
         </div>
