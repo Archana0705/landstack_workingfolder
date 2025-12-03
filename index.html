@@ -79,10 +79,18 @@
 
             <!-- Bookmark Dropdown Button -->
             <div class="dropdown">
-                <button id="toggleBookmarks" class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown"
+                <!-- <button id="toggleBookmarks" class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown"
                     data-bs-auto-close="outside" data-bs-display="static" aria-expanded="false">
                     <i class="fa-solid fa-bookmark me-1"></i>
+                </button> -->
+
+                <button id="toggleBookmarks"
+                        class="btn btn-sm btn-light"
+                        data-bs-toggle="dropdown"
+                        data-bs-auto-close="false">
+                    <i class="fa-solid fa-bookmark"></i>
                 </button>
+
 
                 <!-- Align LEFT and slide-down -->
                 <div id="savedBookmarksDropdown"
@@ -91,6 +99,11 @@
                         <div class="drawer-title">
                             <i class="fa-solid fa-bookmark me-2"></i> Saved Bookmarks
                         </div>
+                        <!-- Close icon -->
+                        <button id="closeBookmarks" class="btn btn-sm p-0 me-2">
+                            <i class="fa-solid fa-xmark fa-lg"></i>
+                        </button>
+
                     </div>
 
                     <div class="drawer-body">

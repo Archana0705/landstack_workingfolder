@@ -1905,19 +1905,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // <!-- bookmark dropdown -->
 
+// document.addEventListener("DOMContentLoaded", () => {
+//   const dropdown = document.getElementById("savedBookmarksDropdown");
+//   const toggle = document.getElementById("toggleBookmarks");
+
+//   // Fix Bootstrap dropdown animation class toggling
+//   toggle.addEventListener("show.bs.dropdown", () => {
+//     dropdown.classList.add("show");
+//   });
+
+//   toggle.addEventListener("hide.bs.dropdown", () => {
+//     dropdown.classList.remove("show");
+//   });
+// });
+
 document.addEventListener("DOMContentLoaded", () => {
-  const dropdown = document.getElementById("savedBookmarksDropdown");
-  const toggle = document.getElementById("toggleBookmarks");
+    const toggle = document.getElementById("toggleBookmarks");
+    const closeBtn = document.getElementById("closeBookmarks");
 
-  // Fix Bootstrap dropdown animation class toggling
-  toggle.addEventListener("show.bs.dropdown", () => {
-    dropdown.classList.add("show");
-  });
-
-  toggle.addEventListener("hide.bs.dropdown", () => {
-    dropdown.classList.remove("show");
-  });
+    closeBtn.addEventListener("click", () => {
+        const instance = bootstrap.Dropdown.getInstance(toggle);
+        instance.hide();
+    });
 });
+
 
 
 // <!-- bookmark dropdown -->
