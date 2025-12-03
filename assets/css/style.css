@@ -4892,22 +4892,16 @@ box-shadow: 0 2px 6px rgba(0,0,0,0.04);
   display:inline-flex;
   align-items:center;
   gap:8px;
-  background:#f1f6ff;
-  color:#0b3a92;
-  /* padding:6px 10px; */
-  /* border-radius:999px; */
-  font-size:13px;
+  font-size:10.5px;
   cursor:pointer;
-  border:1px solid rgba(11,58,146,0.08);
 }
 .breadcrumb-container .bc-pill:hover { filter:brightness(0.98); }
 .breadcrumb-container .bc-current {
-  background:#0b3a92;
-  color:#fff;
+  color:#0b3a92;
   font-weight:700;
   border-color: rgba(11,58,146,0.12);
 }
-.breadcrumb-sep { color: #9aa7c7; margin: 0 4px; }
+.breadcrumb-sep { color: #9aa7c7; margin: 0px; }
 
 /* ensure selection doesn't break layout on small screens */
 @media (max-width:720px){
@@ -4917,8 +4911,15 @@ box-shadow: 0 2px 6px rgba(0,0,0,0.04);
 
 
 .gis-select-wrapper{
-    height: 360px;
-    overflow: auto;
+    height: 420px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#utilityDetailsContainer {
+    height: 48vh;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 /* Main grid wrapper */
@@ -5045,8 +5046,7 @@ html {
 }
 .infoMainLink{
   text-decoration: none;
-  color: #2f4cc1;
-  font-weight: 600;
+  color: #374151;
 }
 /* Panel container styling (matches your screenshot) */
 .thematic-info-panel {
@@ -5432,7 +5432,9 @@ ease;
 .bm-breadcrumb i {
   margin: 0 5px;
 }
-
+.breadcrumb  {
+  font-size: 10px !important;
+}
 /* Example content block */
 .bm-info-box {
   padding: 12px;
@@ -6980,4 +6982,12 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
 /* Reduce space between all blocks */
 .utility-services .utility-block:last-child {
     margin-bottom: 6px;
+}
+.breadcrumb-item.active {
+    color: rgb(30 58 138) !important;
+    font-weight: 800;
+}
+.breadcrumb-item a{
+  text-decoration: none;
+  color: #374151;
 }

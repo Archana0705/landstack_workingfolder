@@ -3694,9 +3694,9 @@ function openIGRInfo(data, lat, long) {
                 <style id="gisSelectionGridStyles">
                     .gis-selection-grid {
                         display: grid;
-                        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-                        gap: 0.5rem;
-                        margin-top: 1rem;
+                        grid-template-columns: repeat(auto-fit, minmax(307px, 1fr));
+                        gap: 0.3rem;
+                        margin-top: 2px;
                     }
                     .gis-property {
                         border-radius: 12px;
