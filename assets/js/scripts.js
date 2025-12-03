@@ -257,6 +257,45 @@ function updateWMSLayerVisibility() {
     }
 }
 
+
+let kanchee_rural_source = new ol.source.TileWMS({
+    url: `${GEOSERVER_URL}`,
+    params: {
+        'LAYERS': 'land_stack' + ':' + 'rural_village',
+        'STYLES': '',
+    },
+    serverType: 'geoserver'
+});
+const kanchee_rural_view = new ol.layer.Tile({
+    title: 'Kanchee Rural',
+    type: 'wms',
+    source: kanchee_rural_source,
+    name: "Kanchee Rural",
+    visible: true,
+    zIndex: 9,
+    displayInLayerSwitcher: false,
+});
+map.addLayer(kanchee_rural_view);
+
+let kanchee_urban_source = new ol.source.TileWMS({
+    url: `${GEOSERVER_URL}`,
+    params: {
+        'LAYERS': 'land_stack' + ':' + 'urban_village',
+        'STYLES': '',
+    },
+    serverType: 'geoserver'
+});
+const kanchee_urban_view = new ol.layer.Tile({
+    title: 'Kanchee Rural',
+    type: 'wms',
+    source: kanchee_urban_source,
+    name: "Kanchee Rural",
+    visible: true,
+    zIndex: 9,
+    displayInLayerSwitcher: false,
+});
+map.addLayer(kanchee_urban_view);
+
 // Listen to the moveend event to detect when zoom changes
 map.on('moveend', updateWMSLayerVisibility);
 
@@ -6335,6 +6374,7 @@ function masterPlanView(){
         headers: { 'X-APP-NAME': 'demo' },
         data: { latitude: lat, longitude: lon },
         beforeSend:function(){
+            toggleLoader("active");
         },
         success: function (response) {
             const safe = (v) => (v !== null && v !== undefined && v !== '') ? v : '-';
@@ -6462,12 +6502,14 @@ function masterPlanView(){
                     .text('An unexpected error occurred.')
                     .appendTo(masterContainer);
             }
+            toggleLoader("inactive");
         },
         error: function () {
             $('<div>')
                 .addClass('alert-danger text-center p-3')
                 .text('Failed to fetch master plan data from the server.')
                 .appendTo(masterContainer);
+                toggleLoader("inactive");
         }
     });
 }
@@ -8314,7 +8356,7 @@ function updateBookmarkButtonState() {
   });
 }
 
-/* Icon helper for Saved Items */
+/* Icon helper for Selected Sections */
 function getSectionIcon(label) {
   const l = (label || "").toLowerCase();
   if (l.includes("property")) return "fa-file-invoice";
@@ -8323,7 +8365,10 @@ function getSectionIcon(label) {
   return "fa-file-lines";
 }
 
-/* Build Dynamic Accordions (based on available data in bookmark) */
+/* Simple bookmark view (NO accordion):
+   - Basic land details (if available)
+   - Selected sections list
+*/
 function loadAccordion() {
   const container = document.getElementById("bmAccordion");
   container.innerHTML = "";
@@ -8347,144 +8392,74 @@ function loadAccordion() {
     }
   }
 
-  // Build accordion items list based on data presence
-  const accordionItems = [];
+  let html = "";
 
+  // -------- BASIC LAND DETAILS BLOCK --------
   if (landDetails) {
-    accordionItems.push({
-      key: "land",
-      icon: "fa-map-location-dot",
-      name: "Land Details",
-    });
-  }
+    const d = landDetails;
 
-  if (bookmark.propertyTax) {
-    accordionItems.push({
-      key: "pt",
-      icon: "fa-file-invoice",
-      name: "Property Tax",
-    });
-  }
+    const districtEn = safe(d.district_name);
+    const districtTa = safe(d.district_tamil_name);
+    const talukEn = safe(d.taluk_name);
+    const talukTa = safe(d.taluk_tamil_name);
+    const villageEn = safe(d.village_name);
+    const villageTa = safe(d.village_tamil_name);
 
-  if (bookmark.utilities) {
-    accordionItems.push({
-      key: "util",
-      icon: "fa-bolt",
-      name: "Utilities",
-    });
-  }
+    html += `
+      <div class="bm-info-box bm-land-block mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <h6 class="mb-0">
+            <i class="fa-solid fa-map-location-dot me-1"></i>
+            Land Details
+          </h6>
+          <i class="fa fa-eye js-landview" title="View Land"></i>
+        </div>
 
-  // If no main details at all AND no sections
-  if (
-    !accordionItems.length &&
-    (!Array.isArray(bookmark.section) || !bookmark.section.length)
-  ) {
-    container.innerHTML = `<p class="p-2">No details to display for this bookmark.</p>`;
-    return;
-  }
-
-  // ----- MAIN ACCORDION ITEMS -----
-  accordionItems.forEach((item, index) => {
-    let bodyHtml = "";
-
-    if (item.key === "land" && landDetails) {
-      const d = landDetails;
-
-      const districtEn = safe(d.district_name);
-      const districtTa = safe(d.district_tamil_name);
-      const talukEn = safe(d.taluk_name);
-      const talukTa = safe(d.taluk_tamil_name);
-      const villageEn = safe(d.village_name);
-      const villageTa = safe(d.village_tamil_name);
-
-      bodyHtml = `
-        <div class="bm-info-box">
-          <!-- Land details card -->
-          <div class="survey-card">
-            <p class="mb-1" style="text-align:right;">
-              <i class="fa fa-eye js-landview" title="View Land"></i>
-            </p>
-
-            <!-- First row: District / Taluk -->
-            <div class="survey-row survey-row-top">
-              <div class="field-box">
-                <div class="field-label">DISTRICT</div>
-                <div class="field-value-en">${districtEn}</div>
-                <div class="field-value-ta">${districtTa}</div>
-              </div>
-
-              <div class="field-box">
-                <div class="field-label">TALUK</div>
-                <div class="field-value-en">${talukEn}</div>
-                <div class="field-value-ta">${talukTa}</div>
-              </div>
+        <div class="survey-card">
+          <!-- First row: District / Taluk -->
+          <div class="survey-row survey-row-top">
+            <div class="field-box">
+              <div class="field-label">DISTRICT</div>
+              <div class="field-value-en">${districtEn}</div>
+              <div class="field-value-ta">${districtTa}</div>
             </div>
 
-            <!-- Second row: Village -->
-            <div class="survey-row">
-              <div class="town-box">
-                <span class="town-label">Village:</span>
-                <span class="town-value">${villageEn} ${villageTa}</span>
-              </div>
+            <div class="field-box">
+              <div class="field-label">TALUK</div>
+              <div class="field-value-en">${talukEn}</div>
+              <div class="field-value-ta">${talukTa}</div>
+            </div>
+          </div>
+
+          <!-- Second row: Village -->
+          <div class="survey-row">
+            <div class="town-box">
+              <span class="town-label">Village:</span>
+              <span class="town-value">${villageEn} ${villageTa}</span>
             </div>
           </div>
         </div>
-      `;
-    }
-
-    if (item.key === "pt") {
-      bodyHtml = `
-        <div class="bm-info-box">
-          <h6>Property Tax Details</h6>
-          <pre class="small mb-0">${
-            bookmark.propertyTax
-              ? safe(JSON.stringify(bookmark.propertyTax, null, 2))
-              : "No property tax data saved for this bookmark."
-          }</pre>
-        </div>
-      `;
-    }
-
-    if (item.key === "util") {
-      bodyHtml = `
-        <div class="bm-info-box">
-          <h6>Utilities Details</h6>
-          <pre class="small mb-0">${
-            bookmark.utilities
-              ? safe(JSON.stringify(bookmark.utilities, null, 2))
-              : "No utilities data saved for this bookmark."
-          }</pre>
-        </div>
-      `;
-    }
-
-    container.innerHTML += `
-      <div class="bm-accordion-item">
-        <div class="bm-accordion-header" data-acc="${index}">
-          <div><i class="fa-solid ${item.icon}"></i> <span>${item.name}</span></div>
-          <i class="fa-solid fa-chevron-down"></i>
-        </div>
-
-        <div class="bm-accordion-content" id="acc-${index}" style="display:none;">
-          ${bodyHtml}
-        </div>
       </div>
     `;
-  });
+  }
 
-  // ----- EXTRA ACCORDION ITEM: SAVED ITEMS (SECTION LIST) -----
+  // -------- SELECTED SECTIONS BLOCK --------
+  let hasSections = false;
+
   if (Array.isArray(bookmark.section) && bookmark.section.length > 0) {
     const sectionObj =
       bookmark.section[0] && typeof bookmark.section[0] === "object"
         ? bookmark.section[0]
         : {};
 
-    // skip land info in the list
+    // skip anything that looks like land info
     const sectionKeys = Object.keys(sectionObj).filter(
       (label) => !label.toLowerCase().includes("land")
     );
 
     if (sectionKeys.length) {
+      hasSections = true;
+
       const itemsHtml = sectionKeys
         .map((label) => {
           const text = safe(label);
@@ -8503,48 +8478,26 @@ function loadAccordion() {
         })
         .join("");
 
-      const idx = accordionItems.length;
-
-      container.innerHTML += `
-        <div class="bm-accordion-item">
-          <div class="bm-accordion-header" data-acc="${idx}">
-            <div><i class="fa-solid fa-list"></i> <span>Saved Items</span></div>
-            <i class="fa-solid fa-chevron-down"></i>
-          </div>
-
-          <div class="bm-accordion-content" id="acc-${idx}" style="display:none;">
-            <div class="bm-section-list">
-              ${itemsHtml}
-            </div>
+      html += `
+        <div class="bm-info-box bm-section-block">
+          <h6 class="mb-2">
+            <i class="fa-solid fa-list me-1"></i>
+            Selected Sections
+          </h6>
+          <div class="bm-section-list">
+            ${itemsHtml}
           </div>
         </div>
       `;
     }
   }
 
-  // Default: Open first accordion
-  const first = document.getElementById("acc-0");
-  if (first) first.style.display = "block";
+  // If nothing to show at all
+  if (!landDetails && !hasSections) {
+    html = `<p class="p-2 mb-0">No details to display for this bookmark.</p>`;
+  }
 
-  attachAccordionEvents();
-}
-
-/* Accordion Toggle Logic */
-function attachAccordionEvents() {
-  document.querySelectorAll(".bm-accordion-header").forEach((header) => {
-    header.addEventListener("click", function () {
-      const id = this.getAttribute("data-acc");
-      const box = document.getElementById("acc-" + id);
-
-      // Collapse all
-      document
-        .querySelectorAll(".bm-accordion-content")
-        .forEach((c) => (c.style.display = "none"));
-
-      // Expand selected
-      if (box) box.style.display = "block";
-    });
-  });
+  container.innerHTML = html;
 }
 
 /* Eye click -> go to saved bookmark location (land) */
@@ -8700,17 +8653,22 @@ function renderBookmarksDropdown() {
            data-long="${bm.long}">
         <div class="bm-icon"><i class="fa-solid fa-bookmark"></i></div>
         <div class="bm-info">
-          <a href="#" class="bm-title js-bookmark-goto">${bm.name}</a>
+          <a href="#" class="bm-title js-bookmark-goto">${safe(bm.name)}</a>
           <div class="bm-coords">${bm.lat}, ${bm.long}</div>
           ${
             bm.description
-              ? `<div class="bm-desc small text-muted">${bm.description}</div>`
+              ? `<div class="bm-desc small text-muted">${safe(bm.description)}</div>`
               : ""
           }
         </div>
-        <button class="bm-delete" type="button">
-          <i class="fa-solid fa-trash"></i>
-        </button>
+        <div class="bm-actions">
+          <button class="bm-edit" type="button" title="Edit bookmark name">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+          <button class="bm-delete" type="button" title="Delete bookmark">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
       </div>
     `);
   });
@@ -8747,6 +8705,42 @@ $(document).on("click", "#bm2Save", function () {
   overlay.classList.remove("bm2-active");
 });
 
+/* ---- Edit bookmark name ---- */
+$(document).on("click", ".bm-edit", function (e) {
+  e.stopPropagation();
+
+  const id = $(this).closest(".bookmark-card").data("id");
+  if (!id) return;
+
+  const all = getBookmarks();
+  const idx = all.findIndex((bm) => bm.id === id);
+  if (idx === -1) return;
+
+  const oldName = all[idx].name || "";
+  const newName = window.prompt("Edit bookmark name:", oldName);
+
+  if (newName === null) {
+    // user cancelled
+    return;
+  }
+
+  const trimmed = newName.trim();
+  if (!trimmed) {
+    alert("Bookmark name cannot be empty.");
+    return;
+  }
+
+  all[idx].name = trimmed;
+  saveBookmarks(all);
+  renderBookmarksDropdown();
+
+  // If details modal is open for this bookmark, update header title too
+  if (currentBookmarkId && currentBookmarkId === String(id)) {
+    const bmTitleElem = document.getElementById("bmTitle");
+    if (bmTitleElem) bmTitleElem.innerText = trimmed;
+  }
+});
+
 /* ---- Delete bookmark ---- */
 $(document).on("click", ".bm-delete", function (e) {
   e.stopPropagation();
@@ -8762,7 +8756,7 @@ $(document).on("click", ".bm-delete", function (e) {
 
 /* CLICK Bookmark Card (open modal) */
 document.addEventListener("click", function (e) {
-  if (e.target.closest(".bm-delete")) return;
+  if (e.target.closest(".bm-delete") || e.target.closest(".bm-edit")) return;
 
   const card = e.target.closest(".bookmark-card");
   if (!card) return;
@@ -8778,7 +8772,7 @@ document.addEventListener("click", function (e) {
   currentBookmarkLat = parseFloat(card.dataset.lat || "");
   currentBookmarkLng = parseFloat(card.dataset.long || "");
 
-  loadAccordion();
+  loadAccordion(); // now simple summary view
   bmModal.style.display = "flex";
 });
 
@@ -8893,6 +8887,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", positionPopover);
   window.addEventListener("resize", positionPopover);
 });
+
 
 
 

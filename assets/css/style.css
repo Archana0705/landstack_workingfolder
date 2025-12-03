@@ -2515,25 +2515,6 @@ gap: 5px;
   gap: 10px;
 }
 
-.bookmark-card {
-  display: flex;
-  align-items: center;
-  background: #ffffff;
-  border: 1px solid #e5e9f2;
-  border-radius: 12px;
-  padding: 10px 12px;
-  transition: all 0.25s ease;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-  cursor: pointer;
-}
-
-.bookmark-card:hover {
-  transform: translateY(-2px);
-  background: #f7faff;
-  border-color: #d6e1ff;
-  box-shadow: 0 2px 8px rgba(25,118,210,0.15);
-}
-
 .bm-icon {
   width: 42px;
   height: 42px;
@@ -2583,33 +2564,7 @@ gap: 5px;
   transform: scale(1.1);
 }
 
-/* Custom background tints based on type */
-.bookmark-card[data-type="home"] .bm-icon {
-  background: linear-gradient(135deg, #e8f9f2, #d9f5e2);
-  color: #28a745;
-}
 
-.bookmark-card[data-type="work"] .bm-icon {
-  background: linear-gradient(135deg, #e6ecff, #d4dbff);
-  color: #2b57d6;
-}
-
-.bookmark-card[data-type="others"] .bm-icon {
-  background: linear-gradient(135deg, #fff6e0, #ffe5b4);
-  color: #e7a200;
-}
-
-.bookmark-card {
-  animation: fadeSlideIn 0.3s ease forwards;
-  opacity: 0;
-  transform: translateY(8px);
-}
-@keyframes fadeSlideIn {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-
-/*bookmark*/
 
 
 /*view bookmark*/
@@ -2897,7 +2852,7 @@ button#exportPassbookBtn {
 
 .drawer-title {
   font-weight: 600;
-  color: #0d6efd;
+  color: #5ab1c6;
   display: flex;
   align-items: center;
 }
@@ -2925,8 +2880,8 @@ button#exportPassbookBtn {
   display: flex;
   align-items: center;
   background: #f9faff;
-  border-radius: 10px;
-  padding: 10px;
+  border-radius: 8px;
+  padding: 6px;
   margin-bottom: 10px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -2938,7 +2893,7 @@ button#exportPassbookBtn {
 
 .bm-icon {
   background: #eaf1ff;
-  color: #0d6efd;
+  color: #5ab1c6;
   width: 35px;
   height: 35px;
   border-radius: 8px;
@@ -2954,7 +2909,7 @@ button#exportPassbookBtn {
 }
 .bm-title {
   font-weight: 600;
-  color: #0d6efd;
+  color: #5ab1c6;
   text-decoration: none;
 }
 .bm-coords {
@@ -2962,16 +2917,6 @@ button#exportPassbookBtn {
   color: #666;
 }
 
-.bm-delete {
-  background: none;
-  border: none;
-  color: #dc3545;
-  cursor: pointer;
-  font-size: 14px;
-}
-.bm-delete:hover {
-  color: #b02a37;
-}
 
 /* Footer */
 .drawer-footer {
@@ -5360,7 +5305,7 @@ ease-out both;
     margin-bottom: 8px;
 }
 
-.proptaxBookmark {
+.proptaxBookmark,.utilitiesBookmark {
     width: 20px;
     height: 20px;
     border-radius: 8px;
@@ -5378,7 +5323,7 @@ ease-out both;
     margin: -24px 8px;
 }
 
-.proptaxBookmark:hover {
+.proptaxBookmark:hover,.utilitiesBookmark:hover {
     color: #3054E6;
 }
 
@@ -6972,3 +6917,26 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
 .parcel-card {
     overflow: hidden;
 }
+
+#savedBookmarksDropdown .bm-actions {
+  margin-left: 0.25rem;
+  display: flex;
+  flex-direction: row;
+  gap: 0.2rem;
+}
+#savedBookmarksDropdown .bm-edit {
+  background: none;
+  border: none;
+  color: #5ab1c6;
+  font-size: 15px;
+  padding: 6px;
+  border-radius: 8px;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+#savedBookmarksDropdown .bm-edit:hover {
+  background: rgb(90 177 198 / 10%);
+  transform: scale(1.1);
+}
+
+
