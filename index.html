@@ -1710,7 +1710,7 @@
         <div>Land Passbook – 003</div>
         <div>2025-02-05 11:25 AM</div>
         <div><span class="lp-status ready">Ready</span></div>
-        <div><button class="lp-download-btn"><a href="/assets/pdf/Landpassbook_pdf_new.pdf"></a>Download</button></div>
+        <div><button class="lp-download-btn" id="downloadLandPassbook">Download</button></div>
     </div>
 
     <!-- ROW 4 -->
@@ -2031,6 +2031,12 @@
             });
         });
 
+        document.getElementById("downloadLandPassbook").addEventListener("click", function () {
+            const link = document.createElement("a");
+            link.href = "./assets/pdf/Landpassbook_pdf_new.pdf";
+            link.download = "Landpassbook.pdf";
+            link.click();
+        });
          
 
     </script>
