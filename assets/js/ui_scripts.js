@@ -2927,3 +2927,131 @@ document.getElementById("toggleFullPanel").addEventListener("click", function ()
     }
 });
 
+
+// click on map miminixe the left side panel with handler
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const leftPanel = document.querySelector("#parcelPopup");
+
+    const layersPanel = document.querySelector("#layersPanel");
+    const layersHandle = document.querySelector("#panelHandle");
+
+    const filterPanel = document.querySelector("#filterPanel");
+    const filterHandle = document.querySelector("#filterHandle");
+
+    // Icons that OPEN those panels
+    const layersButton = document.querySelector("#layersBtn");
+    const filterButton = document.querySelector("#filterBtn");
+
+    let lastAction = 0;
+    const DELAY = 250;
+
+    function cooldown() {
+        if (Date.now() - lastAction < DELAY) return true;
+        lastAction = Date.now();
+        return false;
+    }
+
+    function isLeftPanelOpen() {
+        return leftPanel && !leftPanel.classList.contains("panel-closed");
+    }
+
+    function isPanelOpen(panel) {
+        return panel && panel.style.transform === "translateX(0px)";
+    }
+
+    function collapse(panel, handle) {
+        if (!isPanelOpen(panel)) return;
+        handle.click();
+    }
+
+    /* -----------------------------------------------
+       1️⃣  FIX: WHEN OPENING ONE PANEL → CLOSE OTHER
+    -------------------------------------------------- */
+
+    if (filterButton) {
+        filterButton.addEventListener("click", () => {
+            if (cooldown()) return;
+
+            // Open filter → collapse layers immediately
+            collapse(layersPanel, layersHandle);
+        });
+    }
+
+    if (layersButton) {
+        layersButton.addEventListener("click", () => {
+            if (cooldown()) return;
+
+            // Open layers → collapse filter immediately
+            collapse(filterPanel, filterHandle);
+        });
+    }
+
+
+    /* -------------------------------------------------
+       2️⃣  CLICKING THE MAP → COLLAPSE PANELS ONLY
+           IF LEFT PANEL IS OPEN
+    -------------------------------------------------- */
+
+    document.addEventListener("click", (e) => {
+        
+        const mapClick =
+            e.target.closest("#map") ||
+            e.target.closest(".leaflet-container") ||
+            e.target.closest(".map");
+
+        if (!mapClick) return;
+
+        if (!isLeftPanelOpen()) return;
+
+        collapse(layersPanel, layersHandle);
+        collapse(filterPanel, filterHandle);
+    });
+
+
+    /* -------------------------------------------------
+       3️⃣  Prevent double-toggle problems
+    -------------------------------------------------- */
+
+    [layersHandle, filterHandle].forEach(handle => {
+        handle?.addEventListener("click", () => {
+            if (cooldown()) return;
+        });
+    });
+});
+   
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const layersPanel = document.querySelector("#layersPanel");
+    const layersHandle = document.querySelector("#panelHandle");
+
+    const filterPanel = document.querySelector("#filterPanel");
+    const filterHandle = document.querySelector("#filterHandle");
+
+    const layerBtn = document.querySelector("#layerToggleButton");  // your icon button
+    const filterBtn = document.querySelector("#filterToggleButton"); // your icon button
+
+    function isOpen(panel) {
+        return panel.style.transform === "translateX(0px)";
+    }
+
+    // ⭐ CLICK LAYER ICON → Toggle ONLY layer panel
+    layerBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        layersHandle.click();        // toggle layers panel only
+    });
+
+    // ⭐ CLICK FILTER ICON → Toggle ONLY filter panel
+    filterBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        filterHandle.click();        // toggle filter panel only
+    });
+
+});
+
+
+// click on map miminixe the left side panel with handler  
