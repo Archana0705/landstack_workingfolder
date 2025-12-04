@@ -546,9 +546,12 @@
         <div class="parcel-body pt-0 px-0">
 
             <!-- Example: Add below Bookmark button in parcel-header -->
-            <!-- <button id="exportPassbookBtn" class="btn btn-outline-primary">
+            <button id="exportPassbookBtn1" class="btn btn-outline-primary my-1 mx-2 py-0">
                 <i class="fa-solid fa-file-pdf me-1"></i> Land Passbook
-            </button> -->
+            </button>
+
+
+
             
             <!-- Scrollable content starts here -->
             <div class="parcel-content mt-0 px-0">
@@ -1718,7 +1721,101 @@
 <div id="bm2Overlay" class="bm2-overlay"></div>
 
 
+       <!-- LAND PASSBOOK MODAL -->
+<div class="lp-modal-overlay" id="lpModal">
+    <div class="lp-modal">
 
+        <!-- HEADER -->
+        <div class="lp-modal-header">
+            <div class="lp-modal-icon">
+                <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <div class="lp-header-text">
+                <h4>Land Passbook</h4>
+                <div class="lp-subtitle">Generated Summary & Info</div>
+            </div>
+
+            <button class="lp-modal-close" id="closeLpModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="lp-modal-content">
+
+
+            <div class="lp-grid-table">
+    <div class="lp-grid-header">
+        <div>Name</div>
+        <div>Created Time</div>
+        <div>Status</div>
+        <div>Action</div>
+    </div>
+
+    <!-- ROW 1 -->
+    <div class="lp-grid-row">
+        <div>Land Passbook – 001</div>
+        <div>2025-02-05 11:20 AM</div>
+        <div><span class="lp-status pending">Yet to Start</span></div>
+        <div><button class="lp-download-btn disabled">Download</button></div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="lp-grid-row">
+        <div>Land Passbook – 002</div>
+        <div>2025-02-05 11:22 AM</div>
+        <div>
+            <span class="lp-status progress">
+                <span class="lp-loader"></span> In Progress
+            </span>
+        </div>
+        <div><button class="lp-download-btn disabled">Download</button></div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="lp-grid-row">
+        <div>Land Passbook – 003</div>
+        <div>2025-02-05 11:25 AM</div>
+        <div><span class="lp-status ready">Ready</span></div>
+        <div><button class="lp-download-btn">Download</button></div>
+    </div>
+
+    <!-- ROW 4 -->
+    <div class="lp-grid-row">
+        <div>Land Passbook – 004</div>
+        <div>2025-02-05 11:30 AM</div>
+        <div><span class="lp-status pending">Yet to Start</span></div>
+        <div><button class="lp-download-btn disabled">Download</button></div>
+    </div>
+
+    <!-- ROW 5 -->
+    <div class="lp-grid-row">
+        <div>Land Passbook – 005</div>
+        <div>2025-02-05 11:32 AM</div>
+        <div>
+            <span class="lp-status progress">
+                <span class="lp-loader"></span> In Progress
+            </span>
+        </div>
+        <div><button class="lp-download-btn disabled">Download</button></div>
+    </div>
+</div>
+
+
+
+
+
+        </div>
+
+        <!-- FOOTER -->
+        <!-- <div class="lp-modal-footer">
+            <button class="btn btn-primary">
+                <i class="fa-solid fa-download me-1"></i> Export PDF
+            </button>
+        </div> -->
+
+    </div>
+</div>
 
 
     <script src="vendor/jquery/jquery-3.7.1.min.js"></script>

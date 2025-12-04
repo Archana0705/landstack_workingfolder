@@ -3055,3 +3055,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // click on map miminixe the left side panel with handler  
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const openBtn = document.querySelector("#exportPassbookBtn1");
+    const modalOverlay = document.querySelector("#lpModal");
+    const closeBtn = document.querySelector("#closeLpModal");
+
+    // OPEN MODAL
+    openBtn.addEventListener("click", () => {
+        modalOverlay.style.display = "flex";
+    });
+
+    // CLOSE MODAL
+    closeBtn.addEventListener("click", () => {
+        modalOverlay.style.display = "none";
+    });
+
+    // CLICK OUTSIDE → CLOSE
+    modalOverlay.addEventListener("click", (e) => {
+        if (e.target === modalOverlay) {
+            modalOverlay.style.display = "none";
+        }
+    });
+
+    openBtn.addEventListener("click", () => {
+
+    // Reset animation (fixes close icon shifting)
+    const modalBox = document.querySelector(".lp-modal");
+    modalBox.style.animation = "none";          // Reset
+    void modalBox.offsetWidth;                  // Trigger reflow (magic line)
+    modalBox.style.animation = "";              // Re-apply animation
+
+    // Then show modal
+    modalOverlay.style.display = "flex";
+});
+
+
+});
