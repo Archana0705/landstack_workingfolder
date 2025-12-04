@@ -268,7 +268,7 @@ border-radius: 7px 11px;
       .panel-handle i { transition: transform 0.3s ease; }
       .panel-handle-left:hover { background: #4058e6; }
       .panel-handle-left i { transition: transform 0.3s ease; }
-      .panel-right.dragging { opacity: 0.9; cursor: move; }
+      /* .panel-right.dragging { opacity: 0.9; cursor: move; } */
       .ol-zoom { 
       display: none;
       }
@@ -2854,7 +2854,12 @@ button#exportPassbookBtn {
   display: flex;
   align-items: center;
 }
-
+.legend-title {
+  font-weight: 600;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+}
 .btn-icon {
   background: none;
   border: none;
@@ -4823,7 +4828,7 @@ box-shadow: 0 2px 6px rgba(0,0,0,0.04);
   align-items: center;
   flex-direction: column;
   background: rgba(255, 255, 255, 0.7); /* semi-transparent overlay */
-  z-index: 10;
+  z-index: 999;
 }
 
 /* active (visible) state */
@@ -5944,8 +5949,10 @@ table {
 }*/   
 
 #areg-tab-container .nav-link:hover {
-    transform: scale(1.1);
-    transition: .6s ease;
+    transform: scale(1.04);
+    transition: .3s ease;
+    color: #fff;
+    background: #2563eb;
 }    
 
 
@@ -5972,11 +5979,12 @@ table {
 }
 .nav-tabs .nav-link {
     border-radius: 50px !important;
-    background: #f3f4f6;
+    background: #fff;
     color: #374151;
     font-weight: 600;
     border: none;
     padding: 10px 18px;
+    border: 1px solid #d4d4d4;
 }
 
 .nav-tabs .nav-link.active {
@@ -7218,4 +7226,70 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
     background: #f8faff;
     transform: translateY(-2px);
     transition: 0.2s ease;
+}
+.loader {
+  width: 50px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid #0000;
+  border-right-color: #ffa50097;
+  position: relative;
+  animation: l24 1s infinite linear;
+}
+.loader:before,
+.loader:after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: inherit;
+  animation: inherit;
+  animation-duration: 2s;
+}
+.loader:after {
+  animation-duration: 4s;
+}
+@keyframes l24 {
+  100% {transform: rotate(1turn)}
+}
+
+/* Container of the breadcrumb */
+#facility-breadcrumb.facility-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px 12px;
+    margin-bottom: 6px;
+
+    /* pill-like background */
+    background: #f5f7ff;
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b7280; /* gray-ish text */
+}
+
+/* Each crumb */
+#facility-breadcrumb .facility-breadcrumb-item {
+    white-space: nowrap;
+    transition: color 0.15s ease;
+}
+
+/* Active (last) crumb – blue like your screenshot */
+#facility-breadcrumb .facility-breadcrumb-item.is-active {
+    color: #1e3a8a;
+    font-weight: 600;
+}
+
+/* Hover for clickable crumbs */
+#facility-breadcrumb .facility-breadcrumb-item:not(.is-active):hover {
+    color: #111827;
+}
+
+/* Separator "/" */
+#facility-breadcrumb .facility-breadcrumb-separator {
+    opacity: 0.5;
+    margin: 0 2px;
 }

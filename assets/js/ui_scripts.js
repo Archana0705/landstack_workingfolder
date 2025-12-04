@@ -257,7 +257,7 @@
       // Drag logic
       panel.addEventListener('mousedown', (e) => {
         if (e.target.closest('.panel-handle')) return;
-        isDragging = true;
+        // isDragging = true;
         panel.classList.add('dragging');
         const rect = panel.getBoundingClientRect();
         startX = e.clientX - rect.left;

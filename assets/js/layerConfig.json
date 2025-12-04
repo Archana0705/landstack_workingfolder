@@ -327,7 +327,7 @@
                 "type": "vector",
                 "defaultOpacity": 1,
                 "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/vector-tiles/utilities/building/{z}/{x}/{y}.pbf",
+                "url": "https://tngis.tnega.org/vector-tiles/utilities/building_updated/{z}/{x}/{y}.pbf",
                 "groupby":"infrastructure"
             },
             {

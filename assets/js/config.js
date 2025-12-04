@@ -1,6 +1,7 @@
 const BASE_URL = "https://tngis.tn.gov.in/apps/generic_api";
 const GI_VIEWER_API_URL = "https://tngis.tnega.org/gi_viewer_api/api";
 const GEOSERVER_URL = 'https://tngis.tn.gov.in/app/wms';
+const STAGING_GEOSERVER_URL = 'https://tngis.tnega.org/geoserver/wms';
 const checkAregUrl = 'https://tngis.tn.gov.in/apps/generic_api/v1/check_Areg';
 const ADMIN_CODE_TYPE = 'revenue';
 const AREG_SEARCH_TYPE = 'survey_number';

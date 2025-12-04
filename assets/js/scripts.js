@@ -142,6 +142,7 @@ const cropSeasonLoading = {
     rabi: false,
     kharif: false
 };
+let tslrViewStatus = false;
 let CURRENT_USER_ID = '1';
 const STORAGE_KEY = window.STORAGE_KEY || "APP_BOOKMARKS";
 let theGeomData = {};
@@ -259,7 +260,7 @@ function updateWMSLayerVisibility() {
 
 
 let kanchee_rural_source = new ol.source.TileWMS({
-    url: `${GEOSERVER_URL}`,
+    url: `${STAGING_GEOSERVER_URL}`,
     params: {
         'LAYERS': 'land_stack' + ':' + 'rural_village',
         'STYLES': '',
@@ -278,7 +279,7 @@ const kanchee_rural_view = new ol.layer.Tile({
 // map.addLayer(kanchee_rural_view);
 
 let kanchee_urban_source = new ol.source.TileWMS({
-    url: `${GEOSERVER_URL}`,
+    url: `${STAGING_GEOSERVER_URL}`,
     params: {
         'LAYERS': 'land_stack' + ':' + 'urban_village',
         'STYLES': '',
@@ -403,6 +404,7 @@ function landDetailsShow(lat,lon){
     pattaViewstatus = false;
     fmbViewstatus = false;
     ecViewstatus = false;
+    tslrViewStatus = false;
     $("#parcelSubPanel").removeClass("active");
     $("#msgBox").hide();
     $("#latlongpoints").html(`${lat}, ${lon}`);
@@ -1303,8 +1305,8 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
             ['fa-coins', 'G-Value/EC', 'g-value', () => openIGRInfo?.(data, lat, long)],
             ['fa-solid fa-file-invoice-dollar', 'Property Tax/Utility', 'properties', () => propertyTaxInfo?.(data, lat, long)],
             ['fa-map', 'M Plan', 'm-plan', () => masterPlanView?.(data)],
-            ['fa-chart-area', 'Thematic / Crop', 'thematic', () => loadThematicIconsFromJson?.(data, lat, long)],
             ['fa-solid fa-stamp', 'Layout', 'layout', () => laoutApprovalInfo?.(data, lat, long)],
+            ['fa-chart-area', 'Thematic / Crop', 'thematic', () => loadThematicIconsFromJson?.(data, lat, long)],
             ['fa-vector-square', 'Vertex', 'vertex', () => highlightVertices?.(data.geojson_geom, data)],
             ['fa-hospital', 'N Facility', 'n-facility', () => nearByView?.(data, lat, long)],
             ['fa-draw-polygon', 'Boundary', 'boundary', () => JSBIconInfo?.(data, lat, long)],
@@ -2194,6 +2196,10 @@ function populateInfoPanel(response, landType) {
         $(".pattaContainer").html('<div id="msgBox" class="message-box"></div>');
         showMessage('error',aregResponse.message);
         return;
+    }else if(aregResponse.success == 1 && aregResponse.data[0] == 'Land Detail is Not Found'){
+        $(".pattaContainer").html('<div id="msgBox" class="message-box"></div>');
+        showMessage('info',aregResponse.data[0]);
+        // return;
     }
   // helper to find pattaContainer inside the subpanel area
   function findPattaContainer() {
@@ -2237,7 +2243,7 @@ function populateInfoPanel(response, landType) {
               <i class="fa-solid fa-user-shield me-1"></i> Ownership
           </button>
         </li>
-        <li class="nav-item mx-2">
+        <li class="nav-item mx-1">
           <button class="nav-link" id="land-tab" data-bs-toggle="tab" data-bs-target="#land" type="button" role="tab" aria-controls="land" aria-selected="false">
               <i class="fa-solid fa-tree-city me-1"></i> Land
           </button>
@@ -2247,7 +2253,7 @@ function populateInfoPanel(response, landType) {
               <i class="fa-solid fa-file-lines me-1"></i> Patta
           </button>
         </li>
-        <li class="nav-item mx-2">
+        <li class="nav-item mx-1">
           <button class="nav-link" id="fmb-download-tab" data-bs-toggle="tab" data-bs-target="#fmb" type="button" role="tab" aria-controls="fmb" aria-selected="false" data-details='${JSON.stringify(landDetail)}'onclick='openFMBSketchInfo(${JSON.stringify(mapJsonData)})'>
               <i class="fa-solid fa-map-location-dot me-1"></i> FMB
           </button>
@@ -2418,7 +2424,7 @@ function populateInfoPanel(response, landType) {
       $(".error-message").empty().text('No Ownership Details Found for the Selected Land Parcel').show();
     }
     $("#subdivelement").html(response.data.land_detail.subdivNo);
-    $("#subdivelement").css("color","red");
+    
   } else {
     // urban branch (unchanged behavior aside from placing into pattaContainer if present)
     $(".error-message").empty();
@@ -2451,18 +2457,18 @@ function populateInfoPanel(response, landType) {
               Ownership
           </button>
         </li>
-        <li class="nav-item mx-2">
+        <li class="nav-item mx-1">
           <button class="nav-link" id="land-tab" data-bs-toggle="tab" 
               data-bs-target="#land" type="button" role="tab" aria-controls="land" aria-selected="false">
               Land
           </button>
         </li>
-        <li class="nav-item mx-2">
+        <li class="nav-item mx-1">
           <button class="nav-link" id="fmb-download-tab" data-bs-toggle="tab" data-bs-target="#fmb" type="button" role="tab" aria-controls="fmb" aria-selected="false" data-details='${JSON.stringify(landDetail)}'onclick='openFMBSketchInfo(${JSON.stringify(mapJsonData)})'>
               <i class="fa-solid fa-map-location-dot me-1"></i> FMB
           </button>
         </li>
-        <li class="nav-item mx-2">
+        <li class="nav-item mx-1">
           <button class="nav-link" id="tslr-download-tab" data-bs-toggle="tab" data-bs-target="#tslr" type="button" role="tab" aria-controls="tslr" aria-selected="false" data-details='${JSON.stringify(landDetail)}'onclick='openTslrInfo(${JSON.stringify(mapJsonData)})'>
               <i class="fa-solid fa-map-location-dot me-1"></i> TSLR Extract
           </button>
@@ -2597,7 +2603,6 @@ function populateInfoPanel(response, landType) {
       $(".error-message").empty().text('No Ownership Details Found for the Selected Land Parcel').show();
     }
     $("#subdivelement").html(response.data.UaregData.subdivNo);
-    $("#subdivelement").css("color","red");
   }
     
 }
@@ -2790,14 +2795,10 @@ function displayFMBSketch(fmbSketchUrl) {
     });
 }
 
-
-let tslrViewStatus = false;
-
 function openTslrInfo(data) {
     if (tslrViewStatus) {
         return;
     }
-
     clearVertexLabels();
     facilitiesMarkerSourceClear();
     $(".error-message").empty().hide();
@@ -3613,9 +3614,7 @@ function openIGRInfo(data, lat, long) {
                         ensureNoBuildingsStyles();
 
                         contentSection.html(`
-                            <div class="no-buildings-card">
                                 <div id="msgBox" class="message-box"></div>
-                            </div>
                         `);
 
                         showMessage('info', 'No assessment details are available for the selected building.');
@@ -3625,7 +3624,10 @@ function openIGRInfo(data, lat, long) {
 
                     // Case 1: explicit 404 / "no records found"
                     if (response && (response.status === 404 || (response.message && /no records found/i.test(response.message)))) {
-                        showNoAssessmentsMessage();
+                        setTimeout(() => {
+                            showNoAssessmentsMessage();
+                        }, 300);
+                        // alert(1);
                         toggleLoader("inactive");
                         resolve();
                         return;
@@ -4295,8 +4297,8 @@ function openIGRInfo(data, lat, long) {
             "Status": "success",
             "Message": "Bill details fetched successfully",
             "Status Code": 200,
-            "Name": "K VASANTHI",
-            "Address": "3/5(-),MAGESH STREET,RAKKI THEATRE,LENIN NAGAR,CHENNAI,600053",
+            "Name": "Raja",
+            "Address": "3/5(-),MAGESH STREET,RAKKI THEATRE,LENIN NAGAR,KANCHEEPURAM,631502",
             "YearlyTaxDetails": [
                 {
                     "HALF_YEAR": "II/25-26",
@@ -4463,8 +4465,8 @@ fetch(jsonFilePath)
     // default style creator for vector layers
     function createStyle(layerInfo) {
       const strokeWidth = (layerInfo.style && layerInfo.style.strokeWidth) || 2;
-      const strokeColor = (layerInfo.style && layerInfo.style.strokeColor) || '#3388ff';
-      const fillColor = (layerInfo.style && layerInfo.style.fillColor) || 'rgba(51,136,255,0.2)';
+      const strokeColor = (layerInfo.style && layerInfo.style.strokeColor) || '#ffd633ff';
+      const fillColor = (layerInfo.style && layerInfo.style.fillColor) || 'rgba(255, 51, 51, 0.2)';
       const radius = (layerInfo.style && layerInfo.style.radius) || 6;
 
       return new ol.style.Style({
@@ -7426,7 +7428,7 @@ function renderConsumerDetails(obj) {
     const safeVal = escapeHtml(String(val));
     const html =
       '<div class="p-1">Water Connection No: ' + safeVal + '</div>' +
-      '<div class="p-1">Water Connection: Yes</div> <div class="p-1">Consumer Name: Raja</div></div> <div class="p-1">Charges Amount: 300</div><div class="p-1">Address: 126, north street, padi, chennai</div>';
+      '<div class="p-1">Water Connection: Yes</div> <div class="p-1">Consumer Name: Raja</div></div> <div class="p-1">Charges Amount: 300</div><div class="p-1">Address: 126, north street, netteri, Kancheepuram</div>';
 
     showDetailsView('Water', html);
   });
@@ -7462,7 +7464,7 @@ function renderConsumerDetails(obj) {
     }
 
     // show loading state in details
-    showDetailsView('Electrical', '<div class="p-3">Loading...</div>');
+    showDetailsView('Electrical', '<div class="p-3"></div>');
 
     const payload = {
       type: 'service_connection',
@@ -7518,60 +7520,42 @@ function renderConsumerDetails(obj) {
     /* ---------------- Helpers ---------------- */
 
     function renderBreadcrumb(segments = []) {
-        const container = document.getElementById('facility-info-container');
-        if (!container) return;
-
-        let bc = document.getElementById('facility-breadcrumb');
-        if (!bc) {
-            bc = document.createElement('nav');
-            bc.id = 'facility-breadcrumb';
-            Object.assign(bc.style, {
-                fontSize: '12px',
-                display: 'flex',
-                gap: '6px',
-                alignItems: 'center',
-                marginBottom: '4px',          // space between breadcrumb and title
-                justifyContent: 'flex-start'  // left alignment
-            });
-
-            // breadcrumb should be the first element in the container
-            container.insertBefore(bc, container.firstChild);
-        }
+        const bc = document.getElementById('facility-breadcrumb');
+        if (!bc) return;
 
         bc.innerHTML = '';
+
         segments.forEach((seg, idx) => {
             const isLast = idx === segments.length - 1;
+
             const item = document.createElement('span');
-            item.className = 'facility-breadcrumb-item';
+            item.className = 'facility-breadcrumb-item' + (isLast ? ' is-active' : '');
             item.setAttribute('data-bc-index', idx);
-            item.style.cursor = isLast ? 'default' : 'pointer';
-            item.style.opacity = isLast ? '1' : '0.85';
             item.textContent = seg;
+            item.style.cursor = isLast ? 'default' : 'pointer';
+
             bc.appendChild(item);
+
             if (!isLast) {
                 const sep = document.createElement('span');
+                sep.className = 'facility-breadcrumb-separator';
                 sep.textContent = '/';
-                sep.style.margin = '0 6px';
-                sep.style.opacity = '0.5';
                 bc.appendChild(sep);
             }
         });
     }
 
-    // Build a responsive grid of cards and append to #facility-info-container
     function showFacilityTypeGrid(types) {
         if (!document.getElementById('facility-info-container')) return;
 
-        // remove old content
         $('#facility-info-container .detail, #facility-info-container .facility-types-grid, #facility-info-container .facility-types-list').remove();
 
         const gridWrapper = $('<div class="facility-types-grid mt-2"></div>');
-        // inline grid styling for simple drop-in
         Object.assign(gridWrapper[0].style, {
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(70px, 1fr))',
             gap: '6px',
-            marginTop: '10px'
+            marginTop: '12px'
         });
 
         types.forEach(t => {
@@ -7579,7 +7563,6 @@ function renderConsumerDetails(obj) {
                 ? "District Revenue Officer"
                 : t.layer_display_name;
             const imgUrl = (t.display_image_url || '') + (t.display_image_name || '');
-            // card element
             const card = $(`
                 <div class="facility-type-card nearby-icon-card rounded"
                      data-layer-id="${t.layer_code}"
@@ -7602,25 +7585,21 @@ function renderConsumerDetails(obj) {
 
         $('#facility-info-container').append(gridWrapper);
 
-        // breadcrumb: N-Facilities → Facility List (type selection view)
-        renderBreadcrumb(['N-Facilities', 'Facility List']);
         $('#selected-facilities').text('Facility List');
+        renderBreadcrumb(['N-Facilities', 'Facility List']);
     }
 
     function showNearbyFacilitiesList(facilities, selectedTitle, layerType) {
         if (!document.getElementById('facility-info-container')) return;
 
         $('#facility-info-container .detail, #facility-info-container .nearby-list').remove();
-        // hide grid
         $('#facility-info-container .facility-types-grid').hide();
 
         const detailDiv = $('<div class="nearby-list detail mt-2 p-2 border rounded" style="background:#fff;color:#1a3d5b;"></div>');
         const list = $('<ul class="facility-list" style="font-size:0.95rem;list-style:none; padding:0; margin:0;"></ul>');
 
-        // Title stays "Facility List"
         $('#selected-facilities').html(`Nearby Facilities For <span style='font-size:10px'>(${selectedTitle})</span`);
 
-        // breadcrumb: N-Facilities → Facility List → <selected facility type name>
         renderBreadcrumb(['N-Facilities', 'Facility List', selectedTitle || 'Details']);
 
         facilities.forEach((facility, index) => {
@@ -7670,28 +7649,34 @@ function renderConsumerDetails(obj) {
 
         const JSBContainer = document.createElement("div");
         JSBContainer.id = "facility-info-container";
-        JSBContainer.className = "mt-1 p-3 border rounded position-relative";
         Object.assign(JSBContainer.style, {
             background: "#f9f9f9",
             border: "1px solid #ddd",
-            marginBottom: "4px"
+            marginBottom: "4px",
+            padding: "10px 16px 14px 16px",
+            borderRadius: "8px"
         });
 
-        // header (title under breadcrumb)
+        // TITLE AT TOP
         const header = document.createElement("div");
-        header.className = "d-flex justify-content-between align-items-center";
-        header.style.marginTop = '4px';
-        header.innerHTML = `<h6 class="m-0" id="selected-facilities">Nearby Facility List</h6>`;
+        header.className = "facility-header d-flex justify-content-between align-items-center";
+        header.style.marginBottom = '4px';
+        header.innerHTML = `<h6 class="m-0" id="selected-facilities">Facility List</h6>`;
         JSBContainer.appendChild(header);
+
+        // BREADCRUMB BELOW TITLE
+        const bc = document.createElement('nav');
+        bc.id = 'facility-breadcrumb';
+        bc.className = 'facility-breadcrumb';
+        bc.style.marginBottom = '4px';
+        JSBContainer.appendChild(bc);
 
         try {
             rootInsert.appendChild(JSBContainer);
         } catch (err) {
-            console.warn('appendChild failed on rootInsert, fallback to body', err);
             document.body.appendChild(JSBContainer);
         }
 
-        // fetch layers.json and show ONLY type === "assets"
         fetch("https://tngis.tn.gov.in/apps/mugavari/assets/scripts/layers.json")
             .then(r => r.json())
             .then(data => {
@@ -7702,30 +7687,26 @@ function renderConsumerDetails(obj) {
                     $(".error-message").text("No data available.").show();
                     return;
                 }
-                // cache types for breadcrumb restore
                 $('#facility-info-container').data('cachedTypes', layers);
                 showFacilityTypeGrid(layers);
             })
             .catch(err => {
-                console.error('Failed to load layers.json', err);
                 $(".error-message").text("Failed to load layer data.").show();
             });
     }
 
-    // expose nearByView
     window.nearByView = nearByView;
 
     /* -------------- Click handlers -------------- */
 
     let jSBRequest = null;
 
-    // Click a card in the grid
     $(document).on('click', '.nearby-icon-card', function (e) {
         e.preventDefault();
         const layerCode = this.getAttribute('data-layer-id') || this.getAttribute('layer_id');
         const priorityOrder = this.getAttribute('data-priority') || this.getAttribute('priority_order');
         let selectedTitle = this.getAttribute('data-title') || this.getAttribute('title') || '';
-        const layerType = 'assets'; // we only show assets cards now
+        const layerType = 'assets';
 
         const lat = $("#latitude").val();
         const long = $("#longitude").val();
@@ -7759,12 +7740,10 @@ function renderConsumerDetails(obj) {
                 if (response && response[0] && response[0].success == 1) {
                     const facilities = response[0].data[layerCode] || [];
 
-                    // cache for breadcrumb restore
                     $('#facility-info-container').data('cachedFacilities', facilities);
                     $('#facility-info-container').data('cachedTitle', selectedTitle);
                     $('#facility-info-container').data('cachedLayerType', layerType);
 
-                    // clear and add markers
                     try { facilitiesMarkerSourceClear(); } catch (e) {}
                     try { clearVectorBoundarySourceData(); } catch (e) {}
 
@@ -7787,7 +7766,7 @@ function renderConsumerDetails(obj) {
                                 image: new ol.style.Icon({ anchor: [0.5, 1], src: iconUrl, scale: 0.02 })
                             }));
                             facilitiesMarkerSource.addFeature(feat);
-                        } catch (e) { /* ignore ol errors */ }
+                        } catch (e) {}
                     });
                     try {
                         map.getView().fit(nearest_feature_layer.getSource().getExtent(), {
@@ -7799,21 +7778,16 @@ function renderConsumerDetails(obj) {
                         nearest_feature_layer.setVisible(true);
                     } catch (e) {}
 
-                    // show nearby list (details section) and hide grid
                     showNearbyFacilitiesList(facilities, selectedTitle, layerType);
                     $(".error-message").empty().hide();
 
                 } else {
                     $(".error-message").empty().text((response && response[0] && response[0].message) || 'No data').show();
                 }
-            },
-            error: function (xhr, status, error) {
-                if (status !== 'abort') console.error('Error fetching nearest', error);
             }
         });
     });
 
-    // Click a nearby facility -> open directions
     $(document).on('click', '.nearby-item, .nearby-item .nearby-directions', function (e) {
         const $li = $(this).closest('.nearby-item');
         const fac = $li.data('facility');
@@ -7838,9 +7812,7 @@ function renderConsumerDetails(obj) {
         if (url) window.open(url, '_blank');
     });
 
-    // Breadcrumb click
     $(document).on('click', '#facility-breadcrumb .facility-breadcrumb-item', function (e) {
-        // if this crumb is visually "last" (cursor default), ignore click
         if (this.style.cursor === 'default') return;
 
         const idx = parseInt($(this).attr('data-bc-index'), 10);
@@ -7848,7 +7820,6 @@ function renderConsumerDetails(obj) {
 
         const $container = $('#facility-info-container');
 
-        // 0: N-Facilities → close subpanel
         if (idx === 0) {
             try {
                 if (typeof closeSubPannelView === 'function') {
@@ -7860,7 +7831,6 @@ function renderConsumerDetails(obj) {
             return;
         }
 
-        // 1: Facility List → go back to grid (only assets)
         if (idx === 1) {
             const cachedTypes = $container.data('cachedTypes');
             if (cachedTypes && Array.isArray(cachedTypes)) {
@@ -7868,7 +7838,6 @@ function renderConsumerDetails(obj) {
                 $('#facility-info-container .facility-types-grid').show();
                 $('#selected-facilities').text('Facility List');
             } else {
-                // fallback fetch if cache missing
                 fetch("https://tngis.tn.gov.in/apps/mugavari/assets/scripts/layers.json")
                     .then(r => r.json())
                     .then(data => {
@@ -7877,17 +7846,16 @@ function renderConsumerDetails(obj) {
                             : [];
                         $('#facility-info-container').data('cachedTypes', layers);
                         showFacilityTypeGrid(layers);
-                    })
-                    .catch(err => console.error(err));
+                    });
             }
             return;
         }
     });
 
-    // Expose nearByView
     window.nearByView = nearByView;
 
 })();
+
  // IIFE end
 
 function findFeaturesAtLatLon(layerOrNull, lat, lon, options = {}) {
@@ -8406,14 +8374,31 @@ function loadAccordion() {
   // -------- BASIC LAND DETAILS BLOCK --------
   if (landDetails) {
     const d = landDetails;
-
     const districtEn = safe(d.district_name);
     const districtTa = safe(d.district_tamil_name);
     const talukEn = safe(d.taluk_name);
     const talukTa = safe(d.taluk_tamil_name);
     const villageEn = safe(d.village_name);
     const villageTa = safe(d.village_tamil_name);
-
+    const surveyNo = safe(d.survey_number);
+    const subDiv = safe(d.sub_division);
+    const revenueTownName = safe(d.revenue_town_name);
+    const revenueTownTamilName = safe(d.revenue_town_tamil_name);
+    const revenueWardName = safe(d.revenue_ward_name);
+    const revenueWardTamilName = safe(d.revenue_ward_tamil_name);
+    const revenueBlockName = safe(d.revenue_block_name);
+    const revenueBlockTamilName = safe(d.revenue_block_tamil_name);
+    const areaType = safe(d.rural_urban);
+    const lgdVillageCode = safe(d.lgd_village_code);
+    let displayStyle = '';
+    let urbanDisplayStyle = '';
+    if(areaType == 'rural'){
+        displayStyle = 'display:block;'
+        urbanDisplayStyle = 'display:none;'
+    }else{
+        displayStyle = 'display:none;';
+        urbanDisplayStyle = 'display:block;';
+    }
     html += `
       <div class="bm-info-box bm-land-block mb-1">
         <div class="d-flex justify-content-between align-items-center mb-1">
@@ -8441,12 +8426,43 @@ function loadAccordion() {
           </div>
 
           <!-- Second row: Village -->
-          <div class="survey-row">
-            <div class="town-box">
-              <span class="town-label">Village:</span>
-              <span class="town-value">${villageEn} ${villageTa}</span>
+            <div class="survey-row" style="${displayStyle}">
+                <div class="town-box">
+                <span class="field-label">Village:</span>
+                <span class="town-value">${villageEn}</span>
+                <span class="field-value-ta">${villageTa}</span>
+                </div>
             </div>
-          </div>
+            <div class="survey-row" style="${urbanDisplayStyle}">
+                <div class="town-box">
+                <span class="field-label">Town:</span>
+                <span class="town-value">${revenueTownName} ${revenueTownTamilName}</span>
+                <span class="field-label">&nbsp;/ R.Ward:</span>
+                <span class="town-value">${revenueWardName} ${revenueWardTamilName}</span>
+                <span class="field-label">&nbsp;/ R.Block:</span>
+                <span class="town-value">${revenueBlockName} ${revenueBlockTamilName}</span>
+            </div>
+        </div>
+        <!-- Bottom row -->
+            <div class="survey-row survey-row-bottom">
+                <div class="bottom-item">
+                    <span class="icon-dot"></span>
+                    <span class="bottom-label">Village LGD Code:</span>
+                    <span class="bottom-value">${lgdVillageCode?lgdVillageCode:'-(urban)'}</span>
+                </div>
+
+                <div class="bottom-item">
+                    <span class="icon-hash"></span>
+                    <span class="bottom-label">Survey No:</span>
+                    <span class="bottom-value strong">${surveyNo}</span>
+                </div>
+
+                <div class="bottom-item">
+                    <span class="icon-sd"></span>
+                    <span class="bottom-label">Sub Division:</span>
+                    <span class="bottom-value strong">${subDiv}</span>
+                </div>
+            </div>
         </div>
       </div>
     `;
@@ -8491,7 +8507,7 @@ function loadAccordion() {
         <div class="bm-info-box bm-section-block">
           <h6 class="mb-2">
             <i class="fa-solid fa-list me-1"></i>
-            Selected Sections
+            Bookmarked Items
           </h6>
           <div class="bm-section-list">
             ${itemsHtml}
@@ -8512,6 +8528,7 @@ function loadAccordion() {
 /* Eye click -> go to saved bookmark location (land) */
 $(document).on("click", ".js-landview", function () {
   if (currentBookmarkLat != null && currentBookmarkLng != null) {
+    const bookmark = getCurrentBookmark();
     markerSource.clear();
 
     const coord = ol.proj.fromLonLat([currentBookmarkLng, currentBookmarkLat]);
@@ -8519,10 +8536,11 @@ $(document).on("click", ".js-landview", function () {
       geometry: new ol.geom.Point(coord),
     });
     markerSource.addFeature(markerFeature);
-    landDetailsShow(currentBookmarkLat, currentBookmarkLng);
+    landDetailsShow(bookmark.lat, bookmark.long);
   }
   $("#closeBmModal").trigger("click");
   $("#parcelPopup").show();
+  $("#panelHandleleft").show();
 });
 
 /* Saved Items click -> open live view by section label */
@@ -8531,16 +8549,44 @@ $(document).on("click", ".js-section-view", function () {
 
   // property tax
   if (label.includes("property")) {
-    // TODO: call your property tax view function
-    // openPropertyTaxForBookmark(getCurrentBookmark());
+    const bookmark = getCurrentBookmark();
+    let landDetaildata = {
+            data: {
+                geojson_geom: bookmark.landDetails.geojson_geom
+            }
+        };
+
+    landDetailsShow(bookmark.lat, bookmark.long);
+    propertyTaxInfo(landDetaildata);
+    $("#parcelPopup").show();
+    $("#panelHandleleft").show();
+    setTimeout(() => {
+        document.querySelector('.action-item[data-panel="properties"]').click();
+    }, 1000);
     $("#closeBmModal").trigger("click");
     return;
   }
 
   // utilities
   if (label.includes("utility")) {
-    // TODO: call your utilities view function
-    // openUtilitiesForBookmark(getCurrentBookmark());
+    const bookmark = getCurrentBookmark();
+    let landDetaildata = {
+            data: {
+                geojson_geom: bookmark.landDetails.geojson_geom
+            }
+        };
+
+    landDetailsShow(bookmark.lat, bookmark.long);
+    propertyTaxInfo(landDetaildata);
+    $("#parcelPopup").show();
+    $("#panelHandleleft").show();
+    setTimeout(() => {
+        document.querySelector('.action-item[data-panel="properties"]').click();
+        const tab = document.querySelector('#tab-utilities');
+        const tabObj = new bootstrap.Tab(tab);
+        tabObj.show();
+
+    }, 1000);
     $("#closeBmModal").trigger("click");
     return;
   }

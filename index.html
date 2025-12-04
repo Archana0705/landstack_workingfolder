@@ -293,16 +293,16 @@
                 <!-- === Filter Tabs === -->
                 
                 <div class="filter-mode-toggle mb-1">
-    <button class="filter-btn active" data-mode="rural" data-bs-toggle="tooltip" data-bs-placement="top" title="Rural">
-        <i class="fa-solid fa-tree-city"></i>
-    </button>
+                    <button class="filter-btn active" data-mode="rural" data-bs-toggle="tooltip" data-bs-placement="top" title="Rural">
+                        <i class="fa-solid fa-tree-city"></i>
+                    </button>
 
-    <button class="filter-btn" data-mode="urban" data-bs-toggle="tooltip" data-bs-placement="top" title="Urban">
-        <i class="fa-solid fa-city"></i>
-    </button>
+                    <button class="filter-btn" data-mode="urban" data-bs-toggle="tooltip" data-bs-placement="top" title="Urban">
+                        <i class="fa-solid fa-city"></i>
+                    </button>
 
-    <button class="filter-btn" data-mode="goto" data-bs-toggle="tooltip" data-bs-placement="top" title="Goto">
-        <i class="fa-solid fa-location-dot"></i>
+                    <button class="filter-btn" data-mode="goto" data-bs-toggle="tooltip" data-bs-placement="top" title="Goto">
+                        <i class="fa-solid fa-location-dot"></i>
                     </button>
                 </div>
                 <!-- === TAB CONTENTS === -->
@@ -535,7 +535,7 @@
             </div>
         </div>
         <div class="appmenuLoader" id="appmenuLoader1">
-                <div class="dots">
+                <div class="loader">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -577,7 +577,7 @@
                 </div>
                 <div class="subpanel-body pt-2" id="subPanelContent">
                     <div class="appmenuLoader" id="appmenuLoader">
-                        <div class="dots">
+                        <div class="loader">
                         <span></span>   
                         <span></span>
                         <span></span>
@@ -1469,73 +1469,6 @@
 
     <!-- bookmark details modal -->
 
-
-    <!-- === BOOKMARK PANEL === -->
-
-
-    <!-- export passbook -->
-    <div id="exportPassbookPanel" class="export-panel">
-        <div class="export-header">
-            <div class="export-header-left">
-                <i class="fa-solid fa-file-pdf"></i>
-                <span>Export Land Passbook</span>
-            </div>
-            <button id="closeExportPanel" class="btn-icon">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="export-body">
-            <p class="text-muted small mb-3">
-                Select the components you’d like to include in your Land Parcel Passbook.
-            </p>
-
-            <div class="export-grid">
-                <div class="export-card" data-section="patta">
-                    <i class="fa-solid fa-landmark"></i>
-                    <span>Patta</span>
-                </div>
-                <div class="export-card" data-section="fmb">
-                    <i class="fa-solid fa-map-location-dot"></i>
-                    <span>FMB</span>
-                </div>
-                <div class="export-card" data-section="vertex">
-                    <i class="fa-solid fa-vector-square"></i>
-                    <span>Vertex</span>
-                </div>
-                <div class="export-card" data-section="g-value">
-                    <i class="fa-solid fa-coins"></i>
-                    <span>G-Value</span>
-                </div>
-                <div class="export-card" data-section="ec">
-                    <i class="fa-solid fa-file-contract"></i>
-                    <span>EC</span>
-                </div>
-                <div class="export-card" data-section="boundary">
-                    <i class="fa-solid fa-draw-polygon"></i>
-                    <span>Boundary</span>
-                </div>
-                <div class="export-card" data-section="thematic">
-                    <i class="fa-solid fa-chart-area"></i>
-                    <span>Thematic</span>
-                </div>
-                <div class="export-card" data-section="crop">
-                    <i class="fa-solid fa-seedling"></i>
-                    <span>Crop</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="export-footer">
-            <button id="generatePassbook" class="btn btn-primary w-100">
-                <i class="fa-solid fa-file-export me-2"></i> Export Passbook
-            </button>
-        </div>
-    </div>
-
-    <!-- export passbook -->
-
-
     <!-- tour -->
 
     <div id="tourOverlay" class="tour-overlay hidden">
@@ -1588,7 +1521,7 @@
 
     <div id="LegendDrawer" class="bookmarks-drawer">
         <div class="drawer-header">
-            <div class="drawer-title">
+            <div class="legend-title">
                 <i class="fa-solid fa-bookmark me-2"></i> Legend
             </div>
             <button id="closeLegend" class="btn-icon">
