@@ -6,7 +6,7 @@
     <link href="assets/logo/tn-logo.png" rel="icon">
     <link href="assets/logo/tn-logo.png" rel="apple-touch-icon">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tamil Nilam - Landstack GI Viewer</title>
+    <title>Landstack GI Viewer</title>
     <!-- Bootstrap 5 -->
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -25,6 +25,7 @@
         rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="vendor/sweetalert/sweetalert2.min.css"  rel="stylesheet">
     <style>
 /* FINAL OVERRIDE – NOTHING CAN OVERRIDE THIS */
 #bm2Popover.bm2-active {
@@ -49,8 +50,8 @@
         <div class="app-title">
             <img src="assets/img/tn-logo.png" alt="tn emblem">
             <div>
-                <div style="font-size:18px">Tamil Nilam</div>
-                <div class="mobfont" style="font-size:13px; opacity:0.9;font-weight: normal;">Landstack GI Viewer</div>
+                <div style="font-size:18px">Land Stack – Viewer</div>
+                <!-- <div class="mobfont" style="font-size:13px; opacity:0.9;font-weight: normal;">Landstack GI Viewer</div> -->
             </div>
         </div>
         <div class="ms-auto d-flex align-items-center gap-3 header-panel">
@@ -66,6 +67,10 @@
             <input type="hidden" id="currentlocationname" value="">
             <input type="hidden" id="getassesmentId" value="">
             <input type="hidden" id="buildingOwnership" value="">
+            <div class="download-noti" id="landPassDownload">
+                <div class="fa-solid fa-download"></div>
+                <span class="noti-badge">1</span>
+            </div>
 
             <!-- Tour Button -->
             <button id="toggleTour" class="btn btn-sm btn-light">
@@ -226,7 +231,7 @@
             <div class="dropdown">
                 <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static"
                     aria-expanded="false">
-                    <i class="fa-solid fa-user"></i> Welcome Username
+                    <i class="fa-solid fa-user"></i> Welcome Demo
                 </button>
 
                 <ul class="dropdown-menu dropdown-menu-end user-dropdown shadow-sm">
@@ -540,7 +545,7 @@
                 <span></span>
                 <span></span>
                 </div>
-                <div class="loadingText">Data Loading…</div>
+                <!-- <div class="loadingText">Data Loading…</div> -->
             </div>
         <!-- Administrative Info -->
         <div class="parcel-body pt-0 px-0">
@@ -596,7 +601,7 @@
                             </li>
                             <li class="nav-item mx-2 mb-2" role="presentation">
                             <button class="nav-link px-3" id="ec-tab" data-bs-toggle="tab" data-bs-target="#ecview" type="button" role="tab" aria-controls="ecview" aria-selected="false">
-                                <i class="fa-solid fa-file-contract me-2"></i>Encumbrance Certificate
+                                <i class="fa-solid fa-file-contract me-2"></i>EC
                             </button>
                             </li>
                         </ul>
@@ -957,7 +962,7 @@
                 <span class="footer-text">
                     <strong>TNGIS</strong> | Owned & Supported by Survey & Settlement Dept & IGR – GoTN
                     • Designed & Developed by <strong>TNeGA</strong>
-                    • Disclaimer | © Tamil Nilam Landstack GI Viewer
+                    • Disclaimer | © Land Stack – Viewer
                 </span>
             </div>
             <div class="footer-right">
@@ -1687,16 +1692,16 @@
 
     <!-- ROW 1 -->
     <div class="lp-grid-row">
-        <div>Land Passbook – Kancheepuram/netteri/Block-2/Survey No:10/Sub Division:1</div>
-        <div>2025-02-05 11:20 AM</div>
+        <div>Land Passbook – Kancheepuram/netteri/Block-2 /Survey No:10/Sub Division:1</div>
+        <div>2025-12-05 12:00 PM</div>
         <div><span class="lp-status pending">Yet to Start</span></div>
         <div><button class="lp-download-btn disabled">Download</button></div>
     </div>
 
     <!-- ROW 2 -->
     <div class="lp-grid-row">
-        <div>Land Passbook – Kancheepuram/netteri/Block-1/Survey No:42/Sub Division:2</div>
-        <div>2025-02-05 11:22 AM</div>
+        <div>Land Passbook – Kancheepuram/netteri/Block-1 /Survey No:42/Sub Division:2</div>
+        <div>2025-12-05 12:30 PM</div>
         <div>
             <span class="lp-status progress">
                 <span class="lp-loader"></span> In Progress
@@ -1707,8 +1712,8 @@
 
     <!-- ROW 3 -->
     <div class="lp-grid-row">
-        <div>Land Passbook – Kancheepuram/netteri/Block-1/Survey No:38/Sub Division:2</div>
-        <div>2025-02-05 11:25 AM</div>
+        <div>Land Passbook – Kancheepuram/netteri/Block-1 /Survey No:38/Sub Division:2</div>
+        <div>2025-12-03 11:00 AM</div>
         <div><span class="lp-status ready">Ready</span></div>
         <div><button class="lp-download-btn" id="downloadLandPassbook">Download</button></div>
     </div>
@@ -1747,7 +1752,7 @@
         pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf/pdf.worker.min.js";
     </script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    
+    <script src="vendor/sweetalert/sweetalert2.js"></script>
     <script>
         $(document).ready(function () {
             changeBasemap('basemap', 'satellite');

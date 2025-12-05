@@ -276,7 +276,7 @@ const kanchee_rural_view = new ol.layer.Tile({
     zIndex: 9,
     displayInLayerSwitcher: false,
 });
-// map.addLayer(kanchee_rural_view);
+map.addLayer(kanchee_rural_view);
 
 let kanchee_urban_source = new ol.source.TileWMS({
     url: `${STAGING_GEOSERVER_URL}`,
@@ -295,7 +295,7 @@ const kanchee_urban_view = new ol.layer.Tile({
     zIndex: 9,
     displayInLayerSwitcher: false,
 });
-// map.addLayer(kanchee_urban_view);
+map.addLayer(kanchee_urban_view);
 
 // Listen to the moveend event to detect when zoom changes
 map.on('moveend', updateWMSLayerVisibility);
@@ -6033,7 +6033,10 @@ function displayEncumbranceCertificate(base64String) {
 
     // Insert thumbnail container
     ecParent.innerHTML = `
-        <div class="text-center" style="padding:10px;">
+        <div class="text-center d-flex" style="padding:10px;flex-direction: column;">
+            <div class="info-box">
+                <span class="star">*</span> Last 200 transactions will be fetched
+            </div>
             <div class="pdf-thumb-wrapper text-center">
                 <canvas id="ecThumb" style="cursor:pointer; border: 4px solid #2f4cc1b3; border-radius:6px;"></canvas>
                 <div class="pdf-hover-text">Click to View / Download</div>
@@ -7428,7 +7431,7 @@ function renderConsumerDetails(obj) {
     const safeVal = escapeHtml(String(val));
     const html =
       '<div class="p-1">Water Connection No: ' + safeVal + '</div>' +
-      '<div class="p-1">Water Connection: Yes</div> <div class="p-1">Consumer Name: Raja</div></div> <div class="p-1">Charges Amount: 300</div><div class="p-1">Address: 126, north street, netteri, Kancheepuram</div>';
+      '<div class="p-1">Water Connection: Yes</div> <div class="p-1">Consumer Name: Raja</div></div> <div class="p-1">Charges Amount: 300</div><div class="p-1">Address: 126, north street, Block-1, netteri, Kancheepuram</div>';
 
     showDetailsView('Water', html);
   });
@@ -7446,7 +7449,7 @@ function renderConsumerDetails(obj) {
     }
 
     const safeVal = escapeHtml(String(val));
-    const html = '<div class="p-1">Sewer: ' + safeVal + '</div><div class="p-1">Consumer Name: Raja</div></div> <div class="p-1">Address: 126, north street, padi, chennai</div>';
+    const html = '<div class="p-1">Sewer: ' + safeVal + '</div><div class="p-1">Consumer Name: Raja</div></div> <div class="p-1">Address: 126, north street, Block-1, netteri, Kancheepuram</div>';
 
     showDetailsView('Sewer', html);
   });
@@ -8273,7 +8276,7 @@ function getBookmarks() {
 }
 
 function saveBookmarks(list) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
 }
 
 /* Get the bookmark object from localStorage by id */
@@ -8668,6 +8671,14 @@ function addBookmark({ userId, name, description, section }) {
   }
 
   saveBookmarks(bookmarks);
+
+  Swal.fire({
+        title: "Success!",
+        text: "Bookmark Added!",
+        icon: "success",
+        confirmButtonText: "OK",
+        width: '430px',
+    });
 }
 
 /* Delete bookmark */
@@ -8801,12 +8812,28 @@ $(document).on("click", ".bm-delete", function (e) {
   e.stopPropagation();
 
   const id = $(this).closest(".bookmark-card").data("id");
-  deleteBookmark(id);
-  renderBookmarksDropdown();
+    Swal.fire({
+        title: "Are you sure?",
+        text: "Do you really want to delete this item?",
+        icon: "warning",
+        width: "430px",
+        showCancelButton: true,
+        confirmButtonText: "Yes, Delete",
+        cancelButtonText: "Cancel",
+    }).then((result) => {
+        if (result.isConfirmed) {
+            deleteBookmark(id);
+            renderBookmarksDropdown();
+            if (currentBookmarkId && currentBookmarkId === String(id)) {
+                $("#closeBmModal").trigger("click");
+            }
+        } else {
+            
+        }
+    });
 
-  if (currentBookmarkId && currentBookmarkId === String(id)) {
-    $("#closeBmModal").trigger("click");
-  }
+  
+  
 });
 
 /* CLICK Bookmark Card (open modal) */
@@ -8943,8 +8970,15 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", positionPopover);
 });
 
-
-
+$("#exportPassbookBtn1").on("click", function(){
+    Swal.fire({
+        title: "Success!",
+        text: "Land Pass Book Generation Initiated!",
+        icon: "success",
+        confirmButtonText: "OK",
+        width: '430px',
+    });
+})
 
 
 

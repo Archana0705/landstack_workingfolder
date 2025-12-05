@@ -3059,7 +3059,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const openBtn = document.querySelector("#exportPassbookBtn1");
+    const openBtn = document.querySelector("#landPassDownload");
     const modalOverlay = document.querySelector("#lpModal");
     const closeBtn = document.querySelector("#closeLpModal");
 
