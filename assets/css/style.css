@@ -279,6 +279,7 @@ border-radius: 7px 11px;
       color: var(--primary);
       }
       #parcelPopup {
+        position: fixed !important; 
            height: calc(100vh - 88px) !important;
       left: 0px !important;
     top: 58px !important;
@@ -2128,7 +2129,8 @@ gap: 5px;
       /*  border-radius: 14px;*/
       border-radius: 0px !important;
       box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-      overflow: hidden;
+/*      overflow: hidden;*/
+overflow: visible !important;
       transition: all 0.3s ease;
       z-index: 1450;
       }
@@ -2361,6 +2363,7 @@ gap: 5px;
 }
 
 .parcel-subpanel.active {
+    transform: translateX(0);
   transform: translateY(0);
   top: 0;
   opacity: 1;
@@ -3155,6 +3158,7 @@ button#exportPassbookBtn {
     overflow-y: hidden;
     z-index: 1000;
         display: none;
+/*        transform: translateX(100%);*/
 }
 
 /* ✨ Fullscreen Mode */
