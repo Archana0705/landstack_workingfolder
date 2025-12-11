@@ -1,7 +1,7 @@
 // View
 var view = new ol.View({
     zoom: 7,
-    center: [8681480.570496075, 1224732.6162325153], //state view
+    center: [8740410.570496075, 1124711.6162325153], //state view
     enableRotation: true
 });
 /* MAP */
@@ -357,7 +357,7 @@ function toggleMenu() {
 
 
 
-loadDistrict();
+// loadDistrict();
 siteVisitorsCount();
 // Click event listener on the map
 
@@ -1032,62 +1032,7 @@ $(document).on('click', '.thematic-icon-card', function () {
 
                 let content = '';
                 const data = response.data;
-                //     if (selectedLayerTitle === 'TN-Land Type') {
-                //     content = `<div><strong>Land Type:</strong> ${data.type_cate || '-'}</div>`;
-                //     } else if (selectedLayerTitle === 'TN-Land Ownership') {
-                //     content = `
-                //         <div><strong>Government Land Type:</strong> ${data.government_land_type || '-'}</div>
-                //         <div><strong>Classified Land Type:</strong> ${data.classified_land_type || '-'}</div>`;
-                //     } else if (selectedLayerTitle === 'Population Theme') {
-                //     const d = data[0];
-                //     content = `
-                //         <div class="text-center">Population statistics for 2011 - 
-                //             <strong style='color:red'>${d.vill_name || '-'} (${d.type || '-'})</strong>
-                //             </div>
-                //         <div><strong>Total Population:</strong> ${d.tot_p || '-'}</div>
-                //         <div><strong>No. of Households:</strong> ${d.no_hh || '-'}</div>
-                //         <div><strong>Male Population:</strong> ${d.tot_m || '-'}</div>
-                //         <div><strong>Female Population:</strong> ${d.tot_f || '-'}</div>`;
-                // }else if (selectedLayerTitle === 'Soil Map') {
-                //     const d = data[0];
-                //     content = `
-                //         <div><strong>Description:</strong> ${d.descriptio || '-'}</div>
-                //         <div><strong>Taxonomic:</strong> ${d.taxonomic_ || '-'}</div>
-                //         <div><strong>Area:</strong> ${d.area__in__ || '-'}</div>`;
-                // }else if (selectedLayerTitle === 'Geology') {
-                //     const d = data[0];
-                //     content = `
-                //         <div><strong>Rock Type:</strong> ${d.rock_type || '-'}</div>
-                //         <div><strong>Rock gr:</strong> ${d.rock_gr || '-'}</div>
-                //         <div><strong>Lith Unit:</strong> ${d.lith_unit || '-'}</div>
-                //         <div><strong>Stratigraphy:</strong> ${d.stratigrap || '-'}</div>`;
-                // }else if (selectedLayerTitle === 'Geo morphology') {
-                //     const d = data[0];
-                //     content = `
-                //         <div><strong>Description 1:</strong> ${d.descr_l1 || '-'}</div>
-                //         <div><strong>Description 2:</strong> ${d.descr_l2 || '-'}</div>
-                //         <div><strong>Description 3:</strong> ${d.descr_l3 || '-'}</div>
-                //         <div><strong>Description 4:</strong> ${d.descr_l4 || '-'}</div>
-                //         <div><strong>Description 5:</strong> ${d.descr_l5 || '-'}</div>`;
-                // }else if (selectedLayerTitle === 'Landuse 2019') {
-                //     const d = data[0];
-                //     content = `
-                //         <div><strong>Land Use:</strong> ${d.level_iv || '-'}</div>
-                //         <div><strong>Area:</strong> ${d.area_sqkm || '-'}</div>`;
-                // }else if (selectedLayerTitle === 'Cattle Population') {
-                //     const d = data[0];
-                //     content = `
-                //         <div class="text-center">Population statistics for 2011 - 
-                //             <strong style='color:red'>${d.village_name || '-'} (Village)</strong>
-                //         </div>
-                //         <div><strong>Cattle:</strong> ${d.cattle || '-'}</div>
-                //         <div><strong>Buffalo:</strong> ${d.buffalo || '-'}</div>
-                //         <div><strong>Sheep:</strong> ${d.sheep || '-'}</div>
-                //         <div><strong>Goat:</strong> ${d.goat || '-'}</div>
-                //         <div><strong>Pig:</strong> ${d.pig || '-'}</div>
-                //         <div><strong>Poultry</strong> ${d.poultry || '-'}</div>
-                //         <div><strong>Total Live:</strong> ${d.total_live || '-'}</div>`;
-                // }
+                
 
                 if (selectedLayerTitle === 'TN-Land Type') {
     const items = [
@@ -1219,11 +1164,11 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
         row1.className = 'loc-row';
         row1.innerHTML = `
         <div class="loc-item">
-            <label>District</label>
+            <label>District/மாவட்டம்</label>
             <div>${data.district_name || '-'} <span class="tam"> / ${data.district_tamil_name || ''}</span></div>
         </div>
         <div class="loc-item">
-            <label>Taluk</label>
+            <label>Taluk/தாலுகா</label>
             <div>${data.taluk_name || '-'} <span class="tam"> / ${data.taluk_tamil_name || ''}</span></div>
         </div>
         `;
@@ -1235,7 +1180,7 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
         if (!isUrban) {
         row2.innerHTML = `
             <div class="loc-item full">
-            <label>Village</label>
+            <label>Village/கிராமம்</label>
             <div>${data.village_name || '-'} <span class="tam"> / ${data.village_tamil_name || ''}</span></div>
             </div>
         `;
@@ -1243,8 +1188,8 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
         row2.innerHTML = `
             <div class="loc-item full urban_group">
             <div>
-                <span class="colorspan">Town:</span> ${data.revenue_town_name || '-'} <span class="tam"> / ${data.revenue_town_tamil_name || ''}</span>
-                <span class="colorspan">R.Ward:</span> ${data.revenue_ward_name || '-'}<span class="tam"> / ${data.revenue_ward_tamil_name || ''}</span>
+                <span class="colorspan">Town/நகரம்:</span> ${data.revenue_town_name || '-'} <span class="tam"> / ${data.revenue_town_tamil_name || ''}</span>
+                <span class="colorspan">R.Ward/வார்டு:</span> ${data.revenue_ward_name || '-'}<span class="tam"> / ${data.revenue_ward_tamil_name || ''}</span>
                 <span class="colorspan">R.Block:</span> ${data.revenue_block_name}<span class="tam"> / ${data.revenue_block_tamil_name || '-'}</span></div>
             </div>
         `;
@@ -1254,8 +1199,14 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
         // Meta Info Section
         const meta = document.createElement('div');
         meta.className = 'meta-compact';
+        let lgdcodeDisplay = '';
+        if(data.rural_urban == "rural"){
+            lgdcodeDisplay = 'display:flex';
+        }else{
+            lgdcodeDisplay = 'display:none';
+        }
         meta.innerHTML = `
-            <div>
+            <div style="${lgdcodeDisplay}">
                 <i class="fa-solid fa-code-branch"></i> 
                 <span>Village LGD Code:</span>
                 <strong>${data.lgd_village_code || '-'}</strong> 
@@ -1307,7 +1258,7 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
             ['fa-map', 'M Plan', 'm-plan', () => masterPlanView?.(data)],
             ['fa-solid fa-stamp', 'Layout', 'layout', () => laoutApprovalInfo?.(data, lat, long)],
             ['fa-chart-area', 'Thematic / Crop', 'thematic', () => loadThematicIconsFromJson?.(data, lat, long)],
-            ['fa-vector-square', 'Vertex', 'vertex', () => highlightVertices?.(data.geojson_geom, data)],
+            // ['fa-vector-square', 'Vertex', 'vertex', () => highlightVertices?.(data.geojson_geom, data)],
             ['fa-hospital', 'N Facility', 'n-facility', () => nearByView?.(data, lat, long)],
             ['fa-draw-polygon', 'Boundary', 'boundary', () => JSBIconInfo?.(data, lat, long)],
             // ['fa-map-location-dot', 'FMB', 'fmb', () => openFMBSketchInfo?.(data, lat, long)],
@@ -1400,64 +1351,64 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
 
         if (!isUrban) {
             // Rural: also use strong for English
-            grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District',strongBi(data.district_name, data.district_tamil_name)));
-            grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk',strongBi(data.taluk_name, data.taluk_tamil_name)));
-            grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Village',strongBi(data.village_name, data.village_tamil_name),'full'));
+            grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District/மாவட்டம்',strongBi(data.district_name, data.district_tamil_name)));
+            grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk/தாலுகா',strongBi(data.taluk_name, data.taluk_tamil_name)));
+            grid.appendChild(makeItem('<i class="fa-solid fa-tree-city"></i> Village/கிராமம்',strongBi(data.village_name, data.village_tamil_name),'full'));
         } else {
             // Urban
-            grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District',strongBi(data.district_name, data.district_tamil_name)));
-            grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk',strongBi(data.taluk_name, data.taluk_tamil_name)));
+            grid.appendChild(makeItem('<i class="fa-solid fa-landmark"></i> District/மாவட்டம்',strongBi(data.district_name, data.district_tamil_name)));
+            grid.appendChild(makeItem('<i class="fa-solid fa-building-columns"></i> Taluk/தாலுகா',strongBi(data.taluk_name, data.taluk_tamil_name)));
 
             grid.appendChild(
-  makeItem(
-    '',
-    (() => {
-      const node = document.createElement('span');
+                makeItem(
+                    '',
+                    (() => {
+                    const node = document.createElement('span');
 
-      // Town
-      const townLabel = document.createElement('span');
-      townLabel.textContent = 'Town: ';
-      townLabel.style.color = '#2f4cc1';
-      townLabel.style.fontWeight = '700';
-      node.appendChild(townLabel);
-      node.appendChild(
-        strongBi(
-          data.revenue_town_name,
-          data.revenue_town_tamil_name
-        )
-      );
+                    // Town
+                    const townLabel = document.createElement('span');
+                    townLabel.textContent = 'Town/நகரம்: ';
+                    townLabel.style.color = '#2f4cc1';
+                    townLabel.style.fontWeight = '700';
+                    node.appendChild(townLabel);
+                    node.appendChild(
+                        strongBi(
+                        data.revenue_town_name,
+                        data.revenue_town_tamil_name
+                        )
+                    );
 
-      // Ward
-      const wardLabel = document.createElement('span');
-      wardLabel.textContent = ' R.Ward: ';
-      wardLabel.style.color = '#2f4cc1';
-      wardLabel.style.fontWeight = '700';
-      node.appendChild(wardLabel);
-      node.appendChild(
-        strongBi(
-          data.revenue_ward_name,
-          data.revenue_ward_tamil_name
-        )
-      );
+                    // Ward
+                    const wardLabel = document.createElement('span');
+                    wardLabel.textContent = ' R.Ward/வார்டு: ';
+                    wardLabel.style.color = '#2f4cc1';
+                    wardLabel.style.fontWeight = '700';
+                    node.appendChild(wardLabel);
+                    node.appendChild(
+                        strongBi(
+                        data.revenue_ward_name,
+                        data.revenue_ward_tamil_name
+                        )
+                    );
 
-      // Block
-      const blockLabel = document.createElement('span');
-      blockLabel.textContent = ' R.Block: ';
-      blockLabel.style.color = '#2f4cc1';
-      blockLabel.style.fontWeight = '700';
-      node.appendChild(blockLabel);
-      node.appendChild(
-        strongBi(
-          data.revenue_block_name,
-          data.revenue_block_tamil_name
-        )
-      );
+                    // Block
+                    const blockLabel = document.createElement('span');
+                    blockLabel.textContent = ' R.Block: ';
+                    blockLabel.style.color = '#2f4cc1';
+                    blockLabel.style.fontWeight = '700';
+                    node.appendChild(blockLabel);
+                    node.appendChild(
+                        strongBi(
+                        data.revenue_block_name,
+                        data.revenue_block_tamil_name
+                        )
+                    );
 
-      return node;
-    })(),
-    'full'
-  )
-);
+                    return node;
+                    })(),
+                    'full'
+                )
+                );
 
         }
 
@@ -1493,21 +1444,10 @@ function displaySimplifiedInfo(data = {}, lat = null, long = null) {
 
         return row;
         };
-
-        meta1.appendChild(
-        metaRow(
-            '<i class="fa-solid fa-code-branch"></i>',
-            'LGD',
-            data.lgd_village_code
-        )
-        );
-        meta1.appendChild(
-        metaRow(
-            '<i class="fa-solid fa-hashtag"></i>',
-            'Survey',
-            data.survey_number
-        )
-        );
+        if(data.rural_urban == 'rural'){
+            meta1.appendChild(metaRow('<i class="fa-solid fa-code-branch"></i>','LGD',data.lgd_village_code));
+        }
+        meta1.appendChild(metaRow('<i class="fa-solid fa-hashtag"></i>','Survey',data.survey_number));
 
         const subDivSpan = document.createElement('span');
         subDivSpan.id = 'subdivelement';
@@ -1696,8 +1636,8 @@ function highlightVertices(sgeojsonGeom) {
 }
 function displayVertexDetails(vertices) {
     $(".error-message").empty().hide();
-    $(".vertexContainer").empty();
-    const vertexParent = document.querySelector('.vertexContainer');
+    $("#vertexView").empty();
+    const vertexParent = document.querySelector('#vertexView');
     const iconSection = document.querySelector('.info-icons');
 
     // Choose where to insert the vertex info
@@ -2239,13 +2179,18 @@ function populateInfoPanel(response, landType) {
       tabNav.className = 'nav nav-tabs';
       tabNav.innerHTML = `
         <li class="nav-item">
-          <button class="nav-link active" id="ownership-tab" data-bs-toggle="tab" data-bs-target="#ownership" type="button" role="tab" aria-controls="ownership" aria-selected="true">
+          <button class="nav-link active" id="ownership-tab" title="Land Ownership" data-bs-toggle="tab" data-bs-target="#ownership" type="button" role="tab" aria-controls="ownership" aria-selected="true">
               <i class="fa-solid fa-user-shield me-1"></i> Ownership
           </button>
         </li>
         <li class="nav-item mx-1">
-          <button class="nav-link" id="land-tab" data-bs-toggle="tab" data-bs-target="#land" type="button" role="tab" aria-controls="land" aria-selected="false">
+          <button class="nav-link" id="land-tab" data-bs-toggle="tab" title="Land Details" data-bs-target="#land" type="button" role="tab" aria-controls="land" aria-selected="false">
               <i class="fa-solid fa-tree-city me-1"></i> Land
+          </button>
+        </li>
+        <li class="nav-item mx-1">
+          <button class="nav-link" id="fmb-download-tab" data-bs-toggle="tab" title="FMB Sketch"data-bs-target="#fmb" type="button" role="tab" aria-controls="fmb" aria-selected="false" data-details='${JSON.stringify(landDetail)}'onclick='openFMBSketchInfo(${JSON.stringify(mapJsonData)})'>
+              <i class="fa-solid fa-map-location-dot me-1"></i> FMB
           </button>
         </li>
         <li class="nav-item">
@@ -2254,10 +2199,11 @@ function populateInfoPanel(response, landType) {
           </button>
         </li>
         <li class="nav-item mx-1">
-          <button class="nav-link" id="fmb-download-tab" data-bs-toggle="tab" data-bs-target="#fmb" type="button" role="tab" aria-controls="fmb" aria-selected="false" data-details='${JSON.stringify(landDetail)}'onclick='openFMBSketchInfo(${JSON.stringify(mapJsonData)})'>
-              <i class="fa-solid fa-map-location-dot me-1"></i> FMB
+          <button class="nav-link vertex-tab" id="vertex-tab" data-bs-toggle="tab" data-bs-target="#vertexView" type="button" role="tab" aria-controls="vertexView" aria-selected="false" onclick='highlightVertices(${theGeomData});'>
+              <i class="fa-solid fa-map-location-dot me-1"></i> Vertex
           </button>
         </li>
+        
       `;
 
       // Create the tab content container with scrollable area
@@ -2309,12 +2255,18 @@ function populateInfoPanel(response, landType) {
       fmbTabPane.id = 'fmb';
       fmbTabPane.role = 'tabpanel';
 
+      const vertexTabPane = document.createElement('div');
+      vertexTabPane.className = 'tab-pane fade';
+      vertexTabPane.id = 'vertexView';
+      vertexTabPane.role = 'tabpanel';
+
       tabContainer.appendChild(tabNav);
       tabContainer.appendChild(tabContent);
       tabContent.appendChild(ownershipTabPane);
       tabContent.appendChild(landTabPane);
       tabContent.appendChild(pattaTabPane);
       tabContent.appendChild(fmbTabPane);
+      tabContent.appendChild(vertexTabPane);
 
       // Prefer inserting into the pattaContainer (inside subPanelContent) if available,
       // so the UI lives inside the subpanel. Fallback to after .info-icons
@@ -2473,6 +2425,11 @@ function populateInfoPanel(response, landType) {
               <i class="fa-solid fa-map-location-dot me-1"></i> TSLR Extract
           </button>
         </li>
+        <li class="nav-item mx-1">
+          <button class="nav-link vertex-tab" id="vertex-tab" data-bs-toggle="tab" data-bs-target="#vertexView" type="button" role="tab" aria-controls="vertexView" aria-selected="false">
+              <i class="fa-solid fa-map-location-dot me-1"></i> Vertex
+          </button>
+        </li>
       `;
 
       // Create the tab content container
@@ -2520,6 +2477,11 @@ function populateInfoPanel(response, landType) {
       tslrUrbanTabPane.className = 'tab-pane fade';
       tslrUrbanTabPane.id = 'tslr';
       tslrUrbanTabPane.role = 'tabpanel';
+
+      const vertexTabPane = document.createElement('div');
+      vertexTabPane.className = 'tab-pane fade';
+      vertexTabPane.id = 'vertexView';
+      vertexTabPane.role = 'tabpanel';
       
       // Append all
       tabContainer.appendChild(tabNav);
@@ -2528,6 +2490,7 @@ function populateInfoPanel(response, landType) {
       tabContent.appendChild(landTabPane);
       tabContent.appendChild(fmbUrbanTabPane);
       tabContent.appendChild(tslrUrbanTabPane);
+      tabContent.appendChild(vertexTabPane);
 
       // Prefer inserting into the pattaContainer if present, else after .info-icons
       const pattaContainer = findPattaContainer();
@@ -3528,7 +3491,7 @@ function openIGRInfo(data, lat, long) {
                         return;
                     }
 
-                    if (!Array.isArray(response.data) || response.data.length === 0) {
+                    if (response.data.length === 0) {
                         ensureMsgBox(container);
                         showMessage('info', 'No buildings found for the selected location.');
                         resolve([]);
@@ -6107,87 +6070,59 @@ function cropDetails() {
         { key: 'kharif', label: 'KHARIF - 2024' }
     ];
 
-    // seasons.forEach(s => {
-    //     const card = document.createElement('div');
-    //     card.className = 'border rounded mb-2';
-
-    //     const header = document.createElement('div');
-    //     header.className = 'd-flex justify-content-between align-items-center px-3 py-2 bg-light';
-
-    //     const nameSpan = document.createElement('span');
-    //     nameSpan.className = 'fw-bold';
-    //     nameSpan.textContent = s.label;
-    //     header.appendChild(nameSpan);
-
-    //     const btn = document.createElement('button');
-    //     btn.type = 'button';
-    //     btn.className = 'btn btn-sm btn-link text-decoration-none season-toggle';
-    //     btn.setAttribute('data-season', s.key); // 'rabi' | 'kharif'
-    //     btn.innerHTML = `<i class="bi bi-eye me-1"></i><span>View</span>`;
-    //     header.appendChild(btn);
-
-    //     const body = document.createElement('div');
-    //     body.className = 'px-3 py-2 d-none season-body';
-    //     body.id = `crop-${s.key}-body`;
-
-    //     card.appendChild(header);
-    //     card.appendChild(body);
-    //     cropContainer.appendChild(card);
-    // });
-
+    // icons for each season
+    const seasonIcons = {
+        rabi: "fa-wheat-awn",   // (wheat)
+        kharif: "fa-seedling"   // (seedling)
+    };
 
     seasons.forEach(s => {
-    const card = document.createElement('div');
-    card.className = 'crop-premium-card mb-2';
+        const card = document.createElement('div');
+        card.className = 'crop-premium-card mb-2';
 
-    // Premium Header
-    const header = document.createElement('div');
-    header.className = 'crop-header-premium';
+        // Premium Header
+        const header = document.createElement('div');
+        header.className = 'crop-header-premium';
 
-    // Left section (icon + title)
-    const left = document.createElement('div');
-    left.className = 'crop-header-left';
+        // Left section (icon + title)
+        const left = document.createElement('div');
+        left.className = 'crop-header-left';
 
-    const icon = document.createElement('i');
-    icon.className = 'fa-solid fa-wheat-awn crop-header-icon';
-    left.appendChild(icon);
+        const icon = document.createElement('i');
+        icon.className = `fa-solid ${seasonIcons[s.key]} crop-header-icon`;   // <--- ADDED
+        left.appendChild(icon);
 
-    const nameSpan = document.createElement('span');
-    nameSpan.className = 'crop-header-title';
-    nameSpan.textContent = s.label;
-    left.appendChild(nameSpan);
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'crop-header-title';
+        nameSpan.textContent = s.label;
+        left.appendChild(nameSpan);
 
-    header.appendChild(left);
+        header.appendChild(left);
 
-    // Toggle button (kept same functionality)
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'crop-header-toggle season-toggle';
-    btn.setAttribute('data-season', s.key);
-    btn.innerHTML = `<i class="bi bi-eye me-1"></i><span>View</span>`;
-    header.appendChild(btn);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'crop-header-toggle season-toggle';
+        btn.setAttribute('data-season', s.key);
+        btn.innerHTML = `<i class="bi bi-eye me-1"></i><span>View</span>`;
+        header.appendChild(btn);
 
-    // Body (unchanged)
-    const body = document.createElement('div');
-    body.className = 'px-3 py-2 d-none season-body';
-    body.id = `crop-${s.key}-body`;
+        const body = document.createElement('div');
+        body.className = 'px-3 py-2 d-none season-body';
+        body.id = `crop-${s.key}-body`;
 
-    card.appendChild(header);
-    card.appendChild(body);
-    cropContainer.appendChild(card);
-});
+        card.appendChild(header);
+        card.appendChild(body);
+        cropContainer.appendChild(card);
+    });
 
-    
 
-    // Click handler
     $(cropContainer).on('click', '.season-toggle', function () {
-        const season = $(this).data('season'); // 'rabi' / 'kharif'
+        const season = $(this).data('season');
         const $btn  = $(this);
         const $icon = $btn.find('i');
         const $text = $btn.find('span:last');
         const $body = $(`#crop-${season}-body`);
 
-        // If visible -> hide
         if ($body.is(':visible')) {
             $body.addClass('d-none');
             $icon.removeClass('bi-eye-slash').addClass('bi-eye');
@@ -6195,7 +6130,6 @@ function cropDetails() {
             return;
         }
 
-        // Already loaded for this season? just show
         if ($body.data('loaded')) {
             $body.removeClass('d-none');
             $icon.removeClass('bi-eye').addClass('bi-eye-slash');
@@ -6203,7 +6137,6 @@ function cropDetails() {
             return;
         }
 
-        // Prevent double request for this season
         if (cropSeasonLoading[season]) return;
 
         const lat = parseFloat($("#latitude").val());
@@ -6214,7 +6147,6 @@ function cropDetails() {
         $btn.prop('disabled', true);
 
         $.ajax({
-            // TODO: update to your actual PHP path
             url: 'https://tngis.tnega.org/gi_viewer_api/api/crop_details1',
             type: "POST",
             headers: { 'X-APP-NAME': 'demo' },
@@ -6222,7 +6154,7 @@ function cropDetails() {
             data: {
                 latitude: lat,
                 longitude: lon,
-                type: season   // <--- 'rabi' or 'kharif'
+                type: season  
             },
             success: function (response) {
                 cropSeasonLoading[season] = false;
@@ -6230,7 +6162,6 @@ function cropDetails() {
                 $btn.prop('disabled', false);
 
                 if (response.success === 1 && response.data) {
-                    // cache and render this season
                     cropSeasonData[season] = response.data;
                     renderSeasonDetails(cropSeasonData[season], $body);
                     $body.data('loaded', true);
@@ -6238,7 +6169,6 @@ function cropDetails() {
                     $icon.removeClass('bi-eye').addClass('bi-eye-slash');
                     $text.text('Hide');
                 } else if (response.success === 2) {
-                    // no data for this season
                     $body.html('<div class="text-muted">No data available for this season.</div>');
                     $body.data('loaded', true);
                     $body.removeClass('d-none');
@@ -6264,6 +6194,7 @@ function cropDetails() {
         });
     });
 }
+
 
 
 function renderSeasonDetails(cropData, $body) {
@@ -7013,6 +6944,9 @@ function enableSubPannelView(){
     })
     $(document).on('click', '#crop-tab', function (e) {
         cropDetails();
+    })
+    $(document).on('click', '.vertex-tab', function (e) {
+        highlightVertices(theGeomData);
     })
 })
 
@@ -8354,6 +8288,7 @@ function loadAccordion() {
   container.innerHTML = "";
 
   const bookmark = getCurrentBookmark();
+  console.log(bookmark);
   if (!bookmark) {
     container.innerHTML = `<p class="p-2">No bookmark data found.</p>`;
     return;
@@ -8448,12 +8383,6 @@ function loadAccordion() {
         </div>
         <!-- Bottom row -->
             <div class="survey-row survey-row-bottom">
-                <div class="bottom-item">
-                    <span class="icon-dot"></span>
-                    <span class="bottom-label">Village LGD Code:</span>
-                    <span class="bottom-value">${lgdVillageCode?lgdVillageCode:'-(urban)'}</span>
-                </div>
-
                 <div class="bottom-item">
                     <span class="icon-hash"></span>
                     <span class="bottom-label">Survey No:</span>
@@ -8980,5 +8909,28 @@ $("#exportPassbookBtn1").on("click", function(){
     });
 })
 
+// OPEN DISCLAIMER MODAL
+document.querySelectorAll('.disclaimer-link').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const modal = document.getElementById('disclaimerModal');
+        modal.style.display = 'flex';
+    });
+});
 
+// CLOSE ICON
+document.getElementById('closeDisclaimer').addEventListener('click', () => {
+    const modalBox = document.querySelector('.disclaimer-modal');
+    modalBox.style.animation = "slideDown 0.3s ease forwards";
 
+    setTimeout(() => {
+        document.getElementById('disclaimerModal').style.display = 'none';
+        modalBox.style.animation = "slideUp 0.35s ease-out forwards";
+    }, 280);
+});
+
+// CLICK OUTSIDE TO CLOSE
+document.getElementById('disclaimerModal').addEventListener('click', (e) => {
+    if (e.target.id === 'disclaimerModal') {
+        document.getElementById('closeDisclaimer').click();
+    }
+});

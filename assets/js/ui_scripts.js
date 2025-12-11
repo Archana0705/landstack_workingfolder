@@ -340,7 +340,7 @@
           }, 400);
           isFilterVisible = false;
         }
-        // loadDistrict();
+        loadDistrict();
       });
       
       // Layers toggle
@@ -1919,16 +1919,38 @@ document.addEventListener("DOMContentLoaded", () => {
 //   });
 // });
 
+// document.addEventListener("DOMContentLoaded", () => {
+//     const toggle = document.getElementById("toggleBookmarks");
+//     const closeBtn = document.getElementById("closeBookmarks");
+
+//     closeBtn.addEventListener("click", () => {
+//         const instance = bootstrap.Dropdown.getInstance(toggle);
+//         instance.hide();
+//     });
+// });
+
+
 document.addEventListener("DOMContentLoaded", () => {
-    const toggle = document.getElementById("toggleBookmarks");
+
+    // Tooltip init
+    new bootstrap.Tooltip(document.getElementById('toggleBookmarks'));
+
+    const toggleBtn = document.getElementById("toggleBookmarks");
     const closeBtn = document.getElementById("closeBookmarks");
 
     closeBtn.addEventListener("click", () => {
-        const instance = bootstrap.Dropdown.getInstance(toggle);
+
+        let instance = bootstrap.Dropdown.getInstance(toggleBtn);
+
+        // If no instance yet, create one
+        if (!instance) {
+            instance = new bootstrap.Dropdown(toggleBtn);
+        }
+
         instance.hide();
     });
-});
 
+});
 
 
 // <!-- bookmark dropdown -->
@@ -2142,6 +2164,31 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll('.tooltip').forEach(node => node.remove());
     }
   });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const bottomTooltipElements = [
+        "#landPassDownload",
+        "#toggleLayers",
+        "#toggleFilter"
+    ];
+
+    bottomTooltipElements.forEach(selector => {
+        const el = document.querySelector(selector);
+        if (!el) return;
+
+        // Destroy existing tooltip instance (created by your global script)
+        const existing = bootstrap.Tooltip.getInstance(el);
+        if (existing) existing.dispose();
+
+        // Re-initialize tooltip with BOTTOM placement
+        new bootstrap.Tooltip(el, {
+            placement: "bottom",
+            container: "body"
+        });
+    });
+
 });
 
 

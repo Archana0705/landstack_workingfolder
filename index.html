@@ -6,7 +6,7 @@
     <link href="assets/logo/tn-logo.png" rel="icon">
     <link href="assets/logo/tn-logo.png" rel="apple-touch-icon">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Landstack GI Viewer</title>
+    <title>Land Stack - Viewer</title>
     <!-- Bootstrap 5 -->
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -67,36 +67,26 @@
             <input type="hidden" id="currentlocationname" value="">
             <input type="hidden" id="getassesmentId" value="">
             <input type="hidden" id="buildingOwnership" value="">
-            <div class="download-noti" id="landPassDownload" data-bs-toggle="tooltip" title="Land Pass Book Download">
+            <div class="download-noti" id="landPassDownload" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Land Pass Book Download">
                 <div class="fa-solid fa-download"></div>
                 <span class="noti-badge">1</span>
             </div>
 
-            <!-- Tour Button -->
-            <button id="toggleTour" class="btn btn-sm btn-light">
-                <i class="fa-solid fa-route me-1"></i>
+            <button class="btn btn-sm btn-light" id="toggleLayers" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Layers & Tools">
+                <i class="fa-solid fa-layer-group"></i>
             </button>
 
-
-            <button class="btn btn-sm btn-light" id="toggleLayers"><i class="fa-solid fa-layer-group"></i></button>
-            <button class="btn btn-sm btn-light" id="toggleFilter"><i class="fa-solid fa-filter"></i></button>
+            <button class="btn btn-sm btn-light" id="toggleFilter" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Filters">
+                <i class="fa-solid fa-filter"></i>
+            </button>
 
 
             <!-- Bookmark Dropdown Button -->
             <div class="dropdown">
-                <!-- <button id="toggleBookmarks" class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown"
-                    data-bs-auto-close="outside" data-bs-display="static" aria-expanded="false">
-                    <i class="fa-solid fa-bookmark me-1"></i>
-                </button> -->
 
-                <button id="toggleBookmarks"
-                        class="btn btn-sm btn-light"
-                        data-bs-toggle="dropdown"
-                        data-bs-auto-close="false">
+                <button class="btn btn-sm btn-light" id="toggleBookmarks" data-bs-toggle="dropdown" data-bs-auto-close="false" title="Bookmark List" data-bs-placement="bottom">
                     <i class="fa-solid fa-bookmark"></i>
                 </button>
-
-
                 <!-- Align LEFT and slide-down -->
                 <div id="savedBookmarksDropdown"
                     class="bookmarks-dropdown dropdown-menu dropdown-menu-start shadow-sm p-0">
@@ -137,96 +127,7 @@
                 </div>
             </div>
 
-          <!--   <div class="dropdown">
-
-                <button class="btn btn-sm btn-light dropdown-toggle" id="personalizeToggle" data-bs-toggle="dropdown"
-                    data-bs-auto-close="outside" data-bs-display="static" aria-expanded="false">
-                    <i class="fa-solid fa-sliders"></i>
-                </button>
-
-                <div class="dropdown-menu dropdown-menu-end p-0 shadow-lg personalize-panel">
-                    <ul class="nav nav-tabs px-3 pt-2" id="personalizeTabs" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="fonts-tab" data-bs-toggle="tab" data-bs-target="#fonts"
-                                type="button" role="tab">
-                                <i class="fa-solid fa-font me-1"></i> Fonts
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="colors-tab" data-bs-toggle="tab" data-bs-target="#colors"
-                                type="button" role="tab">
-                                <i class="fa-solid fa-palette me-1"></i> Colors
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="layout-tab" data-bs-toggle="tab" data-bs-target="#layout"
-                                type="button" role="tab">
-                                <i class="fa-solid fa-table-columns me-1"></i> Layout
-                            </button>
-                        </li>
-                    </ul>
-                    <div class="tab-content p-3" id="personalizeContent">
-                      
-                        <div class="tab-pane fade show active" id="fonts" role="tabpanel" aria-labelledby="fonts-tab">
-                            <ul class="list-unstyled mb-2 font-list">
-                                <li class="font-option" data-font="'Poppins', 'Noto Sans Tamil', sans-serif">
-                                    <div class="font-preview"
-                                        style="font-family:'Poppins','Noto Sans Tamil',sans-serif;">
-                                        <div class="font-name">Poppins + Noto Sans Tamil</div>
-                                        <div class="font-sample">Aa Bb Cc தமிழ்</div>
-                                    </div>
-                                </li>
-                                <li class="font-option" data-font="'Inter','Noto Sans Tamil',sans-serif">
-                                    <div class="font-preview" style="font-family:'Inter','Noto Sans Tamil',sans-serif;">
-                                        <div class="font-name">Inter + Noto Sans Tamil</div>
-                                        <div class="font-sample">Aa Bb Cc தமிழ்</div>
-                                    </div>
-                                </li>
-                                <li class="font-option" data-font="'Roboto','Noto Sans Tamil',sans-serif">
-                                    <div class="font-preview"
-                                        style="font-family:'Roboto','Noto Sans Tamil',sans-serif;">
-                                        <div class="font-name">Roboto + Noto Sans Tamil</div>
-                                        <div class="font-sample">Aa Bb Cc தமிழ்</div>
-                                    </div>
-                                </li>
-                            </ul>
-                            <button class="btn btn-sm btn-outline-secondary w-100" id="resetFont"><i
-                                    class="fa-solid fa-rotate-left me-1"></i> Reset Font</button>
-                        </div>
-                       
-                        <div class="tab-pane fade" id="colors" role="tabpanel" aria-labelledby="colors-tab">
-                            <ul class="list-unstyled mb-2 theme-list">
-                                <li class="theme-option" data-theme="default">
-                                    <span class="theme-swatch" style="background:#2f4cc1;"></span> Classic Blue
-                                </li>
-                                <li class="theme-option" data-theme="green">
-                                    <span class="theme-swatch" style="background:#008f5d;"></span> Emerald Green
-                                </li>
-                                <li class="theme-option" data-theme="purple">
-                                    <span class="theme-swatch" style="background:#6b46c1;"></span> Royal Purple
-                                </li>
-                            </ul>
-                            <input type="color" id="themePicker" style="display:none;">
-                            <button class="btn btn-sm btn-outline-danger w-100" id="resetTheme"><i
-                                    class="fa-solid fa-rotate-left me-1"></i> Reset Theme</button>
-                        </div>
-                        
-                        <div class="tab-pane fade" id="layout" role="tabpanel" aria-labelledby="layout-tab">
-                            <ul class="list-unstyled mb-2 layout-list">
-                                <li class="layout-option active" data-layout="normal">
-                                    <i class="fa-solid fa-expand me-2 text-primary"></i> Normal Layout
-                                </li>
-                                <li class="layout-option" data-layout="boxed">
-                                    <i class="fa-solid fa-square me-2 text-primary"></i> Boxed Layout
-                                </li>
-                            </ul>
-                            <button class="btn btn-sm btn-outline-secondary w-100" id="resetLayout">
-                                <i class="fa-solid fa-rotate-left me-1"></i> Reset to Default
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
+          
 
             <div class="dropdown">
                 <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static"
@@ -235,9 +136,8 @@
                 </button>
 
                 <ul class="dropdown-menu dropdown-menu-end user-dropdown shadow-sm">
-                    <li><a class="dropdown-item" href="#">Logout</a></li>
-                    <li><a class="dropdown-item" href="#">My files</a></li>
-                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt" style="color:#ff3b3b"></i> Logout</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-file" style="color:#2563eb"></i> My files</a></li>
                 </ul>
             </div>
 
@@ -480,7 +380,7 @@
                 <div id="section-basemaps" class="layer-section">
                     <label class="form-label small mb-2">Available Basemaps</label>
                     <div class="grid-basemaps classy-basemaps">
-                        <button class="base-card active" onclick="changeBasemap('basemap', 'satellite')">
+                        <button class="base-card " onclick="changeBasemap('basemap', 'satellite')">
                             <div class="icon-wrap"><i class="fa-solid fa-globe"></i></div>
                             <span>Satellite</span>
                         </button>
@@ -492,7 +392,7 @@
                             <div class="icon-wrap"><i class="fa-solid fa-plane-up"></i></div>
                             <span>Drone</span>
                         </button>
-                        <button class="base-card" onclick="changeBasemap('basemap', 'nomap')">
+                        <button class="base-card active" onclick="changeBasemap('basemap', 'nomap')">
                             <div class="icon-wrap"><i class="fa-solid fa-ban"></i></div>
                             <span>No Map</span>
                         </button>
@@ -547,7 +447,7 @@
                 <span></span>
                 <span></span>
                 </div>
-                <!-- <div class="loadingText">Data Loading…</div> -->
+                <div class="loadingText">Land Parcel Data Loading....</div>
             </div>
         <!-- Administrative Info -->
         <div class="parcel-body pt-0 px-0">
@@ -589,7 +489,7 @@
                         <span></span>
                         <span></span>
                         </div>
-                        <!-- <div class="loadingText">Data Loading…</div> -->
+                        <div class="loadingText1">Data Loading…</div>
                     </div>
                     <div class="pattaContainer"></div>
                     <div class="fmbContainer"></div>
@@ -597,19 +497,25 @@
                     <div class="gValueContainer">
                         <ul class="nav nav-tabs" id="gValueTabs" role="tablist">
                             <li class="nav-item mb-2" role="presentation">
-                            <button class="nav-link active px-3" id="guideline-tab" data-bs-toggle="tab" data-bs-target="#guideline" type="button" role="tab" aria-controls="guideline" aria-selected="true">
-                                <i class="fa-solid fa-map-location-dot me-2"></i> Guide Line Value
-                            </button>
+                                <button class="nav-link active px-3" id="guideline-tab" data-bs-toggle="tab" data-bs-target="#guideline" type="button" role="tab" aria-controls="guideline" aria-selected="true" title="Guide Line Value">
+                                    <i class="fa-solid fa-map-location-dot me-2"></i> G-Value
+                                </button>
                             </li>
                             <li class="nav-item mx-2 mb-2" role="presentation">
-                            <button class="nav-link px-3" id="ec-tab" data-bs-toggle="tab" data-bs-target="#ecview" type="button" role="tab" aria-controls="ecview" aria-selected="false">
-                                <i class="fa-solid fa-file-contract me-2"></i>EC
-                            </button>
+                                <button class="nav-link px-3" id="ec-tab" data-bs-toggle="tab" data-bs-target="#ecview" type="button" role="tab" aria-controls="ecview" aria-selected="false" title="Encumbrance Certificate">
+                                    <i class="fa-solid fa-file-contract me-2"></i>EC
+                                </button>
                             </li>
+                            <!-- <li class="nav-item mx-2 mb-2" role="presentation">
+                                <button class="nav-link px-3" id="vertex-tab" data-bs-toggle="tab" data-bs-target="#vertexView" type="button" role="tab" aria-controls="vertexView" aria-selected="false">
+                                    <i class="fa-solid fa-file-contract me-2"></i>Vertex
+                                </button>
+                            </li> -->
                         </ul>
                         <div class="tab-content p-3 border border-top-0" id="gValueTabsContent">
                             <div class="tab-pane fade show active" id="guideline" role="tabpanel" aria-labelledby="guideline-tab"></div>
                             <div class="tab-pane fade" id="ecview" role="tabpanel" aria-labelledby="ec-tab"></div>
+                            <!-- <div class="tab-pane fade" id="vertexView" role="tabpanel" aria-labelledby="vertex-tab"></div> -->
                         </div>
                     </div>
                     <div class="ECContainer"></div>
@@ -964,7 +870,7 @@
                 <span class="footer-text">
                     <strong>TNGIS</strong> | Owned & Supported by Survey & Settlement Dept & IGR – GoTN
                     • Designed & Developed by <strong>TNeGA</strong>
-                    • Disclaimer | © Land Stack – Viewer
+                    • <a href="javascript:void(0)" class="disclaimer-link">Disclaimer</a> | © Land Stack – Viewer
                 </span>
             </div>
             <div class="footer-right">
@@ -1720,19 +1626,72 @@
         <div><button class="lp-download-btn" id="downloadLandPassbook">Download</button></div>
     </div>
 </div>
+        </div>
+    </div>
+</div>
 
 
+<!-- DISCLAIMER MODAL -->
+<div class="disclaimer-modal-overlay" id="disclaimerModal">
+    <div class="disclaimer-modal">
 
+        <!-- HEADER -->
+        <div class="disclaimer-modal-header">
+            <div class="disclaimer-modal-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
 
+            <h4 class="disclaimer-title">Disclaimer</h4>
 
+            <button class="disclaimer-close" id="closeDisclaimer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
 
-        <!-- FOOTER -->
-        <!-- <div class="lp-modal-footer">
-            <button class="btn btn-primary">
-                <i class="fa-solid fa-download me-1"></i> Export PDF
-            </button>
-        </div> -->
+        <!-- BODY -->
+        <div class="disclaimer-body">
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                All boundaries displayed are indicative boundaries. The map boundaries shall not be used for any legal purposes.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                There are possibilities of FMB sketches not updated in this application wherein the FMB sketches might have got created digitally and may be available in downloads section.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                If FMB sketches are not available or not updated, contact the respective Taluka surveyor and get them updated in collabland software.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                In case of any wrong depiction of available FMB sketches, please contact the respective Taluka surveyor for updation.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                The ownership information displayed are as available in Tamil Nilam database maintained and shared by NIC through API's.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                Correction / objection to the ownership records or the maps therein should be represented to Department of Survey and Settlements only.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                The Government, Department nor any Officer of Govt and its representatives can't be held responsible for any loss / damage happened due to the utility / effectiveness of usage of the app and its data contents.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                Any commercial use from the data of this app and its derivatives is strictly prohibited.
+            </div>
+
+        </div>
 
     </div>
 </div>
@@ -1757,7 +1716,7 @@
     <script src="vendor/sweetalert/sweetalert2.js"></script>
     <script>
         $(document).ready(function () {
-            changeBasemap('basemap', 'satellite');
+            changeBasemap('basemap', 'nomap');
             map.addLayer(geojsonLayer);
             updateWMSLayerVisibility();
 

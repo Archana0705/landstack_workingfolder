@@ -4831,7 +4831,7 @@ box-shadow: 0 2px 6px rgba(0,0,0,0.04);
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.7); /* semi-transparent overlay */
+  background: rgba(255, 255, 255, 0.85); /* semi-transparent overlay */
   z-index: 999;
 }
 
@@ -4868,7 +4868,7 @@ box-shadow: 0 2px 6px rgba(0,0,0,0.04);
 
 /* text style */
 .appmenuLoader .loadingText {
-  font-size: 13px;
+  font-size: 13.5px;
   color: #333;
   margin-top: 6px;
 }
@@ -7231,12 +7231,12 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
     transform: translateY(-2px);
     transition: 0.2s ease;
 }
-/* .loader {
+.loader {
   width: 50px;
   aspect-ratio: 1;
   border-radius: 50%;
   border: 8px solid #0000;
-  border-right-color: #ffa50097;
+  border-right-color: #000fff97;
   position: relative;
   animation: l24 1s infinite linear;
 }
@@ -7255,7 +7255,7 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
 }
 @keyframes l24 {
   100% {transform: rotate(1turn)}
-} */
+}
 
 /* Container of the breadcrumb */
 #facility-breadcrumb.facility-breadcrumb {
@@ -7300,7 +7300,7 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
 /* Wrapper */
 .download-noti {
     position: relative;
-    width: 40px;
+    width: 32px;
     height: 30px;
     background: #f2f4f7;
     border-radius: 3px;
@@ -7370,50 +7370,200 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
     color: red;
     font-weight: bold;
 }
-/* ASHOKA CHAKRA LOADER */
-.loader {
-    --size: 80px;
-    --color: #ffffff;
-    --speed: 2.5s;
-    width: var(--size);
-    height: var(--size);
+/* .loader {
+    animation: rotate 1s infinite;
+    height: 50px;
+    width: 50px;
+  }
+
+  .loader:before,
+  .loader:after {
     border-radius: 50%;
-    display: inline-block;
+    content: "";
+    display: block;
+    height: 20px;
+    width: 20px;
+  }
+  .loader:before {
+    animation: ball1 1s infinite;
+    background-color: #fff;
+    box-shadow: 30px 0 0 #ff3d00;
+    margin-bottom: 10px;
+  }
+  .loader:after {
+    animation: ball2 1s infinite;
+    background-color: #ff3d00;
+    box-shadow: 30px 0 0 #fff;
+  }
+
+  @keyframes rotate {
+    0% { transform: rotate(0deg) scale(0.8) }
+    50% { transform: rotate(360deg) scale(1.2) }
+    100% { transform: rotate(720deg) scale(0.8) }
+  }
+
+  @keyframes ball1 {
+    0% {
+      box-shadow: 30px 0 0 #ff3d00;
+    }
+    50% {
+      box-shadow: 0 0 0 #ff3d00;
+      margin-bottom: 0;
+      transform: translate(15px, 15px);
+    }
+    100% {
+      box-shadow: 30px 0 0 #ff3d00;
+      margin-bottom: 10px;
+    }
+  }
+
+  @keyframes ball2 {
+    0% {
+      box-shadow: 30px 0 0 #fff;
+    }
+    50% {
+      box-shadow: 0 0 0 #fff;
+      margin-top: -20px;
+      transform: translate(15px, 15px);
+    }
+    100% {
+      box-shadow: 30px 0 0 #fff;
+      margin-top: 0;
+    }
+  } */
+  
+
+/* OVERLAY */
+.disclaimer-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    backdrop-filter: blur(4px);
+}
+
+/* MODAL BOX */
+.disclaimer-modal {
+    width: 520px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.18);
+    overflow: hidden;
+    transform: translateY(40px);
+    opacity: 0;
+    animation: slideUp 0.35s ease-out forwards;
+}
+
+/* HEADER */
+.disclaimer-modal-header {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    border-bottom: 1px solid #e6e6e6;
     position: relative;
-    background: repeating-conic-gradient(from 0deg, #030381 0deg 3deg, /* spoke thickness */ #1e3a8a4a 3deg 15deg /* 4 spokes = 360/4 */);
-    border: calc(var(--size) * 0.04) solid #030381;
-    animation: chakra-spin var(--speed) 
-linear infinite;
 }
 
-/* Inner white circle to form the wheel pattern */
-.loader::before {
-    content: "";
-    position: absolute;
-    inset: 31%;
-    background: #030381;
-    border-radius: 50%;
-}
-/* Central hub dot */
-.loader::after {
-    content: "";
-    position: absolute;
-    width: 10%;
-    height: 10%;
-    background: var(--color);
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+.disclaimer-modal-icon {
+    font-size: 22px;
+    color: #0056b3;
+    margin-right: 12px;
 }
 
-/* Rotation animation */
-@keyframes chakra-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.disclaimer-title {
+    margin: 0;
+    font-weight: 700;
+    font-size: 20px;
 }
 
+.disclaimer-close {
+    position: absolute !important;
+    right: 16px;
+    top: 14px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #555;
+    transition: transform 0.25s ease;
+}
+
+.disclaimer-close:hover {
+    transform: rotate(90deg);
+}
+
+/* BODY */
+.disclaimer-body {
+    padding: 20px;
+    max-height: 360px;
+    overflow-y: auto;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #333;
+}
+
+/* SMOOTH SLIDE-UP */
+@keyframes slideUp {
+    0%   { transform: translateY(40px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* CLOSE SLIDE-DOWN */
+@keyframes slideDown {
+    0%   { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(40px); opacity: 0; }
+}
+
+.disclaimer-body {
+    padding: 16px 22px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: #333;
+}
+
+/* Each line */
+.disc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: fadeItem 0.45s ease forwards;
+}
+
+.disc-item:nth-child(1) { animation-delay: 0.05s; }
+.disc-item:nth-child(2) { animation-delay: 0.10s; }
+.disc-item:nth-child(3) { animation-delay: 0.15s; }
+.disc-item:nth-child(4) { animation-delay: 0.20s; }
+.disc-item:nth-child(5) { animation-delay: 0.25s; }
+.disc-item:nth-child(6) { animation-delay: 0.30s; }
+.disc-item:nth-child(7) { animation-delay: 0.35s; }
+.disc-item:nth-child(8) { animation-delay: 0.40s; }
+
+/* Icon styling */
+.disc-icon {
+    font-size: 16px;
+    color: #1e3a8a; /* Premium green tick */
+    margin-top: 3px;
+    animation: iconPulse 2s ease-in-out infinite;
+    opacity: 0.9;
+}
+
+/* Fade in + slight upward motion */
+@keyframes fadeItem {
+    0%   { opacity: 0; transform: translateY(6px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Gentle breathing effect ONLY on icon */
+@keyframes iconPulse {
+    0%   { transform: scale(1); opacity: 0.75; }
+    50%  { transform: scale(1.13); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.75; }
+}
+.disclaimer-link{
+  color: #cbd5e1 !important;
+}
