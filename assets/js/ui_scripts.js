@@ -340,7 +340,7 @@
           }, 400);
           isFilterVisible = false;
         }
-        loadDistrict();
+        // loadDistrict();
       });
       
       // Layers toggle
