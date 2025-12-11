@@ -452,11 +452,11 @@ function landDetailsShow(lat,lon){
                     $(".error-message").empty().hide();
                 }else{
                     responseMessage = response.message;
-                    $("#infohintdiv").text(responseMessage);
-                    $("#infoHint").show().fadeIn(500);
+                    // $("#infohintdiv").text(responseMessage);
+                    // $("#infoHint").show().fadeIn(500);
                     
                     var response = {
-                        "success": 0,
+                        "success": response.success,
                         "message": "No Land Details Found",
                         "data": {
                             "district_code": "",
@@ -491,7 +491,7 @@ function landDetailsShow(lat,lon){
             }else {
                 $(".error-message").empty().text(response.message).show();
                 var response = {
-                    "success": 0,
+                    "success": response.success,
                     "message": "No Land Details Found",
                     "data": {
                         "district_code": "",
@@ -1018,7 +1018,7 @@ $(document).on('click', '.thematic-icon-card', function () {
         let headers = {};
         if(selectedLayerTitle == 'Population Theme' || selectedLayerTitle == 'TN-Land Ownership' || selectedLayerTitle == 'TN-Land Type'){
             headers = { 'X-APP-ID': 'te$t' };
-    }else{
+        }else{
             headers = { 'X-APP-NAME': 'demo' };
         }
         currentPopulationRequest = $.ajax({
@@ -1034,83 +1034,83 @@ $(document).on('click', '.thematic-icon-card', function () {
                 
 
                 if (selectedLayerTitle === 'TN-Land Type') {
-    const items = [
-        { label: "Land Type", value: data.type_cate || "-" }
-    ];
-    content = makePremiumInfoCard(items);
-}
-else if (selectedLayerTitle === 'TN-Land Ownership') {
-    const items = [
-        { label: "Government Land Type", value: data.government_land_type || "-" },
-        { label: "Classified Land Type", value: data.classified_land_type || "-" }
-    ];
-    content = makePremiumInfoCard(items);
-}
-else if (selectedLayerTitle === 'Population Theme') {
-    const d = data[0];
-    const items = [
-        { label: "Village", value: `${d.vill_name || '-'} (${d.type || '-'})` },
-        { label: "Total Population", value: d.tot_p || "-" },
-        { label: "Households", value: d.no_hh || "-" },
-        { label: "Male Population", value: d.tot_m || "-" },
-        { label: "Female Population", value: d.tot_f || "-" }
-    ];
-    content = makePremiumInfoCard(items);
-}
-else if (selectedLayerTitle === 'Soil Map') {
-    const d = data[0];
-    const items = [
-        { label: "Description", value: d.descriptio || "-" },
-        { label: "Taxonomic", value: d.taxonomic_ || "-" },
-        { label: "Area", value: d.area__in__ || "-" }
-    ];
-    content = makePremiumInfoCard(items);
-}
-else if (selectedLayerTitle === 'Geology') {
-    const d = data[0];
-    const items = [
-        { label: "Rock Type", value: d.rock_type || "-" },
-        { label: "Rock Group", value: d.rock_gr || "-" },
-        { label: "Lith Unit", value: d.lith_unit || "-" },
-        { label: "Stratigraphy", value: d.stratigrap || "-" }
-    ];
-    content = makePremiumInfoCard(items);
-}
-else if (selectedLayerTitle === 'Geo morphology') {
-    const d = data[0];
+                    const items = [
+                        { label: "Land Type", value: data.type_cate || "-" }
+                    ];
+                    content = makePremiumInfoCard(items);
+                }
+                else if (selectedLayerTitle === 'TN-Land Ownership') {
+                    const items = [
+                        { label: "Government Land Type", value: data.government_land_type || "-" },
+                        { label: "Classified Land Type", value: data.classified_land_type || "-" }
+                    ];
+                    content = makePremiumInfoCard(items);
+                }
+                else if (selectedLayerTitle === 'Population Theme') {
+                    const d = data[0];
+                    const items = [
+                        { label: "Village", value: `${d.vill_name || '-'} (${d.type || '-'})` },
+                        { label: "Total Population", value: d.tot_p || "-" },
+                        { label: "Households", value: d.no_hh || "-" },
+                        { label: "Male Population", value: d.tot_m || "-" },
+                        { label: "Female Population", value: d.tot_f || "-" }
+                    ];
+                    content = makePremiumInfoCard(items);
+                }
+                else if (selectedLayerTitle === 'Soil Map') {
+                    const d = data[0];
+                    const items = [
+                        { label: "Description", value: d.descriptio || "-" },
+                        { label: "Taxonomic", value: d.taxonomic_ || "-" },
+                        { label: "Area", value: d.area__in__ || "-" }
+                    ];
+                    content = makePremiumInfoCard(items);
+                }
+                else if (selectedLayerTitle === 'Geology') {
+                    const d = data[0];
+                    const items = [
+                        { label: "Rock Type", value: d.rock_type || "-" },
+                        { label: "Rock Group", value: d.rock_gr || "-" },
+                        { label: "Lith Unit", value: d.lith_unit || "-" },
+                        { label: "Stratigraphy", value: d.stratigrap || "-" }
+                    ];
+                    content = makePremiumInfoCard(items);
+                }
+                else if (selectedLayerTitle === 'Geo morphology') {
+                    const d = data[0];
 
-    const items = [
-        { label: "Description 1", value: d.descr_l1 || "-" },
-        { label: "Description 2", value: d.descr_l2 || "-" },
-        { label: "Description 3", value: d.descr_l3 || "-" },
-        { label: "Description 4", value: d.descr_l4 || "-" },
-        { label: "Description 5", value: d.descr_l5 || "-" }
-    ];
+                    const items = [
+                        { label: "Description 1", value: d.descr_l1 || "-" },
+                        { label: "Description 2", value: d.descr_l2 || "-" },
+                        { label: "Description 3", value: d.descr_l3 || "-" },
+                        { label: "Description 4", value: d.descr_l4 || "-" },
+                        { label: "Description 5", value: d.descr_l5 || "-" }
+                    ];
 
-    content = makePremiumInfoCard(items);
-}
-else if (selectedLayerTitle === 'Landuse 2019') {
-    const d = data[0];
-    const items = [
-        { label: "Land Use", value: d.level_iv || "-" },
-        { label: "Area (sq.km)", value: d.area_sqkm || "-" }
-    ];
-    content = makePremiumInfoCard(items);
-}
-else if (selectedLayerTitle === 'Cattle Population') {
-    const d = data[0];
-    const items = [
-        { label: "Village", value: d.village_name || "-" },
-        { label: "Cattle", value: d.cattle || "-" },
-        { label: "Buffalo", value: d.buffalo || "-" },
-        { label: "Sheep", value: d.sheep || "-" },
-        { label: "Goat", value: d.goat || "-" },
-        { label: "Pig", value: d.pig || "-" },
-        { label: "Poultry", value: d.poultry || "-" },
-        { label: "Total Live", value: d.total_live || "-" }
-    ];
-    content = makePremiumInfoCard(items);
-}
+                    content = makePremiumInfoCard(items);
+                }
+                else if (selectedLayerTitle === 'Landuse 2019') {
+                    const d = data[0];
+                    const items = [
+                        { label: "Land Use", value: d.level_iv || "-" },
+                        { label: "Area (sq.km)", value: d.area_sqkm || "-" }
+                    ];
+                    content = makePremiumInfoCard(items);
+                }
+                else if (selectedLayerTitle === 'Cattle Population') {
+                    const d = data[0];
+                    const items = [
+                        { label: "Village", value: d.village_name || "-" },
+                        { label: "Cattle", value: d.cattle || "-" },
+                        { label: "Buffalo", value: d.buffalo || "-" },
+                        { label: "Sheep", value: d.sheep || "-" },
+                        { label: "Goat", value: d.goat || "-" },
+                        { label: "Pig", value: d.pig || "-" },
+                        { label: "Poultry", value: d.poultry || "-" },
+                        { label: "Total Live", value: d.total_live || "-" }
+                    ];
+                    content = makePremiumInfoCard(items);
+                }
 
 
                 showResult(content);
@@ -1132,7 +1132,26 @@ map.on('pointermove', function (e) {
 let mapJsonData = {};
 function displaySimplifiedInfo(data = {}, lat = null, long = null) {
     mapJsonData = data;
+    if (mapJsonData.success == 2) {
+
+        let outOfTamilnadu = 'Given coordinates are outside Tamil Nadu boundary';
+
+        // Insert animated floating alert
+        $(".parcel-content").empty().html(`
+            <div class="floating-alert mx-2">
+                <div class="floating-alert-box">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>${outOfTamilnadu}</span>
+                </div>
+            </div>
+        `);
+
+        $("#exportPassbookBtn1").hide();
+        return;
+    }
+
     $(".parcel-info-mini").remove();
+    $("#exportPassbookBtn1").show();
     try {
         // --- Clear any error messages or geojson layers ---
         if (data.message != 'No valid land data found' && data.success != 0) {
@@ -2206,7 +2225,7 @@ function populateInfoPanel(response, landType) {
           </button>
         </li>
         <li class="nav-item mx-1">
-          <button class="nav-link vertex-tab" id="vertex-tab" data-bs-toggle="tab" data-bs-target="#vertexView" type="button" role="tab" aria-controls="vertexView" aria-selected="false" onclick='highlightVertices(${theGeomData});'>
+          <button class="nav-link vertex-tab" id="vertex-tab" data-bs-toggle="tab" data-bs-target="#vertexView" type="button" role="tab" aria-controls="vertexView" aria-selected="false" onclick='highlightVertices(${JSON.stringify(theGeomData)});'>
               <i class="fa-solid fa-map-location-dot me-1"></i> Vertex
           </button>
         </li>
@@ -5903,6 +5922,8 @@ function openECInfo(data) {
         data: payLoad,
         beforeSend: function () {
             toggleLoader("active");
+            $(".loadingText1").text('');
+            $(".loadingText1").text('Encumbrance Data Loading....');
         },
         success: function (response) {
             try {
@@ -5947,6 +5968,7 @@ function openECInfo(data) {
                 toggleLoader("inactive");
             }
             ecViewstatus = true;
+            $(".loadingText1").text('');
         },
         error: function (xhr, status, error) {
             console.error('EC AJAX error:', status, error);
@@ -5957,6 +5979,7 @@ function openECInfo(data) {
             );
             toggleLoader("inactive");
             ecViewstatus = true;
+            $(".loadingText1").text('');
         }
     });
 }
@@ -6140,9 +6163,14 @@ function cropDetails() {
                 longitude: lon,
                 type: season  
             },
+            beforeSend: function(){
+                $(".loadingText1").text('');
+                $(".loadingText1").text('Crops Data Loading....');
+            },
             success: function (response) {
                 cropSeasonLoading[season] = false;
                 toggleLoader("inactive");
+                $(".loadingText1").text('');
                 $btn.prop('disabled', false);
 
                 if (response.success === 1 && response.data) {
@@ -6868,10 +6896,12 @@ function moveToCurrentLocation() {
         }
         toggleLoader("inactive");
         pattaViewstatus = true;
+        $(".loadingText1").text('');
     },
     error: function (xhr, status, error) {
         console.error('Error:', error);
         toggleLoader("inactive");
+        $(".loadingText1").text('');
     }
     });
   }
@@ -7000,9 +7030,6 @@ function showMessage(type, text) {
 }
 
 // load only once, when the dropdown is opened the first time
-
-
-
 
 function escapeHtml(str){
     return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -7406,6 +7433,8 @@ function renderConsumerDetails(obj) {
       headers: { "Owner-Department": buildingOwnership },
       beforeSend: function () {
         toggleLoader("active");
+        $(".loadingText1").text('');
+        $(".loadingText1").text('Utilities Data Loading....');
       },
       success: function (response) {
         const consumer = response && response.data && response.data.consumer_details;
@@ -7416,6 +7445,7 @@ function renderConsumerDetails(obj) {
           showDetailsView('Electrical', '<div class="p-3">No consumer details found</div>');
         }
         toggleLoader("inactive");
+        $(".loadingText1").text('');
       },
       error: function (jqXHR, textStatus, errorThrown) {
         const msg = 'Error: ' + (errorThrown || textStatus);
@@ -7424,6 +7454,7 @@ function renderConsumerDetails(obj) {
           '<div class="p-3 text-danger">' + escapeHtml(msg) + '</div>'
         );
         toggleLoader("inactive");
+        $(".loadingText1").text('');
       }
     });
   });
@@ -7519,7 +7550,7 @@ function renderConsumerDetails(obj) {
         $('#facility-info-container .facility-types-grid').hide();
 
         const detailDiv = $('<div class="nearby-list detail mt-2 p-2 border rounded" style="background:#fff;color:#1a3d5b;"></div>');
-        const list = $('<ul class="facility-list" style="font-size:0.95rem;list-style:none; padding:0; margin:0;"></ul>');
+        const list = $('<ul class="facility-list" style="font-size:0.75rem;list-style:none; padding:0; margin:0;"></ul>');
 
         $('#selected-facilities').html(`Nearby Facilities For <span style='font-size:10px'>(${selectedTitle})</span`);
 
@@ -7536,10 +7567,7 @@ function renderConsumerDetails(obj) {
                     <div style="flex:1; padding:0 8px;" class="nearby-name">${name}</div>
                     <div style="padding-right:8px;" class="nearby-distance">${distance}</div>
                     <div>
-                        <a class="nearby-directions" href="#"
-                           data-lat="${facility.latitude || ''}"
-                           data-lon="${facility.longitude || ''}"
-                           title="Directions">
+                        <a class="nearby-directions" href="#" data-lat="${facility.latitude || ''}" data-lon="${facility.longitude || ''}" title="Directions">
                             <i class="fas fa-directions" style="font-size:16px;color:#314ec7"></i>
                         </a>
                     </div>

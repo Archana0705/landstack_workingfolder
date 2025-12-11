@@ -7938,3 +7938,64 @@ z-index: 99999 !important;
         transform: translateX(-50%) translateY(0);
     }
 }
+
+.nearby-directions i {
+    transition: transform 0.3s ease;
+}
+
+.nearby-directions:hover i {
+    transform: scale(1.5);
+}
+
+/* FULL SCREEN CENTER WRAPPER */
+.floating-alert {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* width: 100%; */
+        height: 78vh;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* THE CARD BOX */
+.floating-alert-box {
+    background: rgba(255, 246, 214, 0.95);
+    border-left: 5px solid #f59e0b;
+    padding: 18px 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #8a5505;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+    backdrop-filter: blur(6px);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    animation: slideUpScale 0.55s ease-out forwards;
+}
+
+/* ICON STYLE */
+.floating-alert-box i {
+    font-size: 20px;
+    color: #d97706;
+    animation: iconPulse 1.4s ease-in-out infinite;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUpScale {
+    0% { opacity: 0; transform: translateY(22px) scale(0.92); }
+    60% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes iconPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.18); opacity: 0.8; }
+}
