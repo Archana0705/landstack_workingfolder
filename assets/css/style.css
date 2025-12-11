@@ -107,7 +107,7 @@ body {
       } 
       /* Layout */
       .viewer-wrap{position:relative; height:calc(100vh - 64px); overflow:hidden}
-      #map{position:absolute; inset:0}
+      #map{position:absolute; inset:0;z-index: 999999;}
       /* Left tools dock */
       /*.tools-dock{position:absolute; left:18px; top:80px; z-index:1400; display:flex; flex-direction:column; gap:10px}
       .tools-dock .btn{width:48px; height:48px; border-radius:10px; box-shadow:0 6px 18px rgba(16,24,40,0.14);}
@@ -130,6 +130,7 @@ border-radius: 7px 11px;
       backdrop-filter: blur(12px);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
       transition: all 0.3s ease;
+      z-index: 99999999999999; 
       }
       .tools-dock .btn {
                 width: 32px;
@@ -209,6 +210,7 @@ border-radius: 7px 11px;
       }
       /* --- Collapsible + Draggable Layers Panel --- */
       .panel-right {
+        z-index: 9999999999999999999999999999999 !important;
       position: absolute;
       top: var(--panel-top, 80px);
       /*top: 2rem;*/
@@ -336,7 +338,8 @@ border-radius: 7px 11px;
       /* === Floating Map Hint (Persistent + Closeable, Box Glow Pulse) === */
       /* === Floating Map Hint (Apple Maps–style refinement) === */
       .map-hint {
-      position: absolute;
+        z-index: 99999999999999 !important;
+      position: absolute; 
     bottom: 95px;
       left: 50%;
       transform: translateX(-50%) !important;
@@ -968,6 +971,7 @@ ease forwards, hintPulse 3s infinite;
       #map {
       position: absolute;
       inset: 0;
+      z-index: 1; 
       }
       }
       @media (max-width: 992px) {
@@ -7566,4 +7570,364 @@ box-shadow: 0 4px 12px rgba(60, 80, 180, 0.12);
 }
 .disclaimer-link{
   color: #cbd5e1 !important;
+}
+
+
+
+
+
+
+/* Container styling */
+.landstack-hero {
+    display: inline-flex;
+    font-size: 33px;
+    font-weight: 900;
+    font-family: "Poppins", sans-serif;
+    letter-spacing: 2px;
+    perspective: 800px;
+    margin: 0 auto;
+}
+
+/* Base letter styling */
+.landstack-hero span {
+    display: inline-block;
+    padding: 0 2px;
+    font-weight: 900;
+    background: linear-gradient(to bottom, #ff6600 0%, /* Saffron start */ #ff6600 55%, /* Saffron ends at 55% */ #FFFFFF 55%, /* White thin band (3%) */ #FFFFFF 58%, /* 55% → 58% */ #12A43A 58%, /* Green starts */ #00ff46 100% /* Green ends */);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: premiumShine 3s 
+ease-in-out infinite;
+} 
+
+@keyframes premiumShine {
+    0%   { filter: drop-shadow(0 0 1px rgba(255,122,34,0.25)); }
+    50%  { filter: drop-shadow(0 0 6px rgba(18,164,58,0.55)); }
+    100% { filter: drop-shadow(0 0 1px rgba(255,122,34,0.25)); }
+}
+
+
+
+
+
+
+
+/* Wave ripple per letter (delays create ripple effect) */
+.landstack-hero span:nth-child(1) { animation-delay: 0s, 0s; }
+.landstack-hero span:nth-child(2) { animation-delay: 0.12s, 0.2s; }
+.landstack-hero span:nth-child(3) { animation-delay: 0.24s, 0.4s; }
+.landstack-hero span:nth-child(4) { animation-delay: 0.36s, 0.6s; }
+.landstack-hero span:nth-child(5) { animation-delay: 0.48s, 0.8s; }
+.landstack-hero span:nth-child(6) { animation-delay: 0.60s, 1s; }
+.landstack-hero span:nth-child(7) { animation-delay: 0.72s, 1.2s; }
+.landstack-hero span:nth-child(8) { animation-delay: 0.84s, 1.4s; }
+.landstack-hero span:nth-child(9) { animation-delay: 0.96s, 1.6s; }
+
+/* 3D Flag Wave Ripple */
+@keyframes flagWave {
+    0%   { transform: translateY(0px) rotateX(0deg); }
+    25%  { transform: translateY(-6px) rotateX(8deg); }
+    50%  { transform: translateY(0px) rotateX(0deg); }
+    75%  { transform: translateY(6px) rotateX(-8deg); }
+    100% { transform: translateY(0px) rotateX(0deg); }
+}
+
+/* Shine sweep (subtle patriotic glow across letters) */
+@keyframes shineSweep {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.25); }
+    100% { filter: brightness(1); }
+}
+
+/* Hover boost effect */
+/*.landstack-hero span:hover {
+    transform: scale(1.25) translateY(-5px);
+    transition: 0.2s ease;
+}*/
+:not(.homepage) #landstackAnimated span {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+}
+.chakra-wrapper img {
+    width: 32px;
+    height: 32px;
+} 
+
+   
+.map-placeholder {
+    position: absolute;
+    inset: 0;
+/*    z-index: 1;*/
+z-index: 99999 !important;
+/*    background: #e8f2ff;*/
+    pointer-events: none;
+    opacity: 1;
+    overflow: hidden;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Animated dot texture */
+.map-placeholder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: radial-gradient(rgba(0,0,0,0.12) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+
+    animation: moveDots 6s linear infinite;
+    opacity: 1;
+    pointer-events: none;
+}
+
+
+@keyframes moveDots {
+    0%   { background-position: 0 0; }
+    50%  { background-position: 30px 40px; }
+    100% { background-position: 0 0; }
+}
+
+#mapPlaceholder {
+    position: absolute;
+    inset: 0;
+    z-index: 5;        /* LOWER than panels, higher than map */
+    pointer-events: none;
+/*    background: #e8f2ff;*/
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity 0.6s ease-in-out;
+}
+
+
+
+/* Smooth dotted field in the background */
+#mapPlaceholder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(0, 76, 153, 0.08) 2px, transparent 2px);
+    background-size: 42px 42px;
+    opacity: 0.35;
+}
+
+/* Dotted field with micro-pulse animation */
+#mapPlaceholder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    
+    /* Dot Grid */
+        background-image: radial-gradient(rgb(0 76 153 / 32%) 1.5px, transparent 1.5px);
+    background-size: 38px 38px;
+
+    /* Pulse animation */
+    animation: pulseNoise 4s infinite ease-in-out;
+    opacity: 0.55;
+}
+
+/* Slight randomized drifting movement (premium touch) */
+#mapPlaceholder::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(0, 76, 153, 0.12) 1.5px, transparent 1.5px);
+    background-size: 38px 38px;
+    animation: driftPulse 6s infinite ease-in-out;
+    opacity: 0.35;
+}
+
+/* Base pulse flicker — all dots breathe softly */
+@keyframes pulseNoise {
+    0%   { opacity: 0.45; transform: scale(1); }
+    50%  { opacity: 0.70; transform: scale(1.015); }
+    100% { opacity: 0.45; transform: scale(1); }
+}
+
+/* Slow drift movement for realism */
+@keyframes driftPulse {
+    0%   { opacity: 0.25; transform: translate(0,0); }
+    50%  { opacity: 0.45; transform: translate(1px, -1px); }
+    100% { opacity: 0.25; transform: translate(0,0); }
+}
+
+
+
+
+#mapPlaceholder.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes placeholderWave {
+    0% {
+        background-position: 0 0;
+    }
+    50% {
+        background-position: 40px 30px;
+    }
+    100% {
+        background-position: 0 0;
+    }
+}
+#mapPlaceholder {
+    transition: opacity 0.6s ease;
+}
+
+#mapPlaceholder.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+  
+  
+
+/* Fade-out when map is clicked */
+.map-placeholder.hidden {
+    opacity: 0;
+}
+
+
+#map .ol-viewport {
+    position: relative;
+    z-index: 2;   /* ABOVE the placeholder */
+}
+
+#map canvas {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Smooth hover lift for the button */
+.tools-dock.bottom-dock-menu button {
+    transition: transform 0.35s ease, box-shadow 0.3s ease;
+}
+
+.tools-dock.bottom-dock-menu button:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+}
+
+/* Icon jump animation on hover */
+.tools-dock.bottom-dock-menu button:hover i {
+    animation: iconJump 0.6s ease-in-out infinite;
+}
+
+@keyframes iconJump {
+    0%   { transform: translateY(0); }
+    30%  { transform: translateY(-3px); }
+    60%  { transform: translateY(1px); }
+    100% { transform: translateY(0); }
+}
+/* Initial hidden state for first-load reveal animation */
+.tools-dock.bottom-dock-menu button {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: btnReveal 0.6s ease-out forwards;
+}
+
+/* Delay each button automatically using nth-child */
+.tools-dock.bottom-dock-menu button:nth-child(1) { animation-delay: 0.05s; }
+.tools-dock.bottom-dock-menu button:nth-child(2) { animation-delay: 0.12s; }
+.tools-dock.bottom-dock-menu button:nth-child(3) { animation-delay: 0.19s; }
+.tools-dock.bottom-dock-menu button:nth-child(4) { animation-delay: 0.26s; }
+.tools-dock.bottom-dock-menu button:nth-child(5) { animation-delay: 0.33s; }
+.tools-dock.bottom-dock-menu button:nth-child(6) { animation-delay: 0.40s; }
+
+/* The reveal animation */
+@keyframes btnReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+#softLights {
+    position: absolute;
+    inset: 0;
+    z-index: 999999;        /* Above map initially */
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 60%);
+    overflow: hidden;
+    animation: fadeOutLights 0.8s ease forwards;
+    opacity: 1;
+}
+
+#softLights::before,
+#softLights::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+
+    /* LANDSTACK premium gradient */
+    background: radial-gradient(circle, 
+        rgba(255, 136, 51, 0.35),   /* saffron glow */
+        rgba(18, 164, 58, 0.25),    /* green glow */
+        rgba(0, 82, 204, 0.20)      /* blue mix */
+    );
+
+    animation: floatGlow 18s ease-in-out infinite alternate;
+}
+
+#softLights::before {
+    top: -150px;
+    left: -150px;
+    animation-delay: 0s;
+}
+
+#softLights::after {
+    bottom: -150px;
+    right: -150px;
+    animation-delay: 4s;
+}
+
+/* Floating movement */
+@keyframes floatGlow {
+    0%   { transform: translate(0,0) scale(1); }
+    50%  { transform: translate(80px, -60px) scale(1.15); }
+    100% { transform: translate(-40px, 40px) scale(1); }
+}
+
+/* Fade out when map is clicked */
+@keyframes fadeOutLights {
+    to { opacity: 0; visibility: hidden; }
+}
+
+
+
+/* ---------------------------------------------
+   A) PAGE LOAD ANIMATION (slide up + fade)
+----------------------------------------------*/
+
+.tools-dock.bottom-dock-menu {
+    left: 50%;
+    transform: translateX(-50%) translateY(30px);
+    opacity: 0;
+    animation: toolsSlideUp 0.8s ease-out forwards;
+}
+
+@keyframes toolsSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(40px);
+    }
+    60% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
 }
