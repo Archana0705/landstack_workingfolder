@@ -4875,8 +4875,15 @@ box-shadow: 0 2px 6px rgba(0,0,0,0.04);
   font-size: 13.5px;
   color: #333;
   margin-top: 6px;
+  font-weight: 700;
 }
 
+.loadingText1{
+  font-size: 13.5px;
+  color: #333;
+  margin-top: 6px;
+  font-weight: 700;
+}
 
 /* selected assessment/building highlight */
 .assessment-item.selected {

@@ -357,7 +357,7 @@ function toggleMenu() {
 
 
 
-// loadDistrict();
+loadDistrict();
 siteVisitorsCount();
 // Click event listener on the map
 
@@ -438,10 +438,10 @@ function landDetailsShow(lat,lon){
                     var response_data = response.data;
                     let areaType = response_data.rural_urban;
                     if(areaType == 'rural'){
-                        loadDistrict(response_data.district_code,response_data.taluk_code,response_data.village_code,response_data.survey_number,response_data.sub_division,areaType);
+                        // loadDistrict(response_data.district_code,response_data.taluk_code,response_data.village_code,response_data.survey_number,response_data.sub_division,areaType);
 
                     }else if(areaType == 'urban'){
-                        loadDistrict(response_data.district_code,response_data.taluk_code,response_data.village_code,response_data.survey_number,response_data.sub_division,areaType,response_data.revenue_town_code , response_data.firka_ward_number , response_data.urban_block_number); 
+                        // loadDistrict(response_data.district_code,response_data.taluk_code,response_data.village_code,response_data.survey_number,response_data.sub_division,areaType,response_data.revenue_town_code , response_data.firka_ward_number , response_data.urban_block_number); 
                     }else{
                         
                     }
@@ -485,7 +485,6 @@ function landDetailsShow(lat,lon){
                 }
                 
             } else if(response.error == 0){
-                showToast('error', response.message)
                 $(".error-message").empty().text(response.message).show();
                 landParcelToggleLoader("inactive");
                 
@@ -2082,11 +2081,14 @@ function fetchAreg(params){
     data: params,
         beforeSend: function(){
             toggleLoader('active');
+            $(".loadingText1").text('');
+            $(".loadingText1").text('Land Ownership Data Loading....');
         },
         success: function (response) {
         const responseData = response;
             populateInfoPanel(responseData);
             toggleLoader('inactive');
+            $(".loadingText1").text('');
         },
         error: function (xhr, status, error) {
             console.error('Error in fetching AREG - ', error);
@@ -2097,6 +2099,7 @@ function fetchAreg(params){
             }
             populateInfoPanel(responseDetails);
             toggleLoader('inactive');
+            $(".loadingText1").text('');
         }
     });
     $("#subdivision_info").empty().hide();
@@ -2114,17 +2117,21 @@ function fetchAregForUrban(urbanParams){
         headers: { 'X-APP-NAME': 'demo' },
             data: urbanParams,
         beforeSend: function(){
-            // toggleLoader('active');
+            toggleLoader('active');
+            $(".loadingText1").text('');
+            $(".loadingText1").text('Land Ownership Data Loading....');
         },
         success: function (response) {
                 
             populateInfoPanel(response,landType);
-            // toggleLoader('inactive');
+            toggleLoader('inactive');
+            $(".loadingText1").text('');
         },
         error: function (xhr, status, error) {
             console.error('Error in fetching AREG - ', error);
             populateInfoPanel(response,landType);
-            // toggleLoader('inactive');
+            toggleLoader('inactive');
+            $(".loadingText1").text('');
         }
     });
 }
@@ -2618,6 +2625,8 @@ function openFMBSketchInfo(data) {
         data: params,
         beforeSend: function(){
             toggleLoader('active');
+            $(".loadingText1").text('');
+            $(".loadingText1").text('FMB Sketch Data Loading....');
         },
         success: function (response) {
             if (response.success == 1) {
@@ -2667,6 +2676,7 @@ function openFMBSketchInfo(data) {
 
             }
             toggleLoader('inactive');
+            $(".loadingText1").text('');
             fmbViewstatus = true;
         },
         error: function (xhr, status, error) {
@@ -2677,6 +2687,7 @@ function openFMBSketchInfo(data) {
             }
             displayFMBSketch(fmbpaloads);
             toggleLoader('inactive');
+            $(".loadingText1").text('');
             fmbViewstatus = true;
         }
     });
@@ -2802,6 +2813,8 @@ function openTslrInfo(data) {
         dataType: 'json',
         beforeSend: function () {
             toggleLoader('active');
+            $(".loadingText1").text('');
+            $(".loadingText1").text('TSLR Data Loading....');
         },
         success: function (response) {
             // --- NORMALIZE NIC FORMAT HERE ---
@@ -2833,6 +2846,7 @@ function openTslrInfo(data) {
             }
 
             toggleLoader('inactive');
+            $(".loadingText1").text('');
             tslrViewStatus = true;
         },
         error: function (xhr, status, error) {
@@ -2851,6 +2865,7 @@ function openTslrInfo(data) {
 
             toggleLoader('inactive');
             tslrViewStatus = true;
+            $(".loadingText1").text('');
         }
     });
 }
@@ -2995,6 +3010,8 @@ function openIGRInfo(data, lat, long) {
         data: JSON.stringify(params),
         beforeSend: function(){
             toggleLoader("active");
+            $(".loadingText1").text('');
+            $(".loadingText1").text('Guide Line Value Data Loading....');
         },
         success: function (response) {
             $("#guideline").empty();
@@ -3022,15 +3039,6 @@ function openIGRInfo(data, lat, long) {
             };
             let streetName = '';
             let hectare = '';
-            // if(data.rural_urban == 'urban'){
-            //     streetName = `<div class="igr-card">
-            //                     <b>Street Name:</b> ${item.road_name ?? "-"}
-            //                 </div>`;
-            // }else{
-            //     hectare = `<div class="igr-card">
-            //             <b>Price per Hectare:</b> ${item.price_per_hect != null ? formatRupees(item.price_per_hect) : "-"}
-            //         </div>`;
-            // }
 
             if (data.rural_urban == 'urban') {
                 streetName = `
@@ -3053,32 +3061,6 @@ function openIGRInfo(data, lat, long) {
                     </div>
                 `;
             }   
- 
-
-
-            // const cardHTML = `
-            //     <div class="igr-card-wrapper">
-            //         <div class="igr-card-header d-flex align-items-center">
-            //             <i class="fa-solid fa-file-lines igr-header-icon me-2"></i>
-            //             Guide Line Value from Registration Department
-            //         </div>
-            //         ${streetName}
-            //         <div class="igr-card">
-            //             <b>Land Type:</b> ${item.land_name ?? "-"}
-            //         </div>
-
-            //         <div class="igr-card">
-            //             <b>Classification of Land Type:</b> ${item.land_name_type ?? "-"}
-            //         </div>
-
-            //         <div class="igr-card">
-            //             <b>Metric Rate:</b> ${item.metric_rate != null ? formatRupees(item.metric_rate) : "-"}
-            //         </div>
-            //         ${hectare}
-                    
-            //     </div>
-            // `;
-
 
             const cardHTML = `
                 <div class="igr-card-wrapper">
@@ -3120,11 +3102,13 @@ function openIGRInfo(data, lat, long) {
 
             $("#guideline").append(cardHTML);
             toggleLoader("inactive");
+            $(".loadingText1").text('');
         },
         error: function (xhr, status, error) {
             $("#guideline").html('<div id="msgBox" class="message-box"></div>');
             showMessage('info', 'Error fetching IGR Land Value ' + error);
             toggleLoader("inactive");
+            $(".loadingText1").text('');
         }
     });
 }
@@ -3490,7 +3474,7 @@ function openIGRInfo(data, lat, long) {
                         toggleLoader("inactive");
                         return;
                     }
-
+                    console.log("response.data.length",response.data.length);
                     if (response.data.length === 0) {
                         ensureMsgBox(container);
                         showMessage('info', 'No buildings found for the selected location.');
@@ -6638,7 +6622,7 @@ function goToLocation() {
 
     // Check for empty input
     if (!latInput || !lngInput) {
-        showToast('warning', 'Latitude and Longitude cannot be empty');
+        // showToast('warning', 'Latitude and Longitude cannot be empty');
         return;
     }
 
@@ -6647,18 +6631,18 @@ function goToLocation() {
     const lng = parseFloat(lngInput);
 
     if (isNaN(lat) || isNaN(lng)) {
-        showToast('warning', 'Latitude and Longitude must be valid numbers');
+        // showToast('warning', 'Latitude and Longitude must be valid numbers');
         return;
     }
 
     // Check global latitude/longitude range
     if (lat < -90 || lat > 90) {
-        showToast('warning', 'Latitude must be between -90 and 90');
+        // showToast('warning', 'Latitude must be between -90 and 90');
         return;
     }
 
     if (lng < -180 || lng > 180) {
-        showToast('warning', 'Longitude must be between -180 and 180');
+        // showToast('warning', 'Longitude must be between -180 and 180');
         return;
     }
 
@@ -6667,7 +6651,7 @@ function goToLocation() {
     const tnLngMin = 76.0, tnLngMax = 80.5;
 
     if (lat < tnLatMin || lat > tnLatMax || lng < tnLngMin || lng > tnLngMax) {
-        showToast('warning', 'Location is outside Tamil Nadu boundary');
+        // showToast('warning', 'Location is outside Tamil Nadu boundary');
         return;
     }
 
@@ -6862,6 +6846,8 @@ function moveToCurrentLocation() {
     },
     beforeSend: function(){
         toggleLoader("active");
+        $(".loadingText1").text('');
+        $(".loadingText1").text('Patta Data Loading....');
     },
     success: function (response) {
         if (typeof response === 'string') {
