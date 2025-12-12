@@ -3167,27 +3167,27 @@ document.addEventListener("DOMContentLoaded", () => {
 // });
 
 
-map.on('click', function () {
-    const ph = document.getElementById('mapPlaceholder');
-    if (!ph) return;
+// map.on('click', function () {
+//     const ph = document.getElementById('mapPlaceholder');
+//     if (!ph) return;
 
-    ph.classList.add('hidden');
+//     ph.classList.add('hidden');
 
-    // Reduce map z-index after animation completes
-    setTimeout(() => {
-        document.getElementById("map").style.zIndex = "9";
-    }, 600); // matches CSS fade duration
-});
+//     // Reduce map z-index after animation completes
+//     setTimeout(() => {
+//         document.getElementById("map").style.zIndex = "9";
+//     }, 600); // matches CSS fade duration
+// });
 
 
-map.once('click', function () {
-    const lights = document.getElementById("softLights");
-    if (!lights) return;
+// map.once('click', function () {
+//     const lights = document.getElementById("softLights");
+//     if (!lights) return;
 
-    lights.style.animation = "fadeOutLights 0.8s ease forwards";
+//     lights.style.animation = "fadeOutLights 0.8s ease forwards";
 
-    // Lower z-index so map becomes interactive
-    setTimeout(() => {
-        lights.style.zIndex = "0";
-    }, 800);
-});
+//     // Lower z-index so map becomes interactive
+//     setTimeout(() => {
+//         lights.style.zIndex = "0";
+//     }, 800);
+// });

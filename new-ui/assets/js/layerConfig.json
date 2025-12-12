@@ -327,7 +327,7 @@
                 "type": "vector",
                 "defaultOpacity": 1,
                 "defaultVisibility": false,
-                "url": "https://tngis.tnega.org/vector-tiles/utilities/building/{z}/{x}/{y}.pbf",
+                "url": "https://tngis.tnega.org/vector-tiles/utilities/building_updated/{z}/{x}/{y}.pbf",
                 "groupby":"infrastructure"
             },
             {
@@ -392,8 +392,8 @@
             },
             {
                 "id": "kancheepuram_water_supply_valves",
-                "name": "Water Supply Value",
-                "title": "Water Supply Value",
+                "name": "Water Supply Valve",
+                "title": "Water Supply Valve",
                 "type": "wms",
                 "defaultOpacity": 1,
                 "defaultVisibility": false,

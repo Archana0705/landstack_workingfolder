@@ -6,7 +6,7 @@
     <link href="assets/logo/tn-logo.png" rel="icon">
     <link href="assets/logo/tn-logo.png" rel="apple-touch-icon">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tamil Nilam - Landstack GI Viewer</title>
+    <title>Land Stack - Viewer</title>
     <!-- Bootstrap 5 -->
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
@@ -24,7 +24,8 @@
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Inter:wght@400;600&family=Roboto:wght@400;700&family=Noto+Sans+Tamil&display=swap"
         rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
-
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="vendor/sweetalert/sweetalert2.min.css"  rel="stylesheet">
     <style>
 /* FINAL OVERRIDE – NOTHING CAN OVERRIDE THIS */
 #bm2Popover.bm2-active {
@@ -34,78 +35,10 @@
 }
 </style>
 <!-- now add your script here (bottom only!) -->
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-    const openBtn = document.querySelector(".btn-icon-bookmark");
-    const pop = document.getElementById("bm2Popover");
-    const overlay = document.getElementById("bm2Overlay");
-
-    const closeBtn = document.getElementById("bm2Close");
-    const cancelBtn = document.getElementById("bm2Cancel");
-
-    function openPopover() {
-        pop.classList.add("bm2-active");
-        overlay.classList.add("bm2-active");
-    }
-
-    function closePopover() {
-        pop.classList.remove("bm2-active");
-        overlay.classList.remove("bm2-active");
-    }
-
-    openBtn?.addEventListener("click", openPopover);
-    closeBtn?.addEventListener("click", closePopover);
-    cancelBtn?.addEventListener("click", closePopover);
-    overlay?.addEventListener("click", closePopover);
-
-});
-
-</script>
 
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-    const openBtn = document.querySelector(".btn-icon-bookmark");
-    const pop = document.getElementById("bm2Popover");
-    const overlay = document.getElementById("bm2Overlay");
-    const arrow = document.querySelector(".bm2-arrow");
+   
 
-    const closeBtn = document.getElementById("bm2Close");
-    const cancelBtn = document.getElementById("bm2Cancel");
-
-    function positionPopover() {
-        const btnRect = openBtn.getBoundingClientRect();
-        const popRect = pop.getBoundingClientRect();
-
-        // Popover should appear ABOVE the icon (so icon is below arrow)
-        const topPos = btnRect.top - popRect.height + 20;
-        pop.style.top = `${topPos}px`;
-
-        // Arrow should vertically match the icon position
-        const arrowOffset = btnRect.top - topPos - 6;
-        arrow.style.top = `${arrowOffset}px`;
-    }
-
-    function openPopover() {
-        pop.classList.add("bm2-active");
-        overlay.classList.add("bm2-active");
-
-        setTimeout(positionPopover, 10);
-    }
-
-    function closePopover() {
-        pop.classList.remove("bm2-active");
-        overlay.classList.remove("bm2-active");
-    }
-
-    openBtn.addEventListener("click", openPopover);
-    closeBtn.addEventListener("click", closePopover);
-    cancelBtn.addEventListener("click", closePopover);
-    overlay.addEventListener("click", closePopover);
-
-    window.addEventListener("scroll", positionPopover);
-    window.addEventListener("resize", positionPopover);
-});
 
 </script>
 
@@ -117,8 +50,20 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="app-title">
             <img src="assets/img/tn-logo.png" alt="tn emblem">
             <div>
-                <div style="font-size:18px">Tamil Nilam</div>
-                <div class="mobfont" style="font-size:13px; opacity:0.9;font-weight: normal;">Landstack GI Viewer</div>
+                <!-- <div style="font-size:18px">Land Stack – Viewer</div> -->
+                <div class="text-center">
+          
+
+                      <h1 class="landstack-hero">
+                        <span>L</span><span>a</span><span>n</span><span>d</span>
+
+                        <!-- Animated Chakra -->
+                        <span class="chakra-wrapper"> 
+                          <img src="assets/img/spin.gif" class="ls-logo-left" alt="Chakra">
+                        </span>
+
+                        <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span>   
+                  </div>
             </div>
         </div>
         <div class="ms-auto d-flex align-items-center gap-3 header-panel">
@@ -134,24 +79,26 @@ document.addEventListener("DOMContentLoaded", () => {
             <input type="hidden" id="currentlocationname" value="">
             <input type="hidden" id="getassesmentId" value="">
             <input type="hidden" id="buildingOwnership" value="">
+            <div class="download-noti" id="landPassDownload" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Land Pass Book Download">
+                <div class="fa-solid fa-download"></div>
+                <span class="noti-badge">1</span>
+            </div>
 
-            <!-- Tour Button -->
-            <button id="toggleTour" class="btn btn-sm btn-light">
-                <i class="fa-solid fa-route me-1"></i>
+            <button class="btn btn-sm btn-light" id="toggleLayers" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Layers & Tools">
+                <i class="fa-solid fa-layer-group"></i>
             </button>
 
-
-            <button class="btn btn-sm btn-light" id="toggleLayers"><i class="fa-solid fa-layer-group"></i></button>
-            <button class="btn btn-sm btn-light" id="toggleFilter"><i class="fa-solid fa-filter"></i></button>
+            <button class="btn btn-sm btn-light" id="toggleFilter" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Filters">
+                <i class="fa-solid fa-filter"></i>
+            </button>
 
 
             <!-- Bookmark Dropdown Button -->
             <div class="dropdown">
-                <button id="toggleBookmarks" class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown"
-                    data-bs-auto-close="outside" data-bs-display="static" aria-expanded="false">
-                    <i class="fa-solid fa-bookmark me-1"></i>
-                </button>
 
+                <button class="btn btn-sm btn-light" id="toggleBookmarks" data-bs-toggle="dropdown" data-bs-auto-close="false" title="Bookmark List" data-bs-placement="bottom">
+                    <i class="fa-solid fa-bookmark"></i>
+                </button>
                 <!-- Align LEFT and slide-down -->
                 <div id="savedBookmarksDropdown"
                     class="bookmarks-dropdown dropdown-menu dropdown-menu-start shadow-sm p-0">
@@ -159,6 +106,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="drawer-title">
                             <i class="fa-solid fa-bookmark me-2"></i> Saved Bookmarks
                         </div>
+                        <!-- Close icon -->
+                        <button id="closeBookmarks" class="btn btn-sm p-0 me-2">
+                            <i class="fa-solid fa-xmark fa-lg"></i>
+                        </button>
+
                     </div>
 
                     <div class="drawer-body">
@@ -182,116 +134,22 @@ document.addEventListener("DOMContentLoaded", () => {
                             </div>
                         </div>
 
-                        <div class="drawer-footer">
-                            <button id="openBookmarkPanel" class="btn btn-primary w-100">
-                                <i class="fa-solid fa-plus me-1"></i> Add New Bookmark
-                            </button>
-                        </div>
+                       
                     </div>
                 </div>
             </div>
 
-          <!--   <div class="dropdown">
-
-                <button class="btn btn-sm btn-light dropdown-toggle" id="personalizeToggle" data-bs-toggle="dropdown"
-                    data-bs-auto-close="outside" data-bs-display="static" aria-expanded="false">
-                    <i class="fa-solid fa-sliders"></i>
-                </button>
-
-                <div class="dropdown-menu dropdown-menu-end p-0 shadow-lg personalize-panel">
-                    <ul class="nav nav-tabs px-3 pt-2" id="personalizeTabs" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="fonts-tab" data-bs-toggle="tab" data-bs-target="#fonts"
-                                type="button" role="tab">
-                                <i class="fa-solid fa-font me-1"></i> Fonts
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="colors-tab" data-bs-toggle="tab" data-bs-target="#colors"
-                                type="button" role="tab">
-                                <i class="fa-solid fa-palette me-1"></i> Colors
-                            </button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="layout-tab" data-bs-toggle="tab" data-bs-target="#layout"
-                                type="button" role="tab">
-                                <i class="fa-solid fa-table-columns me-1"></i> Layout
-                            </button>
-                        </li>
-                    </ul>
-                    <div class="tab-content p-3" id="personalizeContent">
-                      
-                        <div class="tab-pane fade show active" id="fonts" role="tabpanel" aria-labelledby="fonts-tab">
-                            <ul class="list-unstyled mb-2 font-list">
-                                <li class="font-option" data-font="'Poppins', 'Noto Sans Tamil', sans-serif">
-                                    <div class="font-preview"
-                                        style="font-family:'Poppins','Noto Sans Tamil',sans-serif;">
-                                        <div class="font-name">Poppins + Noto Sans Tamil</div>
-                                        <div class="font-sample">Aa Bb Cc தமிழ்</div>
-                                    </div>
-                                </li>
-                                <li class="font-option" data-font="'Inter','Noto Sans Tamil',sans-serif">
-                                    <div class="font-preview" style="font-family:'Inter','Noto Sans Tamil',sans-serif;">
-                                        <div class="font-name">Inter + Noto Sans Tamil</div>
-                                        <div class="font-sample">Aa Bb Cc தமிழ்</div>
-                                    </div>
-                                </li>
-                                <li class="font-option" data-font="'Roboto','Noto Sans Tamil',sans-serif">
-                                    <div class="font-preview"
-                                        style="font-family:'Roboto','Noto Sans Tamil',sans-serif;">
-                                        <div class="font-name">Roboto + Noto Sans Tamil</div>
-                                        <div class="font-sample">Aa Bb Cc தமிழ்</div>
-                                    </div>
-                                </li>
-                            </ul>
-                            <button class="btn btn-sm btn-outline-secondary w-100" id="resetFont"><i
-                                    class="fa-solid fa-rotate-left me-1"></i> Reset Font</button>
-                        </div>
-                       
-                        <div class="tab-pane fade" id="colors" role="tabpanel" aria-labelledby="colors-tab">
-                            <ul class="list-unstyled mb-2 theme-list">
-                                <li class="theme-option" data-theme="default">
-                                    <span class="theme-swatch" style="background:#2f4cc1;"></span> Classic Blue
-                                </li>
-                                <li class="theme-option" data-theme="green">
-                                    <span class="theme-swatch" style="background:#008f5d;"></span> Emerald Green
-                                </li>
-                                <li class="theme-option" data-theme="purple">
-                                    <span class="theme-swatch" style="background:#6b46c1;"></span> Royal Purple
-                                </li>
-                            </ul>
-                            <input type="color" id="themePicker" style="display:none;">
-                            <button class="btn btn-sm btn-outline-danger w-100" id="resetTheme"><i
-                                    class="fa-solid fa-rotate-left me-1"></i> Reset Theme</button>
-                        </div>
-                        
-                        <div class="tab-pane fade" id="layout" role="tabpanel" aria-labelledby="layout-tab">
-                            <ul class="list-unstyled mb-2 layout-list">
-                                <li class="layout-option active" data-layout="normal">
-                                    <i class="fa-solid fa-expand me-2 text-primary"></i> Normal Layout
-                                </li>
-                                <li class="layout-option" data-layout="boxed">
-                                    <i class="fa-solid fa-square me-2 text-primary"></i> Boxed Layout
-                                </li>
-                            </ul>
-                            <button class="btn btn-sm btn-outline-secondary w-100" id="resetLayout">
-                                <i class="fa-solid fa-rotate-left me-1"></i> Reset to Default
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
+          
 
             <div class="dropdown">
                 <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static"
                     aria-expanded="false">
-                    <i class="fa-solid fa-user"></i> Welcome Username
+                    <i class="fa-solid fa-user"></i> Welcome Demo
                 </button>
 
                 <ul class="dropdown-menu dropdown-menu-end user-dropdown shadow-sm">
-                    <li><a class="dropdown-item" href="#">Logout</a></li>
-                    <li><a class="dropdown-item" href="#">My files</a></li>
-                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt" style="color:#ff3b3b"></i> Logout</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-file" style="color:#2563eb"></i> My files</a></li>
                 </ul>
             </div>
 
@@ -314,7 +172,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
-        <div id="map" class="map" style="width:100%;height:100vh;"></div>
+
+        <div id="softLights"></div>
+        
+        <div id="map" class="map" style="width:100%;height:100vh;">
+        </div>
+        <!-- Animated Placeholder Layer -->
+            <!-- <div class="map-placeholder" id="mapPlaceholder"></div> -->
+
         <!-- Left tools -->
         <div class="tools-dock bottom-dock-menu">
             <button class="btn btn-white shadow-sm" id="legend" title="Legend">
@@ -347,34 +212,23 @@ document.addEventListener("DOMContentLoaded", () => {
                     <button class="btn btn-sm btn-outline-secondary" id="closeFilter"><i
                             class="fa-solid fa-xmark"></i></button>
                 </div>
-            </div>     
+            </div>
             <div class="panel-body pt-2">
                 <!-- === Filter Tabs === -->
-                <!-- <div class="filter-mode-toggle mb-1">
-                    <button class="filter-btn active" data-mode="rural">
-                        <i class="fa-solid fa-tree-city me-1"></i> Rural
-                    </button>
-                    <button class="filter-btn" data-mode="urban">
-                        <i class="fa-solid fa-city me-1"></i> Urban
-                    </button>
-                    <button class="filter-btn" data-mode="goto">
-                        <i class="fa-solid fa-location-dot me-1"></i> Goto
-                    </button>
-                </div> -->
+                
                 <div class="filter-mode-toggle mb-1">
-    <button class="filter-btn active" data-mode="rural" data-bs-toggle="tooltip" data-bs-placement="top" title="Rural">
-        <i class="fa-solid fa-tree-city"></i>
-    </button>
+                    <button class="filter-btn active" data-mode="rural" data-bs-toggle="tooltip" data-bs-placement="top" title="Rural">
+                        <i class="fa-solid fa-tree-city"></i>
+                    </button>
 
-    <button class="filter-btn" data-mode="urban" data-bs-toggle="tooltip" data-bs-placement="top" title="Urban">
-        <i class="fa-solid fa-city"></i>
-    </button>
+                    <button class="filter-btn" data-mode="urban" data-bs-toggle="tooltip" data-bs-placement="top" title="Urban">
+                        <i class="fa-solid fa-city"></i>
+                    </button>
 
-    <button class="filter-btn" data-mode="goto" data-bs-toggle="tooltip" data-bs-placement="top" title="Goto">
-        <i class="fa-solid fa-location-dot"></i>
-    </button>
-</div>
-
+                    <button class="filter-btn" data-mode="goto" data-bs-toggle="tooltip" data-bs-placement="top" title="Goto">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </button>
+                </div>
                 <!-- === TAB CONTENTS === -->
                 <div class="filter-content">
 
@@ -513,7 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="panel-handle" id="panelHandle">
                 <i class="fa-solid fa-chevron-left"></i>
             </div>
-            <div class="panel-card"> 
+            <div class="panel-card">
                 <div class="panel-header py-1">
                     <div>
                         <strong>Layers & Tools</strong>
@@ -525,20 +379,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             </div>
             <div class="panel-body pt-2">
-                <!-- <div class="basemap-toggle mb-3 d-flex justify-content-between gap-2 text-center">
-                    <button class="basemap-btn w-100 active" data-section="basemaps">
-                        <i class="fa-solid fa-map mb-1"></i>
-                        <span>Basemaps</span>
-                    </button>
-                    <button class="basemap-btn w-100" data-section="thematic">
-                        <i class="fa-solid fa-layer-group mb-1"></i>
-                        <span>Thematic Maps</span>
-                    </button>
-                    <button class="basemap-btn w-100" data-section="layers">
-                        <i class="fa-solid fa-vector-square mb-1"></i>
-                        <span>Layers</span>
-                    </button>
-                </div> -->
+                
 
                 <div class="basemap-toggle mb-1 d-flex justify-content-between gap-2 text-center">
     <button class="basemap-btn w-100 active" data-section="basemaps" data-bs-toggle="tooltip" data-bs-placement="top" title="Basemaps">
@@ -551,14 +392,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <button class="basemap-btn w-100" data-section="layers" data-bs-toggle="tooltip" data-bs-placement="top" title="Layers">
         <i class="fa-solid fa-vector-square mb-1"></i>
-    </button>
-</div>
+                    </button>
+                </div>
 
                 <!-- === SECTION: BASEMAPS === -->
                 <div id="section-basemaps" class="layer-section">
                     <label class="form-label small mb-2">Available Basemaps</label>
                     <div class="grid-basemaps classy-basemaps">
-                        <button class="base-card active" onclick="changeBasemap('basemap', 'satellite')">
+                        <button class="base-card " onclick="changeBasemap('basemap', 'satellite')">
                             <div class="icon-wrap"><i class="fa-solid fa-globe"></i></div>
                             <span>Satellite</span>
                         </button>
@@ -570,7 +411,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <div class="icon-wrap"><i class="fa-solid fa-plane-up"></i></div>
                             <span>Drone</span>
                         </button>
-                        <button class="base-card" onclick="changeBasemap('basemap', 'nomap')">
+                        <button class="base-card active" onclick="changeBasemap('basemap', 'nomap')">
                             <div class="icon-wrap"><i class="fa-solid fa-ban"></i></div>
                             <span>No Map</span>
                         </button>
@@ -593,10 +434,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         </div>
     </div>
+    <div class="panel-handle-left" id="panelHandleleft">
+        <i class="fa-solid fa-chevron-right"></i>
+    </div>
     <!-- Parcel popup container (hidden until click) -->
-    <div id="parcelPopup" class="parcel-card"
-        style="position:absolute; left:60px; top:140px; z-index:1450; display:none;">
+    <div id="parcelPopup" class="parcel-card" style="
+/*    position:absolute; */
+    left:60px; top:140px; z-index:1450; display:none;">
         <!-- Header -->
+        
         <div class="parcel-header">
             <div class="parcel-title">
                 <div>
@@ -605,13 +451,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             </div>
             <div class="header-actions">
-                <button class="bookmark-btn">
-                    <i class="fa-solid fa-bookmark"></i>
-                    <span>Bookmark</span>
+                <button class="btn-icon-bookmark bookmark-btn" data-section="Land Info" title="Add Bookmark">
+                    <i class="fa-solid fa-bookmark"></i>Bookmark
                 </button>
-
-
-
 
                 <button class="btn-close" id="closeParcel">
                     <i class="fa-solid fa-xmark"></i>
@@ -619,20 +461,23 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         </div>
         <div class="appmenuLoader" id="appmenuLoader1">
-                <div class="dots">
+                <div class="loader">
                 <span></span>
                 <span></span>
                 <span></span>
                 </div>
-                <div class="loadingText">Data Loading…</div>
+                <div class="loadingText">Land Parcel Data Loading....</div>
             </div>
         <!-- Administrative Info -->
         <div class="parcel-body pt-0 px-0">
 
             <!-- Example: Add below Bookmark button in parcel-header -->
-            <!-- <button id="exportPassbookBtn" class="btn btn-outline-primary">
+            <button id="exportPassbookBtn1" class="btn btn-outline-primary my-1 mx-2 py-0">
                 <i class="fa-solid fa-file-pdf me-1"></i> Land Passbook
-            </button> -->
+            </button>
+
+
+
             
             <!-- Scrollable content starts here -->
             <div class="parcel-content mt-0 px-0">
@@ -656,30 +501,31 @@ document.addEventListener("DOMContentLoaded", () => {
                         </button>
                     </div>
                 </div>
-                <div class="subpanel-body" id="subPanelContent">
+                <div class="subpanel-body pt-2" id="subPanelContent">
                     <div class="appmenuLoader" id="appmenuLoader">
-                        <div class="dots">
-                        <span></span>
+                        <div class="loader">
+                        <span></span>   
                         <span></span>
                         <span></span>
                         </div>
-                        <!-- <div class="loadingText">Data Loading…</div> -->
+                        <div class="loadingText1">Data Loading…</div>
                     </div>
                     <div class="pattaContainer"></div>
                     <div class="fmbContainer"></div>
                     <div class="vertexContainer"></div>
                     <div class="gValueContainer">
                         <ul class="nav nav-tabs" id="gValueTabs" role="tablist">
-                            <li class="nav-item" role="presentation">
-                            <button class="nav-link active px-3" id="guideline-tab" data-bs-toggle="tab" data-bs-target="#guideline" type="button" role="tab" aria-controls="guideline" aria-selected="true">
-                                <i class="fa-solid fa-map-location-dot me-2"></i> Guide Line Value
-                            </button>
+                            <li class="nav-item mb-2" role="presentation">
+                                <button class="nav-link active px-3" id="guideline-tab" data-bs-toggle="tab" data-bs-target="#guideline" type="button" role="tab" aria-controls="guideline" aria-selected="true" title="Guide Line Value">
+                                    <i class="fa-solid fa-map-location-dot me-2"></i> G-Value
+                                </button>
                             </li>
-                            <li class="nav-item mx-2" role="presentation">
-                            <button class="nav-link px-3" id="ec-tab" data-bs-toggle="tab" data-bs-target="#ecview" type="button" role="tab" aria-controls="ecview" aria-selected="false">
-                                <i class="fa-solid fa-file-contract me-2"></i>Encumbrance Certificate
-                            </button>
+                            <li class="nav-item mx-2 mb-2" role="presentation">
+                                <button class="nav-link px-3" id="ec-tab" data-bs-toggle="tab" data-bs-target="#ecview" type="button" role="tab" aria-controls="ecview" aria-selected="false" title="Encumbrance Certificate">
+                                    <i class="fa-solid fa-file-contract me-2"></i>EC
+                                </button>
                             </li>
+                            
                         </ul>
                         <div class="tab-content p-3 border border-top-0" id="gValueTabsContent">
                             <div class="tab-pane fade show active" id="guideline" role="tabpanel" aria-labelledby="guideline-tab"></div>
@@ -692,14 +538,14 @@ document.addEventListener("DOMContentLoaded", () => {
                         <ul class="nav nav-tabs" id="thematicTabs" role="tablist">
                             <!-- Thematic tab -->
                             <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="thematic-tab" data-bs-toggle="tab" data-bs-target="#thematicContainer" type="button" role="tab" aria-controls="thematicContainer" aria-selected="true">
+                                <button class="nav-link active" id="thematic-tab" data-bs-toggle="tab" data-bs-target="#thematicContainer" title="Thematic Data" type="button" role="tab" aria-controls="thematicContainer" aria-selected="true">
                                     Thematic
                                 </button>
                             </li>
 
                             <!-- Crop tab -->
                             <li class="nav-item mx-2" role="presentation">
-                                <button class="nav-link" id="crop-tab" data-bs-toggle="tab" data-bs-target="#cropContainer" type="button" role="tab" aria-controls="cropContainer" aria-selected="false">
+                                <button class="nav-link" id="crop-tab" data-bs-toggle="tab" data-bs-target="#cropContainer" title="Crop Details" type="button" role="tab" aria-controls="cropContainer" aria-selected="false">
                                     Crop
                                 </button>
                             </li>
@@ -708,7 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="tab-content p-3 border border-top-0" id="thematicTabsContent">
                             <div class="tab-pane fade show active" id="thematicContainer" role="tabpanel" aria-labelledby="thematic-tab"></div>
                             <div class="tab-pane fade" id="cropContainer" role="tabpanel" aria-labelledby="crop-tab">
-                                <h5 class="titleText">Crop Information for Selected Location</h5>
+                                <h5 class="titleText"><i class="fa-solid fa-wheat-awn title-icon"></i> Crop Information for Selected Location</h5>
                                 <div id="cropContent">
                                     
                                 </div>
@@ -728,27 +574,21 @@ document.addEventListener("DOMContentLoaded", () => {
                       <div class="btn-split">
                         <ul class="nav nav-tabs" id="simpleTabs" role="tablist">
                             <li class="nav-item" role="presentation">
-                                <button class="nav-link active px-3" id="tab-tax" data-bs-toggle="tab" data-bs-target="#tax" type="button" role="tab"><i class="fa-solid fa-building-columns me-2"></i>Property Tax</button>
+                                <button class="nav-link active px-3" id="tab-tax" data-bs-toggle="tab" data-bs-target="#tax" type="button" role="tab" title="Property Tax Info"><i class="fa-solid fa-building-columns me-2"></i>Property Tax</button>
                             </li>
                             <li class="nav-item mx-2" role="presentation">
-                                <button class="nav-link px-3" id="tab-utilities" data-bs-toggle="tab" data-bs-target="#utilities" type="button" role="tab"><i class="fa-solid fa-lightbulb me-2"></i>Utilities</button>
+                                <button class="nav-link px-3" id="tab-utilities" data-bs-toggle="tab" data-bs-target="#utilities" type="button" role="tab" title="Utilities Info"><i class="fa-solid fa-lightbulb me-2"></i>Utilities</button>
                             </li>
                         </ul>
 
-                            <div class="section-header-tools">
-                            <!-- <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
-                                <i class="fa-solid fa-bookmark"></i>
-                            </button> -->
-
-                            <button class="btn-icon-bookmark">
-                                <i class="fa-solid fa-bookmark"></i>
-                            </button>
-
-                          </div>
+                            <div class="section-header-tools"></div>
                         </div>
 
                         <div class="tab-content border p-3 mt-2">
                             <div class="tab-pane fade show active" id="tax" role="tabpanel">
+                                <button class="btn-icon-bookmark proptaxBookmark" data-section="property Tax Info" title="Add Bookmark">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </button>
                                <div id="parcelSubPanel111" class="parcel-tax-panel p-0">
                                 <!-- Property Header -->
                                 <div class="property-header">
@@ -816,6 +656,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                             <!-- Replace #utilities content with this -->
                             <div class="tab-pane fade" id="utilities" role="tabpanel">
+                                <button class="btn-icon-bookmark utilitiesBookmark" data-section="Utility Info" title="Add Bookmark">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </button>
                                 <div class="utilities-container">
 
                                     <nav aria-label="breadcrumb">
@@ -830,21 +673,21 @@ document.addEventListener("DOMContentLoaded", () => {
                                     <div id="utilityListView">
                                         <div class="mb-2">
                                             <label for="waterDropdown" class="form-label">Water</label>
-                                            <select id="waterDropdown" class="form-select">
+                                            <select id="waterDropdown" class="form-select utilities-filters">
                                                 <option value=""> -- Select -- </option>
                                             </select>
                                         </div>
 
                                         <div class="mb-2">
                                             <label for="sewerDropdown" class="form-label">Sewer</label>
-                                            <select id="sewerDropdown" class="form-select">
+                                            <select id="sewerDropdown" class="form-select utilities-filters">
                                                 <option value=""> -- Select -- </option>
                                             </select>
                                         </div>
 
                                         <div class="mb-2">
                                             <label for="electricalDropdown" class="form-label">Electrical (Service Number)</label>
-                                            <select id="electricalDropdown" class="form-select">
+                                            <select id="electricalDropdown" class="form-select utilities-filters">
                                                 <option value=""> -- Select -- </option>
                                             </select>
                                         </div>
@@ -854,7 +697,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                     <!-- DETAILS VIEW: single container -->
                                     <div id="utilityDetailsContainer" class="mt-3 d-none">
                                         <div class="card">
-                                            <div class="card-body" id="utilityDetailsContent"></div>
+                                            <div class="card-body p-2" id="utilityDetailsContent"></div>
                                         </div>
                                     </div>
 
@@ -872,13 +715,6 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <h5>Layout Approval Details</h5>
 
                                 <div class="section-header-tools">
-                                  <!-- <button class="btn-icon-bookmark" data-bs-toggle="tooltip" title="Add Bookmark">
-                                      <i class="fa-solid fa-bookmark"></i>
-                                  </button> -->
-
-                                 <!--  <button class="btn-icon-bookmark">
-                                <i class="fa-solid fa-bookmark"></i>
-                            </button> -->
 
                                 </div>
 
@@ -1048,7 +884,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <span class="footer-text">
                     <strong>TNGIS</strong> | Owned & Supported by Survey & Settlement Dept & IGR – GoTN
                     • Designed & Developed by <strong>TNeGA</strong>
-                    • Disclaimer | © Tamil Nilam Landstack GI Viewer
+                    • <a href="javascript:void(0)" class="disclaimer-link">Disclaimer</a> | © Land Stack – Viewer
                 </span>
             </div>
             <div class="footer-right">
@@ -1533,181 +1369,32 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
     <!-- all HTML above -->
 
-
-    <!-- === BOOKMARK PANEL === -->
-    <div id="bookmarkPanel" class="bookmark-panel">
-        <div class="bookmark-header">
-            <div class="bookmark-title">
-                <i class="fa-solid fa-bookmark me-2"></i>
-                Add Bookmark
-            </div>
-            <button class="btn-icon" id="closeBookmark"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-
-        <div class="bookmark-body">
-            <div class="form-card">
-                <div class="form-group">
-                    <label>Current Latitude</label>
-                    <input type="text" class="form-control form-control-sm" id="bmLat" value="12.135177">
-                </div>
-                <div class="form-group">
-                    <label>Current Longitude</label>
-                    <input type="text" class="form-control form-control-sm" id="bmLon" value="79.876715">
-                </div>
-                <div class="form-group">
-                    <label>Bookmark Name</label>
-                    <input type="text" class="form-control form-control-sm" id="bmName" placeholder="Enter a name...">
-                </div>
-                <div class="form-group">
-                    <label>Type</label>
-                    <select class="form-select form-select-sm" id="bmType">
-                        <option>Home</option>
-                        <option>Work</option>
-                        <option>Others</option>
-                    </select>
-                </div>
-                <button class="btn btn-primary w-100 mt-2">
-                    <i class="fa-solid fa-plus-circle me-1"></i> Add place to Bookmark
-                </button>
-            </div>
-
-            <hr class="my-3">
-
-            <div class="bookmark-list">
-                <div class="list-header">
-                    <i class="fa-solid fa-bookmark me-2 text-primary"></i>
-                    <span>Saved Bookmarks</span>
-                </div>
-
-                <div class="bookmark-grid" id="bookmarkItems">
-                    <!-- Example Item -->
-                    <div class="bookmark-card" data-type="home">
-                        <div class="bm-icon">
-                            <i class="fa-solid fa-house"></i>
-                        </div>
-                        <div class="bm-info">
-                            <a href="#" class="bm-title">Home</a>
-                            <div class="bm-coords">12.853568, 79.687258</div>
-                        </div>
-                        <button class="bm-delete">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-
-                    <div class="bookmark-card" data-type="work">
-                        <div class="bm-icon">
-                            <i class="fa-solid fa-building"></i>
-                        </div>
-                        <div class="bm-info">
-                            <a href="#" class="bm-title">TNeGA</a>
-                            <div class="bm-coords">12.135177, 79.876715</div>
-                        </div>
-                        <button class="bm-delete">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-
-        </div>
-    </div>
-
-
-
     <!-- bookmark details modal -->
     <div class="bm-modal-overlay" id="bmModal">
-  <div class="bm-modal">
+        <div class="bm-modal">
 
-    <!-- HEADER -->
-    <div class="bm-modal-header">
-      <div class="bm-modal-icon"><i class="fa-solid fa-bookmark"></i></div>
-      <div>
-        <h4 id="bmTitle">Bookmark Details</h4>
-        <div id="bmCoords" class="bm-coords">12.853568, 79.687258</div>
-      </div>
-      <button class="bm-modal-close" id="closeBmModal">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <!-- ACCORDION WRAPPER -->
-    <div class="bm-accordion" id="bmAccordion">
-
-      <!-- Accordion Items (Dynamic Content) -->
-    </div>
-
-  </div>
-</div>
-
-    <!-- bookmark details modal -->
-
-
-    <!-- === BOOKMARK PANEL === -->
-
-
-    <!-- export passbook -->
-    <div id="exportPassbookPanel" class="export-panel">
-        <div class="export-header">
-            <div class="export-header-left">
-                <i class="fa-solid fa-file-pdf"></i>
-                <span>Export Land Passbook</span>
+            <!-- HEADER -->
+            <div class="bm-modal-header">
+            <div class="bm-modal-icon"><i class="fa-solid fa-bookmark"></i></div>
+            <div>
+                <h4 id="bmTitle">Bookmark Details</h4>
+                <div id="bmCoords" class="bm-coords">12.853568, 79.687258</div>
             </div>
-            <button id="closeExportPanel" class="btn-icon">
+            <button class="bm-modal-close" id="closeBmModal">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-        </div>
-
-        <div class="export-body">
-            <p class="text-muted small mb-3">
-                Select the components you’d like to include in your Land Parcel Passbook.
-            </p>
-
-            <div class="export-grid">
-                <div class="export-card" data-section="patta">
-                    <i class="fa-solid fa-landmark"></i>
-                    <span>Patta</span>
-                </div>
-                <div class="export-card" data-section="fmb">
-                    <i class="fa-solid fa-map-location-dot"></i>
-                    <span>FMB</span>
-                </div>
-                <div class="export-card" data-section="vertex">
-                    <i class="fa-solid fa-vector-square"></i>
-                    <span>Vertex</span>
-                </div>
-                <div class="export-card" data-section="g-value">
-                    <i class="fa-solid fa-coins"></i>
-                    <span>G-Value</span>
-                </div>
-                <div class="export-card" data-section="ec">
-                    <i class="fa-solid fa-file-contract"></i>
-                    <span>EC</span>
-                </div>
-                <div class="export-card" data-section="boundary">
-                    <i class="fa-solid fa-draw-polygon"></i>
-                    <span>Boundary</span>
-                </div>
-                <div class="export-card" data-section="thematic">
-                    <i class="fa-solid fa-chart-area"></i>
-                    <span>Thematic</span>
-                </div>
-                <div class="export-card" data-section="crop">
-                    <i class="fa-solid fa-seedling"></i>
-                    <span>Crop</span>
-                </div>
             </div>
-        </div>
 
-        <div class="export-footer">
-            <button id="generatePassbook" class="btn btn-primary w-100">
-                <i class="fa-solid fa-file-export me-2"></i> Export Passbook
-            </button>
+            <!-- ACCORDION WRAPPER -->
+            <div class="bm-accordion" id="bmAccordion">
+
+            <!-- Accordion Items (Dynamic Content) -->
+            </div>
+
         </div>
     </div>
 
-    <!-- export passbook -->
-
+    <!-- bookmark details modal -->
 
     <!-- tour -->
 
@@ -1761,7 +1448,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <div id="LegendDrawer" class="bookmarks-drawer">
         <div class="drawer-header">
-            <div class="drawer-title">
+            <div class="legend-title">
                 <i class="fa-solid fa-bookmark me-2"></i> Legend
             </div>
             <button id="closeLegend" class="btn-icon">
@@ -1891,10 +1578,137 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 <!-- OVERLAY -->
-<!-- <div id="bm2Overlay" class="bm2-overlay"></div> -->
+<div id="bm2Overlay" class="bm2-overlay"></div>
 
 
+       <!-- LAND PASSBOOK MODAL -->
+<div class="lp-modal-overlay" id="lpModal">
+    <div class="lp-modal">
 
+        <!-- HEADER -->
+        <div class="lp-modal-header">
+            <div class="lp-modal-icon">
+                <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <div class="lp-header-text">
+                <h4>Land Passbook</h4>
+                <div class="lp-subtitle">Generated Summary & Info</div>
+            </div>
+
+            <button class="lp-modal-close" id="closeLpModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="lp-modal-content">
+
+
+            <div class="lp-grid-table">
+    <div class="lp-grid-header">
+        <div>Name</div>
+        <div>Created Time</div>
+        <div>Status</div>
+        <div>Action</div>
+    </div>
+
+    <!-- ROW 1 -->
+    <div class="lp-grid-row">
+        <div>Land Passbook – Kancheepuram/netteri/Block-2 /Survey No:10/Sub Division:1</div>
+        <div>2025-12-05 12:00 PM</div>
+        <div><span class="lp-status pending">Yet to Start</span></div>
+        <div><button class="lp-download-btn disabled">Download</button></div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="lp-grid-row">
+        <div>Land Passbook – Kancheepuram/netteri/Block-1 /Survey No:42/Sub Division:2</div>
+        <div>2025-12-05 12:30 PM</div>
+        <div>
+            <span class="lp-status progress">
+                <span class="lp-loader"></span> In Progress
+            </span>
+        </div>
+        <div><button class="lp-download-btn disabled">Download</button></div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="lp-grid-row">
+        <div>Land Passbook – Kancheepuram/netteri/Block-1 /Survey No:38/Sub Division:2</div>
+        <div>2025-12-03 11:00 AM</div>
+        <div><span class="lp-status ready">Ready</span></div>
+        <div><button class="lp-download-btn" id="downloadLandPassbook">Download</button></div>
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+
+
+<!-- DISCLAIMER MODAL -->
+<div class="disclaimer-modal-overlay" id="disclaimerModal">
+    <div class="disclaimer-modal">
+
+        <!-- HEADER -->
+        <div class="disclaimer-modal-header">
+            <div class="disclaimer-modal-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+
+            <h4 class="disclaimer-title">Disclaimer</h4>
+
+            <button class="disclaimer-close" id="closeDisclaimer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <div class="disclaimer-body">
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                All boundaries displayed are indicative boundaries. The map boundaries shall not be used for any legal purposes.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                There are possibilities of FMB sketches not updated in this application wherein the FMB sketches might have got created digitally and may be available in downloads section.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                If FMB sketches are not available or not updated, contact the respective Taluka surveyor and get them updated in collabland software.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                In case of any wrong depiction of available FMB sketches, please contact the respective Taluka surveyor for updation.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                The ownership information displayed are as available in Tamil Nilam database maintained and shared by NIC through API's.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                Correction / objection to the ownership records or the maps therein should be represented to Department of Survey and Settlements only.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                The Government, Department nor any Officer of Govt and its representatives can't be held responsible for any loss / damage happened due to the utility / effectiveness of usage of the app and its data contents.
+            </div>
+
+            <div class="disc-item">
+                <i class="fa-solid fa-check-circle disc-icon"></i>
+                Any commercial use from the data of this app and its derivatives is strictly prohibited.
+            </div>
+
+        </div>
+
+    </div>
+</div>
 
 
     <script src="vendor/jquery/jquery-3.7.1.min.js"></script>
@@ -1912,11 +1726,11 @@ document.addEventListener("DOMContentLoaded", () => {
     <script>
         pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf/pdf.worker.min.js";
     </script>
-
-    
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="vendor/sweetalert/sweetalert2.js"></script>
     <script>
         $(document).ready(function () {
-            changeBasemap('basemap', 'satellite');
+            changeBasemap('basemap', 'nomap');
             map.addLayer(geojsonLayer);
             updateWMSLayerVisibility();
 
@@ -2177,7 +1991,13 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-
+        document.getElementById("downloadLandPassbook").addEventListener("click", function () {
+            const link = document.createElement("a");
+            link.href = "./assets/pdf/Landpassbook_pdf_new.pdf";
+            link.download = "Landpassbook.pdf";
+            link.click();
+        });
+         
 
     </script>
 </body>

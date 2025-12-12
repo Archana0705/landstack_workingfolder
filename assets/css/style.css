@@ -107,7 +107,11 @@ body {
       } 
       /* Layout */
       .viewer-wrap{position:relative; height:calc(100vh - 64px); overflow:hidden}
-      #map{position:absolute; inset:0;z-index: 999999;}
+      #map{
+        position:absolute; 
+        inset:0;
+        /* z-index: 999999; */
+      }
       /* Left tools dock */
       /*.tools-dock{position:absolute; left:18px; top:80px; z-index:1400; display:flex; flex-direction:column; gap:10px}
       .tools-dock .btn{width:48px; height:48px; border-radius:10px; box-shadow:0 6px 18px rgba(16,24,40,0.14);}
@@ -130,7 +134,7 @@ border-radius: 7px 11px;
       backdrop-filter: blur(12px);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
       transition: all 0.3s ease;
-      z-index: 99999999999999; 
+      /* z-index: 99999999999999; */
       }
       .tools-dock .btn {
                 width: 32px;
@@ -3792,7 +3796,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
 .pdf-modal {
   position: fixed;
   inset: 0;
-  z-index: 999999;
+  z-index: 9999999999;
   background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(4px);
   display: none;
@@ -7657,8 +7661,8 @@ ease-in-out infinite;
     transform: none !important;
 }
 .chakra-wrapper img {
-    width: 32px;
-    height: 32px;
+    width: 20px;
+    height: 20px;
 } 
 
    

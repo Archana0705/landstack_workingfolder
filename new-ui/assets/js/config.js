@@ -1,12 +1,13 @@
 const BASE_URL = "https://tngis.tn.gov.in/apps/generic_api";
 const GI_VIEWER_API_URL = "https://tngis.tnega.org/gi_viewer_api/api";
 const GEOSERVER_URL = 'https://tngis.tn.gov.in/app/wms';
+const STAGING_GEOSERVER_URL = 'https://tngis.tnega.org/geoserver/wms';
 const checkAregUrl = 'https://tngis.tn.gov.in/apps/generic_api/v1/check_Areg';
 const ADMIN_CODE_TYPE = 'revenue';
 const AREG_SEARCH_TYPE = 'survey_number';
 const AREG_SEARCH_URL = 'https://tngis.tn.gov.in/apps/tamilnilam_api/v1/tamil_nillam_ownership';
 const TAMIL_NILAM_API_URL = 'https://tngis.tn.gov.in/apps/tamilnilam_api/v1';
-const FMB_SKETCH_URL = 'https://tngis.tn.gov.in/apps/generic_api/v1/fmb_sketch';
+const FMB_SKETCH_URL = 'https://tngis.tn.gov.in/apps/generic_api/v1/sketch_fmb';
 const FMB_SKETCH_URBAN_URL = '';
 const IGR_SERVICE_LAYER_NAME = 'Thematic_XYZ';
 const IGR_SERVICE_URBAN_NAME = 'igr_street_value';
@@ -14,6 +15,7 @@ const IGR_URL = 'https://tngis.tnega.org/generic_api/land_stack/guideline_value_
 const POPULATION_URL = 'https://tngis.tn.gov.in/apps/thematic_viewer_api/v1/getfeatureinfo_population';
 const jsonFilePath = './assets/js/layerConfig.json';
 const thematicJsonFilePath = './assets/js/thematicLayerConfig.json';
+const apiGateway = 'https://tngis.tnega.org/api-gateway/public/api/tngis'
 
 function ajaxPromise(options) {
     return new Promise((resolve, reject) => {
@@ -45,20 +47,41 @@ function populateDropdown(dropdownId, response, config) {
 
     const defaultConfig = {
         defaultText: 'Select Option',
-        valueKey: 'id',
-        textKey: 'name',
-        sortFunction: (a, b) => a[config.textKey].localeCompare(b[config.textKey]),
+        valueKey: 'id',       // key for option value
+        textKey: 'name',      // key for option label
         errorCallback: (message) => console.error(message),
         triggerChange: false,
         preselectValue: null,
-        onComplete: null
+        onComplete: null,
+        sortFunction: null    // we’ll set a smart default after merge
     };
 
+    // merge user config
     config = { ...defaultConfig, ...config };
 
+    // smart default sort: handles numbers + text (natural sort)
+    if (typeof config.sortFunction !== 'function') {
+        config.sortFunction = (a, b) => {
+            const aVal = a[config.textKey];
+            const bVal = b[config.textKey];
+
+            // both numeric → numeric sort
+            if (!isNaN(aVal) && !isNaN(bVal)) {
+                return Number(aVal) - Number(bVal);
+            }
+
+            // fallback: natural, case-insensitive string sort
+            return String(aVal).localeCompare(String(bVal), undefined, {
+                numeric: true,
+                sensitivity: 'base'
+            });
+        };
+    }
+
+    // reset dropdown with default option
     selectElement.innerHTML = `<option value="" disabled selected>${config.defaultText}</option>`;
 
-    if ((response.success === 1 || response.success === 2) && response.data?.length > 0 ) {
+    if ((response.success === 1 || response.success === 2) && response.data?.length > 0) {
         const sortedData = [...response.data].sort(config.sortFunction);
 
         sortedData.forEach(item => {
@@ -84,9 +107,10 @@ function populateDropdown(dropdownId, response, config) {
             config.onComplete();
         }
     } else {
-        config.errorCallback(response.message);
+        config.errorCallback(response?.message || 'No data found');
     }
 }
+
 
 function resetDropdown(dropdownId, defaultText) {
     const selectElement = document.getElementById(dropdownId);

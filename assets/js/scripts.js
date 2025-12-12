@@ -3402,7 +3402,7 @@ function openIGRInfo(data, lat, long) {
             const buildings = await loadPropertyTaxData(data);
             console.log(buildings);
 
-            if (buildings.length === 0) {
+            if (buildings.length == 0) {
                 ensureNoBuildingsStyles();
                 panel.html(`<div id="msgBox" class="message-box"></div>`);
                 showMessage('info', 'No building data found for the selected location.');
@@ -5667,13 +5667,27 @@ $('#urban-survey-number-dropdown').change(async function () {
         var block_code = $("#block-dropdown").val();
         var survey_number = $(this).val();
         var area_type = getSelectedAreaType();
-        // console.log(area_type);
-        if (area_type == 'rural') {
-            loadRevenueVillage(district_code, taluk_code, area_type);
-        } else if (area_type == 'urban') {
-            // urbanSurveyNumberRevenueCode(district_code, taluk_code,town_code,ward_code,block_code,area_type);
+        if (district_code && taluk_code && town_code && ward_code && block_code && survey_number && area_type ) {
+            const response = await ajaxPromise({
+                url: `${apiGateway}/subdivision-dropdown`,
+                method: 'GET',
+                data: { 'district_code': district_code, 'taluk_code': taluk_code, 'town_code': town_code, 'ward_code': ward_code, 'block_code':block_code, 'survey_number': survey_number, 'sub_division_number':'jjj',area_type:area_type },
+                headers: { 'X-APP-NAME': 'demo' },
+                dataType: 'json'
+            });
+            console.log('Async Sub Division Response:', response);
+            populateDropdown('urban-sub-division-dropdown', response, {
+                defaultText: 'Select Sub Division',
+                valueKey: 'subdiv_no',
+                textKey: 'subdiv_no',
+                errorCallback: (message) =>console.log(message),
+                // triggerChange: true
+            });
+            // var villageCode = village_code.replace(/^0+/, '');
+            fetchGeometry('survey_number', district_code, taluk_code, village_code,survey_number,);
+        } else {
+            resetDropdown('urban-sub-division-dropdown', 'Select Sub Division');
         }
-        fetchGeometrySurvey('survey_number',area_type, district_code, taluk_code, '', town_code,ward_code,block_code,survey_number);
     } catch (error) {
         console.error('Async Error:', error);
         // showToast('error', `${error}`)

@@ -181,6 +181,7 @@
               map.getView().animate({ center: ol.proj.fromLonLat([lon, lat]), zoom: 14 });
               // addMarker(lon, lat);
               $('#parcelPopup').css({ left: '60px', top: '140px' }).show();
+              
               $('#popupCoords').text(`${lat.toFixed(6)}, ${lon.toFixed(6)}`);
               $('#pulseMarker').show();
             },
@@ -256,7 +257,7 @@
       // Drag logic
       panel.addEventListener('mousedown', (e) => {
         if (e.target.closest('.panel-handle')) return;
-        isDragging = true;
+        // isDragging = true;
         panel.classList.add('dragging');
         const rect = panel.getBoundingClientRect();
         startX = e.clientX - rect.left;
@@ -892,8 +893,10 @@
           } else {
             // desktop behavior (position near click)
             $('#parcelPopup').css({ left: evt.pixel[0] + 40 + 'px', top: evt.pixel[1] - 60 + 'px' }).show();
+            $('#panelHandleleft').show();
             $('#popupCoords').text(`${lat}, ${lon}`);
           }
+          resetUtilityDropdowns();
         });
       
         // allow header handle click to expand/collapse when mobile
@@ -1528,73 +1531,6 @@
 });
 
 
-    
-    // <!-- land parcel mobile -->
-
-    // <!-- bookmark -->
-    
-      const bookmarkPanel = document.getElementById('bookmarkPanel');
-const bookmarkBtn = document.querySelector('.bookmark-btn');
-const closeBookmark = document.getElementById('closeBookmark');
-
-bookmarkBtn.addEventListener('click', () => {
-  bookmarkPanel.classList.add('active');
-});
-
-closeBookmark.addEventListener('click', () => {
-  bookmarkPanel.classList.remove('active');
-});
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  const bookmarkPanel = document.getElementById("bookmarkPanel");
-  const toggleBookmarkBtn = document.getElementById("bookmarkToggleBtn"); // your blue icon btn
-
-  // ✅ Hide by default
-  bookmarkPanel.classList.remove("active");
-
-  // ✅ Toggle on button click
-  toggleBookmarkBtn?.addEventListener("click", () => {
-    bookmarkPanel.classList.toggle("active");
-  });
-});
-
-    
-    // <!-- bookmark -->
-
-  
-
-    // <!-- book mark switch -->
-
-    
-      document.addEventListener("DOMContentLoaded", () => {
-  const openBookmarkPanel = document.getElementById("openBookmarkPanel");
-  const bookmarkPanel = document.getElementById("bookmarkPanel");
-  const closeBookmark = document.getElementById("closeBookmark");
-  const toggleBookmarks = document.getElementById("toggleBookmarks");
-  const savedBookmarksDropdown = document.getElementById("savedBookmarksDropdown");
-
-  // 🧹 Clean up any old bottom drawer
-  const oldDrawer = document.getElementById("savedBookmarksDrawer");
-  if (oldDrawer) oldDrawer.remove();
-
-  // Open Add Bookmark panel
-  openBookmarkPanel?.addEventListener("click", () => {
-    const dropdownInstance = bootstrap.Dropdown.getInstance(toggleBookmarks);
-    if (dropdownInstance) dropdownInstance.hide();
-    bookmarkPanel?.classList.add("active");
-  });
-
-  // Close Add Bookmark panel
-  closeBookmark?.addEventListener("click", () => {
-    bookmarkPanel?.classList.remove("active");
-  });
-});
-
-
-    // <!-- book mark switch -->
-
-
     // <!-- export passbook -->
     
 
@@ -1969,18 +1905,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // <!-- bookmark dropdown -->
 
+// document.addEventListener("DOMContentLoaded", () => {
+//   const dropdown = document.getElementById("savedBookmarksDropdown");
+//   const toggle = document.getElementById("toggleBookmarks");
+
+//   // Fix Bootstrap dropdown animation class toggling
+//   toggle.addEventListener("show.bs.dropdown", () => {
+//     dropdown.classList.add("show");
+//   });
+
+//   toggle.addEventListener("hide.bs.dropdown", () => {
+//     dropdown.classList.remove("show");
+//   });
+// });
+
+// document.addEventListener("DOMContentLoaded", () => {
+//     const toggle = document.getElementById("toggleBookmarks");
+//     const closeBtn = document.getElementById("closeBookmarks");
+
+//     closeBtn.addEventListener("click", () => {
+//         const instance = bootstrap.Dropdown.getInstance(toggle);
+//         instance.hide();
+//     });
+// });
+
+
 document.addEventListener("DOMContentLoaded", () => {
-  const dropdown = document.getElementById("savedBookmarksDropdown");
-  const toggle = document.getElementById("toggleBookmarks");
 
-  // Fix Bootstrap dropdown animation class toggling
-  toggle.addEventListener("show.bs.dropdown", () => {
-    dropdown.classList.add("show");
-  });
+    // Tooltip init
+    new bootstrap.Tooltip(document.getElementById('toggleBookmarks'));
 
-  toggle.addEventListener("hide.bs.dropdown", () => {
-    dropdown.classList.remove("show");
-  });
+    const toggleBtn = document.getElementById("toggleBookmarks");
+    const closeBtn = document.getElementById("closeBookmarks");
+
+    closeBtn.addEventListener("click", () => {
+
+        let instance = bootstrap.Dropdown.getInstance(toggleBtn);
+
+        // If no instance yet, create one
+        if (!instance) {
+            instance = new bootstrap.Dropdown(toggleBtn);
+        }
+
+        instance.hide();
+    });
+
 });
 
 
@@ -2195,6 +2164,31 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll('.tooltip').forEach(node => node.remove());
     }
   });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const bottomTooltipElements = [
+        "#landPassDownload",
+        "#toggleLayers",
+        "#toggleFilter"
+    ];
+
+    bottomTooltipElements.forEach(selector => {
+        const el = document.querySelector(selector);
+        if (!el) return;
+
+        // Destroy existing tooltip instance (created by your global script)
+        const existing = bootstrap.Tooltip.getInstance(el);
+        if (existing) existing.dispose();
+
+        // Re-initialize tooltip with BOTTOM placement
+        new bootstrap.Tooltip(el, {
+            placement: "bottom",
+            container: "body"
+        });
+    });
+
 });
 
 
@@ -2918,5 +2912,282 @@ function viewPDF(source, options = {}) {
 {/* loader */}
 
 
+$(document).on('click', '#panelHandleleft', function () {
+    const $panel = $('#parcelPopup');
+    const panelWidth = $panel.outerWidth();
+    const $icon = $(this).find('i');
+
+    if ($panel.hasClass('is-collapsed')) {
+
+        // Expand panel → move left to panel width
+        $panel.removeClass('is-collapsed').animate({ left: panelWidth + 'px' }, 300);
+        $('#panelHandleleft').animate({ left: panelWidth + 'px' }, 300);
+
+        $icon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
+
+    } else {
+
+        // Collapse panel → move left to 0
+        $panel.addClass('is-collapsed').animate({ left: '0px' }, 300);
+        $('#panelHandleleft').animate({ left: '0px' }, 300);
+
+        $icon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
+    }
+});
 
 
+function openParcelPopup() {
+    const $panel = $('#parcelPopup');
+    const panelWidth = $panel.outerWidth();
+
+    $panel.show().removeClass('is-collapsed').css({ left: panelWidth + 'px' });
+    $('#panelHandleleft').css({ left: panelWidth + 'px' });
+
+    $('#panelHandleleft i')
+        .removeClass('fa-chevron-left')
+        .addClass('fa-chevron-right');
+}
+
+
+
+// panel maximize
+document.getElementById("toggleFullPanel").addEventListener("click", function () {
+    const body = document.body;
+    const btn = this;
+    const icon = btn.querySelector("i");
+
+    // Toggle class on body
+    body.classList.toggle("panel-maximized-view");
+
+    // If class was added
+    if (body.classList.contains("panel-maximized-view")) {
+        // Change to Restore icon
+        icon.className = "fa-solid fa-down-left-and-up-right-to-center";
+        btn.title = "Restore";
+        btn.setAttribute("aria-label", "Restore");
+    } 
+    else {
+        // Change to Maximize icon
+        icon.className = "fa-solid fa-up-right-and-down-left-from-center";
+        btn.title = "Maximize";
+        btn.setAttribute("aria-label", "Maximize");
+    }
+});
+
+
+// click on map miminixe the left side panel with handler
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const leftPanel = document.querySelector("#parcelPopup");
+
+    const layersPanel = document.querySelector("#layersPanel");
+    const layersHandle = document.querySelector("#panelHandle");
+
+    const filterPanel = document.querySelector("#filterPanel");
+    const filterHandle = document.querySelector("#filterHandle");
+
+    // Icons that OPEN those panels
+    const layersButton = document.querySelector("#layersBtn");
+    const filterButton = document.querySelector("#filterBtn");
+
+    let lastAction = 0;
+    const DELAY = 250;
+
+    function cooldown() {
+        if (Date.now() - lastAction < DELAY) return true;
+        lastAction = Date.now();
+        return false;
+    }
+
+    function isLeftPanelOpen() {
+        return leftPanel && !leftPanel.classList.contains("panel-closed");
+    }
+
+    function isPanelOpen(panel) {
+        return panel && panel.style.transform === "translateX(0px)";
+    }
+
+    function collapse(panel, handle) {
+        if (!isPanelOpen(panel)) return;
+        handle.click();
+    }
+
+    /* -----------------------------------------------
+       1️⃣  FIX: WHEN OPENING ONE PANEL → CLOSE OTHER
+    -------------------------------------------------- */
+
+    if (filterButton) {
+        filterButton.addEventListener("click", () => {
+            if (cooldown()) return;
+
+            // Open filter → collapse layers immediately
+            collapse(layersPanel, layersHandle);
+        });
+    }
+
+    if (layersButton) {
+        layersButton.addEventListener("click", () => {
+            if (cooldown()) return;
+
+            // Open layers → collapse filter immediately
+            collapse(filterPanel, filterHandle);
+        });
+    }
+
+
+    /* -------------------------------------------------
+       2️⃣  CLICKING THE MAP → COLLAPSE PANELS ONLY
+           IF LEFT PANEL IS OPEN
+    -------------------------------------------------- */
+
+    document.addEventListener("click", (e) => {
+        
+        const mapClick =
+            e.target.closest("#map") ||
+            e.target.closest(".leaflet-container") ||
+            e.target.closest(".map");
+
+        if (!mapClick) return;
+
+        if (!isLeftPanelOpen()) return;
+
+        collapse(layersPanel, layersHandle);
+        collapse(filterPanel, filterHandle);
+    });
+
+
+    /* -------------------------------------------------
+       3️⃣  Prevent double-toggle problems
+    -------------------------------------------------- */
+
+    [layersHandle, filterHandle].forEach(handle => {
+        handle?.addEventListener("click", () => {
+            if (cooldown()) return;
+        });
+    });
+});
+   
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const layersPanel = document.querySelector("#layersPanel");
+    const layersHandle = document.querySelector("#panelHandle");
+
+    const filterPanel = document.querySelector("#filterPanel");
+    const filterHandle = document.querySelector("#filterHandle");
+
+    const layerBtn = document.querySelector("#layerToggleButton");  // your icon button
+    const filterBtn = document.querySelector("#filterToggleButton"); // your icon button
+
+    function isOpen(panel) {
+        return panel.style.transform === "translateX(0px)";
+    }
+
+    // ⭐ CLICK LAYER ICON → Toggle ONLY layer panel
+    layerBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        layersHandle.click();        // toggle layers panel only
+    });
+
+    // ⭐ CLICK FILTER ICON → Toggle ONLY filter panel
+    filterBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        filterHandle.click();        // toggle filter panel only
+    });
+
+});
+
+
+// click on map miminixe the left side panel with handler  
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const openBtn = document.querySelector("#landPassDownload");
+    const modalOverlay = document.querySelector("#lpModal");
+    const closeBtn = document.querySelector("#closeLpModal");
+
+    // OPEN MODAL
+    openBtn.addEventListener("click", () => {
+        modalOverlay.style.display = "flex";
+    });
+
+    // CLOSE MODAL
+    closeBtn.addEventListener("click", () => {
+        modalOverlay.style.display = "none";
+    });
+
+    // CLICK OUTSIDE → CLOSE
+    modalOverlay.addEventListener("click", (e) => {
+        if (e.target === modalOverlay) {
+            modalOverlay.style.display = "none";
+        }
+    });
+
+    openBtn.addEventListener("click", () => {
+
+    // Reset animation (fixes close icon shifting)
+    const modalBox = document.querySelector(".lp-modal");
+    modalBox.style.animation = "none";          // Reset
+    void modalBox.offsetWidth;                  // Trigger reflow (magic line)
+    modalBox.style.animation = "";              // Re-apply animation
+
+    // Then show modal
+    modalOverlay.style.display = "flex";
+});
+
+
+});
+
+
+
+
+
+// map.on('click', function () {
+//     const ph = document.getElementById('mapPlaceholder');
+//     if (ph) {
+//         ph.classList.add('hidden');
+//     }
+// });
+// map.on('click', function () {
+//     document.getElementById("mapPlaceholder").style.opacity = "0";
+// });
+
+// let mapActivated = false;
+
+// map.on('click', function () {
+//     if (!mapActivated) {
+//         document.getElementById("map").style.zIndex = "9";  // restore natural layer order
+//         document.getElementById("mapPlaceholder").classList.add("hidden"); // fade out placeholder
+//         mapActivated = true;
+//     }
+// });
+
+
+// map.on('click', function () {
+//     const ph = document.getElementById('mapPlaceholder');
+//     if (!ph) return;
+
+//     ph.classList.add('hidden');
+
+//     // Reduce map z-index after animation completes
+//     setTimeout(() => {
+//         document.getElementById("map").style.zIndex = "9";
+//     }, 600); // matches CSS fade duration
+// });
+
+
+// map.once('click', function () {
+//     const lights = document.getElementById("softLights");
+//     if (!lights) return;
+
+//     lights.style.animation = "fadeOutLights 0.8s ease forwards";
+
+//     // Lower z-index so map becomes interactive
+//     setTimeout(() => {
+//         lights.style.zIndex = "0";
+//     }, 800);
+// });
