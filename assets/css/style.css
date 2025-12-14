@@ -2195,7 +2195,8 @@ overflow: visible !important;
       color: #2563eb;
       }
       .subpanel-body {
-            height: 63vh;
+            max-height: 63vh;    
+/*            height: 63vh;*/
 /*            margin-top: 5rem;*/
       /* flex: 1;
       padding: 14px;
@@ -3974,8 +3975,9 @@ cubic-bezier(0.25, 1, 0.3, 1);
       margin-top: 10px;
       margin-left: 18px;
       position: relative;
-      overflow: auto;
-      height: 190px;
+      overflow-y: auto;
+/*      height: 190px;*/
+    max-height: 41vh;
       }
       .assessment-item {
       padding: 8px 12px;
@@ -4001,7 +4003,7 @@ cubic-bezier(0.25, 1, 0.3, 1);
       }
       .hidden { display: none; }
       .details-header {
-      display: flex;
+/*      display: flex;*/
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
@@ -8002,4 +8004,124 @@ z-index: 99999 !important;
 @keyframes iconPulse {
     0%, 100% { transform: scale(1); opacity: 1; }
     50% { transform: scale(1.18); opacity: 0.8; }
+}
+
+
+
+
+
+
+
+/* ============================
+   MAIN CARD
+   ============================ */
+#assessmentDetails {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(6px);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 10px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    border: 1px solid rgba(220,230,245,0.7);
+}
+
+/* ============================
+   HEADER (proper alignment)
+   ============================ */
+#assessmentDetails .details-header {
+    margin-bottom: 12px;
+}
+
+#assessmentDetails .details-header h6 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    color: #1e3a8a;
+
+/*    display: flex;*/
+    align-items: center;
+    gap: 8px;
+}
+
+/* icon */
+#assessmentDetails .details-header h6 i {
+    font-size: 18px;
+    color: #2563eb;
+}
+
+.details-building-line {
+    margin-top: 2px;
+    font-size: 13px;
+    color: #475569;
+    font-weight: 500;
+}
+
+/* ============================
+   GRID FIX — LEFT ALIGN
+   ============================ */
+#assessmentDetails .assessment-details-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 5px;
+}
+
+#assessmentDetails .assessment-details-grid div {
+/*    display: flex;*/
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+}   
+
+#assessmentDetails .assessment-details-grid div:first-child strong{ 
+    width: auto !important;
+}
+
+/* Fix label width (adjust width as needed) */
+#assessmentDetails .assessment-details-grid div strong {
+    display: inline-block;
+    width: 120px;     /* <<< FIXED WIDTH FOR LABELS */
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Value spans remain flexible and fill remaining space */
+#assessmentDetails .assessment-details-grid div span {
+    display: inline-block;
+    flex: 1;
+    font-weight: 500;
+    color: #0f172a;
+} 
+
+/* Installment row highlight */
+#assessmentDetails .assessment-details-grid div:first-child {
+    background: #eef4ff;
+    border-color: #c7d7ff;
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+/* Label text */
+#assessmentDetails strong {
+    font-weight: 600;
+    color: #334155;
+    font-size: 13px;
+}
+
+/* Value text */
+#assessmentDetails span {
+    font-size: 14px;
+    color: #0f172a;
+    font-weight: 500;
+}
+
+/* Pay link */
+#assessmentDetails a {
+    font-size: 14px;
+    margin-left: 6px;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.select2-results__options {   
+    font-size: 14px;
 }
