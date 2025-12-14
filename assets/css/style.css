@@ -2195,7 +2195,7 @@ overflow: visible !important;
       color: #2563eb;
       }
       .subpanel-body {
-        flex: 1 1 auto;
+        flex: 1 1 auto !important;
 /*            max-height: 63vh;    */
 /*            height: 63vh;*/
 /*            margin-top: 5rem;*/
@@ -2204,7 +2204,7 @@ overflow: visible !important;
       overflow-y: auto;
       font-size: 14px;
       color: #374151; */
-          flex: 1;
+/*          flex: 1;*/
     padding: 14px;
     overflow-y: auto;
     font-size: 13px;
