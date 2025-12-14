@@ -7017,7 +7017,7 @@ $(document).on('click', '.parcel-actions .action-item', function (e) {
     const selector = panelMap[panelKey];
     if (selector) {
       $('#subPanelContent').find(selector).show();
-      $("#parcelSubPanel").attr("style", "display: block !important");
+      $("#parcelSubPanel").attr("style", "display: block");
       
       
 

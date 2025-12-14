@@ -2195,7 +2195,8 @@ overflow: visible !important;
       color: #2563eb;
       }
       .subpanel-body {
-            max-height: 63vh;    
+        flex: 1 1 auto;
+/*            max-height: 63vh;    */
 /*            height: 63vh;*/
 /*            margin-top: 5rem;*/
       /* flex: 1;
@@ -2245,6 +2246,7 @@ overflow: visible !important;
       }
       }
       .subpanel-header {
+        flex: 0 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -3147,6 +3149,10 @@ button#exportPassbookBtn {
 
 /* Default subpanel style (normal mode) */
 #parcelSubPanel {
+
+     display: flex !important;     /* OVERRIDES block */
+    flex-direction: column;       /* header + body stack vertically */
+/*    height: calc(100vh - 64px);   */
 
 
   /* position: absolute; */
