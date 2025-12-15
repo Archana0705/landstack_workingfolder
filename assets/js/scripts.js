@@ -3313,7 +3313,7 @@ function openIGRInfo(data, lat, long) {
                     .detail-grid { display:block; margin-top:0.6rem; }
                     .detail-row { display:flex; gap:0.6rem; padding:0.45rem 0; border-bottom:1px dashed rgba(0,0,0,0.03); align-items:flex-start; }
                     .detail-row:last-child{ border-bottom:none; }
-                    .detail-label { min-width:140px; font-weight:700; color:#1f2b63; }
+                    .detail-label { min-width:40%; font-weight:700; color:#1f2b63; }
                     .detail-value { color:#333; flex:1; white-space:pre-wrap; min-width: 60%;}
 
                     @media (max-width:560px) {
