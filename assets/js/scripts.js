@@ -3298,13 +3298,13 @@ function openIGRInfo(data, lat, long) {
 
                     /* accordion styling - cleaner / formal */
                     .accordion .accordion-item { border: 1px solid rgba(0,0,0,0.04); border-radius:10px; overflow:hidden; box-shadow:0 6px 12px rgba(15,30,80,0.03); margin-bottom:0.6rem; }
-                    .accordion-button { font-weight:600; color:#21305a; padding:0.9rem 1rem; }
+                    .accordion-button { font-weight:600; color:#21305a; padding:10px 8px; }
                     .accordion-button::after { transform: rotate(0deg); transition: transform .15s; }
                     .accordion-button:not(.collapsed)::after { transform: rotate(180deg); }
-                    .accordion-body { padding:0.85rem 1rem; background:linear-gradient(180deg,#fff,#fbfdff); }
+                    .accordion-body { padding:0.85rem 5px; background:linear-gradient(180deg,#fff,#fbfdff); }
 
                     /* detail card inside accordion */
-                    .assessment-card { border-radius:10px; padding:0.85rem; background:#fff; border:1px solid rgba(47,95,184,0.06); box-shadow: 0 8px 18px rgba(47,95,184,0.04); }
+                    .assessment-card { border-radius:10px; background:#fff; border:1px solid rgba(47,95,184,0.06); box-shadow: 0 8px 18px rgba(47,95,184,0.04); }
                     .assessment-meta { display:flex; gap:1rem; align-items:center; margin-bottom:0.5rem; }
                     .assessment-meta .aid { font-size:1rem; font-weight:700; color:#133064; }
                     .assessment-meta .usage { font-weight:600; color:#556; margin-left:auto; }
@@ -3314,10 +3314,10 @@ function openIGRInfo(data, lat, long) {
                     .detail-row { display:flex; gap:0.6rem; padding:0.45rem 0; border-bottom:1px dashed rgba(0,0,0,0.03); align-items:flex-start; }
                     .detail-row:last-child{ border-bottom:none; }
                     .detail-label { min-width:140px; font-weight:700; color:#1f2b63; }
-                    .detail-value { color:#333; flex:1; white-space:pre-wrap; }
+                    .detail-value { color:#333; flex:1; white-space:pre-wrap; min-width: 60%;}
 
                     @media (max-width:560px) {
-                        .detail-label { min-width:110px; font-size:0.9rem; }
+                        .detail-label { min-width:40%; font-size:0.9rem; }
                     }
                 </style>
             `);
