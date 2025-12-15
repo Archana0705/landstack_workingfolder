@@ -7234,7 +7234,9 @@ function renderConsumerDetails(obj) {
             border: "1px solid #ddd",
             marginBottom: "4px",
             padding: "10px 16px 14px 16px",
-            borderRadius: "8px"
+            borderRadius: "8px",
+            overflowY: "auto",
+            height: "450px"
         });
 
         // TITLE AT TOP
