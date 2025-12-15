@@ -3775,7 +3775,7 @@ function openIGRInfo(data, lat, long) {
                 <style id="gisSelectionGridStyles">
                     .gis-selection-grid { display:block; gap:0.6rem; margin-top:6px; max-height:540px; overflow:auto; padding-right:4px;}
                     .gis-property { border-radius: 12px; background: #fff; padding: 0.1rem; box-shadow: 0 6px 14px rgba(15,30,80,0.04); margin-bottom:0.6rem;}
-                    .gis-building-row { display:flex; align-items:center; justify-content:space-between; border-radius:10px; padding:0.75rem; border:1px solid rgba(47,95,184,0.08); cursor:pointer; background:#f7fbff;}
+                    .gis-building-row { display:flex; align-items:center; justify-content:space-between; border-radius:10px; padding:0.25rem; border:1px solid rgba(47,95,184,0.08); cursor:pointer; background:#f7fbff;}
                     .b-title { font-weight:700; color:#123057; }
                 </style>
             `);
@@ -3791,12 +3791,9 @@ function openIGRInfo(data, lat, long) {
                             <div class="b-icon" style="font-size:18px; color:#2f5fb8;"><i class="fa-solid fa-building"></i></div>
                             <div>
                                 <div class="b-title">Building ID: ${escapeHtml(String(buildingVal))}</div>
-                                <div style="font-size:0.78rem; color:#5b6b83;">GIS: ${escapeHtml(String(chosenGis || '—'))}</div>
                             </div>
                         </div>
-                        <div style="display:flex; align-items:center;">
-                            <span class="badge" style="background:#eef2ff; color:#2f5fb8; font-weight:700; padding:0.35rem 0.55rem; border-radius:12px;">${escapeHtml(String((Array.isArray(b.assessments)? b.assessments.length : (b.assessments_count||b.assessment_count||'—')) || '—'))}</span>
-                        </div>
+                        
                     </div>
                 </div>
             `);
