@@ -8139,7 +8139,7 @@ z-index: 99999 !important;
         display: flex !important;
     }
 
-    #mainAppContent {
+    #mainAppContent, #layersPanel {
         display: none !important;
     }
     div#mapHint {
