@@ -3773,7 +3773,7 @@ function openIGRInfo(data, lat, long) {
         if (!$("#gisSelectionGridStyles").length) {
             $("head").append(`
                 <style id="gisSelectionGridStyles">
-                    .gis-selection-grid { display:block; gap:0.6rem; margin-top:6px; max-height:540px; overflow:auto; padding-right:4px;}
+                    .gis-selection-grid { display:block; gap:0.6rem; margin-top:6px;overflow:auto; padding-right:4px;}
                     .gis-property { border-radius: 12px; background: #fff; padding: 0.1rem; box-shadow: 0 6px 14px rgba(15,30,80,0.04); margin-bottom:0.6rem;}
                     .gis-building-row { display:flex; align-items:center; justify-content:space-between; border-radius:10px; padding:0.25rem; border:1px solid rgba(47,95,184,0.08); cursor:pointer; background:#f7fbff;}
                     .b-title { font-weight:700; color:#123057; }
@@ -5940,6 +5940,8 @@ function masterPlanView(){
         data: { latitude: lat, longitude: lon },
         beforeSend:function(){
             toggleLoader("active");
+            $(".loadingText1").text('');
+            $(".loadingText1").text('Master Plan Data Loading....');
         },
         success: function (response) {
             const safe = (v) => (v !== null && v !== undefined && v !== '') ? v : '-';
@@ -6068,6 +6070,7 @@ function masterPlanView(){
                     .appendTo(masterContainer);
             }
             toggleLoader("inactive");
+            $(".loadingText1").text('');
         },
         error: function () {
             $('<div>')
@@ -6075,6 +6078,7 @@ function masterPlanView(){
                 .text('Failed to fetch master plan data from the server.')
                 .appendTo(masterContainer);
                 toggleLoader("inactive");
+                $(".loadingText1").text('');
         }
     });
 }
