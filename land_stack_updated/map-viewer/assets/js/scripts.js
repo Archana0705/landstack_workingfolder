@@ -3298,13 +3298,13 @@ function openIGRInfo(data, lat, long) {
 
                     /* accordion styling - cleaner / formal */
                     .accordion .accordion-item { border: 1px solid rgba(0,0,0,0.04); border-radius:10px; overflow:hidden; box-shadow:0 6px 12px rgba(15,30,80,0.03); margin-bottom:0.6rem; }
-                    .accordion-button { font-weight:600; color:#21305a; padding:0.9rem 1rem; }
+                    .accordion-button { font-weight:600; color:#21305a; padding:10px 8px; }
                     .accordion-button::after { transform: rotate(0deg); transition: transform .15s; }
                     .accordion-button:not(.collapsed)::after { transform: rotate(180deg); }
-                    .accordion-body { padding:0.85rem 1rem; background:linear-gradient(180deg,#fff,#fbfdff); }
+                    .accordion-body { padding:0.85rem 5px; background:linear-gradient(180deg,#fff,#fbfdff); }
 
                     /* detail card inside accordion */
-                    .assessment-card { border-radius:10px; padding:0.85rem; background:#fff; border:1px solid rgba(47,95,184,0.06); box-shadow: 0 8px 18px rgba(47,95,184,0.04); }
+                    .assessment-card { border-radius:10px; background:#fff; border:1px solid rgba(47,95,184,0.06); box-shadow: 0 8px 18px rgba(47,95,184,0.04); }
                     .assessment-meta { display:flex; gap:1rem; align-items:center; margin-bottom:0.5rem; }
                     .assessment-meta .aid { font-size:1rem; font-weight:700; color:#133064; }
                     .assessment-meta .usage { font-weight:600; color:#556; margin-left:auto; }
@@ -3313,11 +3313,11 @@ function openIGRInfo(data, lat, long) {
                     .detail-grid { display:block; margin-top:0.6rem; }
                     .detail-row { display:flex; gap:0.6rem; padding:0.45rem 0; border-bottom:1px dashed rgba(0,0,0,0.03); align-items:flex-start; }
                     .detail-row:last-child{ border-bottom:none; }
-                    .detail-label { min-width:140px; font-weight:700; color:#1f2b63; }
-                    .detail-value { color:#333; flex:1; white-space:pre-wrap; }
+                    .detail-label { min-width:40%; font-weight:700; color:#1f2b63; }
+                    .detail-value { color:#333; flex:1; white-space:pre-wrap; min-width: 60%;}
 
                     @media (max-width:560px) {
-                        .detail-label { min-width:110px; font-size:0.9rem; }
+                        .detail-label { min-width:40%; font-size:0.9rem; }
                     }
                 </style>
             `);
@@ -3378,7 +3378,7 @@ function openIGRInfo(data, lat, long) {
             window._intersectionBuildings = buildings.slice();
 
             // always start by showing building list (as you requested)
-            showGisSelection(buildings);
+                showGisSelection(buildings);
         } catch (err) {
             console.error('propertyTaxInfo flow failed:', err);
             $("#parcelSubPanel111").html('<div id="msgBox" class="message-box"></div>');
@@ -3594,7 +3594,6 @@ function openIGRInfo(data, lat, long) {
 
                 // fields to show (ordered)
                 const fields = [
-                    // { label: 'Assessment ID', value: normalized.AssesmentNo || aid },
                     { label: 'Owner Name', value: normalized.OwnerName },
                     { label: 'Address', value: normalized.Address },
                     { label: 'Usage', value: normalized.Usage },
@@ -3612,23 +3611,34 @@ function openIGRInfo(data, lat, long) {
                     { label: 'Government Flag', value: normalized.GovernmentFlag || '' },
                     { label: 'Plan Approval No', value: normalized.PlanApprovalNo || '' },
                     { label: 'UGD No', value: normalized.UGDNo || '' },
-                    { label: 'UGD Demand', value: normalized.UGDDemand || '' },
-                    { label: 'UGD Due', value: normalized.UGDDue || '' },
+                    { label: 'UGD Demand (₹)', value: normalized.UGDDemand || '' },
+
+                    // ⭐ FIXED — HTML allowed
+                    { 
+                        label: 'UGD Due (₹)', 
+                        value: `${normalized.UGDDue || ''} <a href="https://chennaicorporation.gov.in/gcc/online-payment/property-tax/property-tax-online-payment/" target="_blank" style="margin-left:25px;">Pay</a>`,
+                        isHtml: true
+                    },
+
                     { label: 'Water Connection No', value: normalized.WaterConnectionNo || '' },
                     { label: 'Water Connection Demand', value: normalized.WaterConnectionDemand || '' },
-                    { label: 'Water Connection Due', value: normalized.WaterConnectionDue || '' },
-                    // { label: 'GIS ID', value: normalized.gis_id || '' }
+                    { label: 'Water Connection Due', value: normalized.WaterConnectionDue || '' }
                 ];
 
+
                 const $grid = $card.find('.detail-grid');
+
                 fields.forEach(f => {
+                    const value = f.isHtml ? (f.value || '—') : escapeHtml(f.value || '—');
+
                     $grid.append(`
                         <div class="detail-row">
                             <div class="detail-label">${escapeHtml(f.label)}</div>
-                            <div class="detail-value">${escapeHtml(f.value || '—')}</div>
+                            <div class="detail-value">${value}</div>
                         </div>
                     `);
                 });
+
 
                 $body.append($card);
 
@@ -3678,7 +3688,7 @@ function openIGRInfo(data, lat, long) {
     function fetchAndRenderAssessmentsForGis(gisId, options) {
         options = options || {};
         const buildingLabel = options.buildingLabel || '';
-
+        
         return new Promise(function (resolve, reject) {
             const panel = $("#parcelSubPanel111");
             if (!gisId) {
@@ -3773,7 +3783,7 @@ function openIGRInfo(data, lat, long) {
         if (!$("#gisSelectionGridStyles").length) {
             $("head").append(`
                 <style id="gisSelectionGridStyles">
-                    .gis-selection-grid { display:block; gap:0.6rem; margin-top:6px; max-height:540px; overflow:auto; padding-right:4px;}
+                    .gis-selection-grid { display:block; gap:0.6rem; margin-top:6px;overflow:auto; padding-right:4px;}
                     .gis-property { border-radius: 12px; background: #fff; padding: 0.1rem; box-shadow: 0 6px 14px rgba(15,30,80,0.04); margin-bottom:0.6rem;}
                     .gis-building-row { display:flex; align-items:center; justify-content:space-between; border-radius:10px; padding:0.25rem; border:1px solid rgba(47,95,184,0.08); cursor:pointer; background:#f7fbff;}
                     .b-title { font-weight:700; color:#123057; }
@@ -3791,9 +3801,9 @@ function openIGRInfo(data, lat, long) {
                             <div class="b-icon" style="font-size:18px; color:#2f5fb8;"><i class="fa-solid fa-building"></i></div>
                             <div>
                                 <div class="b-title">Building ID: ${escapeHtml(String(buildingVal))}</div>
-                            </div>
                         </div>
-                        
+                    </div>
+
                     </div>
                 </div>
             `);
@@ -3862,10 +3872,10 @@ function openIGRInfo(data, lat, long) {
                 showGisSelection(window._intersectionBuildings);
                 return;
             }
-            $("#parcelSubPanel111").html('<div id="msgBox" class="message-box"></div>');
-            showMessage('info', 'No building selection available. Please click on the map to select a property.');
-            return;
-        }
+                $("#parcelSubPanel111").html('<div id="msgBox" class="message-box"></div>');
+                showMessage('info', 'No building selection available. Please click on the map to select a property.');
+                return;
+            }
         if (id === 'assessmentlist') {
             const bKey = window._selectedBuildingKey;
             const g = window._currentGisId || null;
@@ -5940,6 +5950,8 @@ function masterPlanView(){
         data: { latitude: lat, longitude: lon },
         beforeSend:function(){
             toggleLoader("active");
+            $(".loadingText1").text('');
+            $(".loadingText1").text('Master Plan Data Loading....');
         },
         success: function (response) {
             const safe = (v) => (v !== null && v !== undefined && v !== '') ? v : '-';
@@ -6068,6 +6080,7 @@ function masterPlanView(){
                     .appendTo(masterContainer);
             }
             toggleLoader("inactive");
+            $(".loadingText1").text('');
         },
         error: function () {
             $('<div>')
@@ -6075,6 +6088,7 @@ function masterPlanView(){
                 .text('Failed to fetch master plan data from the server.')
                 .appendTo(masterContainer);
                 toggleLoader("inactive");
+                $(".loadingText1").text('');
         }
     });
 }

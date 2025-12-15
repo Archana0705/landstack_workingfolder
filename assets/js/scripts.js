@@ -3594,7 +3594,6 @@ function openIGRInfo(data, lat, long) {
 
                 // fields to show (ordered)
                 const fields = [
-                    // { label: 'Assessment ID', value: normalized.AssesmentNo || aid },
                     { label: 'Owner Name', value: normalized.OwnerName },
                     { label: 'Address', value: normalized.Address },
                     { label: 'Usage', value: normalized.Usage },
@@ -3612,23 +3611,34 @@ function openIGRInfo(data, lat, long) {
                     { label: 'Government Flag', value: normalized.GovernmentFlag || '' },
                     { label: 'Plan Approval No', value: normalized.PlanApprovalNo || '' },
                     { label: 'UGD No', value: normalized.UGDNo || '' },
-                    { label: 'UGD Demand', value: normalized.UGDDemand || '' },
-                    { label: 'UGD Due', value: normalized.UGDDue || '' },
+                    { label: 'UGD Demand (₹)', value: normalized.UGDDemand || '' },
+
+                    // ⭐ FIXED — HTML allowed
+                    { 
+                        label: 'UGD Due (₹)', 
+                        value: `${normalized.UGDDue || ''} <a href="https://chennaicorporation.gov.in/gcc/online-payment/property-tax/property-tax-online-payment/" target="_blank" style="margin-left:25px;">Pay</a>`,
+                        isHtml: true
+                    },
+
                     { label: 'Water Connection No', value: normalized.WaterConnectionNo || '' },
                     { label: 'Water Connection Demand', value: normalized.WaterConnectionDemand || '' },
-                    { label: 'Water Connection Due', value: normalized.WaterConnectionDue || '' },
-                    // { label: 'GIS ID', value: normalized.gis_id || '' }
+                    { label: 'Water Connection Due', value: normalized.WaterConnectionDue || '' }
                 ];
 
+
                 const $grid = $card.find('.detail-grid');
+
                 fields.forEach(f => {
+                    const value = f.isHtml ? (f.value || '—') : escapeHtml(f.value || '—');
+
                     $grid.append(`
                         <div class="detail-row">
                             <div class="detail-label">${escapeHtml(f.label)}</div>
-                            <div class="detail-value">${escapeHtml(f.value || '—')}</div>
+                            <div class="detail-value">${value}</div>
                         </div>
                     `);
                 });
+
 
                 $body.append($card);
 
