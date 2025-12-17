@@ -2018,9 +2018,83 @@
             link.download = "Landpassbook.pdf";
             link.click();
         });
-         
 
-    </script>
+  //-- Start of login script addition --//
+//   function getCookie(name) {
+//   const value = `; ${document.cookie}`;
+//   const parts = value.split(`; ${name}=`);
+//   if (parts.length === 2) {
+//   	cookie_name = parts.pop().split(';').shift();
+//   	return cookie_name;
+//   }
+// }
+
+//   var sso_api = 'https://tngis.tn.gov.in/sso_api/app/api/api_results.php'
+//   var sso_app_id = 3
+//   const cookieValue = getCookie('tngis_user_info')
+//   if (cookieValue) {
+//     try {
+//       const user = JSON.parse(cookieValue)
+//       if (user && user.name) {
+//         $('#userSpan').text(user.name)
+//       } else {
+//         console.log('Invalid user data in cookie')
+//       //  // User data is invalid or missing required fields
+//        window.location.href = '../index.html'
+//       }
+//     } catch (e) {
+//       console.error('Invalid JSON in cookie:', e)
+//       // Cookie contains invalid JSON, redirect to logout
+//       window.location.href = '../index.html'
+//     }
+//   } else {
+//     console.log('No user info cookie found')
+//     // No user info cookie found, redirect to logout
+//   //  window.location.href = '../index.html'
+//   }
+
+//   if(localStorage.getItem('TNGIS_CHECK_LOGIN') != "true"){
+// 		localStorage.setItem("TNGIS_CHECK_LOGIN", false);
+//     window.location.href = '../index.html'
+//   }
+//   $('.logout_user').on('click', function () {
+//     var user = JSON.parse(getCookie('tngis_user_info'))
+//     var sso_ui = user.user_id
+//     $.ajax({
+//       type: 'POST',
+//       url: 'https://tngis.tn.gov.in/tngis_api/api/user.php',
+//       dataType: 'json',
+//       data: { case: 'logout' },
+//       success: function (data) {
+      
+//         if (data.message == true) {
+//           document.cookie =
+//             'tngis_user_info=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
+// 		localStorage.setItem("TNGIS_CHECK_LOGIN", false);
+            
+//           localStorage.setItem('hdd_user_valid', 0)
+         
+//         }
+//       },
+//       error: function (err, status, error) {
+//         console.error('Error during logout:', error)
+     
+//       }
+//     })
+//     $.ajax({
+//       type: 'POST',
+//       headers: { 'X-APP-KEY': 'tngis!@#' },
+//       url: sso_api,
+//       dataType: 'json',
+//       data: { case: 'logout', user_id: sso_ui, app_id: sso_app_id },
+//       success: function (data) {
+//         setTimeout(() => {
+//             window.location.href = '../index.html'
+//           }, 2000)
+//       }
+//     })
+//   });
+</script>
 </body>
 
 </html>

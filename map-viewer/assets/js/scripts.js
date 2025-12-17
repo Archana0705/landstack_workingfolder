@@ -260,7 +260,7 @@ function updateWMSLayerVisibility() {
 
 
 let kanchee_rural_source = new ol.source.TileWMS({
-    url: `${STAGING_GEOSERVER_URL}`,
+    url: `${GEOSERVER_URL}`,
     params: {
         'LAYERS': 'land_stack' + ':' + 'rural_village',
         'STYLES': '',
@@ -279,7 +279,7 @@ const kanchee_rural_view = new ol.layer.Tile({
 map.addLayer(kanchee_rural_view);
 
 let kanchee_urban_source = new ol.source.TileWMS({
-    url: `${STAGING_GEOSERVER_URL}`,
+    url: `${GEOSERVER_URL}`,
     params: {
         'LAYERS': 'land_stack' + ':' + 'urban_village',
         'STYLES': '',
@@ -315,7 +315,7 @@ const south_states_view = new ol.layer.Tile({
     zIndex: 9,
     displayInLayerSwitcher: false,
 });
-map.addLayer(south_states_view);
+// map.addLayer(south_states_view);
 
 let oceans_landstack_source = new ol.source.TileWMS({
     url: `${GEOSERVER_URL}`,
