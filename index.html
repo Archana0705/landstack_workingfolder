@@ -1,2026 +1,2594 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <link href="assets/logo/tn-logo.png" rel="icon">
-    <link href="assets/logo/tn-logo.png" rel="apple-touch-icon">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Land Stack - Viewer</title>
-    <!-- Bootstrap 5 -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <!-- OpenLayers -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css">
-    <link rel="stylesheet" href="vendor/openlayer/ol.css">
-    <script src="https://cdn.jsdelivr.net/npm/ol@latest/dist/ol.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
-    <!-- AOS (animation) -->
-    <link href="vendor/aos/aos.css" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <!-- Google Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Inter:wght@400;600&family=Roboto:wght@400;700&family=Noto+Sans+Tamil&display=swap"
-        rel="stylesheet">
-    <link href="assets/css/style.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link href="vendor/sweetalert/sweetalert2.min.css"  rel="stylesheet">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A next-generation digital framework for integrated Land Information">
+    <title> Land Stack – Viewer</title>
+    <link rel="icon" type="image/png" href="assets/img/tn-logo.png">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/biicons/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/aos.css" rel="stylesheet">
+    <style> 
+      :root {
+      --primary-color: #0055a5;
+      --secondary-color: #0d6efd;
+      }
+      body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+      transition: background 0.3s, color 0.3s;
+      }
+      body.dark-mode {
+      background: #121212;
+      color: #f8f9fa;
+      }
+      /* Topbar */
+      .topbar {
+      /*      background: var(--primary-color);*/
+      background: #143254;
+      color: white;
+      padding: 6px 0;
+      font-size: 14px;
+      transition: all 0.4s ease;
+      }
+      .topbar.hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      }
+      /* .topbar .bi {
+      margin-right: 6px;
+      }*/
+      button#darkModeToggle {
+      border-radius: 100% !important;
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      }
+      /* Header */
+      header {
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      z-index: 1000;
+      }
+      body.dark-mode header {
+      background: #1f1f1f;
+      }
+      /* FIXED HEADER */
+      header.fixed {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      animation: fadeInDown 0.4s ease;
+      }
+      @keyframes fadeInDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+      }
+      header .nav-link {
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+      }
+      body.dark-mode header .nav-link {
+      color: #f8f9fa;
+      }
+      header .nav-link:hover {
+      color: var(--primary-color);
+      }
+      /* Hero */
+      /*   .hero {
+      background-image: 
+      linear-gradient(rgba(3, 17, 61, 0.6), rgba(61, 128, 137, 0.6)),
+      url(assets/img/banner.png);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: white;
+      text-align: center;
+      padding: 130px 20px;
+      background-blend-mode: overlay;
+      }*/
+      .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      }
+      /* Sections */
+      section {
+      padding: 80px 0;
+      }
+      .feature-icon {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      }
+      /* Footer */
+      footer {
+      background: #0b2239;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 14px;
+      }
+      .social-links a {
+      color: white;
+      margin: 0 10px;
+      font-size: 18px;
+      transition: color 0.3s;
+      }
+      .social-links a:hover {
+      color: var(--secondary-color);
+      }
+      /* Back to top */
+      #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 20px;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      z-index: 999;
+      }
+      #backToTop:hover {
+      background: var(--secondary-color);
+      }
+      .cpointer {
+      cursor: pointer;
+      }
+      .txt-blue {
+      /*      color: #143254 !important;*/
+      color: #1E3A8A !important;
+      }
+      /* Down arrow styling */
+      .down-arrow {
+      position: absolute;
+      bottom: 20px;          /* distance from bottom */
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.5rem;     /* arrow size */
+      color: white;          /* arrow color */
+      animation: bounce 2s infinite;
+      cursor: pointer;
+      z-index: 10;
+      }
+      /* Bounce animation */
+      @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+      transform: translateX(-50%) translateY(0);
+      }
+      40% {
+      transform: translateX(-50%) translateY(-15px);
+      }
+      60% {
+      transform: translateX(-50%) translateY(-7px);
+      }
+      }
+      /* Optional hover effect */
+      .down-arrow:hover {
+      color: #00c0ff;
+      }
+      .navbar-nav .nav-link {
+      transition: all 0.3s ease;
+      }
+      .navbar-nav .nav-link:hover {
+      color: #0d6efd;           /* change text color on hover */
+      background-color: rgba(255,255,255,0.1); /* subtle background */
+      border-radius: 5px;
+      }
+      .navbar-nav .nav-link.active {
+      font-weight: 600;
+      color: #143254;           /* active color */
+      }
+      /*about*//* Feature card style */
+      /* Feature card style */
+      .feature-card {
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      }
+      .feature-card:hover {
+      transform: translateY(-8px) scale(1.02); /* gentle lift + slight scale */
+      box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+      }
+      /* Icon circle */
+      .icon-circle {
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      /*    background: linear-gradient(135deg, #0d6efd, #00c0ff);*/
+      /*      background: linear-gradient(45deg, rgb(3, 17, 61), rgb(61, 128, 137));*/
+      background: linear-gradient(90deg, #1E3A8A, #2747A8); 
+      color: #fff;
+      font-size: 2rem;
+      transition: transform 0.4s ease;
+      }
+      .feature-card:hover .icon-circle {
+      transform: scale(1.1) rotate(8deg); /* gentle scale + slight rotation */
+      }
+      /* Typography */
+      .feature-card h5 {
+      color: #1E3A8A !important;
+      /*    color: #0d6efd;*/
+      /*      color: #143254 !important;*/
+      transition: color 0.3s ease;
+      }
+      .feature-card:hover h5 {
+      color: #00c0ff; /* subtle color change on hover */
+      }
+      .feature-card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      transition: color 0.3s ease;
+      }
+      .feature-card:hover p {
+      color: #333333; /* slightly darker on hover for readability */
+      }
+      /*about*/
+      /*benefits*/
+      /* Zig-Zag Benefit Layout */
+      .benefit-item {
+      position: relative;
+      padding: 15px 0; /* reduced space */
+      }
+      /* Adjusted vertical connector */
+      /* Adjusted vertical connector */
+      .benefit-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%; /* full height of item */
+      background: #0d6efd33; /* subtle line */
+      z-index: 0;
+      }
+      /* Optional: adjust position for odd/even items for zig-zag */
+      .benefit-item:nth-child(even)::before {
+      left: auto;
+      right: 50%; /* shift line to the opposite side for reversed row */
+      }
+      /* Last item: remove line */
+      .benefit-item:last-child::before {
+      display: none;
+      }
+      .benefits-wrapper {
+      position: relative;
+      } 
+      /* Icon styling */
+      .benefit-icon {
+      width: 60px; /* smaller icon */
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.8rem;
+      border-radius: 50%;
+      background: linear-gradient(45deg, rgb(3, 17, 61), rgb(61, 128, 137));
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      z-index: 1;
+      }
+      .benefit-icon:hover {
+      transform: scale(1.15) rotate(10deg);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      }
+      /* Text styling */
+      .benefit-item h5 {
+      color: #143254 !important;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      }
+      .benefit-item p {
+      color: #555;
+      line-height: 1.5;
+      max-width: 100%;
+      margin-bottom: 0;
+      }
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+      .benefit-item {
+      flex-direction: column !important;
+      text-align: center;
+      }
+      .benefit-item::before {
+      left: 40px;
+      height: 100%;
+      }
+      .benefit-icon {
+      margin-bottom: 10px;
+      }
+      .no-mob {
+      display: none !important;
+      }
+      .timeline-item.right .timeline-icon {
+      left: 0 !important;
+      } 
+      .timeline-item.left .timeline-icon {
+      right: 0 !important;
+      }
+      }
+      .no-mob {
+      display: block;
+      }
+      /* Section background patterns remain same */
+      #benefits {
+      position: relative;
+      background-color: #f8f9fa;
+      overflow: hidden;
+      }
+      #benefits::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+      radial-gradient(circle at 10% 20%, rgba(13, 110, 253, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(0, 192, 255, 0.05) 0%, transparent 30%),
+      radial-gradient(circle at 50% 50%, rgba(13, 110, 253, 0.03) 0%, transparent 50%);
+      background-repeat: no-repeat;
+      background-size: 200px 200px, 150px 150px, 250px 250px; /* adjust size individually */
+      z-index: 0;
+      }
+      #benefits::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: repeating-linear-gradient(
+      45deg,
+      rgba(13,110,253,0.02),
+      rgba(13,110,253,0.02) 2px,
+      transparent 2px,
+      transparent 20px
+      );
+      transform: rotate(10deg);
+      z-index: 0;
+      }
+      /*benefits*/
+      /*contact*/
+      /* Contact Form Card */
+      .contact-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #fff;
+      }
+      .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      }
+      /* Form Inputs */
+      .contact-card .form-control {
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      }
+      .contact-card .form-control:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 10px rgba(13,110,253,0.2);
+      }
+      /* Submit Button */
+      .contact-card .btn-primary {
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .contact-card .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+      /* Map Wrapper */
+      .map-wrapper {
+      min-height: 400px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .map-wrapper:hover {
+      transform: scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      }
+      .modal-header {
+      background: #143254 !important;
+      }
+      .modal-body h5 
+      {
+      color: #143254 !important;
+      } 
+      /*contact*/
+      /*login*/
+      /* Modal overlay */
+      .modal-login {
+      display: none;
+      position: fixed;
+      z-index: 999999;   
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.4s ease;
+      }
+      /* Modal content */
+      .modal-content-login {
+      background: #fff;
+      margin: 5% auto;
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+      animation: scaleIn 0.4s ease;
+      position: relative;
+      }
+      /* Close button */
+      .close-login {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #555;
+      transition: color 0.3s;
+      }
+      .close-login:hover {
+      color: #0d6efd;
+      }
+      /* Input icons */
+      .input-icon {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      transform: translateY(-50%);
+      /*    color: #0d6efd;*/
+      color: #173656; 
+      font-size: 1.2rem;
+      }
+      .eye-icon {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #0d6efd;
+      font-size: 1.2rem;
+      transition: transform 0.3s;
+      }
+      .eye-icon:hover {
+      transform: translateY(-50%) scale(1.2);
+      }
+      /* Form inputs */
+      .modal-content-login .form-control {
+      border-radius: 12px;
+      padding: 12px 15px 12px 45px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      }
+      .modal-content-login .form-control:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 10px rgba(13,110,253,0.2);
+      }
+      /* CAPTCHA styling */
+      .captcha-wrapper {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      }
+      .captcha-box {
+      /*    background: linear-gradient(135deg, #0d6efd, #00c0ff);*/
+      background: #397883; 
+      color: #fff;
+      padding: 10px 15px;
+      font-weight: 600;
+      border-radius: 8px;
+      font-family: monospace;
+      user-select: none;
+      transition: transform 0.3s ease;
+      }
+      .captcha-box:hover {
+      transform: scale(1.05);
+      }
+      .refresh-captcha {
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: #0d6efd;
+      transition: transform 0.3s;
+      }
+      .refresh-captcha:hover {
+      transform: rotate(20deg);
+      }
+      /* Submit button with icon */
+      .sbtbtn {
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      }
+      .sbtbtn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      }
+      /* Animations */
+      @keyframes fadeIn { from {opacity:0} to {opacity:1} }
+      @keyframes scaleIn { from {transform: scale(0.8)} to {transform: scale(1)} }
+      /* Responsive */
+      @media (max-width: 500px) {
+      .modal-content-login { padding: 30px 20px; }
+      .captcha-box { padding: 8px 12px; font-size: 0.9rem; }
+      }
+      #contact button {
+      background: linear-gradient(45deg, rgb(3, 17, 61), rgb(61, 128, 137));
+      border: 0 !important;
+      box-shadow: none !important;
+      }
+      /*.modal-login button {
+      background: linear-gradient(45deg, rgb(3, 17, 61), rgb(61, 128, 137));
+      border: 0 !important;
+      box-shadow: none !important;
+      }*/
+      /* Google Login Button */
+      /* Google Login Button */
+      .google-btn {
+      background: transparent;       /* outline only */
+      color: #dd4b39;
+      border: 2px solid #dd4b39;
+      font-weight: 450;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      }
+      .google-btn i {
+      font-size: 1.2rem;
+      }
+      .google-btn:hover {
+      background: #dd4b39;          /* filled on hover */
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      }
+      /*login*/
+      /* Wrapper */
+      .benefits-wrapper {
+      position: relative;
+      margin-left: 40px; /* space for vertical line */
+      padding-left: 20px;
+      }
+      /* Vertical Line */
+      .benefits-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 25px; /* align with center of icons */
+      width: 4px;
+      height: 100%;
+      background: #0d6efd33;
+      border-radius: 2px;
+      }
+      /* Each item */
+      .benefit-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 50px;
+      }
+      /* Icon */
+      .benefit-icon {
+      position: absolute;
+      left: -15px; /* place over line */
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.5rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #03113d, #3d8089);
+      z-index: 1;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      }
+      .benefit-icon:hover {
+      transform: scale(1.2) rotate(10deg);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      }
+      /* Content */
+      .benefit-content {
+      margin-left: 60px;
+      max-width: 600px;
+      }
+      .benefit-content h5 {
+      color: #143254;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      }
+      .benefit-content p {
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 0;
+      }
+      /* Responsive */
+      @media (max-width: 768px) {
+      .benefits-wrapper {
+      margin-left: 0;
+      padding-left: 0;
+      }
+      .benefit-item {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      }
+      .benefit-icon {
+      position: relative;
+      left: 0;
+      margin-bottom: 15px;
+      }
+      .benefit-content {
+      margin-left: 0;
+      }
+      }
+      /* Timeline Wrapper */
+      .timeline {
+      position: relative;
+      margin: 0 auto;
+      padding: 2rem 0;
+      }
+      /* Vertical Line */
+      .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: #0d6efd33;
+      border-radius: 2px;
+      z-index: 0;
+      }
+      /* Timeline Item */
+      .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 1rem 2rem;
+      box-sizing: border-box;
+      }
+      /* Left Items */
+      .timeline-item.left {
+      left: 0;
+      text-align: right;
+      }
+      /* Right Items */
+      .timeline-item.right {
+      left: 50%;
+      text-align: left;
+      }
+      /* Timeline Icon */
+      .timeline-icon {
+      position: absolute;
+      top: 15px;
+      width: 50px;
+      height: 50px;
+      /*  background: linear-gradient(135deg, #03113d, #3d8089);*/
+      background: linear-gradient(90deg, #1E3A8A, #2747A8);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5rem;
+      z-index: 1;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      }
+      /* Position icon for left and right */
+      .timeline-item.left .timeline-icon {
+      right: -25px;
+      }
+      .timeline-item.right .timeline-icon {
+      left: -25px;
+      }
+      .timeline-icon:hover {
+      transform: scale(1.2) rotate(10deg);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      }
+      /* Timeline Content */
+      .timeline-content {
+      background: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      position: relative;
+      }
+      /* Triangle pointers for arrows */
+      .timeline-item.left .timeline-content::after {
+      content: "";
+      position: absolute;
+      top: 20px;
+      right: -10px;
+      border-width: 10px 0 10px 10px;
+      border-style: solid;
+      border-color: transparent transparent transparent #fff;
+      }
+      .timeline-item.right .timeline-content::after {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: -10px;
+      border-width: 10px 10px 10px 0;
+      border-style: solid;
+      border-color: transparent #fff transparent transparent;
+      }
+      /* Responsive */
+      @media (max-width: 768px) {
+      .timeline-item,
+      .timeline-item.left,
+      .timeline-item.right {
+      width: 100%;
+      left: 0 !important;
+      text-align: center !important;
+      padding: 1rem 0;
+      }
+      .timeline::before {
+      content: none !important;
+      z-index: -11;
+      }
+      /* .timeline-icon {
+      left: 50% !important;
+      transform: translateX(-50%);
+      margin-bottom: 10px;
+      }*/
+      .timeline-icon {
+      left: 0rem;
+      transform: translateY(-50%);
+      margin-bottom: 10px;
+      } 
+      .timeline-content::after {
+      display: none;
+      }
+      }
+      .timeline-content h5 {
+      color: #1E3A8A !important; 
+      /*    color: #143254 !important;*/
+      font-weight: 600;
+      }
+    </style>
+    <!-- header -->
     <style>
-/* FINAL OVERRIDE – NOTHING CAN OVERRIDE THIS */
-#bm2Popover.bm2-active {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: translateX(0) !important;
-}
-</style>
-<!-- now add your script here (bottom only!) -->
+      /* Top Bar */
+      .ls-topbar span {
+      opacity: 0.9;
+      }
+      /* Main Header */
+      .ls-mainbar {
+      background: #FFFFFF;
+      padding: 16px 0;
+      border-bottom: 1px solid #E5E7EB;
+      }   
+      .ls-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #0A2A5A;
+      margin-bottom: 2px;
+      }
+      .ls-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: #556987;
+      }
+      .ls-logo-left {
+      width: 130px;
+      }
+      .ls-logo-right {
+/*        width: 50px;*/
+       width: 200px;
+      }
+      /* Navigation */
+      .ls-nav {
+      background: #F8FAFC;
+      border-top: 1px solid #E5E7EB;
+      }
+      .ls-logo-left,
+      .ls-logo-right {
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08));
+      transition: transform .3s ease;
+      }
+      .ls-logo-left:hover,
+      .ls-logo-right:hover {
+      transform: scale(1.05);
+      }
+      .ls-menu .nav-link {
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 30px;
+      color: #1E293B;
+      transition: all .25s ease;
+      }
+      .ls-menu .nav-link:hover {
+      background: rgba(30, 58, 138, 0.12);
+      color: #1E3A8A;
+      }
+      .ls-menu .nav-link.active {
+      background: #1E3A8A;
+      color: white !important;
+      box-shadow: 0 4px 12px rgba(30,58,138,0.25);
+      }
+      .ls-header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #0a2a5a, #3d8089);
+      opacity: 0.9;
+      }
+      .ls-header {
+      animation: headerFadeIn .6s ease forwards;
+      }
+      @keyframes headerFadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+      }
+      .ls-menu {
+      list-style: none;
+      display: flex;
+      gap: 26px;
+      margin: 0;
+      padding: 12px 0;
+      }
+      .ls-menu a {
+      text-decoration: none;
+      color: #1E293B;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      }
+      .ls-menu a.active,
+      .ls-menu a:hover {
+      background: #1E3A8A;
+      color: #FFF;
+      }
+      .login-btn {
+      border: 1px solid #1E3A8A;
+      }
+      .signup-btn {
+      background: #1E3A8A;
+      color: #FFF !important;
+      }
+      /* NAV BAR BASE */
+      .ls-nav {
+      background: #F8FAFC;
+      border-bottom: 1px solid #E5E7EB;
+      padding: 0;
+      }
+      /* MENU LIST */
+      .ls-menu .nav-link {
+      color: #1E293B;
+      font-weight: 500;
+      padding: 4px 16px; 
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      }
+      /* ACTIVE + HOVER */
+      .ls-menu .nav-link.active,
+      .ls-menu .nav-link:hover {
+      background: #1E3A8A;
+      color: #FFF;
+      }
+      /* LOGIN */
+      .login-btn {
+      border: 1px solid #1E3A8A;
+      border-radius: 6px;
+      margin-left: 12px;
+      }
+      .login-btn:hover {
+      background: #1E3A8A;
+      color: #fff;
+      }
+      /* SIGNUP */
+      .signup-btn {
+      background: #1E3A8A;
+      color: #fff !important;
+      border-radius: 6px;
+      margin-left: 12px;
+      }
+      /* MOBILE RESPONSIVE */
+      @media (max-width: 991px) {
+      .ls-menu {
+      flex-direction: column;
+      text-align: center;
+      padding: 12px 0;
+      }
+      .ls-menu .nav-link {
+      padding: 10px 0;
+      }
+      .login-btn,
+      .signup-btn {
+      margin: 8px 0 !important;
+      width: 100%;
+      justify-content: center;
+      }
+      }
+      /* Topbar default */
+      /* ---------- TOPBAR ---------- */
+      .ls-topbar {
+      background: #143254;
+      color: white;
+      padding: 6px 0;
+      font-size: 14px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 9999;
+      transition: transform .35s ease, opacity .35s ease;
+      }
+      .ls-topbar.hide {
+      transform: translateY(-100%);
+      opacity: 0;
+      }
+      /* ---------- HEADER ---------- */
+      .ls-header {
+      position: fixed;
+      top: 32px;    /* sits exactly below topbar */
+      width: 100%;
+      background: #fff;
+      z-index: 9998;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: top .35s ease;
+      }
+      .ls-header.compact {
+      top: 0;       /* moves up when topbar hides */
+      }
+      /* ---------- MAIN BAR ---------- */
+      .ls-mainbar {
+      padding: 12px 0;
+      background: white;
+      border-bottom: 1px solid #E5E7EB;
+      }
+      
+      
 
-<script>
+     
+      /* Container styling */
+.landstack-hero {
+    display: inline-flex;
+    font-size: 48px;
+    font-weight: 900;
+    font-family: "Poppins", sans-serif;
+    letter-spacing: 2px;
+    perspective: 800px;
+    margin: 0 auto;
+}
+
+/* Base letter styling */
+.landstack-hero span {
+    display: inline-block;
+    padding: 0 4px;
+    font-weight: 900;
+
+    /* India Flag Proportions: 55% Saffron → 3% White → 42% Green */
+    background: linear-gradient(
+        to bottom,
+        #FF7A22 0%,       /* Saffron start */
+        #FF7A22 55%,      /* Saffron ends at 55% */
+
+        #FFFFFF 55%,      /* White thin band (3%) */
+        #FFFFFF 58%,      /* 55% → 58% */
+
+        #12A43A 58%,      /* Green starts */
+        #12A43A 100%      /* Green ends */
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Premium shine */
+    animation: premiumShine 3s ease-in-out infinite;
+}
+
+@keyframes premiumShine {
+    0%   { filter: drop-shadow(0 0 1px rgba(255,122,34,0.25)); }
+    50%  { filter: drop-shadow(0 0 6px rgba(18,164,58,0.55)); }
+    100% { filter: drop-shadow(0 0 1px rgba(255,122,34,0.25)); }
+}
+
+
+
+
+
+
+
+/* Wave ripple per letter (delays create ripple effect) */
+.landstack-hero span:nth-child(1) { animation-delay: 0s, 0s; }
+.landstack-hero span:nth-child(2) { animation-delay: 0.12s, 0.2s; }
+.landstack-hero span:nth-child(3) { animation-delay: 0.24s, 0.4s; }
+.landstack-hero span:nth-child(4) { animation-delay: 0.36s, 0.6s; }
+.landstack-hero span:nth-child(5) { animation-delay: 0.48s, 0.8s; }
+.landstack-hero span:nth-child(6) { animation-delay: 0.60s, 1s; }
+.landstack-hero span:nth-child(7) { animation-delay: 0.72s, 1.2s; }
+.landstack-hero span:nth-child(8) { animation-delay: 0.84s, 1.4s; }
+.landstack-hero span:nth-child(9) { animation-delay: 0.96s, 1.6s; }
+
+/* 3D Flag Wave Ripple */
+@keyframes flagWave {
+    0%   { transform: translateY(0px) rotateX(0deg); }
+    25%  { transform: translateY(-6px) rotateX(8deg); }
+    50%  { transform: translateY(0px) rotateX(0deg); }
+    75%  { transform: translateY(6px) rotateX(-8deg); }
+    100% { transform: translateY(0px) rotateX(0deg); }
+}
+
+/* Shine sweep (subtle patriotic glow across letters) */
+@keyframes shineSweep {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.25); }
+    100% { filter: brightness(1); }
+}
+
+/* Hover boost effect */
+.landstack-hero span:hover {
+    transform: scale(1.25) translateY(-5px);
+    transition: 0.2s ease;
+}
+:not(.homepage) #landstackAnimated span {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+}
+.chakra-wrapper img {
+    width: 46px;
+}
+
    
 
+      /*.ls-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1E3A8A;
+      }*/
+      .ls-subtitle {
+      font-size: 13px;
+      color: #64748B;
+      }
+      .ls-logo-left {
+      width: 130px;
+      }
+      /*.ls-logo-right {
+      width: 50px;
+      }*/
+      /* Hide Topbar on scroll */
+      .ls-topbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 9999;
+      background: #143254;
+      color: #fff;
+      transition: transform .35s ease, opacity .35s ease;
+      }
+      .ls-topbar.hide {
+      transform: translateY(-100%);
+      opacity: 0;
+      }
+      /* Header under the topbar */
+      .ls-header {
+      position: fixed;
+      top: 33px;  /* height of topbar */
+      width: 100%;
+      z-index: 9998;
+      transition: top .35s ease;
+      background: #fff;
+      }
+      /* When topbar hides, header moves up */
+      .ls-header.compact {
+      top: 0 !important;
+      }
+      /* Push hero section down */
+      .hero {
+      margin-top: 160px;   /* height of topbar + header + nav */
+      }
+      @media (max-width: 768px) {
+      .hero {
+      margin-top: 200px;  /* mobile bigger header */
+      }
+      }
+      .ls-header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.35s ease;
+      }
+      .ls-header.compact {
+      background: rgba(255, 255, 255, 0.95);
+      padding-top: 4px;
+      padding-bottom: 4px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+      }
+      .ls-mainbar {
+      background: 
+      linear-gradient(135deg, rgba(10,42,90,0.06), rgba(61,128,137,0.06)),
+      repeating-linear-gradient(
+      45deg,
+      rgba(10,42,90,0.05) 0px,
+      rgba(10,42,90,0.05) 2px,
+      transparent 2px,
+      transparent 12px
+      );
+      /*  padding: 20px 0;*/
+      border-bottom: 1px solid #e5e7eb;
+      }
+      .hero {
+      transition: margin-top .35s ease;
+      }
+      /* ============================
+      PREMIUM NAVBAR STYLING
+      ============================ */
+      /* Glass-header background */
+      .premium-nav {
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.55);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      }
+      /* Menu items */
+      .ls-menu .nav-link {
+      color: #1E293B;
+      font-weight: 500;
+      padding: 4px 18px !important;
+      border-radius: 8px; 
+      display: flex;
+      align-items: center;
+      position: relative;
+      transition: all 0.25s ease;
+      }
+      /* Hover subtle lift */
+      .ls-menu .nav-link:hover {
+      background: rgba(30, 58, 138, 0.08);
+      color: #0F2167;
+      transform: translateY(-2px);
+      }
+      /* Active link with glow */
+      .ls-menu .nav-link.active {
+      background: transparent !important;
+      color: #1E3A8A !important;
+      box-shadow: none !important;
+      font-weight: 600;
+      border-bottom: 3px solid; 
+      }
+      /* Animated underline indicator */
+      .ls-menu .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0px;
+      left: 50%;
+      width: 0%;
+      /*height: 3px;
+      background: #1E3A8A;*/
+      border-radius: 50px;
+      transition: all 0.25s ease;
+      transform: translateX(-50%);
+      }
+      .ls-menu .nav-link:hover::after {
+      width: 40%;
+      }
+      /*.ls-menu .nav-link.active::after {
+      width: 60%;
+      background: #ffffff;
+      }*/
+      /* Login button (outline premium style) */
+      .login-btn {
+      border: 2px solid #1E3A8A !important;
+      color: #1E3A8A !important;
+      font-weight: 600;
+      }
+      .login-btn:hover {
+      background: #1E3A8A !important;
+      color: #FFF !important;
+      transform: translateY(-2px);
+      }
+      /* Signup button (filled premium) */
+      .signup-btn {
+      background: #1E3A8A !important;
+      padding: 10px 18px !important;
+      border-radius: 8px;
+      color: white !important;
+      font-weight: 600;
+      box-shadow: 0 6px 14px rgba(30,58,138,0.25);
+      }
+      .signup-btn:hover {
+      background: #142B63 !important;
+      transform: translateY(-2px);
+      }
+      /* Mobile menu */
+      @media (max-width: 991px) {
+      .premium-nav {
+      background: #fff !important;
+      backdrop-filter: none;
+      }
+      .ls-menu {
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 0;
+      }
+      .ls-menu .nav-link {
+      justify-content: center;
+      width: 100%;
+      }
+      }
+      /* HERO WRAPPER */
+      .ls-hero {
+      position: relative;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      margin-top: 160px;
+      /*      background: #1E3A8A; */
+      /*background: radial-gradient(circle at top left, #1e4da8 0%, #0f2e6d 80%); */
+      }
+      .ls-hero {
+      background:
+      repeating-linear-gradient(
+      135deg,
+      rgba(255,255,255,0.04) 0px,
+      rgba(255,255,255,0.04) 2px,
+      transparent 2px,
+      transparent 6px
+      ),
+      #0f2e6d;
+      }
+      /* BACKGROUND */
+      /*.ls-hero-bg {
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: url("assets/img/banner.png") center/cover no-repeat;
+      filter: brightness(0.55) saturate(1.2);
+      z-index: 1;
+      }*/
+      /* TITLE */
+      .ls-hero-title {
+      position: relative;
+      z-index: 3;
+      color: #fff;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.2;
+      }
+      .ls-hero-title span {
+      color: #9ac9ff;
+      }
+      /* SUBTEXT */
+      .ls-hero-sub {
+      position: relative;
+      z-index: 3;
+      margin-top: 18px;
+      color: #e6e6e6;
+      font-size: 18px;
+      max-width: 500px;
+      }
+      /* BADGES */
+      .ls-hero-badges {
+      margin-top: 25px;
+      }
+      .badge-item {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #fff;
+      margin-right: 10px;
+      margin-bottom: 10px;
+      }
+      .badge-item i {
+      margin-right: 6px;
+      }
+      /* CTA BUTTON */
+      .ls-hero-btn {
+      margin-top: 30px;
+      background: #0b348a;
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 8px;
+      display: inline-block;
+      font-weight: 600;
+      letter-spacing: .3px;
+      }
+      .ls-hero-btn:hover {
+      background: #092b75;
+      color: #fff;
+      }
+      /* RIGHT CARD */
+      .ls-hero-card {
+      z-index: 3;
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      padding: 8px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      }
+      .ls-hero-card-footer {
+      color: #fff;
+      font-size: 14px;
+      margin-top: 10px;
+      text-align: center;
+      opacity: .9;
+      }
+      /* DOWN ARROW */
+      .down-arrow {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 30px;
+      color: #fff;
+      z-index: 4;
+      animation: bounce 1.5s infinite;
+      }
+      @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -10px); }
+      }
+    </style>
+    <style>
+/* Tabs container */
+.login-tabs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f0f4ff;
+}
 
-</script>
+/* Tab buttons */
+.login-tab {
+    width: 50%;
+    padding: 12px 0;
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    color: #143254;
+}
 
-</head>
+.login-tab.active {
+    background: #143254;
+    color: #fff;
+}
 
-<body>
+/* Pane visibility */
+.login-pane {
+    display: none;
+}
 
-    <div id="comingSoonWrapper">
-    <div class="coming-blob blob1"></div>
-    <div class="coming-blob blob2"></div>
+.login-pane.active {
+    display: block;
+}
 
-    <div class="coming-card">
-        <h2 class="coming-title">Coming Soon</h2>
-        <p class="coming-subtitle">
-            Mobile & Tablet version of Land Stack Viewer is being optimized for the best experience.
-            <br> Please access using a desktop/laptop.
-        </p>
+/* Adjust spacing for modern feel */
+.modal-content-login {
+    padding-top: 65px;
+}
 
-        <div class="coming-loader"></div>
+
+@media (max-width: 768px) {
+  .nomob {
+    display: none !important;
+  }
+  .mobFlex {
+        flex-direction: column !important;
+  } 
+}
+
+@media (max-width: 768px) {
+    .ls-mainbar .container {
+        flex-direction: column !important;
+        text-align: center !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+
+    .ls-logo-right {
+        width: 40px !important;
+        height: auto !important;
+    }
+
+    .ls-logo-left {
+        width: 80px !important;
+        height: auto !important;
+    }
+
+    .ls-title {
+        font-size: 1.4rem !important;
+        margin: 0 !important;
+        line-height: 1.2 !important;
+    }
+
+    .ls-subtitle {
+        font-size: 0.85rem !important;
+        line-height: 1.2 !important;
+        margin-top: 2px !important;
+    }
+}
+
+
+
+/* -----------------------------
+   MOBILE NAV DRAWER STYLING
+-------------------------------- */
+@media (max-width: 992px) {
+
+    /* Move Toggler Button to the LEFT & make it Premium */
+    .navbar-toggler {
+        position: fixed;
+        left: 15px;
+        top: 12px;
+        z-index: 1;
+        border: none !important;
+        background: #fff;
+        padding: 8px 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    /* Replace default BS icon */
+    .navbar-toggler-icon {
+        background-image: none !important;
+        width: 24px;
+        height: 2px;
+        background-color: #002b7f;
+        position: relative;
+        display: inline-block;
+    }
+    .navbar-toggler-icon::before,
+    .navbar-toggler-icon::after {
+        content: "";
+        width: 24px;
+        height: 2px;
+        background-color: #002b7f;
+        position: absolute;
+        left: 0;
+        transition: .3s;
+    }
+    .navbar-toggler-icon::before { top: -7px; }
+    .navbar-toggler-icon::after { top: 7px; }
+
+    /* NAV MENU → Now a sliding drawer */
+    #lsNavMenu {
+        position: fixed !important;
+        top: 0;
+        left: -260px;   /* Hidden initially */
+        width: 260px;
+        height: 100vh;
+        background: #ffffff;
+        padding: 20px;
+        overflow-y: auto;
+        z-index: 1999;
+        box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+        transition: left 0.35s ease;
+        border-radius: 0 8px 8px 0;
+    }
+
+    /* Drawer Visible */
+    #lsNavMenu.show {
+        left: 0 !important;
+    }
+
+    /* NAV LINKS STYLE */
+    #lsNavMenu .nav-link {
+        font-size: 1.1rem;
+        padding: 14px 10px;
+        border-bottom: 1px solid #eee;
+        color: #002b7f !important;
+    }
+
+    /* CLOSE BUTTON INSIDE PANEL */
+    #mobileCloseBtn {
+        font-size: 28px;
+        color: #444;
+        cursor: pointer;
+        position: absolute;
+        right: 15px;
+        top: 12px;
+        z-index: 3000;
+        display: block !important; 
+    }
+
+    /* BACKDROP */
+    .mobile-nav-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.4);
+        z-index: 1500;
+        display: none;
+    }
+    .mobile-nav-overlay.show {
+        display: block;
+    }
+}
+
+#mobileCloseBtn {
+  display: none;
+}
+
+
+.section-title {
+    font-weight: 700;
+    font-size: 32px;
+    color: #0d3a7b; /* your txt-blue */
+    text-align: center;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #0d3a7b, #3f7ddb);
+    box-shadow: 0 4px 10px rgba(13, 58, 123, 0.3);
+}
+
+
+</style>
+
+    <!-- header -->
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <div class="ls-topbar" id="lsTopbar">
+      <div class="container d-flex justify-content-between align-items-center mobFlex">
+        <div class="d-flex gap-3">
+          <span><i class="bi bi-envelope-fill me-1"></i> support@landstack.gov.in</span>
+          <span class="nomob"><i class="bi bi-telephone-fill me-1"></i> +91 98765 43210</span>
+        </div>
+        <div class="d-flex gap-3 align-items-center nomob">
+          <span>A+</span>
+          <span>A</span>
+          <span>A-</span>
+          <span>தமிழ்</span>
+          <span><i class="bi bi-eye-fill"></i> Screen Reader</span>
+        </div>
+      </div>
     </div>
-</div>
-
-<!-- Wrap your entire existing app inside this -->
-<div id="mainAppContent">
-    <!-- your existing full map UI -->
-</div>
-
-
-    <header class="app-header">
-        <div class="app-title">
-            <img src="assets/img/tn-logo.png" alt="tn emblem">
-            <div>
-                <!-- <div style="font-size:18px">Land Stack – Viewer</div> -->
-                <div class="text-center">
+    <!-- HEADER -->
+    <header class="ls-header" id="lsHeader">
+      <!-- Main Bar -->
+      <div class="ls-mainbar">
+        <div class="container d-flex justify-content-between align-items-center">
+          <img src="assets/img/logo.png" class="ls-logo-left">
+          <div class="text-center">
           
 
-                      <h1 class="landstack-hero">
-                        <span>L</span><span>a</span><span>n</span><span>d</span>
+          <h1 class="landstack-hero">
+            <span>L</span><span>a</span><span>n</span><span>d</span>
 
-                        <!-- Animated Chakra -->
-                        <span class="chakra-wrapper"> 
-                          <img src="assets/img/spin.gif" class="ls-logo-left" alt="Chakra">
-                        </span>
+            <!-- Animated Chakra -->
+            <span class="chakra-wrapper"> 
+              <img src="assets/img/spin.gif" class="ls-logo-left" alt="Chakra">
+            </span>
 
-                        <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span>   
-                  </div>
-            </div>
-        </div>
-        <div class="ms-auto d-flex align-items-center gap-3 header-panel">
+            <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span>
+        </h1>  
+ 
 
-            <!-- Header Tour Button -->
-
-            <input type="hidden" id="verifiedSubDivision" value="">
-            <input type="hidden" id="latitude" value="">
-            <input type="hidden" id="longitude" value="">
-            <input type="hidden" id="hdd_user_valid" value="">
-            <input type="hidden" id="currentlocationlat" value="">
-            <input type="hidden" id="currentlocationlong" value="">
-            <input type="hidden" id="currentlocationname" value="">
-            <input type="hidden" id="getassesmentId" value="">
-            <input type="hidden" id="buildingOwnership" value="">
-            <div class="download-noti" id="landPassDownload" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Land Pass Book Download">
-                <div class="fa-solid fa-download"></div>
-                <span class="noti-badge">1</span>
-            </div>
-
-            <button class="btn btn-sm btn-light" id="toggleLayers" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Layers & Tools">
-                <i class="fa-solid fa-layer-group"></i>
-            </button>
-
-            <button class="btn btn-sm btn-light" id="toggleFilter" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Filters">
-                <i class="fa-solid fa-filter"></i>
-            </button>
-
-
-            <!-- Bookmark Dropdown Button -->
-            <div class="dropdown">
-
-                <button class="btn btn-sm btn-light" id="toggleBookmarks" data-bs-toggle="dropdown" data-bs-auto-close="false" title="Bookmark List" data-bs-placement="bottom">
-                    <i class="fa-solid fa-bookmark"></i>
-                </button>
-                <!-- Align LEFT and slide-down -->
-                <div id="savedBookmarksDropdown"
-                    class="bookmarks-dropdown dropdown-menu dropdown-menu-start shadow-sm p-0">
-                    <div class="drawer-header">
-                        <div class="drawer-title">
-                            <i class="fa-solid fa-bookmark me-2"></i> Saved Bookmarks
-                        </div>
-                        <!-- Close icon -->
-                        <button id="closeBookmarks" class="btn btn-sm p-0 me-2">
-                            <i class="fa-solid fa-xmark fa-lg"></i>
-                        </button>
-
-                    </div>
-
-                    <div class="drawer-body">
-                        <div class="bookmark-grid" id="bookmarkItems">
-                            <div class="bookmark-card" data-type="home">
-                                <div class="bm-icon"><i class="fa-solid fa-house"></i></div>
-                                <div class="bm-info">
-                                    <a href="#" class="bm-title">Home</a>
-                                    <div class="bm-coords">12.853568, 79.687258</div>
-                                </div>
-                                <button class="bm-delete"><i class="fa-solid fa-trash"></i></button>
-                            </div>
-
-                            <div class="bookmark-card" data-type="work">
-                                <div class="bm-icon"><i class="fa-solid fa-building"></i></div>
-                                <div class="bm-info">
-                                    <a href="#" class="bm-title">TNeGA</a>
-                                    <div class="bm-coords">12.135177, 79.876715</div>
-                                </div>
-                                <button class="bm-delete"><i class="fa-solid fa-trash"></i></button>
-                            </div>
-                        </div>
-
-                       
-                    </div>
-                </div>
-            </div>
-
-          
-
-            <div class="dropdown">
-                <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static"
-                    aria-expanded="false">
-                    <i class="fa-solid fa-user"></i> Welcome Demo
-                </button>
-
-                <ul class="dropdown-menu dropdown-menu-end user-dropdown shadow-sm">
-                    <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt" style="color:#ff3b3b"></i> Logout</a></li>
-                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-file" style="color:#2563eb"></i> My files</a></li>
-                </ul>
-            </div>
-
-
-        </div>
-    </header>
-    <div class="viewer-wrap">
-        <!-- Map Hint Message (Persistent with Close Button) -->
-        <div id="mapHint" class="map-hint shadow-sm">
-            <i class="fa-regular fa-hand-pointer"></i>
-            <span>Click on the map to know more details</span>
-            <button id="closeHint" class="hint-close">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-        <div id="infoHint" class="map-hint shadow-sm">
-            <i class="fa-regular fa-hand-pointer"></i>
-            <span id="infohintdiv">Click on the map to know more details</span>
-            <button id="closeinfoHint" class="hint-close">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div id="softLights"></div>
-        
-        <div id="map" class="map" style="width:100%;height:100vh;">
-        </div>
-        <!-- Animated Placeholder Layer -->
-            <!-- <div class="map-placeholder" id="mapPlaceholder"></div> -->
-
-        <!-- Left tools -->
-        <div class="tools-dock bottom-dock-menu">
-            <button class="btn btn-white shadow-sm" id="legend" title="Legend">
-                <i class="fa-solid fa-layer-group"></i>
-            </button>
-            <button class="btn btn-white shadow-sm" id="rotate" title="Rotate Map">
-                <i class="fa-solid fa-rotate-right"></i>
-            </button>
-            <button class="btn btn-white shadow-sm" id="extent" title="Reset Extent">
-                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
-            </button>
-            <button class="btn btn-white shadow-sm" id="zoomIn" title="Zoom In">
-                <i class="fa-solid fa-plus"></i>
-            </button>
-            <button class="btn btn-white shadow-sm" id="zoomOut" title="Zoom Out">
-                <i class="fa-solid fa-minus"></i>
-            </button>
-            <button class="btn btn-white shadow-sm" id="btnLocate" title="Go to My Location">
-                <i class="fa-solid fa-location-crosshairs"></i>
-            </button>
-        </div>
-        <!-- ===== FILTER PANEL ===== -->
-        <div class="panel-right" id="filterPanel" style="display:none;">
-            <div class="panel-handle" id="filterHandle">
-                <i class="fa-solid fa-chevron-left"></i>
-            </div>
-            <div class="panel-card">
-                <div class="panel-header py-1">
-                    <div><strong><i class="fa-solid fa-filter"></i> Filter</strong></div>
-                    <button class="btn btn-sm btn-outline-secondary" id="closeFilter"><i
-                            class="fa-solid fa-xmark"></i></button>
-                </div>
-            </div>
-            <div class="panel-body pt-2">
-                <!-- === Filter Tabs === -->
-                
-                <div class="filter-mode-toggle mb-1">
-                    <button class="filter-btn active" data-mode="rural" data-bs-toggle="tooltip" data-bs-placement="top" title="Rural">
-                        <i class="fa-solid fa-tree-city"></i>
-                    </button>
-
-                    <button class="filter-btn" data-mode="urban" data-bs-toggle="tooltip" data-bs-placement="top" title="Urban">
-                        <i class="fa-solid fa-city"></i>
-                    </button>
-
-                    <button class="filter-btn" data-mode="goto" data-bs-toggle="tooltip" data-bs-placement="top" title="Goto">
-                        <i class="fa-solid fa-location-dot"></i>
-                    </button>
-                </div>
-                <!-- === TAB CONTENTS === -->
-                <div class="filter-content">
-
-
-                    <div class="mainWrap">
-                        <div class="filter-field show">
-                            <label>District</label>
-                            <select class="form-select form-select-sm" id="district-dropdown">
-                                <option>Select District</option>
-                            </select>
-                        </div>
-                        <div class="filter-field show">
-                            <label>Taluk</label>
-                            <select class="form-select form-select-sm" id="taluk-dropdown">
-                                <option>Select Taluk</option>
-                            </select>
-                        </div>
-
-
-
-
-
-                        <!-- Rural Tab -->
-                        <div class="filter-tab active" id="filterRural">
-
-                            <div class="filter-field">
-                                <label>Village</label>
-                                <select class="form-select form-select-sm" id="village-dropdown">
-                                    <option>Select Village</option>
-                                </select>
-                            </div>
-                            <div class="filter-field">
-                                <label>Survey Number</label>
-                                <select class="form-select form-select-sm" id="survey-number-dropdown">
-                                    <option>Select Survey Number</option>
-                                </select>
-                            </div>
-                            <div class="filter-field">
-                                <label>Sub Division</label>
-                                <select class="form-select form-select-sm" id="sub-division-dropdown">
-                                    <option>Select Sub Division</option>
-                                </select>
-                            </div>
-                        </div>
-                        <!-- Urban Tab -->
-                        <div class="filter-tab" id="filterUrban">
-                            <!-- <div class="filter-field">
-                            <label>Select District</label>
-                            <select class="form-select form-select-sm">
-                                <option>Select District</option>
-                            </select>
-                        </div>
-                        <div class="filter-field">
-                            <label>Select Taluk</label>
-                            <select class="form-select form-select-sm">
-                                <option>Select Taluk</option>
-                            </select>
-                        </div> -->
-                            <div class="filter-field">
-                                <label>Town</label>
-                                <select class="form-select form-select-sm" id="town-dropdown">
-                                    <option>Select Town</option>
-                                </select>
-                            </div>
-                            <div class="filter-field">
-                                <label>Ward</label>
-                                <select class="form-select form-select-sm" id="ward-dropdown">
-                                    <option>Select Ward</option>
-                                </select>
-                            </div>
-                            <div class="filter-field">
-                                <label>Block</label>
-                                <select class="form-select form-select-sm" id="block-dropdown">
-                                    <option>Select Block</option>
-                                </select>
-                            </div>
-                            <div class="filter-field">
-                                <label>Survey Number</label>
-                                <select class="form-select form-select-sm" id="urban-survey-number-dropdown">
-                                    <option>Select Survey Number</option>
-                                </select>
-                            </div>
-                            <div class="filter-field">
-                                <label>Sub Division</label>
-                                <select class="form-select form-select-sm" id="urban-sub-division-dropdown">
-                                    <option>Select Sub Division</option>
-                                </select>
-                            </div>
-                        </div>
-
-                    </div>
-                    <!-- Goto Tab -->
-                    <div class="filter-tab" id="filterGoto">
-                        <div class="filter-field">
-                            <label>Enter your place name</label>
-                            <div class="input-group search-input-group mb-2">
-                                <input type="search" class="form-control" placeholder="Enter place name..."
-                                    onkeypress="if(event.keyCode==13) { searchlocation(); }" id="search_query_text"
-                                    oninput="this.value = this.value.replace(/[^0-9a-z ]/gi, '')" maxlength="20"
-                                    autocomplete="off">
-                                <button class="btn btn-search" type="button" onclick="searchlocation()">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
-                                        class="bi bi-search search-icon" viewBox="0 0 16 16">
-                                        <path fill-rule="evenodd"
-                                            d="M11 6a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM15.7 14.3l-3.9-3.9a6 6 0 1 0-1.4 1.4l3.9 3.9a1 1 0 0 0 1.4-1.4z" />
-                                    </svg>
-                                </button>
-                                <ul class="search-results d-none" id="result_search"></ul>
-                            </div>
-                        </div>
-                        <div class="text-center text-muted my-2">— or —</div>
-                        <div class="filter-field">
-                            <label>Latitude (Decimal Degrees)</label><span style="color:red;">*</span>
-                            <input type="text" class="form-control form-control-sm latlongdiv" id="latitude_div"
-                                placeholder="e.g., 11.0234">
-                        </div>
-                        <div class="filter-field">
-                            <label>Longitude (Decimal Degrees)</label><span style="color:red;">*</span>
-                            <input type="text" class="form-control form-control-sm latlongdiv" id="longitude_div"
-                                placeholder="e.g., 78.1567">
-                        </div>
-                    </div>
-                </div>
-                <!-- Buttons -->
-                <div class="d-flex justify-content-end gap-2 mt-3">
-                    <!-- <button class="btn btn-primary btn-sm">Apply</button> -->
-                    <button class="btn btn-primary btn-sm" onclick="goToLocation()">
-                        <i class="fa-solid fa-location-crosshairs me-1"></i> Go To
-                    </button>
-                    <button class="btn btn-outline-secondary btn-sm">Reset</button>
-                </div>
-            </div>
-        </div>
-        <!-- Right panels -->
-        <div class="panel-right tourlayerToolsPanel" id="layersPanel">
-            <div class="panel-handle" id="panelHandle">
-                <i class="fa-solid fa-chevron-left"></i>
-            </div>
-            <div class="panel-card">
-                <div class="panel-header py-1">
-                    <div>
-                        <strong>Layers & Tools</strong>
-                        <div style="font-size:12px;color:var(--muted)">Show / hide map layers</div>
-                    </div>
-                    <button class="btn btn-sm btn-outline-secondary" id="closeLayers">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="panel-body pt-2">
-                
-
-                <div class="basemap-toggle mb-1 d-flex justify-content-between gap-2 text-center">
-    <button class="basemap-btn w-100 active" data-section="basemaps" data-bs-toggle="tooltip" data-bs-placement="top" title="Basemaps">
-        <i class="fa-solid fa-map mb-1"></i>
-    </button>
-
-    <button class="basemap-btn w-100" data-section="thematic" data-bs-toggle="tooltip" data-bs-placement="top" title="Thematic Maps">
-        <i class="fa-solid fa-layer-group mb-1"></i>
-    </button>
-
-    <button class="basemap-btn w-100" data-section="layers" data-bs-toggle="tooltip" data-bs-placement="top" title="Layers">
-        <i class="fa-solid fa-vector-square mb-1"></i>
-                    </button>
-                </div>
-
-                <!-- === SECTION: BASEMAPS === -->
-                <div id="section-basemaps" class="layer-section">
-                    <label class="form-label small mb-2">Available Basemaps</label>
-                    <div class="grid-basemaps classy-basemaps">
-                        <button class="base-card " onclick="changeBasemap('basemap', 'satellite')">
-                            <div class="icon-wrap"><i class="fa-solid fa-globe"></i></div>
-                            <span>Satellite</span>
-                        </button>
-                        <button class="base-card" onclick="changeBasemap('basemap', 'terrain')">
-                            <div class="icon-wrap"><i class="fa-solid fa-mountain"></i></div>
-                            <span>Terrain</span>
-                        </button>
-                        <button class="base-card" onclick="changeBasemap('basemap', 'kanchidrone')">
-                            <div class="icon-wrap"><i class="fa-solid fa-plane-up"></i></div>
-                            <span>Drone</span>
-                        </button>
-                        <button class="base-card active" onclick="changeBasemap('basemap', 'nomap')">
-                            <div class="icon-wrap"><i class="fa-solid fa-ban"></i></div>
-                            <span>No Map</span>
-                        </button>
-                    </div>
-                </div>
-                <!-- === SECTION: THEMATIC MAPS === -->
-                <div id="section-thematic" class="layer-section d-none">
-                    <label class="form-label small mb-2">Thematic Maps</label>
-                    <div class="accordion" id="themeAccordion">
-
-                    </div>
-                    <!-- End accordion -->
-                </div>
-                <!-- === SECTION: LAYERS === -->
-                <div id="section-layers" class="layer-section d-none">
-                    <label class="form-label small mb-2">Map Layers</label>
-                    <div class="accordion" id="layerAccordion"></div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-    <div class="panel-handle-left" id="panelHandleleft">
-        <i class="fa-solid fa-chevron-right"></i>
-    </div>
-    <!-- Parcel popup container (hidden until click) -->
-    <div id="parcelPopup" class="parcel-card" style="
-/*    position:absolute; */
-    left:60px; top:140px; z-index:1450; display:none;">
-        <!-- Header -->
-        
-        <div class="parcel-header">
-            <div class="parcel-title">
-                <div>
-                    <h6>Land Parcel Information</h6>
-                    <small class="coords" id="popupCoords">(<span class='lpi-style' id="latlongpoints"></span>)</small>
-                </div>
-            </div>
-            <div class="header-actions">
-                <button class="btn-icon-bookmark bookmark-btn" data-section="Land Info" title="Add Bookmark">
-                    <i class="fa-solid fa-bookmark"></i>Bookmark
-                </button>
-
-                <button class="btn-close" id="closeParcel">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-        </div>
-        <div class="appmenuLoader" id="appmenuLoader1">
-                <div class="loader">
-                <span></span>
-                <span></span>
-                <span></span>
-                </div>
-                <div class="loadingText">Land Parcel Data Loading....</div>
-            </div>
-        <!-- Administrative Info -->
-        <div class="parcel-body pt-0 px-0">
-
-            <!-- Example: Add below Bookmark button in parcel-header -->
-            <button id="exportPassbookBtn1" class="btn btn-outline-primary my-1 mx-2 py-0">
-                <i class="fa-solid fa-file-pdf me-1"></i> Land Passbook
-            </button>
-
-
-
-            
-            <!-- Scrollable content starts here -->
-            <div class="parcel-content mt-0 px-0">
-
-            </div>
-            <!-- Sub Panel -->
-            <div class="parcel-subpanel" id="parcelSubPanel">
-                <div class="subpanel-header">
-                    <div class="subpanel-title">
-                        <button id="closeSubPanel" class="btn-icon back-btn" title="Back">
-                            <i class="fa-solid fa-arrow-left"></i>
-                        </button>
-                        <strong id="subPanelTitle">Information</strong>
-                    </div>
-                    <div class="subpanel-actions">
-                        <button id="toggleFullPanel" class="btn-icon" title="Maximize">
-                            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
-                        </button>
-                        <button id="minimizeSubPanel" class="btn-icon" title="Minimize">
-                            <i class="fa-solid fa-angle-down d-none"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="subpanel-body pt-2" id="subPanelContent">
-                    <div class="appmenuLoader" id="appmenuLoader">
-                        <div class="loader">
-                        <span></span>   
-                        <span></span>
-                        <span></span>
-                        </div>
-                        <div class="loadingText1">Data Loading…</div>
-                    </div>
-                    <div class="pattaContainer"></div>
-                    <div class="fmbContainer"></div>
-                    <div class="vertexContainer"></div>
-                    <div class="gValueContainer">
-                        <ul class="nav nav-tabs" id="gValueTabs" role="tablist">
-                            <li class="nav-item mb-2" role="presentation">
-                                <button class="nav-link active px-3" id="guideline-tab" data-bs-toggle="tab" data-bs-target="#guideline" type="button" role="tab" aria-controls="guideline" aria-selected="true" title="Guide Line Value">
-                                    <i class="fa-solid fa-map-location-dot me-2"></i> G-Value
-                                </button>
-                            </li>
-                            <li class="nav-item mx-2 mb-2" role="presentation">
-                                <button class="nav-link px-3" id="ec-tab" data-bs-toggle="tab" data-bs-target="#ecview" type="button" role="tab" aria-controls="ecview" aria-selected="false" title="Encumbrance Certificate">
-                                    <i class="fa-solid fa-file-contract me-2"></i>EC
-                                </button>
-                            </li>
-                            
-                        </ul>
-                        <div class="tab-content p-3 border border-top-0" id="gValueTabsContent">
-                            <div class="tab-pane fade show active" id="guideline" role="tabpanel" aria-labelledby="guideline-tab"></div>
-                            <div class="tab-pane fade" id="ecview" role="tabpanel" aria-labelledby="ec-tab"></div>
-                        </div>
-                    </div>
-                    <div class="ECContainer"></div>
-                    <div class="boundaryContainer"></div>
-                    <div class="thematicContainer">
-                        <ul class="nav nav-tabs" id="thematicTabs" role="tablist">
-                            <!-- Thematic tab -->
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="thematic-tab" data-bs-toggle="tab" data-bs-target="#thematicContainer" title="Thematic Data" type="button" role="tab" aria-controls="thematicContainer" aria-selected="true">
-                                    Thematic
-                                </button>
-                            </li>
-
-                            <!-- Crop tab -->
-                            <li class="nav-item mx-2" role="presentation">
-                                <button class="nav-link" id="crop-tab" data-bs-toggle="tab" data-bs-target="#cropContainer" title="Crop Details" type="button" role="tab" aria-controls="cropContainer" aria-selected="false">
-                                    Crop
-                                </button>
-                            </li>
-                        </ul>
-
-                        <div class="tab-content p-3 border border-top-0" id="thematicTabsContent">
-                            <div class="tab-pane fade show active" id="thematicContainer" role="tabpanel" aria-labelledby="thematic-tab"></div>
-                            <div class="tab-pane fade" id="cropContainer" role="tabpanel" aria-labelledby="crop-tab">
-                                <h5 class="titleText"><i class="fa-solid fa-wheat-awn title-icon"></i> Crop Information for Selected Location</h5>
-                                <div id="cropContent">
-                                    
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="cropContainer"></div>
-                    <div class="mPlanContainer"></div>
-                    <div class="nearbyfacilitiesContainer">
-                        <div class="parcel-actions1">
-    
-                        </div>
-                    </div>
-                    <div class="utilitiesContainer"></div>
-                    <div class="propertyTaxContainer">
-
-                      <div class="btn-split">
-                        <ul class="nav nav-tabs" id="simpleTabs" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active px-3" id="tab-tax" data-bs-toggle="tab" data-bs-target="#tax" type="button" role="tab" title="Property Tax Info"><i class="fa-solid fa-building-columns me-2"></i>Property Tax</button>
-                            </li>
-                            <li class="nav-item mx-2" role="presentation">
-                                <button class="nav-link px-3" id="tab-utilities" data-bs-toggle="tab" data-bs-target="#utilities" type="button" role="tab" title="Utilities Info"><i class="fa-solid fa-lightbulb me-2"></i>Utilities</button>
-                            </li>
-                        </ul>
-
-                            <div class="section-header-tools"></div>
-                        </div>
-
-                        <div class="tab-content border p-3 mt-2">
-                            <div class="tab-pane fade show active" id="tax" role="tabpanel">
-                                <button class="btn-icon-bookmark proptaxBookmark" data-section="property Tax Info" title="Add Bookmark">
-                                    <i class="fa-solid fa-bookmark"></i>
-                                </button>
-                               <div id="parcelSubPanel111" class="parcel-tax-panel p-0">
-                                <!-- Property Header -->
-                                <div class="property-header">
-                                    <div class="property-info">
-                                        <i class="fa-solid fa-house-chimney"></i>
-                                        <div>
-                                            <h5>Property ID: 633666 (Rural)</h5>
-                                            <p>Contains <strong>2 Buildings</strong></p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Property Tree -->
-                                <div class="property-tree">
-                                    <!-- Building Node -->
-                                    <div class="building-node">
-                                        <div class="tree-connector"></div>
-                                        <div class="building-header" onclick="toggleBuilding('b112')">
-                                            <div class="left">
-                                                <i class="fa-solid fa-building"></i>
-                                                <span class="building-title">Building ID: 112</span>
-                                            </div>
-                                            <div class="right">
-                                                <span class="badge">3 Assessments</span>
-                                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
-                                            </div>
-                                        </div>
-                                        <div id="b112" class="building-body collapse">
-                                            <div class="assessment-list">
-                                                <div class="tree-branch"></div>
-                                                <div class="assessment-item panelInfoWrap"
-                                                    onclick="showAssessmentDetails('A-201')">📋 Assessment ID: A-201</div>
-                                                <div class="assessment-item panelInfoWrap"
-                                                    onclick="showAssessmentDetails('A-202')">📋 Assessment ID: A-202</div>
-                                                <div class="assessment-item panelInfoWrap"
-                                                    onclick="showAssessmentDetails('A-203')">📋 Assessment ID: A-203</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- More Buildings -->
-                                    <div class="building-node">
-                                        <div class="tree-connector"></div>
-                                        <div class="building-header" onclick="toggleBuilding('b113')">
-                                            <div class="left">
-                                                <i class="fa-solid fa-building"></i>
-                                                <span class="building-title">Building ID: 113</span>
-                                            </div>
-                                            <div class="right">
-                                                <span class="badge">2 Assessments</span>
-                                                <i class="fa-solid fa-chevron-down toggle-icon"></i>
-                                            </div>
-                                        </div>
-                                        <div id="b113" class="building-body collapse">
-                                            <div class="assessment-list">
-                                                <div class="tree-branch"></div>
-                                                <div class="assessment-item panelInfoWrap"
-                                                    onclick="showAssessmentDetails('A-301')">📋 Assessment ID: A-301</div>
-                                                <div class="assessment-item panelInfoWrap"
-                                                    onclick="showAssessmentDetails('A-302')">📋 Assessment ID: A-302</div>
-                                            </div>
-                                        </div> 
-                                    </div>
-                                </div>
-                               </div>
-                            </div>
-
-                            <!-- Replace #utilities content with this -->
-                            <div class="tab-pane fade" id="utilities" role="tabpanel">
-                                <button class="btn-icon-bookmark utilitiesBookmark" data-section="Utility Info" title="Add Bookmark">
-                                    <i class="fa-solid fa-bookmark"></i>
-                                </button>
-                                <div class="utilities-container">
-
-                                    <nav aria-label="breadcrumb">
-                                        <ol class="breadcrumb">
-                                            <li class="breadcrumb-item" id="infoMain">Property Tax/Utility</li>
-                                            <li class="breadcrumb-item active" id="crumbList">Utility List</li>
-                                            <li class="breadcrumb-item" aria-current="page" id="crumbDetail">Utility Details</li>
-                                        </ol>
-                                    </nav>
-
-                                    <!-- LIST VIEW: dropdowns + (optional) list -->
-                                    <div id="utilityListView">
-                                        <div class="mb-2">
-                                            <label for="waterDropdown" class="form-label">Water</label>
-                                            <select id="waterDropdown" class="form-select utilities-filters">
-                                                <option value=""> -- Select -- </option>
-                                            </select>
-                                        </div>
-
-                                        <div class="mb-2">
-                                            <label for="sewerDropdown" class="form-label">Sewer</label>
-                                            <select id="sewerDropdown" class="form-select utilities-filters">
-                                                <option value=""> -- Select -- </option>
-                                            </select>
-                                        </div>
-
-                                        <div class="mb-2">
-                                            <label for="electricalDropdown" class="form-label">Electrical (Service Number)</label>
-                                            <select id="electricalDropdown" class="form-select utilities-filters">
-                                                <option value=""> -- Select -- </option>
-                                            </select>
-                                        </div>
-                                        
-                                    </div>
-
-                                    <!-- DETAILS VIEW: single container -->
-                                    <div id="utilityDetailsContainer" class="mt-3 d-none">
-                                        <div class="card">
-                                            <div class="card-body p-2" id="utilityDetailsContent"></div>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    <div class="layoutApprovalContainer">
-                          
-                        <!-- layout approval -->
-                        <div class="layout-approval-card">
-                            <div class="la-header">
-                                <i class="fa-solid fa-file-signature"></i>
-                                <h5>Layout Approval Details</h5>
-
-                                <div class="section-header-tools">
-
-                                </div>
-
-                            </div>
-
-                            <div class="la-grid">
-                                <div class="la-item">
-                                    <label>Layout Approval</label>
-                                    <span class="status approved"><i class="fa-solid fa-circle-check"></i> Yes</span>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>Approval Number</label>
-                                    <span>TNURB/2025/11234</span>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>Applicant Name</label>
-                                    <span>R. Kumar</span>
-                                </div>
-
-                                <div class="la-item full">
-                                    <label>Survey Numbers</label>
-                                    <div class="survey-tags">
-                                        <span>169/1</span>
-                                        <span>169/2</span>
-                                        <span>169/4</span>
-                                        <span>170/3A</span>
-                                    </div>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>Village Name</label>
-                                    <span>Patchapalayam</span>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>Site Area (sq.ft)</label>
-                                    <span>12,480</span>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>Centage (₹)</label>
-                                    <span>45,000</span>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>OSR Charge (₹)</label>
-                                    <span>1,20,000</span>
-                                </div>
-
-                                <div class="la-item full la-plan">
-                                    <label>Layout Plan</label>
-                                    <a href="assets/pdf/pdf.pdf" target="_blank" class="la-link">
-                                        <i class="fa-solid fa-file-pdf"></i> View Approved Plan (PDF)
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- layout approval -->
-
-                        
-
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3rd sub panel -->
-             <div class="infoSubPanel">
-          <div class="subpanel-header">
-            <div class="subpanel-title">
-              <button id="backToSubPanel" class="btn-icon back-btn" style="position: relative;">
-                <i class="fa-solid fa-arrow-left"></i>
-              </button>
-              <strong>Main /</strong>
-              <span id="subPanelTitle">Sub Panel /</span>
-              <span id="subPanelWrapTitle" class="active">Info</span>
-            </div>
-            <div class="subpanel-actions">
-              <button id="toggleFullPanel1" class="btn-icon" aria-label="Maximize" data-bs-original-title="Maximize">
-                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="subpanel-body"> 
-            
-
-            <div class="parcel-info-mini mx-3">
-            <div class="pim-grid">
-              <div class="pim-item">
-                <label><i class="fa-solid fa-landmark"></i> District</label>
-                <span>Kallakurichi</span>
-              </div>
-              <div class="pim-item">
-                <label><i class="fa-solid fa-building-columns"></i> Taluk</label>
-                <span>Ulundurpet</span>
-              </div>
-              <div class="pim-item full">
-                <label><i class="fa-solid fa-tree-city"></i> Village</label>
-                <span>Patchapalayam</span>
-              </div>
-            </div>
-            <div class="pim-meta">
-              <div><i class="fa-solid fa-code-branch"></i> <span>LGD:</span> <strong>633666</strong> <small>(Rural)</small></div>
-              <div><i class="fa-solid fa-hashtag"></i> <span>Survey:</span> <strong>169</strong></div>
-              <div><i class="fa-solid fa-diagram-next"></i> <span>Sub Div:</span> <strong>4</strong></div>
-            </div>
-          </div>
 
  
-          <div id="assessmentDetails1" class="assessment-details">
+  
+            <!-- <h1 class="ls-title">Land Stack – Viewer</h1> -->
+            <p class="ls-subtitle mb-0">Unified Digital Land Registry System</p>
+          </div>
+          <img src="assets/img/tnlogo.png" class="ls-logo-right">
+        </div>
+      </div>
+      <!-- NAVIGATION -->
+      <nav class="ls-nav premium-nav navbar navbar-expand-lg">
+        <div class="container">
+          <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#lsNavMenu">
+          <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-center" id="lsNavMenu">
+             <span id="mobileCloseBtn">&times;</span> 
+            <ul class="navbar-nav ls-menu">
+              <li class="nav-item">
+                <a href="#home" class="nav-link active"><i class="bi bi-house-door-fill me-1"></i> Home</a>
+              </li>
+              <li class="nav-item">
+                <a href="#about" class="nav-link"><i class="bi bi-info-circle-fill me-1"></i> About</a>
+              </li>
+              <li class="nav-item">
+                <a href="#benefits" class="nav-link"><i class="bi bi-gem me-1"></i> Benefits</a>
+              </li>
+              <li class="nav-item">
+                <a href="#contact" class="nav-link"><i class="bi bi-envelope-fill me-1"></i> Contact</a>
+              </li>
+              <li class="nav-item">
+                <a href="#faq" class="nav-link"><i class="bi bi-question-circle-fill me-1"></i> FAQ</a>
+              </li>
 
-            <!-- <div class="left mb-2">
-                      <i class="fa-solid fa-building"></i>
-                      <span class="building-title">Building ID: 112</span>
-                    </div> -->
-
-                    <div class="details-header header-flex">
-                  <h6 class="mb-0"><i class="fa-solid fa-building"></i> Building ID: 112</h6> 
-                </div>
-
-                <div class="details-header1 header-flex">
-                  <h6><i class="fa-solid fa-file-invoice"></i> Assessment ID: A-201</h6>
-                </div>
-                <div class="assessment-details-grid">
-                  <div><strong>Old Door No</strong><span>23A</span></div>
-                  <div><strong>New Door No</strong><span>45B</span></div>
-                  <div><strong>Owner Name</strong><span>R. Kumar</span></div>
-                  <div><strong>Usage</strong><span>Residential</span></div>
-                  <div><strong>Plot Area</strong><span>2400 sqft</span></div>
-                  <div><strong>Build Area</strong><span>1600 sqft</span></div>
-                  <div><strong>Floor Count</strong><span>2</span></div>
-                  <div><strong>Half Year Tax (₹)</strong><input type="number" value="2500"></div>
-                  <div><strong>Demand (₹)</strong><span>12 000</span></div>
-                  <div><strong>Collection (₹)</strong><span>10 000</span></div>
-                  <div><strong>Balance (₹)</strong><span>2 000</span></div>
-                  <div><strong>SUC Demand</strong><span>300</span></div>
-                  <div><strong>SUC Collection</strong><span>250</span></div>
-                  <div><strong>SUC Balance</strong><span>50</span></div>
-                  <div><strong>Total (₹)</strong><span class="highlight">12 300</span></div>
-                </div>
-              </div>
-
-
+              <li class="nav-item">
+                <a href="#" id="loginBtn" class="nav-link login-btn"><i class="bi bi-box-arrow-in-right me-1"></i> Login</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" id="signUpBtn" style="color: #fff !important;" class="nav-link signup-btn"><i class="bi bi-person-plus-fill me-1"></i> Sign Up</a>
+              </li>
+            </ul>
           </div>
         </div>
-             <!-- 3rd sub panel -->
+      </nav>
+    </header>
+    <!-- Hero -->
+    <section id="home" class="ls-hero">
+      <div class="ls-hero-bg"></div>
+      <div class="container h-100 d-flex align-items-center">
+        <div class="row w-100 align-items-center">
+          <!-- Left Content -->
+          <div class="col-lg-6" data-aos="fade-up">
+            <h1 class="ls-hero-title">
+              Tamil Nadu Unified<br>
+              <span>Digital Land Registry System</span>
+            </h1>
+            <p class="ls-hero-sub">
+              Accurate land boundaries, verified ownership, transparent transactions — 
+              all brought together through the <strong>Land Stack Viewer</strong>.
+            </p>
+            <div class="ls-hero-badges">
+              <div class="badge-item">
+                <i class="bi bi-geo-alt-fill"></i>
+                District / Taluk / Village Lookup
+              </div>
+              <div class="badge-item">
+                <i class="bi bi-map"></i>
+                Cadastral Maps & Survey Boundaries
+              </div>
+              <div class="badge-item">
+                <i class="bi bi-layers"></i>
+                Thematic Layers & Facilities
+              </div>
+            </div>
+            <a href="#about" class="ls-hero-btn">
+            Explore Viewer <i class="bi bi-arrow-right-circle ms-1"></i>
+            </a>
+          </div>
+          <!-- Right Floating Card -->
+          <div class="col-lg-6 d-flex justify-content-center" data-aos="fade-left">
+            <div class="ls-hero-card">
+              <img src="assets/img/map.png" class="img-fluid rounded shadow" alt="">
+              <div class="ls-hero-card-footer">
+                <i class="bi bi-info-circle"></i> Live Parcel Preview from Land Stack – Viewer
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Down arrow -->
+      <div class="down-arrow">
+        <i class="bi bi-chevron-double-down"></i>
+      </div>
+    </section>
+    <!-- <section id="home" class="hero pt-0 pb-0">
+      <div data-aos="fade-up">
+        <img src="assets/img/banner.png" class="w-100" alt="">
+      </div>
+      <div class="down-arrow">
+        <i class="bi bi-chevron-double-down"></i>
+      </div>
+      </section> -->
+    <!-- About -->
+    <!-- About -->
+    <section id="about" class="py-5 bg-light">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="fw-bold text-primary txt-blue section-title">What is Land Stack?</h2>
+          <p class="text-muted fs-5">A next-generation digital framework under the Digital India Land Records Modernization Programme (DILRMP)</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <!-- Card 1 -->
+          <div class="col-md-4">
+            <div class="feature-card text-center p-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="icon-circle mx-auto mb-3">
+                <i class="bi bi-layers"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Unified Digital Platform</h5>
+              <p class="text-muted">Integrates fragmented ownership details, boundaries, and transaction histories into one accessible platform.</p>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="col-md-4">
+            <div class="feature-card text-center p-4" data-aos="fade-up" data-aos-delay="200">
+              <div class="icon-circle mx-auto mb-3">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Unique Land Identification</h5>
+              <p class="text-muted">Each land parcel is assigned a unique ID to ensure transparency and accuracy in ownership records.</p>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="col-md-4">
+            <div class="feature-card text-center p-4" data-aos="fade-up" data-aos-delay="300">
+              <div class="icon-circle mx-auto mb-3">
+                <i class="bi bi-lightning-charge"></i>
+              </div>
+              <h5 class="fw-bold mb-2">Transparency & Efficiency</h5>
+              <p class="text-muted">Simplifies access for farmers, developers, and investors through digitized and verified land data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Benefits -->
+    <section id="benefits" class="bg-light py-5 position-relative">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="fw-bold text-primary txt-blue section-title">Key Benefits</h2>
+        </div>
+        <div class="timeline">
+          <!-- Benefit 1 (left) -->
+          <div class="timeline-item left" data-aos="fade-right">
+            <div class="timeline-icon"><i class="bi bi-shield-check"></i></div>
+            <div class="timeline-content">
+              <h5>Reduced Disputes</h5>
+              <p>Accurate land data minimizes property-related disputes. Ensures fair ownership records across states.</p>
+            </div>
+          </div>
+          <!-- Benefit 2 (right) -->
+          <div class="timeline-item right" data-aos="fade-left" data-aos-delay="100">
+            <div class="timeline-icon"><i class="bi bi-bank"></i></div>
+            <div class="timeline-content">
+              <h5>Improved Credit Access</h5>
+              <p>Verified land records help farmers obtain loans and insurance easily, promoting financial inclusion.</p>
+            </div>
+          </div>
+          <!-- Benefit 3 (left) -->
+          <div class="timeline-item left" data-aos="fade-right" data-aos-delay="200">
+            <div class="timeline-icon"><i class="bi bi-building"></i></div>
+            <div class="timeline-content">
+              <h5>Enhanced Investment</h5>
+              <p>Boosts investor confidence with accessible, transparent property data for smarter decisions.</p>
+            </div>
+          </div>
+          <!-- Benefit 4 (right) -->
+          <div class="timeline-item right" data-aos="fade-left" data-aos-delay="300">
+            <div class="timeline-icon"><i class="bi bi-people"></i></div>
+            <div class="timeline-content">
+              <h5>Citizen Empowerment</h5>
+              <p>Ensures citizens’ ownership rights and prevents tampering of official land records.</p>
+            </div>
+          </div>
+          <!-- Benefit 5 (left) -->
+          <div class="timeline-item left" data-aos="fade-right" data-aos-delay="400">
+            <div class="timeline-icon"><i class="bi bi-graph-up"></i></div>
+            <div class="timeline-content">
+              <h5>Data-Driven Planning</h5>
+              <p>Administrators can plan infrastructure and services effectively using digitized land data.</p>
+            </div>
+          </div>
+          <!-- Benefit 6 (right) -->
+          <div class="timeline-item right" data-aos="fade-left" data-aos-delay="500">
+            <div class="timeline-icon"><i class="bi bi-speedometer2"></i></div>
+            <div class="timeline-content">
+              <h5>Faster Transactions</h5>
+              <p>Digital verification speeds up land transactions, saving time for citizens and investors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section id="faq" class="bg-light py-5 position-relative">
+      <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="fw-bold text-primary txt-blue section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="accordion" id="faqAccordion">
+
+          <!-- FAQ 1 -->
+          <div class="accordion-item" data-aos="fade-up">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fq1">
+                What is Land Stack?
+              </button>
+            </h2>
+            <div id="fq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Land Stack is a unified digital platform that integrates land records, survey details, 
+                GIS maps, and ownership information for transparent land management.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <!-- <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq2">
+                How can I search for land parcel details?
+              </button>
+            </h2>
+            <div id="fq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                You can search using District, Taluk, Village, Survey Number, and Patta Number on the Land Stack Viewer.
+              </div>
+            </div>
+          </div> -->
+
+          <!-- FAQ 3 -->
+          <!-- <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq3">
+                Are the map boundaries accurate?
+              </button>
+            </h2>
+            <div id="fq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes, cadastral boundaries are derived from the official FMB (Field Measurement Book) and 
+                verified survey data, ensuring high accuracy.
+              </div>
+            </div>
+          </div> -->
+
+          <!-- FAQ 4 -->
+          <!-- <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq4">
+                Can I download survey or property documents?
+              </button>
+            </h2>
+            <div id="fq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes, depending on district availability, users can download survey sketches, property details, 
+                and related reports.
+              </div>
+            </div>
+          </div> -->
+
+          <!-- FAQ 5 -->
+          <!-- <div class="accordion-item" data-aos="fade-up" data-aos-delay="400">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq5">
+                Is my data secure on the Land Stack platform?
+              </button>
+            </h2>
+            <div id="fq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes, the platform uses government-grade encryption and follows strict cybersecurity protocols 
+                to protect user data.
+              </div>
+            </div>
+          </div> -->
+
+          <!-- FAQ 6 -->
+          <!-- <div class="accordion-item" data-aos="fade-up" data-aos-delay="500">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fq6">
+                Whom should I contact for help or support?
+              </button>
+            </h2>
+            <div id="fq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                For support, email: <b>support@landstack.gov.in</b> or use the helpline number on the official website.
+              </div>
+            </div>
+          </div> -->
 
         </div>
-    </div>
-    <!-- Pulse marker to indicate current location (center of map by default) -->
-    <!-- <div id="pulseMarker" class="pulse" style="display:none; left:50%; top:50%; transform:translate(-50%,-50%);"></div> -->
-    <a href="https://tngis.tn.gov.in/" class="logo-gis" title="TNGIS" target="_blank"><img class="layer-btns"
-            src="assets/img/gis-logo-white.png" id="tngisLogo" alt="TNGIS-logo" srcset=""></a>
-    <!-- Lat Lon display -->
-    <div class="latlon-bar" id="latlon">Lat: 11.446668, Lon: 77.982955</div>
-    </div>
-    <!-- Footer small -->
-    <!-- <footer style="position:fixed; right:0; bottom:0; left:0; text-align:center; z-index:1200; font-size:12px; color:#fff; background:linear-gradient(90deg,#0b1333, #0f1a47); padding:6px 8px">© Tamil Nilam - Prototype • Designed by You</footer> -->
-    <footer class="app-footer py-0" id="appFooter">
-        <div class="footer-inner container-fluid">
-            <div class="footer-left">
-                <img src="assets/img/tnega-blue-logo.png" alt="TNGIS Logo" class="footer-logo">
-                <span class="footer-text">
-                    <strong>TNGIS</strong> | Owned & Supported by Survey & Settlement Dept & IGR – GoTN
-                    • Designed & Developed by <strong>TNeGA</strong>
-                    • <a href="javascript:void(0)" class="disclaimer-link">Disclaimer</a> | © Land Stack – Viewer
-                </span>
+      </div>
+    </section>
+
+
+    <footer class="footer-section py-5 text-white">
+      <div class="container">
+        <div class="row align-items-center mb-4">
+          <!-- Footer Logo / Brand -->
+          <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+            <h4 class="fw-bold text-white">Land Stack - Viewer</h4>
+            <p class="mb-0">Empowering citizens, investors, and farmers through the Land Stack Initiative.</p>
+          </div>
+          <!-- Social Links -->
+          <div class="col-md-4 text-center mb-3 mb-md-0">
+            <div class="social-links d-flex justify-content-center gap-3">
+              <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
             </div>
-            <div class="footer-right">
-                <span><i class="fa-solid fa-user-group me-1"></i> Unique Users (IP): <strong id="total_visitors">15,161</strong></span>
-                <span class="divider">|</span>
-                <span><i class="fa-solid fa-signal me-1"></i> Online: <strong class="text-success" id="online_viewer">62</strong></span>
-            </div>
+          </div>
+          <!-- Visitor Count -->
+          <div class="col-md-4 text-center text-md-end">
+            <p class="mb-1">
+              <span><i class="bi bi-eye me-1"></i> Total Visitors Count: <span id="visitorCount">25438</span></span>
+              <span><i class="bi bi-people-fill"></i> Current Users: <span id="visitorCount">1532</span></span>
+            </p>
+            <p class="mb-0">© <span id="year"></span> Land Stack - Viewer | All Rights Reserved</p>
+          </div>
         </div>
+        <!-- Optional Bottom Divider -->
+        <div class="footer-bottom text-center pt-3 mt-3 border-top border-white-25">
+          <small>Designed and Developed by <img src="assets/img/gis-logo.png" alt="" style="width: 35px;"></small>
+        </div>
+      </div>
     </footer>
-    <!-- === Mobile Bottom Floating Dock === -->
-    <div class="mobile-dock d-lg-none">
-        <button class="btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasPersonalize"><i
-                class="fa-solid fa-sliders"></i></button>
-        <button class="btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLayers"><i
-                class="fa-solid fa-layer-group"></i></button>
-        <button class="btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasFilter"><i
-                class="fa-solid fa-filter"></i></button>
-        <button class="btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasUser"><i
-                class="fa-solid fa-user"></i></button>
-    </div>
-    <!-- === Offcanvas: user profile === -->
-    <div class="offcanvas offcanvas-bottom sheet-offcanvas" id="offcanvasUser" tabindex="-1" data-bs-scroll="true"
-        data-bs-backdrop="false" aria-labelledby="offcanvasUserLabel">
-        <!-- decorative handle (optional) -->
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="offcanvas-header sheet-header">
-            <h6 class="offcanvas-title" id="offcanvasUserLabel">
-                <i class="fa-solid fa-map-location-dot me-1"></i> User Profile
-            </h6>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-        </div>
-        <div class="offcanvas-body sheet-body">
-            <div class="user-panel">
-                <!-- Profile Card -->
-                <div class="user-card mb-3">
-                    <div class="user-avatar">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-                    <div class="user-details">
-                        <div class="user-name">Guest User</div>
-                        <div class="user-sub">Not logged in</div>
-                    </div>
-                    <button class="btn btn-outline-primary btn-sm ms-auto">Login</button>
-                </div>
-                <!-- Action List -->
-                <div class="user-actions">
-                    <button class="user-action-btn">
-                        <i class="fa-solid fa-gear"></i>
-                        <span>Settings</span>
-                        <i class="fa-solid fa-chevron-right ms-auto"></i>
-                    </button>
-                    <button class="user-action-btn">
-                        <i class="fa-solid fa-info-circle"></i>
-                        <span>About</span>
-                        <i class="fa-solid fa-chevron-right ms-auto"></i>
-                    </button>
-                    <button class="user-action-btn">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <span>Logout</span>
-                        <i class="fa-solid fa-chevron-right ms-auto"></i>
-                    </button>
-                </div>
-                <!-- Footer -->
-                <div class="user-footer text-center mt-3 small text-muted">
-                    <i class="fa-regular fa-copyright"></i> Tamil Nilam v2.0 | TN Gov © 2025
-                </div>
+    <button id="backToTop"><i class="bi bi-arrow-up-short"></i></button>
+    <!-- Screen Readers Modal -->
+    <div class="modal fade screenReader" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg modal-dialog-centered">
+        <!-- enlarged width -->
+        <div class="modal-content shadow-lg border-0 rounded-3">
+          <div class="modal-header bg-primary text-white">
+            <h1 class="modal-title fs-5 d-flex align-items-center" id="exampleModalLabel">
+              <i class="bi bi-headphones me-2"></i> Screen Readers
+            </h1>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Section 1 -->
+            <div class="mb-4">
+              <h5 class="fw-bold text-primary"><i class="bi bi-info-circle me-2"></i>Information Related to Screen Readers</h5>
+              <p class="text-muted mb-2">The following screen readers can be used by visually impaired users to access this website efficiently.</p>
             </div>
-        </div>
-    </div>
-    <!-- === Offcanvas: UI Personalize (static clone of desktop Personalize) === -->
-    <div class="offcanvas offcanvas-bottom sheet-offcanvas" tabindex="-1" id="offcanvasPersonalize"
-        data-bs-scroll="true" data-bs-backdrop="false" aria-labelledby="offcanvasPersonalizeLabel">
-        <!-- decorative handle (optional) -->
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="offcanvas-header sheet-header">
-            <h6 class="offcanvas-title" id="offcanvasPersonalizeLabel"><i class="fa-solid fa-sliders me-1"></i> UI
-                Personalize</h6>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body sheet-body">
-            <!-- Tabs (Fonts / Colors / Layout) -->
-            <ul class="nav nav-tabs px-0 pt-0" id="personalizeTabsMobile" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="fonts-tab-mobile" data-bs-toggle="tab"
-                        data-bs-target="#fonts-mobile" type="button" role="tab">
-                        <i class="fa-solid fa-font me-1"></i> Fonts
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="colors-tab-mobile" data-bs-toggle="tab" data-bs-target="#colors-mobile"
-                        type="button" role="tab">
-                        <i class="fa-solid fa-palette me-1"></i> Colors
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="layout-tab-mobile" data-bs-toggle="tab" data-bs-target="#layout-mobile"
-                        type="button" role="tab">
-                        <i class="fa-solid fa-table-columns me-1"></i> Layout
-                    </button>
-                </li>
-            </ul>
-            <div class="tab-content pt-3" id="personalizeContentMobile">
-                <!-- Fonts Tab -->
-                <div class="tab-pane fade show active" id="fonts-mobile" role="tabpanel"
-                    aria-labelledby="fonts-tab-mobile">
-                    <ul class="list-unstyled mb-2 font-list">
-                        <li class="font-option" data-font="'Poppins', 'Noto Sans Tamil', sans-serif"
-                            style="cursor:pointer;padding:8px;">
-                            <div class="font-preview" style="font-family:'Poppins','Noto Sans Tamil',sans-serif;">
-                                <div class="font-name">Poppins + Noto Sans Tamil</div>
-                                <div class="font-sample">Aa Bb Cc தமிழ்</div>
-                            </div>
-                        </li>
-                        <li class="font-option" data-font="'Inter','Noto Sans Tamil',sans-serif"
-                            style="cursor:pointer;padding:8px;">
-                            <div class="font-preview" style="font-family:'Inter','Noto Sans Tamil',sans-serif;">
-                                <div class="font-name">Inter + Noto Sans Tamil</div>
-                                <div class="font-sample">Aa Bb Cc தமிழ்</div>
-                            </div>
-                        </li>
-                        <li class="font-option" data-font="'Roboto','Noto Sans Tamil',sans-serif"
-                            style="cursor:pointer;padding:8px;">
-                            <div class="font-preview" style="font-family:'Roboto','Noto Sans Tamil',sans-serif;">
-                                <div class="font-name">Roboto + Noto Sans Tamil</div>
-                                <div class="font-sample">Aa Bb Cc தமிழ்</div>
-                            </div>
-                        </li>
-                    </ul>
-                    <button class="btn btn-sm btn-outline-secondary w-100" id="resetFontMobile"><i
-                            class="fa-solid fa-rotate-left me-1"></i> Reset Font</button>
-                </div>
-                <!-- Colors Tab -->
-                <div class="tab-pane fade" id="colors-mobile" role="tabpanel" aria-labelledby="colors-tab-mobile">
-                    <ul class="list-unstyled mb-2 theme-list">
-                        <li class="theme-option" data-theme="default"
-                            style="cursor:pointer;padding:8px;display:flex;align-items:center;gap:10px">
-                            <span class="theme-swatch"
-                                style="background:#2f4cc1;width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,0.08)"></span>
-                            Classic Blue
-                        </li>
-                        <li class="theme-option" data-theme="green"
-                            style="cursor:pointer;padding:8px;display:flex;align-items:center;gap:10px">
-                            <span class="theme-swatch"
-                                style="background:#008f5d;width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,0.08)"></span>
-                            Emerald Green
-                        </li>
-                        <li class="theme-option" data-theme="purple"
-                            style="cursor:pointer;padding:8px;display:flex;align-items:center;gap:10px">
-                            <span class="theme-swatch"
-                                style="background:#6b46c1;width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,0.08)"></span>
-                            Royal Purple
-                        </li>
-                    </ul>
-                    <input type="color" id="themePickerMobile" style="display:none;">
-                    <div class="d-flex gap-2">
-                        <!-- optional custom theme trigger (hidden by default) -->
-                        <button class="btn btn-sm btn-outline-secondary w-100" id="customThemeMobile"
-                            style="display:none"><i class="fa-solid fa-sliders me-1"></i> Custom Color</button>
-                        <button class="btn btn-sm btn-outline-danger w-100" id="resetThemeMobile"><i
-                                class="fa-solid fa-rotate-left me-1"></i> Reset Theme</button>
-                    </div>
-                </div>
-                <!-- Layout Tab -->
-                <div class="tab-pane fade" id="layout-mobile" role="tabpanel" aria-labelledby="layout-tab-mobile">
-                    <ul class="list-unstyled mb-2 layout-list">
-                        <li class="layout-option active" data-layout="normal"
-                            style="cursor:pointer;padding:8px;display:flex;align-items:center;gap:10px">
-                            <i class="fa-solid fa-expand me-2 text-primary"></i> Normal Layout
-                        </li>
-                        <li class="layout-option" data-layout="boxed"
-                            style="cursor:pointer;padding:8px;display:flex;align-items:center;gap:10px">
-                            <i class="fa-solid fa-square me-2 text-primary"></i> Boxed Layout
-                        </li>
-                    </ul>
-                    <button class="btn btn-sm btn-outline-secondary w-100" id="resetLayoutMobile"><i
-                            class="fa-solid fa-rotate-left me-1"></i> Reset to Default</button>
-                </div>
+            <!-- Table -->
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th><i class="bi bi-app-indicator me-1"></i>Screen Reader</th>
+                    <th><i class="bi bi-globe me-1"></i>Website</th>
+                    <th><i class="bi bi-tag me-1"></i>License</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Screen Access For All (SAFA)</td>
+                    <td><a href="http://www.nabdelhi.org/NAB_SAFA.htm" target="_blank">nabdelhi.org/NAB_SAFA.htm</a></td>
+                    <td>Free</td>
+                  </tr>
+                  <tr>
+                    <td>Non Visual Desktop Access (NVDA)</td>
+                    <td><a href="http://www.nvda-project.org/" target="_blank">nvda-project.org</a></td>
+                    <td>Free</td>
+                  </tr>
+                  <tr>
+                    <td>System Access To Go</td>
+                    <td><a href="http://www.satogo.com/" target="_blank">satogo.com</a></td>
+                    <td>Free</td>
+                  </tr>
+                  <tr>
+                    <td>Thunder</td>
+                    <td><a href="http://www.nabdelhi.org/NAB_SAFA.htm" target="_blank">nabdelhi.org/NAB_SAFA.htm</a></td>
+                    <td>Free</td>
+                  </tr>
+                  <tr>
+                    <td>WebAnywhere</td>
+                    <td><a href="http://webanywhere.cs.washington.edu/wa.php" target="_blank">webanywhere.cs.washington.edu</a></td>
+                    <td>Free</td>
+                  </tr>
+                  <tr>
+                    <td>Hal</td>
+                    <td><a href="http://www.yourdolphin.co.uk/productdetail.asp?id=5" target="_blank">yourdolphin.co.uk</a></td>
+                    <td>Commercial</td>
+                  </tr>
+                  <tr>
+                    <td>JAWS</td>
+                    <td><a href="http://www.freedomscientific.com/jaws-hq.asp" target="_blank">freedomscientific.com</a></td>
+                    <td>Commercial</td>
+                  </tr>
+                  <tr>
+                    <td>Supernova</td>
+                    <td><a href="http://www.yourdolphin.co.uk/productdetail.asp?id=1" target="_blank">yourdolphin.co.uk</a></td>
+                    <td>Commercial</td>
+                  </tr>
+                  <tr>
+                    <td>Window-Eyes</td>
+                    <td><a href="http://www.gwmicro.com/Window-Eyes/" target="_blank">gwmicro.com</a></td>
+                    <td>Commercial</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-        </div>
-    </div>
-    <!-- === Offcanvas: Layers & Tools (static clone of web Layers panel) === -->
-    <div class="offcanvas offcanvas-bottom sheet-offcanvas" tabindex="-1" id="offcanvasLayers" data-bs-scroll="true"
-        data-bs-backdrop="false" aria-labelledby="offcanvasLayersLabel">
-        <!-- Drag Handle -->
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="offcanvas-header sheet-header">
-            <h6 class="offcanvas-title" id="offcanvasLayersLabel"><i class="fa-solid fa-layer-group me-1"></i> Layers &
-                Tools</h6>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body sheet-body">
-            <div class="panel-body">
-                <!-- === Category Tabs === -->
-                <div class="basemap-toggle mb-3 d-flex gap-2 justify-content-between">
-                    <button class="basemap-btn active w-100" data-section="basemaps">
-                        <i class="fa-solid fa-map me-1"></i> Basemaps
-                    </button>
-                    <button class="basemap-btn w-100" data-section="thematic">
-                        <i class="fa-solid fa-layer-group me-1"></i> Thematic Maps
-                    </button>
-                    <button class="basemap-btn w-100" data-section="layers">
-                        <i class="fa-solid fa-vector-square me-1"></i> Layers
-                    </button>
-                </div>
-                <!-- === SECTION: BASEMAPS === -->
-                <div id="section-basemaps" class="layer-section">
-                    <label class="form-label small mb-2">Available Basemaps</label>
-                    <div class="grid-basemaps classy-basemaps">
-                        <button class="base-card active" onclick="changeBasemap('basemap', 'satellite')">
-                            <div class="icon-wrap"><i class="fa-solid fa-globe"></i></div>
-                            <span>Satellite</span>
-                        </button>
-                        <button class="base-card" onclick="changeBasemap('basemap', 'terrain')">
-                            <div class="icon-wrap"><i class="fa-solid fa-mountain"></i></div>
-                            <span>Terrain</span>
-                        </button>
-                        <button class="base-card" onclick="changeBasemap('basemap', 'kanchidrone')">
-                            <div class="icon-wrap"><i class="fa-solid fa-plane-up"></i></div>
-                            <span>Drone</span>
-                        </button>
-                        <button class="base-card" onclick="changeBasemap('basemap', 'nomap')">
-                            <div class="icon-wrap"><i class="fa-solid fa-ban"></i></div>
-                            <span>No Map</span>
-                        </button>
-                    </div>
-                </div>
-                <!-- === SECTION: THEMATIC MAPS === -->
-                <div id="section-thematic" class="layer-section d-none">
-                    <label class="form-label small mb-2">Thematic Maps</label>
-                    <div class="accordion" id="themeAccordion"></div>
-                    <!-- End accordion -->
-                </div>
-                <!-- === SECTION: LAYERS === -->
-                <div id="section-layers" class="layer-section d-none">
-                    <label class="form-label small mb-2">Map Layers</label>
-                    <div class="accordion" id="layerAccordion">
-                        <!-- Administrative Boundary -->
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
-                                    data-bs-target="#adminLayers">
-                                    Administrative Boundary
-                                </button>
-                            </h2>
-                            <div id="adminLayers" class="accordion-collapse collapse" data-bs-parent="#layerAccordion">
-                                <div class="accordion-body">
-                                    <div class="layer-list">
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="stateLayer">
-                                            <label for="stateLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-flag"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">State Boundary</div>
-                                                    <div class="layer-desc">Overall boundary line of Tamil Nadu</div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="districtLayer">
-                                            <label for="districtLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-vector-square"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">District Boundary</div>
-                                                    <div class="layer-desc">24 districts administrative layer</div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="talukLayer">
-                                            <label for="talukLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-map"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">Taluk Boundary</div>
-                                                    <div class="layer-desc">Detailed sub-divisions within districts
-                                                    </div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- CRZ Affected -->
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
-                                    data-bs-target="#crzLayers">
-                                    CRZ Affected Area
-                                </button>
-                            </h2>
-                            <div id="crzLayers" class="accordion-collapse collapse" data-bs-parent="#layerAccordion">
-                                <div class="accordion-body">
-                                    <div class="layer-list">
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="stateLayer">
-                                            <label for="stateLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-flag"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">State Boundary</div>
-                                                    <div class="layer-desc">Overall boundary line of Tamil Nadu</div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="districtLayer">
-                                            <label for="districtLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-vector-square"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">District Boundary</div>
-                                                    <div class="layer-desc">24 districts administrative layer</div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Other Land Data -->
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
-                                    data-bs-target="#landLayers">
-                                    Other Land Data
-                                </button>
-                            </h2>
-                            <div id="landLayers" class="accordion-collapse collapse" data-bs-parent="#layerAccordion">
-                                <div class="accordion-body">
-                                    <div class="layer-list">
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="stateLayer">
-                                            <label for="stateLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-flag"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">State Boundary</div>
-                                                    <div class="layer-desc">Overall boundary line of Tamil Nadu</div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="districtLayer">
-                                            <label for="districtLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-vector-square"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">District Boundary</div>
-                                                    <div class="layer-desc">24 districts administrative layer</div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="talukLayer">
-                                            <label for="talukLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-map"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">Taluk Boundary</div>
-                                                    <div class="layer-desc">Detailed sub-divisions within districts
-                                                    </div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="districtLayer">
-                                            <label for="districtLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-vector-square"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">District Boundary</div>
-                                                    <div class="layer-desc">24 districts administrative layer</div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="talukLayer">
-                                            <label for="talukLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-map"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">Taluk Boundary</div>
-                                                    <div class="layer-desc">Detailed sub-divisions within districts
-                                                    </div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Transport Infrastructure -->
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
-                                    data-bs-target="#transportLayers">
-                                    Transport Infrastructure
-                                </button>
-                            </h2>
-                            <div id="transportLayers" class="accordion-collapse collapse"
-                                data-bs-parent="#layerAccordion">
-                                <div class="accordion-body">
-                                    <div class="layer-list">
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="stateLayer">
-                                            <label for="stateLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-flag"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">State Boundary</div>
-                                                    <div class="layer-desc">Overall boundary line of Tamil Nadu</div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="districtLayer">
-                                            <label for="districtLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-vector-square"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">District Boundary</div>
-                                                    <div class="layer-desc">24 districts administrative layer</div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Utilities -->
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
-                                    data-bs-target="#utilityLayers">
-                                    Utilities
-                                </button>
-                            </h2>
-                            <div id="utilityLayers" class="accordion-collapse collapse"
-                                data-bs-parent="#layerAccordion">
-                                <div class="accordion-body">
-                                    <div class="layer-list">
-                                        <div class="layer-item">
-                                            <input type="checkbox" class="layer-check" id="stateLayer">
-                                            <label for="stateLayer">
-                                                <div class="layer-icon"><i class="fa-solid fa-flag"></i></div>
-                                                <div class="layer-info">
-                                                    <div class="layer-title">State Boundary</div>
-                                                    <div class="layer-desc">Overall boundary line of Tamil Nadu</div>
-                                                </div>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <!-- Section 2 -->
+            <div class="mb-4">
+              <h5 class="fw-bold text-primary"><i class="bi bi-person-hearts me-2"></i>About Screen Reader Access</h5>
+              <p class="text-muted mb-2">
+                Screen Reader Access enables people with visual impairments to access websites using assistive technologies such as screen readers.
+                This feature ensures inclusivity and accessibility for all users.
+              </p>
             </div>
+            <!-- Section 3 -->
+            <div class="mb-4">
+              <h5 class="fw-bold text-primary"><i class="bi bi-gear me-2"></i>Steps to Enable Screen Reader</h5>
+              <ol class="text-muted">
+                <li>Download the preferred screen reader software from the link provided above.</li>
+                <li>Run the executable file after download.</li>
+                <li>The screen reader will activate automatically upon installation.</li>
+                <li>You can configure it to launch automatically during Windows startup.</li>
+              </ol>
+            </div>
+            <!-- Section 4 -->
+            <div>
+              <h5 class="fw-bold text-primary"><i class="bi bi-keyboard me-2"></i>Control Keys</h5>
+              <ul class="list-unstyled text-muted ms-3">
+                <li><i class="bi bi-stop-circle me-2 text-danger"></i><b>Ctrl</b> — Stop the audio.</li>
+                <li><i class="bi bi-pause-circle me-2 text-warning"></i><b>Shift</b> — Pause the audio.</li>
+                <li><i class="bi bi-play-circle me-2 text-success"></i><b>Insert</b> — Restart the audio.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i> Close
+            </button>
+          </div>
         </div>
+      </div>
     </div>
-    <!-- === Offcanvas: Filter (static clone of web Filter panel) === -->
-    <div class="offcanvas offcanvas-bottom sheet-offcanvas" tabindex="-1" id="offcanvasFilter" data-bs-scroll="true"
-        data-bs-backdrop="false" aria-labelledby="offcanvasFilterLabel">
-        <!-- Drag Handle -->
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="offcanvas-header sheet-header">
-            <h6 class="offcanvas-title" id="offcanvasFilterLabel"><i class="fa-solid fa-filter me-1"></i> Filter</h6>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body sheet-body">
-
-        </div>
-    </div>
-    <!-- === Offcanvas: Land Parcel Info (Optimized for mobile, no horizontal scroll) === -->
-    <div class="offcanvas offcanvas-bottom sheet-offcanvas" tabindex="-1" id="offcanvasParcel" data-bs-scroll="true"
-        data-bs-backdrop="false" aria-labelledby="offcanvasParcelLabel">
-        <!-- Drag Handle -->
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="offcanvas-header sheet-header">
-            <h6 class="offcanvas-title" id="offcanvasParcelLabel">
-                <i class="fa-solid fa-map-location-dot me-1"></i> Land Parcel Information
-            </h6>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <!-- <div class="offcanvas-body sheet-body px-3 py-2" id="parcelInfoBodyMobile" style="overflow-x:hidden;">
-        
+    <!-- login -->
+    <!-- Login Modal -->
+    <!-- Login Modal -->
+    <div class="modal-login" id="loginModal">
+     <!--  <div class="modal-content-login">
+        <span class="close-login">&times;</span>
+        <h3 class="text-center mb-3">Login</h3>
+        <p class="text-center text-muted mb-4">Sign in to your account</p>
+        <form id="loginForm">
+          <div class="mb-3 input-group-lg position-relative">
+            <span class="input-icon"><i class="bi bi-person-fill"></i></span>
+            <input type="text" class="form-control form-control-lg ps-5" placeholder="Username" required>
+          </div>
+          <div class="mb-3 input-group-lg position-relative">
+            <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required id="passwordInput">
+            <span class="eye-icon" id="togglePassword"><i class="bi bi-eye"></i></span>
+          </div>
+          <div class="mb-3 d-flex align-items-center gap-2 captcha-wrapper">
+            <input type="text" class="form-control" placeholder="Enter CAPTCHA" required>
+            <div class="captcha-box" id="captchaText"></div>
+            <i class="bi bi-arrow-clockwise refresh-captcha" title="Refresh CAPTCHA"></i>
+          </div>
+          <button type="submit" class="sbtbtn btn btn-primary w-100 btn-lg d-flex align-items-center justify-content-center gap-2 mb-3">
+          <i class="bi bi-box-arrow-in-right"></i> Login
+          </button>
+        </form>
+        <div class="text-center text-muted mb-3">or</div>
+        <button type="button" class="btn btn-outline-danger w-100 btn-lg d-flex align-items-center justify-content-center gap-2 google-btn">
+        <i class="bi bi-google"></i> Login with Google
+        </button>
       </div> -->
 
-        <div class="offcanvas-body sheet-body" id="parcelInfoBodyMobile"></div>
+      <div class="modal-content-login">
 
-    </div>
-    <!-- all HTML above -->
+    <!-- Close Button -->
+    <span class="close-login">&times;</span>
 
-    <!-- bookmark details modal -->
-    <div class="bm-modal-overlay" id="bmModal">
-        <div class="bm-modal">
+    <!-- Tabs -->
+    <div class="login-tabs">
+    <button class="login-tab active" data-tab="officials">
+        <i class="bi bi-shield-lock me-2"></i> Officials Login
+    </button>
 
-            <!-- HEADER -->
-            <div class="bm-modal-header">
-            <div class="bm-modal-icon"><i class="fa-solid fa-bookmark"></i></div>
-            <div>
-                <h4 id="bmTitle">Bookmark Details</h4>
-                <div id="bmCoords" class="bm-coords">12.853568, 79.687258</div>
+    <button class="login-tab " data-tab="public">
+        <i class="bi bi-people-fill me-2"></i> Public Login
+    </button>
+</div>
+
+
+    <!-- ===========================
+         OFFICIALS LOGIN (YOUR ORIGINAL CODE)
+         =========================== -->
+    <div class="login-pane active" id="officialsLoginPane">
+
+        <h3 class="text-center mb-3">Login</h3>
+        <p class="text-center text-muted mb-4">Sign in to your account</p>
+
+        <form id="loginForm">
+            <div class="mb-3 input-group-lg position-relative">
+                <span class="input-icon"><i class="bi bi-person-fill"></i></span>
+                <input type="text" class="form-control form-control-lg ps-5" placeholder="Username" required>
             </div>
-            <button class="bm-modal-close" id="closeBmModal">
-                <i class="fa-solid fa-xmark"></i>
+
+            <div class="mb-3 input-group-lg position-relative">
+                <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required id="passwordInput">
+                <span class="eye-icon" id="togglePassword"><i class="bi bi-eye"></i></span>
+            </div>
+
+            <div class="mb-3 d-flex align-items-center gap-2 captcha-wrapper">
+                <input type="text" class="form-control" placeholder="Enter CAPTCHA" required>
+                <div class="captcha-box" id="captchaText">4N6HZ4</div>
+                <i class="bi bi-arrow-clockwise refresh-captcha" title="Refresh CAPTCHA"></i>
+            </div>
+
+            <button type="submit" class="sbtbtn btn btn-primary w-100 btn-lg d-flex align-items-center justify-content-center gap-2 mb-3">
+                <i class="bi bi-box-arrow-in-right"></i> Login
             </button>
-            </div>
+        </form>
 
-            <!-- ACCORDION WRAPPER -->
-            <div class="bm-accordion" id="bmAccordion">
+        
 
-            <!-- Accordion Items (Dynamic Content) -->
-            </div>
-
-        </div>
     </div>
 
-    <!-- bookmark details modal -->
+    <!-- ===========================
+         PUBLIC LOGIN (NEW DUPLICATED BLOCK)
+         =========================== -->
+    <div class="login-pane" id="publicLoginPane">
 
-    <!-- tour -->
+        <h3 class="text-center mb-3">Public Login</h3>
+        <p class="text-center text-muted mb-4">Access land information services</p>
 
-    <div id="tourOverlay" class="tour-overlay hidden">
-        <div class="tour-highlight"></div>
+        <form id="publicLoginForm">
 
-        <!-- Welcome Screen -->
-        <div class="tour-content" id="tourCard">
-            <div id="tourWelcome" class="tour-welcome text-center">
-                <i class="fa-solid fa-compass fa-2x text-primary mb-2"></i>
-                <h5 class="fw-bold text-primary mb-2">Welcome to Tamil Nilam!</h5>
-                <p class="text-secondary mb-3">
-                    Let’s explore Tamil Nilam’s key features together.
-                </p>
-                <button id="tourStart" class="btn btn-primary px-4"><i class="fa-solid fa-play me-2"></i> Let’s
-                    Explore</button>
+            <div class="mb-3 input-group-lg position-relative">
+                <span class="input-icon"><i class="bi bi-envelope-fill"></i></span>
+                <input type="text" class="form-control form-control-lg ps-5" placeholder="Enter Email" required>
             </div>
 
-            <!-- Step Card -->
-            <div id="tourSteps" class="tour-steps d-none">
-                <div class="tour-header d-flex justify-content-between align-items-center">
-                    <span id="tourTitle" class="fw-bold text-primary">Header Menu</span>
-                    <small id="tourProgress" class="text-muted">Step 1 of 3</small>
-                </div>
-                <p id="tourDescription" class="text-secondary small mb-3">
-                    Access Tamil Nilam controls, tools, and navigation here.
-                </p>
+            <div class="mb-3 input-group-lg position-relative">
+            <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required="" id="signPassword">
+            <span class="eye-icon" id="toggleSignPassword"><i class="bi bi-eye"></i></span>
+          </div>
 
-                <div class="tour-controls d-flex justify-content-between gap-2">
-                    <button id="tourPrev" class="btn btn-outline-primary btn-sm"><i
-                            class="fa-solid fa-arrow-left me-1"></i> Previous</button>
-                    <div class="d-flex gap-2">
-                        <button id="tourSkip" class="btn btn-outline-danger btn-sm"><i
-                                class="fa-solid fa-xmark me-1"></i> Skip</button>
-                        <button id="tourNext" class="btn btn-primary btn-sm">Next <i
-                                class="fa-solid fa-arrow-right ms-1"></i></button>
-                    </div>
-                </div>
+           <!--  <button type="button" class="btn btn-primary w-100 btn-lg mb-3" id="getOtpBtn">
+                <i class="bi bi-chat-left-dots"></i> Get OTP
+            </button> -->
 
-
-                <div id="tourArrow" class="tour-arrow"></div>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- tour -->
-
-    <!-- Legend Modal (Bottom Positioned) -->
-    
-
-    <div id="LegendDrawer" class="bookmarks-drawer">
-        <div class="drawer-header">
-            <div class="legend-title">
-                <i class="fa-solid fa-bookmark me-2"></i> Legend
-            </div>
-            <button id="closeLegend" class="btn-icon">
-                <i class="fa-solid fa-xmark"></i>
+            <button type="submit" class="sbtbtn btn btn-success w-100 btn-lg d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-box-arrow-in-right"></i> Login
             </button>
-        </div>
+        </form>
 
-        <div class="drawer-body">
-            <div class="bookmark-grid" id="legendItems"></div>
-        </div>
-    </div>
+        <div class="text-center text-muted mb-3">or</div>
 
-    <div id="pdfModal" class="pdf-modal">
-        <div class="pdf-overlay"></div>
-
-        <div class="pdf-content">
-            <button class="pdf-close" id="closePdfBtn" aria-label="Close PDF">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <!-- Toolbar / header -->
-            <div class="pdf-toolbar">
-                <button id="pdfDownloadBtn" title="Download">
-                    <i class="fa-solid fa-download"></i>
-                </button>
-                <button id="pdfPrintBtn" title="Print">
-                    <i class="fa-solid fa-print"></i>
-                </button>
-                <button id="pdfPrevPageBtn" title="Previous Page">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <span id="pdfPageInfo">1 / 1</span>
-                <button id="pdfNextPageBtn" title="Next Page">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-                <button id="pdfZoomInBtn" title="Zoom In">
-                    <i class="fa-solid fa-magnifying-glass-plus"></i>
-                </button>
-                <button id="pdfZoomOutBtn" title="Zoom Out">
-                    <i class="fa-solid fa-magnifying-glass-minus"></i>
-                </button>
-                <button id="pdfZoomResetBtn" title="Reset Zoom">
-                    <i class="fa-solid fa-compress"></i>
-                </button>
-
-                <button id="pdfRotateLeftBtn" title="Rotate Left">
-                    <i class="fa-solid fa-rotate-left"></i>
-                </button>
-                <button id="pdfRotateRightBtn" title="Rotate Right">
-                    <i class="fa-solid fa-rotate-right"></i>
-                </button>
-                <button id="pdfRotateResetBtn" title="Reset Rotation">
-                    <i class="fa-solid fa-arrows-rotate"></i>
-                </button>
-            </div>
-
-            <!-- Centered content area -->
-            <div class="pdf-canvas-wrapper">
-                <canvas id="pdfCanvas"></canvas>
-            </div>
-        </div>
-    </div>
-    <!-- layout approval pdf modal -->
-
-    <!-- 🌐 Smart Network Status Toast -->
-    <div id="networkToast" class="network-toast">
-      <div class="toast-icon"><i class="fa-solid fa-wifi"></i></div>
-      <div class="toast-content">
-        <span id="toastTitle">Checking connection...</span>
-        <small id="toastMessage">Please wait...</small>
-      </div>
-    </div>
-    <!-- 🌐 Smart Network Status Toast -->
-
-    <!-- loader -->
-    <div id="appLoader">
-      <div class="loader-inner">
-        <div class="pulse-circle"></div>
-        <div class="map-grid">
-          <span class="dot" style="--i:0;"></span>
-          <span class="dot" style="--i:1;"></span>
-          <span class="dot" style="--i:2;"></span>
-          <span class="dot" style="--i:3;"></span>
-        </div>
-        <div class="loader-text">
-          <span class="brand">Tamil Nilam</span>
-          <span class="tagline">Loading Geo Data…</span>
-        </div>
-      </div>
-    </div>
-    <!-- loader -->
-
-
-
-<!-- PREMIUM BOOKMARK POPOVER -->
-<div id="bm2Popover" class="bm2-popover compact py-2">
-
-    <!-- Arrow -->
-    <!-- <div class="bm2-arrow"></div> -->
-
-    <div class="bm2-header py-1">
-        <span>Add Bookmark</span>
-        <button id="bm2Close" class="bm2-close">
-            <i class="fa-solid fa-xmark"></i>
-
+        <button type="button" class="btn btn-outline-danger w-100 btn-lg d-flex align-items-center justify-content-center gap-2 google-btn">
+            <i class="bi bi-google"></i> Login with Google
         </button>
+        
     </div>
 
-    <div class="bm2-body pt-1 pb-2">
-        <label class="form-label bm2-label">Name</label>
-        <input type="text" class="form-control bm2-input" id="bm2Name" placeholder="Enter name">
-
-        <label class="form-label bm2-label mt-2">Description</label>
-        <textarea class="form-control bm2-input" id="bm2Desc" rows="2" placeholder="Optional"></textarea>
-
-        <!-- <div class="form-check mt-1 mb-1">
-            <input class="form-check-input" type="checkbox" id="bm2Default">
-            <label class="form-check-label bm2-small">Default View</label>
-        </div> -->
-
-        <div class="d-flex justify-content-between gap-2 mt-1">
-            <button class="btn bm2-btn-light w-50" id="bm2Cancel">Cancel</button>
-            <button class="btn bm2-btn-primary w-50" id="bm2Save">Save</button>
-        </div>
-    </div>
 </div>
 
 
-<!-- OVERLAY -->
-<div id="bm2Overlay" class="bm2-overlay"></div>
-
-
-       <!-- LAND PASSBOOK MODAL -->
-<div class="lp-modal-overlay" id="lpModal">
-    <div class="lp-modal">
-
-        <!-- HEADER -->
-        <div class="lp-modal-header">
-            <div class="lp-modal-icon">
-                <i class="fa-solid fa-file-pdf"></i>
-            </div>
-            <div class="lp-header-text">
-                <h4>Land Passbook</h4>
-                <div class="lp-subtitle">Generated Summary & Info</div>
-            </div>
-
-            <button class="lp-modal-close" id="closeLpModal">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <!-- CONTENT -->
-        <div class="lp-modal-content">
-
-
-            <div class="lp-grid-table">
-    <div class="lp-grid-header">
-        <div>Name</div>
-        <div>Created Time</div>
-        <div>Status</div>
-        <div>Action</div>
     </div>
-
-    <!-- ROW 1 -->
-    <div class="lp-grid-row">
-        <div>Land Passbook – Kancheepuram/netteri/Block-2 /Survey No:10/Sub Division:1</div>
-        <div>2025-12-05 12:00 PM</div>
-        <div><span class="lp-status pending">Yet to Start</span></div>
-        <div><button class="lp-download-btn disabled">Download</button></div>
+    <!-- login -->
+    <!-- sign up -->
+    <!-- Sign-Up Modal -->
+    <div class="modal-login" id="signUpModal">
+      <div class="modal-content-login">
+        <span class="close-login">&times;</span>
+        <h3 class="text-center mb-4">Sign Up</h3>
+        <form id="signUpForm">
+          <!-- Username -->
+          <div class="mb-3 input-group-lg position-relative">
+            <span class="input-icon"><i class="bi bi-person-fill"></i></span>
+            <input type="text" class="form-control form-control-lg ps-5" placeholder="Username" required>
+          </div>
+          <!-- Email -->
+          <div class="mb-3 input-group-lg position-relative">
+            <span class="input-icon"><i class="bi bi-envelope-fill"></i></span>
+            <input type="email" class="form-control form-control-lg ps-5" placeholder="Email" required>
+          </div>
+          <!-- Password -->
+          <div class="mb-3 input-group-lg position-relative">
+            <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required id="signPassword">
+            <span class="eye-icon" id="toggleSignPassword"><i class="bi bi-eye"></i></span>
+          </div>
+          <!-- Confirm Password -->
+          <div class="mb-3 input-group-lg position-relative">
+            <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" class="form-control form-control-lg ps-5" placeholder="Confirm Password" required id="signConfirmPassword">
+            <span class="eye-icon" id="toggleSignConfirmPassword"><i class="bi bi-eye"></i></span>
+          </div>
+          <!-- CAPTCHA -->
+          <!-- <div class="mb-3 d-flex align-items-center gap-2 captcha-wrapper">
+            <input type="text" class="form-control" placeholder="Enter CAPTCHA" required>
+            <div class="captcha-box" id="signCaptchaText"></div>
+            <i class="bi bi-arrow-clockwise refresh-captcha" id="refreshSignCaptcha" title="Refresh CAPTCHA"></i>
+          </div> -->
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary w-100 btn-lg d-flex align-items-center justify-content-center gap-2">
+          <i class="bi bi-person-plus-fill"></i> Sign Up
+          </button>
+        </form>
+      </div>
     </div>
-
-    <!-- ROW 2 -->
-    <div class="lp-grid-row">
-        <div>Land Passbook – Kancheepuram/netteri/Block-1 /Survey No:42/Sub Division:2</div>
-        <div>2025-12-05 12:30 PM</div>
-        <div>
-            <span class="lp-status progress">
-                <span class="lp-loader"></span> In Progress
-            </span>
-        </div>
-        <div><button class="lp-download-btn disabled">Download</button></div>
-    </div>
-
-    <!-- ROW 3 -->
-    <div class="lp-grid-row">
-        <div>Land Passbook – Kancheepuram/netteri/Block-1 /Survey No:38/Sub Division:2</div>
-        <div>2025-12-03 11:00 AM</div>
-        <div><span class="lp-status ready">Ready</span></div>
-        <div><button class="lp-download-btn" id="downloadLandPassbook">Download</button></div>
-    </div>
-</div>
-        </div>
-    </div>
-</div>
-
-
-<!-- DISCLAIMER MODAL -->
-<div class="disclaimer-modal-overlay" id="disclaimerModal">
-    <div class="disclaimer-modal">
-
-        <!-- HEADER -->
-        <div class="disclaimer-modal-header">
-            <div class="disclaimer-modal-icon">
-                <i class="fa-solid fa-circle-info"></i>
-            </div>
-
-            <h4 class="disclaimer-title">Disclaimer</h4>
-
-            <button class="disclaimer-close" id="closeDisclaimer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <!-- BODY -->
-        <div class="disclaimer-body">
-
-            <div class="disc-item">
-                <i class="fa-solid fa-check-circle disc-icon"></i>
-                All boundaries displayed are indicative boundaries. The map boundaries shall not be used for any legal purposes.
-            </div>
-
-            <div class="disc-item">
-                <i class="fa-solid fa-check-circle disc-icon"></i>
-                There are possibilities of FMB sketches not updated in this application wherein the FMB sketches might have got created digitally and may be available in downloads section.
-            </div>
-
-            <div class="disc-item">
-                <i class="fa-solid fa-check-circle disc-icon"></i>
-                If FMB sketches are not available or not updated, contact the respective Taluka surveyor and get them updated in collabland software.
-            </div>
-
-            <div class="disc-item">
-                <i class="fa-solid fa-check-circle disc-icon"></i>
-                In case of any wrong depiction of available FMB sketches, please contact the respective Taluka surveyor for updation.
-            </div>
-
-            <div class="disc-item">
-                <i class="fa-solid fa-check-circle disc-icon"></i>
-                The ownership information displayed are as available in Tamil Nilam database maintained and shared by NIC through API's.
-            </div>
-
-            <div class="disc-item">
-                <i class="fa-solid fa-check-circle disc-icon"></i>
-                Correction / objection to the ownership records or the maps therein should be represented to Department of Survey and Settlements only.
-            </div>
-
-            <div class="disc-item">
-                <i class="fa-solid fa-check-circle disc-icon"></i>
-                The Government, Department nor any Officer of Govt and its representatives can't be held responsible for any loss / damage happened due to the utility / effectiveness of usage of the app and its data contents.
-            </div>
-
-            <div class="disc-item">
-                <i class="fa-solid fa-check-circle disc-icon"></i>
-                Any commercial use from the data of this app and its derivatives is strictly prohibited.
-            </div>
-
-        </div>
-
-    </div>
-</div>
-
-
-    <script src="vendor/jquery/jquery-3.7.1.min.js"></script>
-    <script src="vendor/jquery/bootstrap.bundle.min.js"></script>
-
-    <!-- ✅ Required Libraries -->
-    <script src="vendor/pdf/jspdf.umd.min.js"></script>
-    <script src="vendor/pdf/jspdf.plugin.autotable.min.js"></script>
-    <script src="vendor/pdf/qrcode.min.js"></script>
-    <script src="vendor/pdf/qrcode.min.js"></script>
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/scripts.js"></script>
-    <script src="assets/js/ui_scripts.js"></script>
-    <script src="vendor/pdf/pdf.min.js"></script>
+    <!-- sign up -->
+    <!-- screen reader -->
+    <script src="assets/js/jquery-3.6.0.min.js"></script> 
+    <script src="assets/js//bootstrap.bundle.min.js"></script>
+    <script src="assets/js/aos.js"></script>
     <script>
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf/pdf.worker.min.js";
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script src="vendor/sweetalert/sweetalert2.js"></script>
+      AOS.init({ duration: 800, once: true });
+      
+      // Dynamic footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+      
+      // Dark mode toggle
+      const toggleBtn = document.getElementById('darkModeToggle');
+      toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      toggleBtn.innerHTML = document.body.classList.contains('dark-mode')
+       ? '<i class="bi bi-sun"></i>'
+       : '<i class="bi bi-moon"></i>';
+      });
+      
+    </script> 
     <script>
-        $(document).ready(function () {
-            changeBasemap('basemap', 'nomap');
-            map.addLayer(geojsonLayer);
-            updateWMSLayerVisibility();
-
-            // Click on result item
-            $(document).on('click', '.search-result-item', function () {
-                let lat = $(this).data('lat');
-                let lon = $(this).data('lon');
-                let name = $(this).text().trim();
-                $('#search_query_text').val(name); // fill input box
-                $('#result_search').addClass('d-none');
-
-                markerSource.clear();
-
-                // Project coordinates and create marker
-                const coord = ol.proj.fromLonLat([lon, lat]);
-                const markerFeature = new ol.Feature({
-                    geometry: new ol.geom.Point(coord)
-                });
-
-                markerSource.addFeature(markerFeature);
-                landDetailsShow(lat, lon);
-                $("#parcelPopup").show();
-            });
-            $('#latitude_div').on('click', function () {
-                $(this).focus();
-                $('#latitude_div').css('pointer-events', 'auto');
-            });
-
-
-        });
-
-        function clearGeoJson() {
-            geojsonSource.clear();
-            geojsonLayer.setVisible(false);
+      $(document).ready(function () {
+        let baseSize = 100; // Default font size percentage
+        const maxSize = 200; // 2x maximum
+        const minSize = 50;  // 0.5x minimum
+      
+        // Function to apply the current font size
+        function applyFontSize() {
+          $('body').css('font-size', baseSize + '%');
         }
-        function fetchGeometry(caseType, districtCode, talukCode, villageCode, survey_number, sub_division_number) {
-            $.ajax({
-                url: `${BASE_URL}/v1/get_geom`,
-                method: 'POST',
-                headers: {
-                    'X-APP-NAME': 'NOC'
-                },
-                data: {
-                    case: caseType,
-                    code_type: 'revenue',
-                    district_code: districtCode,
-                    taluk_code: talukCode,
-                    village_code: villageCode,
-                    survey_number: survey_number,
-                    sub_division_number: sub_division_number,
-                },
-                success: function (response) {
-                    if (response.success) {
-                        var featureCollection = response.data;
-
-                        var features = geojsonFormat.readFeatures(featureCollection, {
-                            dataProjection: 'EPSG:4326',
-                            featureProjection: 'EPSG:3857'
-                        });
-                        geojsonSource.clear();
-                        geojsonSource.addFeatures(features);
-
-                        var extent = geojsonSource.getExtent();
-
-                        map.getView().fit(extent, {
-                            duration: 4000,
-                            maxZoom: 18,
-                            padding: [20, 20, 20, 20]
-                        });
-                        geojsonLayer.setVisible(true);
-
-                    } else {
-                        console.error(response.message);
-                    }
-                },
-                error: function (xhr, status, error) {
-                    console.error('Error fetching geometry data:', error);
-                }
-            });
-        }
-
-        function fetchGeometryUrban(caseType, districtCode, talukCode, town_code, ward_code, block_code) {
-            $.ajax({
-                url: `${BASE_URL}/v1/get_geom`,
-                method: 'POST',
-                headers: {
-                    'X-APP-NAME': 'NOC'
-                },
-                data: {
-                    case: caseType,
-                    code_type: 'revenue',
-                    district_code: districtCode,
-                    taluk_code: talukCode || 0,
-                    town_code: town_code || 0,
-                    ward_code: ward_code || 0,
-                    block_code: block_code || 0,
-
-                },
-                success: function (response) {
-                    if (response.success) {
-                        var featureCollection = response.data;
-
-                        var features = geojsonFormat.readFeatures(featureCollection, {
-                            dataProjection: 'EPSG:4326',
-                            featureProjection: 'EPSG:3857'
-                        });
-                        geojsonSource.clear();
-                        geojsonSource.addFeatures(features);
-
-                        var extent = geojsonSource.getExtent();
-
-                        map.getView().fit(extent, {
-                            duration: 4000,
-                            maxZoom: 18,
-                            padding: [20, 20, 20, 20]
-                        });
-                        geojsonLayer.setVisible(true);
-
-                    } else {
-                        console.error(response.message);
-                    }
-                },
-                error: function (xhr, status, error) {
-                    console.error('Error fetching geometry data:', error);
-                }
-            });
-        }
-
-
-        function fetchGeometrySurvey(caseType, admin_type, districtCode, talukCode, villageCode, townCode, wardCode, blockCode, surveyNumber) {
-            $.ajax({
-                url: `${BASE_URL}/v1/get_geom`,
-                method: 'POST',
-                headers: {
-                    'X-APP-NAME': 'NOC'
-                },
-                data: {
-                    case: caseType,
-                    code_type: 'revenue',
-                    district_code: districtCode,
-                    taluk_code: talukCode,
-                    village_code: villageCode,
-                    admin_type: admin_type,
-                    town_code: townCode,
-                    ward_code: wardCode,
-                    block_code: blockCode,
-                    survey_number: surveyNumber
-                },
-                success: function (response) {
-                    if (response.success) {
-                        var featureCollection = response.data;
-
-                        var features = geojsonFormat.readFeatures(featureCollection, {
-                            dataProjection: 'EPSG:4326',
-                            featureProjection: 'EPSG:3857'
-                        });
-                        geojsonSource.clear();
-                        geojsonSource.addFeatures(features);
-
-                        var extent = geojsonSource.getExtent();
-
-                        map.getView().fit(extent, {
-                            duration: 4000,
-                            maxZoom: 15,
-                            padding: [20, 20, 20, 20]
-                        });
-                        geojsonLayer.setVisible(true);
-
-                    } else {
-                        console.error(response.message);
-                    }
-                },
-                error: function (xhr, status, error) {
-                    console.error('Error fetching geometry data:', error);
-                }
-            });
-        }
-
-
-        let searchTimeout;
-
-        function searchlocation() {
-            clearTimeout(searchTimeout);
-            let search_query = $('#search_query_text').val().trim();
-            $('#result_search').empty().addClass('d-none');
-
-            if (search_query.length >= 3) {
-                let data = {
-                    "format": "json",
-                    "countrycodes": "IN",
-                    "addressdetails": 1,
-                    "q": search_query
-                };
-
-                $.ajax({
-                    method: "GET",
-                    url: "https://tngis.tn.gov.in/nominatim/search.php",
-                    data: data
-                }).done(function (msg) {
-                    if (msg.length > 0) {
-                        let result_elements = '';
-                        for (let i = 0; i < msg.length; i++) {
-                            result_elements += `<li class="search-result-item" data-lat="${msg[i].lat}" data-lon="${msg[i].lon}">
-                                ${msg[i].display_name}</li>`;
-                        }
-                        $('#result_search').html(result_elements).removeClass('d-none');
-                    } else {
-                        $('#result_search').html('<li class="search_noresult">No Result Found</li>').removeClass('d-none');
-                    }
-                });
-            }
-        }
-
-        $('#search_query_text').on('input', function () {
-            if ($(this).val().length >= 3) {
-                //$('#search_location').removeClass('d-none');
-                $('.loaderGif').removeClass('d-none');
-                searchTimeout = setTimeout(searchlocation, 2000);
-            }
-            else {
-                //$('#search_location').addClass('d-none');
-                $('#result_search').empty();
-                $('#result_search').addClass('d-none');
-            }
+      
+        // Increase font size
+        $('#increaseFont').click(function (e) {
+          e.preventDefault();
+          if (baseSize < maxSize) {
+            baseSize += 10; // increase by 10%
+            applyFontSize();
+          }
         });
-
-        // Hide list if clicked outside
-        $(document).on('click', function (e) {
-            if (!$(e.target).closest('.search-input-group').length) {
-                $('#result_search').addClass('d-none');
-            }
+      
+        // Decrease font size
+        $('#decreaseFont').click(function (e) {
+          e.preventDefault();
+          if (baseSize > minSize) {
+            baseSize -= 10; // decrease by 10%
+            applyFontSize();
+          }
         });
-
-        document.addEventListener("DOMContentLoaded", () => {
-            const openLegend  = document.getElementById("legend");
-            const legendDrawer = document.getElementById("LegendDrawer");
-            const closeLegend = document.getElementById("closeLegend");
-
-            // Open legend drawer
-            if (openLegend) {
-                openLegend.addEventListener("click", () => {
-                    legendDrawer?.classList.add("active");
-                });
-            }
-
-            // Close legend drawer
-            if (closeLegend) {
-                closeLegend.addEventListener("click", () => {
-                    legendDrawer?.classList.remove("active");
-                });
-            }
-
-            // Close on ESC key only
-            document.addEventListener("keydown", (e) => {
-                if (e.key === "Escape") {
-                    legendDrawer?.classList.remove("active");
-                }
-            });
+      
+        // Reset font size
+        $('#resetFont').click(function (e) {
+          e.preventDefault();
+          baseSize = 100; // reset to default
+          applyFontSize();
         });
-
-        document.getElementById("downloadLandPassbook").addEventListener("click", function () {
-            const link = document.createElement("a");
-            link.href = "./assets/pdf/Landpassbook_pdf_new.pdf";
-            link.download = "Landpassbook.pdf";
-            link.click();
-        });
-         
-
+      });
     </script>
-</body>
+    <script>
+      document.querySelector('.down-arrow').addEventListener('click', () => {
+          const nextSection = document.querySelector('#about');
+          nextSection.scrollIntoView({ behavior: 'smooth' });
+      });
+      
+    </script>
+    <!-- navbar -->
+    <script>
+      // Smooth scroll
+      document.querySelectorAll('.navbar-nav .nav-link[href^="#"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+      
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+      
+            // Remove active class from all links
+            document.querySelectorAll('.navbar-nav .nav-link').forEach(nav => nav.classList.remove('active'));
+            // Add active class to clicked link
+            this.classList.add('active');
+        });
+      });
+      
+      // Optional: Update active on scroll
+      window.addEventListener('scroll', () => {
+        const sections = document.querySelectorAll('section[id]');
+        const scrollPos = window.scrollY + 150; // adjust offset for navbar height
+      
+        sections.forEach(sec => {
+            if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+                const id = sec.getAttribute('id');
+                document.querySelectorAll('.navbar-nav .nav-link').forEach(nav => nav.classList.remove('active'));
+                const activeLink = document.querySelector(`.navbar-nav .nav-link[href="#${id}"]`);
+                if (activeLink) activeLink.classList.add('active');
+            }
+        });
+      });
+      
+    </script>
+    <!-- navbar -->
+    <!-- captcha -->
+    <script>
+      const loginBtn = document.getElementById('loginBtn');
+      const loginModal = document.getElementById('loginModal');
+      const closeLogin = document.querySelector('.close-login');
+      const captchaText = document.getElementById('captchaText');
+      const refreshCaptcha = document.querySelector('.refresh-captcha');
+      const togglePassword = document.getElementById('togglePassword');
+      const passwordInput = document.getElementById('passwordInput');
+      
+      function generateCaptcha() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let captcha = '';
+        for(let i=0; i<6; i++) captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+        captchaText.textContent = captcha;
+      }
+      
+      // Show modal
+      loginBtn.onclick = () => {
+        loginModal.style.display = 'block';
+        generateCaptcha();
+      }
+      
+      // Close modal
+      closeLogin.onclick = () => loginModal.style.display = 'none';
+      window.onclick = (e) => { if(e.target == loginModal) loginModal.style.display = 'none'; }
+      
+      // Refresh CAPTCHA
+      refreshCaptcha.onclick = generateCaptcha;
+      
+      // Toggle password visibility
+      togglePassword.onclick = () => {
+        if(passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            togglePassword.innerHTML = '<i class="bi bi-eye-slash"></i>';
+        } else {
+            passwordInput.type = 'password';
+            togglePassword.innerHTML = '<i class="bi bi-eye"></i>';
+        }
+      }
+      
+      // Form submit
+      document.getElementById('loginForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const enteredCaptcha = this.querySelector('input[placeholder="Enter CAPTCHA"]').value.trim();
+        if(enteredCaptcha === captchaText.textContent){
+            // alert('Login success! (Demo)');
+            window.location.href = "https://tngis.tnega.org/land-stack-viewer/map-viewer/";
+            loginModal.style.display = 'none';
+        } else {
+            alert('Incorrect CAPTCHA, try again!');
+            generateCaptcha();
+        }
+      });
+      
+      
+      const googleBtn = document.querySelector('.google-btn');
+      googleBtn.onclick = () => {
+      // alert('Google Login clicked! Implement OAuth flow here.');
+      };
+      
+    </script>
+    <!-- captcha -->
+    <!-- sign up -->
+    <script>
+      const signUpBtn = document.getElementById('signUpBtn');
+      const signUpModal = document.getElementById('signUpModal');
+      const closeSign = signUpModal.querySelector('.close-login');
+      const signCaptchaText = document.getElementById('signCaptchaText');
+      const refreshSignCaptcha = document.getElementById('refreshSignCaptcha');
+      const toggleSignPassword = document.getElementById('toggleSignPassword');
+      const toggleSignConfirmPassword = document.getElementById('toggleSignConfirmPassword');
+      const signPassword = document.getElementById('signPassword');
+      const signConfirmPassword = document.getElementById('signConfirmPassword');
+      
+      function generateSignCaptcha() {
+          const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+          let captcha = '';
+          for(let i=0; i<6; i++) captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+          signCaptchaText.textContent = captcha;
+      }
+      
+      // Show Sign-Up modal
+      signUpBtn.onclick = () => {
+          signUpModal.style.display = 'block';
+          generateSignCaptcha();
+      }
+      
+      // Close modal
+      closeSign.onclick = () => signUpModal.style.display = 'none';
+      window.onclick = (e) => { if(e.target == signUpModal) signUpModal.style.display = 'none'; }
+      
+      // Refresh CAPTCHA
+      refreshSignCaptcha.onclick = generateSignCaptcha;
+      
+      // Toggle Password visibility
+      toggleSignPassword.onclick = () => {
+          if(signPassword.type === 'password') {
+              signPassword.type = 'text';
+              toggleSignPassword.innerHTML = '<i class="bi bi-eye-slash"></i>';
+          } else {
+              signPassword.type = 'password';
+              toggleSignPassword.innerHTML = '<i class="bi bi-eye"></i>';
+          }
+      }
+      
+      toggleSignConfirmPassword.onclick = () => {
+          if(signConfirmPassword.type === 'password') {
+              signConfirmPassword.type = 'text';
+              toggleSignConfirmPassword.innerHTML = '<i class="bi bi-eye-slash"></i>';
+          } else {
+              signConfirmPassword.type = 'password';
+              toggleSignConfirmPassword.innerHTML = '<i class="bi bi-eye"></i>';
+          }
+      }
+      
+      // Form submit validation
+      document.getElementById('signUpForm').addEventListener('submit', function(e){
+          e.preventDefault();
+          const enteredCaptcha = this.querySelector('input[placeholder="Enter CAPTCHA"]').value.trim();
+          const pwd = signPassword.value;
+          const confirmPwd = signConfirmPassword.value;
+      
+          if(enteredCaptcha !== signCaptchaText.textContent){
+              alert('Incorrect CAPTCHA, try again!');
+              generateSignCaptcha();
+          } else if(pwd !== confirmPwd){
+              alert('Passwords do not match!');
+          } else {
+            
+              alert('Sign Up successful! (Demo)');
+              signUpModal.style.display = 'none';
+              this.reset();
+              generateSignCaptcha();
+          }
+      });
+      
+    </script>
+    <!-- sign up -->
+    <script>
+      const topbar = document.getElementById("lsTopbar");
+      const header = document.getElementById("lsHeader");
+      
+      let lastScroll = 0;
+      let userHasScrolled = false;
+      
+      // Detect REAL user scroll (wheel/touchpad/touch)
+      window.addEventListener("wheel", () => userHasScrolled = true);
+      window.addEventListener("touchmove", () => userHasScrolled = true);
+      
+      window.addEventListener("scroll", () => {
+      
+        const currentScroll = window.pageYOffset;
+      
+        // ❌ Ignore ALL scroll events until the user physically scrolls
+        if (!userHasScrolled) {
+          lastScroll = currentScroll;
+          return;
+        }
+      
+        // If scrolling DOWN
+        if (currentScroll > lastScroll && currentScroll > 80) {
+          topbar.classList.add("hide");
+          header.classList.add("compact");
+        }
+        // If scrolling UP
+        else {
+          topbar.classList.remove("hide");
+          header.classList.remove("compact");
+        }
+      
+        lastScroll = currentScroll;
+      });
+    </script>
+    <script>
+      window.addEventListener("scroll", () => {
+        const btn = document.getElementById("backToTop");
+        if (window.pageYOffset > 300) {
+          btn.style.display = "flex";
+        } else {
+          btn.style.display = "none";
+        }
+      });
+      
+      document.getElementById("backToTop").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    </script>
+    <script>
+      function adjustHeroOffset() {
+        const topbarHeight = document.getElementById("lsTopbar").offsetHeight;
+        const headerHeight = document.getElementById("lsHeader").offsetHeight;
+      
+        // total height needed
+        const totalHeaderHeight = topbarHeight + headerHeight;
+      
+        // apply to hero
+        document.querySelector(".hero").style.marginTop = totalHeaderHeight + "px";
+      }
+      
+      // Run on load and on resize
+      window.addEventListener("load", adjustHeroOffset);
+      window.addEventListener("resize", adjustHeroOffset);
+    </script>
+    <!-- tab switching -->
+    <script>
+document.querySelectorAll('.login-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
 
+        // Remove active class from all tabs
+        document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+
+        // Activate clicked tab
+        tab.classList.add('active');
+
+        // Hide all panes
+        document.querySelectorAll('.login-pane').forEach(pane => pane.classList.remove('active'));
+
+        // Show selected pane
+        const target = tab.getAttribute('data-tab');
+        document.querySelector(`#${target}LoginPane`).classList.add('active');
+    });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const navMenu = document.getElementById("lsNavMenu");
+    const closeBtn = document.getElementById("mobileCloseBtn");
+
+    // Create overlay dynamically
+    const overlay = document.createElement("div");
+    overlay.className = "mobile-nav-overlay";
+    document.body.appendChild(overlay);
+
+    // When navbar opens (Bootstrap toggles .show)
+    document.querySelector(".navbar-toggler")
+        .addEventListener("click", function () {
+            setTimeout(() => {
+                if (navMenu.classList.contains("show")) {
+                    overlay.classList.add("show");
+                } else {
+                    overlay.classList.remove("show");
+                }
+            }, 10);
+        });
+
+    // Close when clicking the X icon
+    closeBtn.addEventListener("click", function () {
+        navMenu.classList.remove("show");
+        overlay.classList.remove("show");
+    });
+
+    // Close when clicking overlay
+    overlay.addEventListener("click", function () {
+        navMenu.classList.remove("show");
+        overlay.classList.remove("show");
+    });
+});
+</script>
+
+
+  </body>
 </html>
