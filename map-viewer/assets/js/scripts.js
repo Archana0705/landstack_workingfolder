@@ -299,7 +299,7 @@ map.addLayer(kanchee_urban_view);
 
 
 let south_states_source = new ol.source.TileWMS({
-    url: `${STAGING_GEOSERVER_URL}`,
+    url: `${GEOSERVER_URL}`,
     params: {
         'LAYERS': 'land_stack' + ':' + 'south_states',
         'STYLES': '',
@@ -318,7 +318,7 @@ const south_states_view = new ol.layer.Tile({
 map.addLayer(south_states_view);
 
 let oceans_landstack_source = new ol.source.TileWMS({
-    url: `${STAGING_GEOSERVER_URL}`,
+    url: `${GEOSERVER_URL}`,
     params: {
         'LAYERS': 'land_stack' + ':' + 'oceans_landstack',
         'STYLES': '',
