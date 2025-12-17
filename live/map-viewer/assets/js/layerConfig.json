@@ -1,0 +1,465 @@
+[
+    {
+        "category": "Administrative Boundary",
+        "layers": [
+            
+            {
+                "id": "TNGIS_Basemap",
+                "name": "TNGIS - Cadastral Map",
+                "title": "TNGIS - Cadastral Map",
+                "type": "xyz",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/data/xyz_tiles/cadastral_xyz/{z}/{x}/{y}.png"
+            },
+            {
+                "id": "state_boundary",
+                "name": "State",
+                "title": "State",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:state_boundary",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "district_boundary",
+                "name": "District",
+                "title": "District",
+                "type": "wms",
+                "defaultOpacity": 0.7,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:districts",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "taluk_boundary",
+                "name": "Taluk",
+                "title": "Taluk",
+                "type": "wms",
+                "defaultOpacity": 0.7,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:taluk_boundary",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "revenue_villages",
+                "name": "Revenue Village",
+                "title": "Revenue Village",
+                "type": "wms",
+                "defaultOpacity": 0.7,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:revenue_villages",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "lpa_boundary",
+                "name": "LPA Boundary",
+                "title": "LPA Boundary",
+                "type": "wms",
+                "defaultOpacity": 0.7,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:lpa_boundary_compined_dept",
+                    "STYLES": ""
+                }
+            }
+            
+            
+        ]
+    },
+    {
+        "category": "CRZ Affected Area",
+        "layers": [
+            {
+                "id": "CRZ_Survey_Number",
+                "name": "CRZ - Affected Land Parcel",
+                "title": "CRZ - Affected Land Parcel",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:crz_cadastral",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "crz_boundary",
+                "name": "CRZ Boundary",
+                "title": "CRZ Boundary",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:crz_boundary",
+                    "STYLES": ""
+                }
+            }
+        ]
+    },
+    {
+        "category": "Other Land Data",
+        "layers": [
+            {
+                "id": "Reserve_Forest",
+                "name": "Forest",
+                "title": "Forest",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:reserve_forest",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "Water_Bodies",
+                "name": "Waterbodies",
+                "title": "Waterbodies",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "waterbody:merged_distinct_waterbody_view",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "ASI_sites",
+                "name": "ASI sites",
+                "title": "ASI sites",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:asi_sites",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "Mines",
+                "name": "Mines",
+                "title": "Mines",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:mines",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "Mines_Lease",
+                "name": "Mines Lease",
+                "title": "Mines Lease",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:mines_lease",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "Monuments",
+                "name": "Monuments",
+                "title": "Monuments",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:monuments_tamilnadu_gis",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "SIPCOT_Estate",
+                "name": "SIPCOT Estate",
+                "title": "SIPCOT Estate",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:sipcot_estate",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "Slum_Boundary",
+                "name": "Slum Boundary",
+                "title": "Slum Boundary",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:slum_boundary",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "TNPCB_Land_Parcel_industries_land_parcel",
+                "name": "TNPCB Land Parcel (industries land parcel)",
+                "title": "TNPCB Land Parcel (industries land parcel)",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:industry_cad_matched",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "ULP_PIN_Layers",
+                "name": "ULP PIN Layers",
+                "title": "ULP PIN Layers",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "cadastral_analysis:fmb_ulpin",
+                    "STYLES": ""
+                }
+            }
+        ]
+    },
+    {
+        "category": "Transport Infrastructure",
+        "layers": [
+            {
+                "id": "National_Highways",
+                "name": "NH",
+                "title": "National Highways",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:national_highways",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "State_Highways",
+                "name": "SH",
+                "title": "State Highways",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:state_highways",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "Major_District_Roads",
+                "name": "MDR",
+                "title": "Major District Roads",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:major_district_roads",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "Other_District_Roads",
+                "name": "ODR",
+                "title": "Other District Roads",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:other_district_roads",
+                    "STYLES": ""
+                }
+            },
+            {
+                "id": "Rural_Roads",
+                "name": "RD",
+                "title": "Rural Roads",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/app/wms",
+                "params": {
+                    "LAYERS": "generic_viewer:tnrd_rural_roads",
+                    "STYLES": ""
+                }
+            }
+        ]
+    },
+    {
+        "category": "Utilities",
+        "layers": [
+            {
+                "id": "building",
+                "name": "Building",
+                "title": "Building",
+                "type": "vector",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tnega.org/vector-tiles/utilities/building_updated/{z}/{x}/{y}.pbf",
+                "groupby":"infrastructure"
+            },
+            {
+                "id": "rural_cadastral",
+                "name": "Rural Cadastral",
+                "title": "Rural Cadastral",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": true,
+                "url": "https://tngis.tn.gov.in/tngismaps/wms",
+                "params": {
+                    "LAYERS": "land_stack:rural_cadastral",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"admin_boundries"
+            },
+            {
+                "id": "urban_cadastral",
+                "name": "Urban Cadastral",
+                "title": "Urban Cadastral",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": true,
+                "url": "https://tngis.tn.gov.in/tngismaps/wms",
+                "params": {
+                    "LAYERS": "land_stack:urban_cadastral",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"admin_boundries"
+            },
+            {
+                "id": "kancheepuram_existing_master_plan",
+                "name": "Kanchipuram Existing Mplan",
+                "title": "Kanchipuram Existing Mplan",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/tngismaps/wms",
+                "params": {
+                    "LAYERS": "land_stack:kancheepuram_existing_master_plan",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"master_plan",
+                "legend_color": {
+                    "Agriculture Use": "#33CC33",
+                    "Commercial": "#FFCC66",
+                    "Industrial": "#9966CC",
+                    "Institutional": "#66FFFF",
+                    "Non Urban use zone": "#CCFF66",
+                    "Residential": "#E69999",
+                    "Transportation": "#CCCCCC",
+                    "Water Bodies": "#0066FF"
+                }
+            },
+            {
+                "id": "kancheepuram_proposed_master_plan",
+                "name": "Kanchipuram Proposed Mplan",
+                "title": "Kanchipuram Proposed Mplan",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/tngismaps/wms",
+                "params": {
+                    "LAYERS": "land_stack:kancheepuram_proposed_master_plan",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"master_plan",
+                "legend_color": {
+                    "Commercial": "#FFCC66",
+                    "Industrial": "#E69999",
+                    "Institutional": "#9966CC",
+                    "Non Urban use zone": "#66FFFF",
+                    "Proposed Commercial": "#66CC66",
+                    "Proposed Industrial": "#D47AFF",
+                    "Proposed Institutional": "#E0BFFF",
+                    "Proposed Residential": "#FF3333",
+                    "Residential": "#E69999",
+                    "Transportation": "#CCCCCC",
+                    "Water Bodies": "#0066FF"
+                }
+            },
+            {
+                "id": "water_distribution_stations",
+                "name": "Water Distribution Stations",
+                "title": "Water Distribution Stations",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/tngismaps/wms",
+                "params": {
+                    "LAYERS": "land_stack:water_distribution_stations",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"cmwssb"
+            },
+            {
+                "id": "sidco_plot_boundary",
+                "name": "Sidco Plot Boundary",
+                "title": "Sidco Plot Boundary",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/tngismaps/wms",
+                "params": {
+                    "LAYERS": "land_stack:sidco_plot_boundary",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"infrastructure"
+            },
+            {
+                "id": "regulations_zone",
+                "name": "Regulations Zone",
+                "title": "Regulations Zone",
+                "type": "wms",
+                "defaultOpacity": 1,
+                "defaultVisibility": false,
+                "url": "https://tngis.tn.gov.in/tngismaps/wms",
+                "params": {
+                    "LAYERS": "land_stack:regulations_zone",
+                    "STYLES": ""
+                },
+                "icon":"https://tngis.tnega.org/en_arukil/assets/img/tn.png",
+                "groupby":"regulations"
+            }   
+            
+        ]
+    }
+    
+]

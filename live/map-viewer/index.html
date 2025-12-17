@@ -1,0 +1,2078 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link href="assets/logo/tn-logo.png" rel="icon">
+    <link href="assets/logo/tn-logo.png" rel="apple-touch-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Land Stack - Viewer</title>
+    <!-- Bootstrap 5 -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- OpenLayers -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css">
+    <link rel="stylesheet" href="vendor/openlayer/ol.css">
+    <script src="https://cdn.jsdelivr.net/npm/ol@latest/dist/ol.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+    <!-- AOS (animation) -->
+    <link href="vendor/aos/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Inter:wght@400;600&family=Roboto:wght@400;700&family=Noto+Sans+Tamil&display=swap"
+        rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="vendor/sweetalert/sweetalert2.min.css" rel="stylesheet">
+    <style>
+        /* FINAL OVERRIDE – NOTHING CAN OVERRIDE THIS */
+        #bm2Popover.bm2-active {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: translateX(0) !important;
+        }
+    </style>
+    <!-- now add your script here (bottom only!) -->
+
+    <script>
+
+
+
+    </script>
+
+</head>
+
+<body>
+
+    <div id="comingSoonWrapper">
+        <div class="coming-blob blob1"></div>
+        <div class="coming-blob blob2"></div>
+
+        <div class="coming-card">
+            <h2 class="coming-title">Coming Soon</h2>
+            <p class="coming-subtitle">
+                Mobile & Tablet version of Land Stack Viewer is being optimized for the best experience.
+                <br> Please access using a desktop/laptop.
+            </p>
+
+            <div class="coming-loader"></div>
+        </div>
+    </div>
+
+    <!-- Wrap your entire existing app inside this -->
+    <div id="mainAppContent">
+        <!-- your existing full map UI -->
+    </div>
+
+
+    <header class="app-header">
+        <div class="app-title">
+            <img src="assets/img/tn-logo.png" alt="tn emblem">
+            <div>
+                <!-- <div style="font-size:18px">Land Stack – Viewer</div> -->
+                <div class="text-center">
+
+
+                    <h1 class="landstack-hero">
+                        <span>L</span><span>a</span><span>n</span><span>d</span>
+
+                        <!-- Animated Chakra -->
+                        <span class="chakra-wrapper">
+                            <img src="assets/img/spin.gif" class="ls-logo-left" alt="Chakra">
+                        </span>
+
+                        <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span>
+                </div>
+            </div>
+        </div>
+        <div class="ms-auto d-flex align-items-center gap-3 header-panel">
+
+            <!-- Header Tour Button -->
+
+            <input type="hidden" id="verifiedSubDivision" value="">
+            <input type="hidden" id="latitude" value="">
+            <input type="hidden" id="longitude" value="">
+            <input type="hidden" id="hdd_user_valid" value="">
+            <input type="hidden" id="currentlocationlat" value="">
+            <input type="hidden" id="currentlocationlong" value="">
+            <input type="hidden" id="currentlocationname" value="">
+            <input type="hidden" id="getassesmentId" value="">
+            <input type="hidden" id="buildingOwnership" value="">
+            <div class="download-noti" id="landPassDownload" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                title="Land Pass Book Download">
+                <div class="fa-solid fa-download"></div>
+                <span class="noti-badge">1</span>
+            </div>
+
+            <button class="btn btn-sm btn-light" id="toggleLayers" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                title="Layers & Tools">
+                <i class="fa-solid fa-layer-group"></i>
+            </button>
+
+            <button class="btn btn-sm btn-light" id="toggleFilter" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                title="Filters">
+                <i class="fa-solid fa-filter"></i>
+            </button>
+
+
+            <!-- Bookmark Dropdown Button -->
+            <div class="dropdown">
+
+                <button class="btn btn-sm btn-light" id="toggleBookmarks" data-bs-toggle="dropdown"
+                    data-bs-auto-close="false" title="Bookmark List" data-bs-placement="bottom">
+                    <i class="fa-solid fa-bookmark"></i>
+                </button>
+                <!-- Align LEFT and slide-down -->
+                <div id="savedBookmarksDropdown"
+                    class="bookmarks-dropdown dropdown-menu dropdown-menu-start shadow-sm p-0">
+                    <div class="drawer-header">
+                        <div class="drawer-title">
+                            <i class="fa-solid fa-bookmark me-2"></i> Saved Bookmarks
+                        </div>
+                        <!-- Close icon -->
+                        <button id="closeBookmarks" class="btn btn-sm p-0 me-2">
+                            <i class="fa-solid fa-xmark fa-lg"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="drawer-body">
+                        <div class="bookmark-grid" id="bookmarkItems">
+                            <div class="bookmark-card" data-type="home">
+                                <div class="bm-icon"><i class="fa-solid fa-house"></i></div>
+                                <div class="bm-info">
+                                    <a href="#" class="bm-title">Home</a>
+                                    <div class="bm-coords">12.853568, 79.687258</div>
+                                </div>
+                                <button class="bm-delete"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+
+                            <div class="bookmark-card" data-type="work">
+                                <div class="bm-icon"><i class="fa-solid fa-building"></i></div>
+                                <div class="bm-info">
+                                    <a href="#" class="bm-title">TNeGA</a>
+                                    <div class="bm-coords">12.135177, 79.876715</div>
+                                </div>
+                                <button class="bm-delete"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="dropdown">
+                <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" data-bs-display="static"
+                    aria-expanded="false">
+                    <i class="fa-solid fa-user"></i> Welcome Guest
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end user-dropdown shadow-sm">
+                    <!-- <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt" style="color:#ff3b3b"></i> Logout</a></li> -->
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-file" style="color:#2563eb"></i> My
+                            files</a></li>
+                </ul>
+            </div>
+
+
+        </div>
+    </header>
+    <div class="viewer-wrap">
+        <!-- Map Hint Message (Persistent with Close Button) -->
+        <div id="mapHint" class="map-hint shadow-sm">
+            <i class="fa-regular fa-hand-pointer"></i>
+            <span>Click on the map to know more details</span>
+            <button id="closeHint" class="hint-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="infoHint" class="map-hint shadow-sm">
+            <i class="fa-regular fa-hand-pointer"></i>
+            <span id="infohintdiv">Click on the map to know more details</span>
+            <button id="closeinfoHint" class="hint-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="softLights"></div>
+
+        <div id="map" class="map" style="width:100%;height:100vh;">
+        </div>
+        <!-- Animated Placeholder Layer -->
+        <!-- <div class="map-placeholder" id="mapPlaceholder"></div> -->
+
+        <!-- Left tools -->
+        <div class="tools-dock bottom-dock-menu">
+            <button class="btn btn-white shadow-sm" id="legend" title="Legend">
+                <i class="fa-solid fa-layer-group"></i>
+            </button>
+            <button class="btn btn-white shadow-sm" id="rotate" title="Rotate Map">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            <button class="btn btn-white shadow-sm" id="extent" title="Reset Extent">
+                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </button>
+            <button class="btn btn-white shadow-sm" id="zoomIn" title="Zoom In">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <button class="btn btn-white shadow-sm" id="zoomOut" title="Zoom Out">
+                <i class="fa-solid fa-minus"></i>
+            </button>
+            <button class="btn btn-white shadow-sm" id="btnLocate" title="Go to My Location">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </button>
+        </div>
+        <!-- ===== FILTER PANEL ===== -->
+        <div class="panel-right" id="filterPanel" style="display:none;">
+            <div class="panel-handle" id="filterHandle">
+                <i class="fa-solid fa-chevron-left"></i>
+            </div>
+            <div class="panel-card">
+                <div class="panel-header py-1">
+                    <div><strong><i class="fa-solid fa-filter"></i> Filter</strong></div>
+                    <button class="btn btn-sm btn-outline-secondary" id="closeFilter"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="panel-body pt-2">
+                <!-- === Filter Tabs === -->
+
+                <div class="filter-mode-toggle mb-1">
+                    <button class="filter-btn active" data-mode="rural" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Rural">
+                        <i class="fa-solid fa-tree-city"></i>
+                    </button>
+
+                    <button class="filter-btn" data-mode="urban" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Urban">
+                        <i class="fa-solid fa-city"></i>
+                    </button>
+
+                    <button class="filter-btn" data-mode="goto" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Goto">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </button>
+                </div>
+                <!-- === TAB CONTENTS === -->
+                <div class="filter-content">
+
+
+                    <div class="mainWrap">
+                        <div class="filter-field show">
+                            <label>District</label>
+                            <select class="form-select form-select-sm" id="district-dropdown">
+                                <option>Select District</option>
+                            </select>
+                        </div>
+                        <div class="filter-field show">
+                            <label>Taluk</label>
+                            <select class="form-select form-select-sm" id="taluk-dropdown">
+                                <option>Select Taluk</option>
+                            </select>
+                        </div>
+
+
+
+
+
+                        <!-- Rural Tab -->
+                        <div class="filter-tab active" id="filterRural">
+
+                            <div class="filter-field">
+                                <label>Village</label>
+                                <select class="form-select form-select-sm" id="village-dropdown">
+                                    <option>Select Village</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Survey Number</label>
+                                <select class="form-select form-select-sm" id="survey-number-dropdown">
+                                    <option>Select Survey Number</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Sub Division</label>
+                                <select class="form-select form-select-sm" id="sub-division-dropdown">
+                                    <option>Select Sub Division</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Urban Tab -->
+                        <div class="filter-tab" id="filterUrban">
+                            <!-- <div class="filter-field">
+                            <label>Select District</label>
+                            <select class="form-select form-select-sm">
+                                <option>Select District</option>
+                            </select>
+                        </div>
+                        <div class="filter-field">
+                            <label>Select Taluk</label>
+                            <select class="form-select form-select-sm">
+                                <option>Select Taluk</option>
+                            </select>
+                        </div> -->
+                            <div class="filter-field">
+                                <label>Town</label>
+                                <select class="form-select form-select-sm" id="town-dropdown">
+                                    <option>Select Town</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Ward</label>
+                                <select class="form-select form-select-sm" id="ward-dropdown">
+                                    <option>Select Ward</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Block</label>
+                                <select class="form-select form-select-sm" id="block-dropdown">
+                                    <option>Select Block</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Survey Number</label>
+                                <select class="form-select form-select-sm" id="urban-survey-number-dropdown">
+                                    <option>Select Survey Number</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Sub Division</label>
+                                <select class="form-select form-select-sm" id="urban-sub-division-dropdown">
+                                    <option>Select Sub Division</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- Goto Tab -->
+                    <div class="filter-tab" id="filterGoto">
+                        <div class="filter-field">
+                            <label>Enter your place name</label>
+                            <div class="input-group search-input-group mb-2">
+                                <input type="search" class="form-control" placeholder="Enter place name..."
+                                    onkeypress="if(event.keyCode==13) { searchlocation(); }" id="search_query_text"
+                                    oninput="this.value = this.value.replace(/[^0-9a-z ]/gi, '')" maxlength="20"
+                                    autocomplete="off">
+                                <button class="btn btn-search" type="button" onclick="searchlocation()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                                        class="bi bi-search search-icon" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd"
+                                            d="M11 6a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM15.7 14.3l-3.9-3.9a6 6 0 1 0-1.4 1.4l3.9 3.9a1 1 0 0 0 1.4-1.4z" />
+                                    </svg>
+                                </button>
+                                <ul class="search-results d-none" id="result_search"></ul>
+                            </div>
+                        </div>
+                        <div class="text-center text-muted my-2">— or —</div>
+                        <div class="filter-field">
+                            <label>Latitude (Decimal Degrees)</label><span style="color:red;">*</span>
+                            <input type="text" class="form-control form-control-sm latlongdiv" id="latitude_div"
+                                placeholder="e.g., 11.0234">
+                        </div>
+                        <div class="filter-field">
+                            <label>Longitude (Decimal Degrees)</label><span style="color:red;">*</span>
+                            <input type="text" class="form-control form-control-sm latlongdiv" id="longitude_div"
+                                placeholder="e.g., 78.1567">
+                        </div>
+                    </div>
+                </div>
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <!-- <button class="btn btn-primary btn-sm">Apply</button> -->
+                    <button class="btn btn-primary btn-sm" onclick="goToLocation()">
+                        <i class="fa-solid fa-location-crosshairs me-1"></i> Go To
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm">Reset</button>
+                </div>
+            </div>
+        </div>
+        <!-- Right panels -->
+        <div class="panel-right tourlayerToolsPanel" id="layersPanel">
+            <div class="panel-handle" id="panelHandle">
+                <i class="fa-solid fa-chevron-left"></i>
+            </div>
+            <div class="panel-card">
+                <div class="panel-header py-1">
+                    <div>
+                        <strong>Layers & Tools</strong>
+                        <div style="font-size:12px;color:var(--muted)">Show / hide map layers</div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" id="closeLayers">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="panel-body pt-2">
+
+
+                <div class="basemap-toggle mb-1 d-flex justify-content-between gap-2 text-center">
+                    <button class="basemap-btn w-100 active" data-section="basemaps" data-bs-toggle="tooltip"
+                        data-bs-placement="top" title="Basemaps">
+                        <i class="fa-solid fa-map mb-1"></i>
+                    </button>
+
+                    <button class="basemap-btn w-100" data-section="thematic" data-bs-toggle="tooltip"
+                        data-bs-placement="top" title="Thematic Maps">
+                        <i class="fa-solid fa-layer-group mb-1"></i>
+                    </button>
+
+                    <button class="basemap-btn w-100" data-section="layers" data-bs-toggle="tooltip"
+                        data-bs-placement="top" title="Layers">
+                        <i class="fa-solid fa-vector-square mb-1"></i>
+                    </button>
+                </div>
+
+                <!-- === SECTION: BASEMAPS === -->
+                <div id="section-basemaps" class="layer-section">
+                    <label class="form-label small mb-2">Available Basemaps</label>
+                    <div class="grid-basemaps classy-basemaps">
+                        <button class="base-card " onclick="changeBasemap('basemap', 'satellite')">
+                            <div class="icon-wrap"><i class="fa-solid fa-globe"></i></div>
+                            <span>Satellite</span>
+                        </button>
+                        <button class="base-card" onclick="changeBasemap('basemap', 'terrain')">
+                            <div class="icon-wrap"><i class="fa-solid fa-mountain"></i></div>
+                            <span>Terrain</span>
+                        </button>
+                        <button class="base-card" onclick="changeBasemap('basemap', 'kanchidrone')">
+                            <div class="icon-wrap"><i class="fa-solid fa-plane-up"></i></div>
+                            <span>Drone</span>
+                        </button>
+                        <button class="base-card active" onclick="changeBasemap('basemap', 'nomap')">
+                            <div class="icon-wrap"><i class="fa-solid fa-ban"></i></div>
+                            <span>No Map</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- === SECTION: THEMATIC MAPS === -->
+                <div id="section-thematic" class="layer-section d-none">
+                    <label class="form-label small mb-2">Thematic Maps</label>
+                    <div class="accordion" id="themeAccordion">
+
+                    </div>
+                    <!-- End accordion -->
+                </div>
+                <!-- === SECTION: LAYERS === -->
+                <div id="section-layers" class="layer-section d-none">
+                    <label class="form-label small mb-2">Map Layers</label>
+                    <div class="accordion" id="layerAccordion"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="panel-handle-left" id="panelHandleleft">
+        <i class="fa-solid fa-chevron-right"></i>
+    </div>
+    <!-- Parcel popup container (hidden until click) -->
+    <div id="parcelPopup" class="parcel-card" style="
+/*    position:absolute; */
+    left:60px; top:140px; z-index:1450; display:none;">
+        <!-- Header -->
+
+        <div class="parcel-header">
+            <div class="parcel-title">
+                <div>
+                    <h6>Land Parcel Information</h6>
+                    <small class="coords" id="popupCoords">(<span class='lpi-style' id="latlongpoints"></span>)</small>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon-bookmark bookmark-btn" data-section="Land Info" title="Add Bookmark">
+                    <i class="fa-solid fa-bookmark"></i>Bookmark
+                </button>
+
+                <button class="btn-close" id="closeParcel">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <div class="appmenuLoader" id="appmenuLoader1">
+            <div class="loader">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="loadingText">Land Parcel Data Loading....</div>
+        </div>
+        <!-- Administrative Info -->
+        <div class="parcel-body pt-0 px-0">
+
+            <!-- Example: Add below Bookmark button in parcel-header -->
+            <button id="exportPassbookBtn1" class="btn btn-outline-primary my-1 mx-2 py-0">
+                <i class="fa-solid fa-file-pdf me-1"></i> Land Passbook
+            </button>
+
+
+
+
+            <!-- Scrollable content starts here -->
+            <div class="parcel-content mt-0 px-0">
+
+            </div>
+            <!-- Sub Panel -->
+            <div class="parcel-subpanel" id="parcelSubPanel">
+                <div class="subpanel-header">
+                    <div class="subpanel-title">
+                        <button id="closeSubPanel" class="btn-icon back-btn" title="Back">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <strong id="subPanelTitle">Information</strong>
+                    </div>
+                    <div class="subpanel-actions">
+                        <button id="toggleFullPanel" class="btn-icon" title="Maximize">
+                            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                        </button>
+                        <button id="minimizeSubPanel" class="btn-icon" title="Minimize">
+                            <i class="fa-solid fa-angle-down d-none"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="subpanel-body pt-2" id="subPanelContent">
+                    <div class="appmenuLoader" id="appmenuLoader">
+                        <div class="loader">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="loadingText1">Data Loading…</div>
+                    </div>
+                    <div class="pattaContainer"></div>
+                    <div class="fmbContainer"></div>
+                    <div class="vertexContainer"></div>
+                    <div class="gValueContainer">
+                        <ul class="nav nav-tabs" id="gValueTabs" role="tablist">
+                            <li class="nav-item mb-2" role="presentation">
+                                <button class="nav-link active px-3" id="guideline-tab" data-bs-toggle="tab"
+                                    data-bs-target="#guideline" type="button" role="tab" aria-controls="guideline"
+                                    aria-selected="true" title="Guide Line Value">
+                                    <i class="fa-solid fa-map-location-dot me-2"></i> G-Value
+                                </button>
+                            </li>
+                            <li class="nav-item mx-2 mb-2" role="presentation">
+                                <button class="nav-link px-3" id="ec-tab" data-bs-toggle="tab" data-bs-target="#ecview"
+                                    type="button" role="tab" aria-controls="ecview" aria-selected="false"
+                                    title="Encumbrance Certificate">
+                                    <i class="fa-solid fa-file-contract me-2"></i>EC
+                                </button>
+                            </li>
+
+                        </ul>
+                        <div class="tab-content p-3 border border-top-0" id="gValueTabsContent">
+                            <div class="tab-pane fade show active" id="guideline" role="tabpanel"
+                                aria-labelledby="guideline-tab"></div>
+                            <div class="tab-pane fade" id="ecview" role="tabpanel" aria-labelledby="ec-tab"></div>
+                        </div>
+                    </div>
+                    <div class="ECContainer"></div>
+                    <div class="boundaryContainer"></div>
+                    <div class="thematicContainer">
+                        <ul class="nav nav-tabs" id="thematicTabs" role="tablist">
+                            <!-- Thematic tab -->
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="thematic-tab" data-bs-toggle="tab"
+                                    data-bs-target="#thematicContainer" title="Thematic Data" type="button" role="tab"
+                                    aria-controls="thematicContainer" aria-selected="true">
+                                    Thematic
+                                </button>
+                            </li>
+
+                            <!-- Crop tab -->
+                            <li class="nav-item mx-2" role="presentation">
+                                <button class="nav-link" id="crop-tab" data-bs-toggle="tab"
+                                    data-bs-target="#cropContainer" title="Crop Details" type="button" role="tab"
+                                    aria-controls="cropContainer" aria-selected="false">
+                                    Crop
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content p-3 border border-top-0" id="thematicTabsContent">
+                            <div class="tab-pane fade show active" id="thematicContainer" role="tabpanel"
+                                aria-labelledby="thematic-tab"></div>
+                            <div class="tab-pane fade" id="cropContainer" role="tabpanel" aria-labelledby="crop-tab">
+                                <h5 class="titleText"><i class="fa-solid fa-wheat-awn title-icon"></i> Crop Information
+                                    for Selected Location</h5>
+                                <div id="cropContent">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cropContainer"></div>
+                    <div class="mPlanContainer"></div>
+                    <div class="nearbyfacilitiesContainer">
+                        <div class="parcel-actions1">
+
+                        </div>
+                    </div>
+                    <div class="utilitiesContainer"></div>
+                    <div class="propertyTaxContainer">
+
+                        <div class="btn-split">
+                            <ul class="nav nav-tabs" id="simpleTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active px-3" id="tab-tax" data-bs-toggle="tab"
+                                        data-bs-target="#tax" type="button" role="tab" title="Property Tax Info"><i
+                                            class="fa-solid fa-building-columns me-2"></i>Property Tax</button>
+                                </li>
+                                <li class="nav-item mx-2" role="presentation">
+                                    <button class="nav-link px-3" id="tab-utilities" data-bs-toggle="tab"
+                                        data-bs-target="#utilities" type="button" role="tab" title="Utilities Info"><i
+                                            class="fa-solid fa-lightbulb me-2"></i>Utilities</button>
+                                </li>
+                            </ul>
+
+                            <div class="section-header-tools"></div>
+                        </div>
+
+                        <div class="tab-content border p-3 mt-2">
+                            <div class="tab-pane fade show active" id="tax" role="tabpanel">
+                                <button class="btn-icon-bookmark proptaxBookmark" data-section="property Tax Info"
+                                    title="Add Bookmark">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </button>
+                                <div id="parcelSubPanel111" class="parcel-tax-panel p-0">
+                                    <!-- Property Header -->
+                                    <div class="property-header">
+                                        <div class="property-info">
+                                            <i class="fa-solid fa-house-chimney"></i>
+                                            <div>
+                                                <h5>Property ID: 633666 (Rural)</h5>
+                                                <p>Contains <strong>2 Buildings</strong></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Property Tree -->
+                                    <div class="property-tree">
+                                        <!-- Building Node -->
+                                        <div class="building-node">
+                                            <div class="tree-connector"></div>
+                                            <div class="building-header" onclick="toggleBuilding('b112')">
+                                                <div class="left">
+                                                    <i class="fa-solid fa-building"></i>
+                                                    <span class="building-title">Building ID: 112</span>
+                                                </div>
+                                                <div class="right">
+                                                    <span class="badge">3 Assessments</span>
+                                                    <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                                                </div>
+                                            </div>
+                                            <div id="b112" class="building-body collapse">
+                                                <div class="assessment-list">
+                                                    <div class="tree-branch"></div>
+                                                    <div class="assessment-item panelInfoWrap"
+                                                        onclick="showAssessmentDetails('A-201')">📋 Assessment ID: A-201
+                                                    </div>
+                                                    <div class="assessment-item panelInfoWrap"
+                                                        onclick="showAssessmentDetails('A-202')">📋 Assessment ID: A-202
+                                                    </div>
+                                                    <div class="assessment-item panelInfoWrap"
+                                                        onclick="showAssessmentDetails('A-203')">📋 Assessment ID: A-203
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- More Buildings -->
+                                        <div class="building-node">
+                                            <div class="tree-connector"></div>
+                                            <div class="building-header" onclick="toggleBuilding('b113')">
+                                                <div class="left">
+                                                    <i class="fa-solid fa-building"></i>
+                                                    <span class="building-title">Building ID: 113</span>
+                                                </div>
+                                                <div class="right">
+                                                    <span class="badge">2 Assessments</span>
+                                                    <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                                                </div>
+                                            </div>
+                                            <div id="b113" class="building-body collapse">
+                                                <div class="assessment-list">
+                                                    <div class="tree-branch"></div>
+                                                    <div class="assessment-item panelInfoWrap"
+                                                        onclick="showAssessmentDetails('A-301')">📋 Assessment ID: A-301
+                                                    </div>
+                                                    <div class="assessment-item panelInfoWrap"
+                                                        onclick="showAssessmentDetails('A-302')">📋 Assessment ID: A-302
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Replace #utilities content with this -->
+                            <div class="tab-pane fade" id="utilities" role="tabpanel">
+                                <button class="btn-icon-bookmark utilitiesBookmark" data-section="Utility Info"
+                                    title="Add Bookmark">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </button>
+                                <div class="utilities-container">
+
+                                    <nav aria-label="breadcrumb">
+                                        <ol class="breadcrumb">
+                                            <li class="breadcrumb-item" id="infoMain">Property Tax/Utility</li>
+                                            <li class="breadcrumb-item active" id="crumbList">Utility List</li>
+                                            <li class="breadcrumb-item" aria-current="page" id="crumbDetail">Utility
+                                                Details</li>
+                                        </ol>
+                                    </nav>
+
+                                    <!-- LIST VIEW: dropdowns + (optional) list -->
+                                    <div id="utilityListView">
+                                        <!-- <div class="mb-2">
+                                            <label for="waterDropdown" class="form-label">Water</label>
+                                            <select id="waterDropdown" class="form-select utilities-filters">
+                                                <option value=""> -- Select -- </option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <label for="sewerDropdown" class="form-label">Sewer</label>
+                                            <select id="sewerDropdown" class="form-select utilities-filters">
+                                                <option value=""> -- Select -- </option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <label for="electricalDropdown" class="form-label">Electrical (Service
+                                                Number)</label>
+                                            <select id="electricalDropdown" class="form-select utilities-filters">
+                                                <option value=""> -- Select -- </option>
+                                            </select>
+                                        </div> -->
+                                        <div class="mb-2">
+                                            <label for="sewerDropdown" class="form-label">Utilities Coming Soon ..</label>
+                                            <!-- <select id="sewerDropdown" class="form-select utilities-filters">
+                                                <option value=""> -- Select -- </option>
+                                            </select> -->
+                                        </div>
+
+                                    </div>
+
+                                    <!-- DETAILS VIEW: single container -->
+                                    <div id="utilityDetailsContainer" class="mt-3 d-none">
+                                        <div class="card">
+                                            <div class="card-body p-2" id="utilityDetailsContent"></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="layoutApprovalContainer">
+
+                        <!-- layout approval -->
+                        <div class="layout-approval-card">
+                            <div class="la-header">
+                                <i class="fa-solid fa-file-signature"></i>
+                                <h5>Layout Approval Details</h5>
+
+                                <div class="section-header-tools">
+
+                                </div>
+
+                            </div>
+
+                            <div class="la-grid">
+                                Coming Soon ...
+                                <!-- <div class="la-item">
+                                    <label>Layout Approval</label>
+                                    <span class="status approved"><i class="fa-solid fa-circle-check"></i> Yes</span>
+                                </div>
+
+                                <div class="la-item">
+                                    <label>Approval Number</label>
+                                    <span>TNURB/2025/11234</span>
+                                </div>
+
+                                <div class="la-item">
+                                    <label>Applicant Name</label>
+                                    <span>R. Kumar</span>
+                                </div>
+
+                                <div class="la-item full">
+                                    <label>Survey Numbers</label>
+                                    <div class="survey-tags">
+                                        <span>169/1</span>
+                                        <span>169/2</span>
+                                        <span>169/4</span>
+                                        <span>170/3A</span>
+                                    </div>
+                                </div>
+
+                                <div class="la-item">
+                                    <label>Village Name</label>
+                                    <span>Patchapalayam</span>
+                                </div>
+
+                                <div class="la-item">
+                                    <label>Site Area (sq.ft)</label>
+                                    <span>12,480</span>
+                                </div>
+
+                                <div class="la-item">
+                                    <label>Centage (₹)</label>
+                                    <span>45,000</span>
+                                </div>
+
+                                <div class="la-item">
+                                    <label>OSR Charge (₹)</label>
+                                    <span>1,20,000</span>
+                                </div>
+
+                                <div class="la-item full la-plan">
+                                    <label>Layout Plan</label>
+                                    <a href="assets/pdf/pdf.pdf" target="_blank" class="la-link">
+                                        <i class="fa-solid fa-file-pdf"></i> View Approved Plan (PDF)
+                                    </a>
+                                </div> -->
+                            </div>
+                        </div>
+                        <!-- layout approval -->
+
+
+
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3rd sub panel -->
+            <div class="infoSubPanel">
+                <div class="subpanel-header">
+                    <div class="subpanel-title">
+                        <button id="backToSubPanel" class="btn-icon back-btn" style="position: relative;">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <strong>Main /</strong>
+                        <span id="subPanelTitle">Sub Panel /</span>
+                        <span id="subPanelWrapTitle" class="active">Info</span>
+                    </div>
+                    <div class="subpanel-actions">
+                        <button id="toggleFullPanel1" class="btn-icon" aria-label="Maximize"
+                            data-bs-original-title="Maximize">
+                            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="subpanel-body">
+
+
+                    <div class="parcel-info-mini mx-3">
+                        <div class="pim-grid">
+                            <div class="pim-item">
+                                <label><i class="fa-solid fa-landmark"></i> District</label>
+                                <span>Kallakurichi</span>
+                            </div>
+                            <div class="pim-item">
+                                <label><i class="fa-solid fa-building-columns"></i> Taluk</label>
+                                <span>Ulundurpet</span>
+                            </div>
+                            <div class="pim-item full">
+                                <label><i class="fa-solid fa-tree-city"></i> Village</label>
+                                <span>Patchapalayam</span>
+                            </div>
+                        </div>
+                        <div class="pim-meta">
+                            <div><i class="fa-solid fa-code-branch"></i> <span>LGD:</span> <strong>633666</strong>
+                                <small>(Rural)</small>
+                            </div>
+                            <div><i class="fa-solid fa-hashtag"></i> <span>Survey:</span> <strong>169</strong></div>
+                            <div><i class="fa-solid fa-diagram-next"></i> <span>Sub Div:</span> <strong>4</strong></div>
+                        </div>
+                    </div>
+
+
+                    <div id="assessmentDetails1" class="assessment-details">
+
+                        <!-- <div class="left mb-2">
+                      <i class="fa-solid fa-building"></i>
+                      <span class="building-title">Building ID: 112</span>
+                    </div> -->
+
+                        <div class="details-header header-flex">
+                            <h6 class="mb-0"><i class="fa-solid fa-building"></i> Building ID: 112</h6>
+                        </div>
+
+                        <div class="details-header1 header-flex">
+                            <h6><i class="fa-solid fa-file-invoice"></i> Assessment ID: A-201</h6>
+                        </div>
+                        <div class="assessment-details-grid">
+                            <div><strong>Old Door No</strong><span>23A</span></div>
+                            <div><strong>New Door No</strong><span>45B</span></div>
+                            <div><strong>Owner Name</strong><span>R. Kumar</span></div>
+                            <div><strong>Usage</strong><span>Residential</span></div>
+                            <div><strong>Plot Area</strong><span>2400 sqft</span></div>
+                            <div><strong>Build Area</strong><span>1600 sqft</span></div>
+                            <div><strong>Floor Count</strong><span>2</span></div>
+                            <div><strong>Half Year Tax (₹)</strong><input type="number" value="2500"></div>
+                            <div><strong>Demand (₹)</strong><span>12 000</span></div>
+                            <div><strong>Collection (₹)</strong><span>10 000</span></div>
+                            <div><strong>Balance (₹)</strong><span>2 000</span></div>
+                            <div><strong>SUC Demand</strong><span>300</span></div>
+                            <div><strong>SUC Collection</strong><span>250</span></div>
+                            <div><strong>SUC Balance</strong><span>50</span></div>
+                            <div><strong>Total (₹)</strong><span class="highlight">12 300</span></div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <!-- 3rd sub panel -->
+
+
+        </div>
+    </div>
+    <!-- Pulse marker to indicate current location (center of map by default) -->
+    <!-- <div id="pulseMarker" class="pulse" style="display:none; left:50%; top:50%; transform:translate(-50%,-50%);"></div> -->
+    <a href="https://tngis.tn.gov.in/" class="logo-gis" title="TNGIS" target="_blank"><img class="layer-btns"
+            src="assets/img/gis-logo-white.png" id="tngisLogo" alt="TNGIS-logo" srcset=""></a>
+    <!-- Lat Lon display -->
+    <div class="latlon-bar" id="latlon">Lat: 11.446668, Lon: 77.982955</div>
+    </div>
+    <!-- Footer small -->
+    <!-- <footer style="position:fixed; right:0; bottom:0; left:0; text-align:center; z-index:1200; font-size:12px; color:#fff; background:linear-gradient(90deg,#0b1333, #0f1a47); padding:6px 8px">© Tamil Nilam - Prototype • Designed by You</footer> -->
+    <footer class="app-footer py-0" id="appFooter">
+        <div class="footer-inner container-fluid">
+            <div class="footer-left">
+                <img src="assets/img/tnega-blue-logo.png" alt="TNGIS Logo" class="footer-logo">
+                <span class="footer-text">
+                    <strong>TNGIS</strong> | Owned & Supported by Survey & Settlement Dept & IGR – GoTN
+                    • Designed & Developed by <strong>TNeGA</strong>
+                    • <a href="javascript:void(0)" class="disclaimer-link">Disclaimer</a> | © Land Stack – Viewer
+                </span>
+            </div>
+            <div class="footer-right">
+                <span><i class="fa-solid fa-user-group me-1"></i> Unique Users (IP): <strong
+                        id="total_visitors">15,161</strong></span>
+                <span class="divider">|</span>
+                <span><i class="fa-solid fa-signal me-1"></i> Online: <strong class="text-success"
+                        id="online_viewer">62</strong></span>
+            </div>
+        </div>
+    </footer>
+    <!-- === Mobile Bottom Floating Dock === -->
+    <div class="mobile-dock d-lg-none">
+        <button class="btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasPersonalize"><i
+                class="fa-solid fa-sliders"></i></button>
+        <button class="btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLayers"><i
+                class="fa-solid fa-layer-group"></i></button>
+        <button class="btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasFilter"><i
+                class="fa-solid fa-filter"></i></button>
+        <button class="btn" data-bs-toggle="offcanvas" data-bs-target="#offcanvasUser"><i
+                class="fa-solid fa-user"></i></button>
+    </div>
+    <!-- === Offcanvas: user profile === -->
+    <div class="offcanvas offcanvas-bottom sheet-offcanvas" id="offcanvasUser" tabindex="-1" data-bs-scroll="true"
+        data-bs-backdrop="false" aria-labelledby="offcanvasUserLabel">
+        <!-- decorative handle (optional) -->
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="offcanvas-header sheet-header">
+            <h6 class="offcanvas-title" id="offcanvasUserLabel">
+                <i class="fa-solid fa-map-location-dot me-1"></i> User Profile
+            </h6>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body sheet-body">
+            <div class="user-panel">
+                <!-- Profile Card -->
+                <div class="user-card mb-3">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name">Guest User</div>
+                        <div class="user-sub">Not logged in</div>
+                    </div>
+                    <button class="btn btn-outline-primary btn-sm ms-auto">Login</button>
+                </div>
+                <!-- Action List -->
+                <div class="user-actions">
+                    <button class="user-action-btn">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                        <i class="fa-solid fa-chevron-right ms-auto"></i>
+                    </button>
+                    <button class="user-action-btn">
+                        <i class="fa-solid fa-info-circle"></i>
+                        <span>About</span>
+                        <i class="fa-solid fa-chevron-right ms-auto"></i>
+                    </button>
+                    <button class="user-action-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                        <i class="fa-solid fa-chevron-right ms-auto"></i>
+                    </button>
+                </div>
+                <!-- Footer -->
+                <div class="user-footer text-center mt-3 small text-muted">
+                    <i class="fa-regular fa-copyright"></i> Tamil Nilam v2.0 | TN Gov © 2025
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- === Offcanvas: UI Personalize (static clone of desktop Personalize) === -->
+    <div class="offcanvas offcanvas-bottom sheet-offcanvas" tabindex="-1" id="offcanvasPersonalize"
+        data-bs-scroll="true" data-bs-backdrop="false" aria-labelledby="offcanvasPersonalizeLabel">
+        <!-- decorative handle (optional) -->
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="offcanvas-header sheet-header">
+            <h6 class="offcanvas-title" id="offcanvasPersonalizeLabel"><i class="fa-solid fa-sliders me-1"></i> UI
+                Personalize</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body sheet-body">
+            <!-- Tabs (Fonts / Colors / Layout) -->
+            <ul class="nav nav-tabs px-0 pt-0" id="personalizeTabsMobile" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="fonts-tab-mobile" data-bs-toggle="tab"
+                        data-bs-target="#fonts-mobile" type="button" role="tab">
+                        <i class="fa-solid fa-font me-1"></i> Fonts
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="colors-tab-mobile" data-bs-toggle="tab" data-bs-target="#colors-mobile"
+                        type="button" role="tab">
+                        <i class="fa-solid fa-palette me-1"></i> Colors
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="layout-tab-mobile" data-bs-toggle="tab" data-bs-target="#layout-mobile"
+                        type="button" role="tab">
+                        <i class="fa-solid fa-table-columns me-1"></i> Layout
+                    </button>
+                </li>
+            </ul>
+            <div class="tab-content pt-3" id="personalizeContentMobile">
+                <!-- Fonts Tab -->
+                <div class="tab-pane fade show active" id="fonts-mobile" role="tabpanel"
+                    aria-labelledby="fonts-tab-mobile">
+                    <ul class="list-unstyled mb-2 font-list">
+                        <li class="font-option" data-font="'Poppins', 'Noto Sans Tamil', sans-serif"
+                            style="cursor:pointer;padding:8px;">
+                            <div class="font-preview" style="font-family:'Poppins','Noto Sans Tamil',sans-serif;">
+                                <div class="font-name">Poppins + Noto Sans Tamil</div>
+                                <div class="font-sample">Aa Bb Cc தமிழ்</div>
+                            </div>
+                        </li>
+                        <li class="font-option" data-font="'Inter','Noto Sans Tamil',sans-serif"
+                            style="cursor:pointer;padding:8px;">
+                            <div class="font-preview" style="font-family:'Inter','Noto Sans Tamil',sans-serif;">
+                                <div class="font-name">Inter + Noto Sans Tamil</div>
+                                <div class="font-sample">Aa Bb Cc தமிழ்</div>
+                            </div>
+                        </li>
+                        <li class="font-option" data-font="'Roboto','Noto Sans Tamil',sans-serif"
+                            style="cursor:pointer;padding:8px;">
+                            <div class="font-preview" style="font-family:'Roboto','Noto Sans Tamil',sans-serif;">
+                                <div class="font-name">Roboto + Noto Sans Tamil</div>
+                                <div class="font-sample">Aa Bb Cc தமிழ்</div>
+                            </div>
+                        </li>
+                    </ul>
+                    <button class="btn btn-sm btn-outline-secondary w-100" id="resetFontMobile"><i
+                            class="fa-solid fa-rotate-left me-1"></i> Reset Font</button>
+                </div>
+                <!-- Colors Tab -->
+                <div class="tab-pane fade" id="colors-mobile" role="tabpanel" aria-labelledby="colors-tab-mobile">
+                    <ul class="list-unstyled mb-2 theme-list">
+                        <li class="theme-option" data-theme="default"
+                            style="cursor:pointer;padding:8px;display:flex;align-items:center;gap:10px">
+                            <span class="theme-swatch"
+                                style="background:#2f4cc1;width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,0.08)"></span>
+                            Classic Blue
+                        </li>
+                        <li class="theme-option" data-theme="green"
+                            style="cursor:pointer;padding:8px;display:flex;align-items:center;gap:10px">
+                            <span class="theme-swatch"
+                                style="background:#008f5d;width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,0.08)"></span>
+                            Emerald Green
+                        </li>
+                        <li class="theme-option" data-theme="purple"
+                            style="cursor:pointer;padding:8px;display:flex;align-items:center;gap:10px">
+                            <span class="theme-swatch"
+                                style="background:#6b46c1;width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,0.08)"></span>
+                            Royal Purple
+                        </li>
+                    </ul>
+                    <input type="color" id="themePickerMobile" style="display:none;">
+                    <div class="d-flex gap-2">
+                        <!-- optional custom theme trigger (hidden by default) -->
+                        <button class="btn btn-sm btn-outline-secondary w-100" id="customThemeMobile"
+                            style="display:none"><i class="fa-solid fa-sliders me-1"></i> Custom Color</button>
+                        <button class="btn btn-sm btn-outline-danger w-100" id="resetThemeMobile"><i
+                                class="fa-solid fa-rotate-left me-1"></i> Reset Theme</button>
+                    </div>
+                </div>
+                <!-- Layout Tab -->
+                <div class="tab-pane fade" id="layout-mobile" role="tabpanel" aria-labelledby="layout-tab-mobile">
+                    <ul class="list-unstyled mb-2 layout-list">
+                        <li class="layout-option active" data-layout="normal"
+                            style="cursor:pointer;padding:8px;display:flex;align-items:center;gap:10px">
+                            <i class="fa-solid fa-expand me-2 text-primary"></i> Normal Layout
+                        </li>
+                        <li class="layout-option" data-layout="boxed"
+                            style="cursor:pointer;padding:8px;display:flex;align-items:center;gap:10px">
+                            <i class="fa-solid fa-square me-2 text-primary"></i> Boxed Layout
+                        </li>
+                    </ul>
+                    <button class="btn btn-sm btn-outline-secondary w-100" id="resetLayoutMobile"><i
+                            class="fa-solid fa-rotate-left me-1"></i> Reset to Default</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- === Offcanvas: Layers & Tools (static clone of web Layers panel) === -->
+    <div class="offcanvas offcanvas-bottom sheet-offcanvas" tabindex="-1" id="offcanvasLayers" data-bs-scroll="true"
+        data-bs-backdrop="false" aria-labelledby="offcanvasLayersLabel">
+        <!-- Drag Handle -->
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="offcanvas-header sheet-header">
+            <h6 class="offcanvas-title" id="offcanvasLayersLabel"><i class="fa-solid fa-layer-group me-1"></i> Layers &
+                Tools</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body sheet-body">
+            <div class="panel-body">
+                <!-- === Category Tabs === -->
+                <div class="basemap-toggle mb-3 d-flex gap-2 justify-content-between">
+                    <button class="basemap-btn active w-100" data-section="basemaps">
+                        <i class="fa-solid fa-map me-1"></i> Basemaps
+                    </button>
+                    <button class="basemap-btn w-100" data-section="thematic">
+                        <i class="fa-solid fa-layer-group me-1"></i> Thematic Maps
+                    </button>
+                    <button class="basemap-btn w-100" data-section="layers">
+                        <i class="fa-solid fa-vector-square me-1"></i> Layers
+                    </button>
+                </div>
+                <!-- === SECTION: BASEMAPS === -->
+                <div id="section-basemaps" class="layer-section">
+                    <label class="form-label small mb-2">Available Basemaps</label>
+                    <div class="grid-basemaps classy-basemaps">
+                        <button class="base-card active" onclick="changeBasemap('basemap', 'satellite')">
+                            <div class="icon-wrap"><i class="fa-solid fa-globe"></i></div>
+                            <span>Satellite</span>
+                        </button>
+                        <button class="base-card" onclick="changeBasemap('basemap', 'terrain')">
+                            <div class="icon-wrap"><i class="fa-solid fa-mountain"></i></div>
+                            <span>Terrain</span>
+                        </button>
+                        <button class="base-card" onclick="changeBasemap('basemap', 'kanchidrone')">
+                            <div class="icon-wrap"><i class="fa-solid fa-plane-up"></i></div>
+                            <span>Drone</span>
+                        </button>
+                        <button class="base-card" onclick="changeBasemap('basemap', 'nomap')">
+                            <div class="icon-wrap"><i class="fa-solid fa-ban"></i></div>
+                            <span>No Map</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- === SECTION: THEMATIC MAPS === -->
+                <div id="section-thematic" class="layer-section d-none">
+                    <label class="form-label small mb-2">Thematic Maps</label>
+                    <div class="accordion" id="themeAccordion"></div>
+                    <!-- End accordion -->
+                </div>
+                <!-- === SECTION: LAYERS === -->
+                <div id="section-layers" class="layer-section d-none">
+                    <label class="form-label small mb-2">Map Layers</label>
+                    <div class="accordion" id="layerAccordion">
+                        <!-- Administrative Boundary -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#adminLayers">
+                                    Administrative Boundary
+                                </button>
+                            </h2>
+                            <div id="adminLayers" class="accordion-collapse collapse" data-bs-parent="#layerAccordion">
+                                <div class="accordion-body">
+                                    <div class="layer-list">
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="stateLayer">
+                                            <label for="stateLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-flag"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">State Boundary</div>
+                                                    <div class="layer-desc">Overall boundary line of Tamil Nadu</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="districtLayer">
+                                            <label for="districtLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-vector-square"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">District Boundary</div>
+                                                    <div class="layer-desc">24 districts administrative layer</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="talukLayer">
+                                            <label for="talukLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-map"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">Taluk Boundary</div>
+                                                    <div class="layer-desc">Detailed sub-divisions within districts
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- CRZ Affected -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#crzLayers">
+                                    CRZ Affected Area
+                                </button>
+                            </h2>
+                            <div id="crzLayers" class="accordion-collapse collapse" data-bs-parent="#layerAccordion">
+                                <div class="accordion-body">
+                                    <div class="layer-list">
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="stateLayer">
+                                            <label for="stateLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-flag"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">State Boundary</div>
+                                                    <div class="layer-desc">Overall boundary line of Tamil Nadu</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="districtLayer">
+                                            <label for="districtLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-vector-square"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">District Boundary</div>
+                                                    <div class="layer-desc">24 districts administrative layer</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Other Land Data -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#landLayers">
+                                    Other Land Data
+                                </button>
+                            </h2>
+                            <div id="landLayers" class="accordion-collapse collapse" data-bs-parent="#layerAccordion">
+                                <div class="accordion-body">
+                                    <div class="layer-list">
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="stateLayer">
+                                            <label for="stateLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-flag"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">State Boundary</div>
+                                                    <div class="layer-desc">Overall boundary line of Tamil Nadu</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="districtLayer">
+                                            <label for="districtLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-vector-square"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">District Boundary</div>
+                                                    <div class="layer-desc">24 districts administrative layer</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="talukLayer">
+                                            <label for="talukLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-map"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">Taluk Boundary</div>
+                                                    <div class="layer-desc">Detailed sub-divisions within districts
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="districtLayer">
+                                            <label for="districtLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-vector-square"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">District Boundary</div>
+                                                    <div class="layer-desc">24 districts administrative layer</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="talukLayer">
+                                            <label for="talukLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-map"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">Taluk Boundary</div>
+                                                    <div class="layer-desc">Detailed sub-divisions within districts
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Transport Infrastructure -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#transportLayers">
+                                    Transport Infrastructure
+                                </button>
+                            </h2>
+                            <div id="transportLayers" class="accordion-collapse collapse"
+                                data-bs-parent="#layerAccordion">
+                                <div class="accordion-body">
+                                    <div class="layer-list">
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="stateLayer">
+                                            <label for="stateLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-flag"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">State Boundary</div>
+                                                    <div class="layer-desc">Overall boundary line of Tamil Nadu</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="districtLayer">
+                                            <label for="districtLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-vector-square"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">District Boundary</div>
+                                                    <div class="layer-desc">24 districts administrative layer</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Utilities -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#utilityLayers">
+                                    Utilities
+                                </button>
+                            </h2>
+                            <div id="utilityLayers" class="accordion-collapse collapse"
+                                data-bs-parent="#layerAccordion">
+                                <div class="accordion-body">
+                                    <div class="layer-list">
+                                        <div class="layer-item">
+                                            <input type="checkbox" class="layer-check" id="stateLayer">
+                                            <label for="stateLayer">
+                                                <div class="layer-icon"><i class="fa-solid fa-flag"></i></div>
+                                                <div class="layer-info">
+                                                    <div class="layer-title">State Boundary</div>
+                                                    <div class="layer-desc">Overall boundary line of Tamil Nadu</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- === Offcanvas: Filter (static clone of web Filter panel) === -->
+    <div class="offcanvas offcanvas-bottom sheet-offcanvas" tabindex="-1" id="offcanvasFilter" data-bs-scroll="true"
+        data-bs-backdrop="false" aria-labelledby="offcanvasFilterLabel">
+        <!-- Drag Handle -->
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="offcanvas-header sheet-header">
+            <h6 class="offcanvas-title" id="offcanvasFilterLabel"><i class="fa-solid fa-filter me-1"></i> Filter</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body sheet-body">
+
+        </div>
+    </div>
+    <!-- === Offcanvas: Land Parcel Info (Optimized for mobile, no horizontal scroll) === -->
+    <div class="offcanvas offcanvas-bottom sheet-offcanvas" tabindex="-1" id="offcanvasParcel" data-bs-scroll="true"
+        data-bs-backdrop="false" aria-labelledby="offcanvasParcelLabel">
+        <!-- Drag Handle -->
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="offcanvas-header sheet-header">
+            <h6 class="offcanvas-title" id="offcanvasParcelLabel">
+                <i class="fa-solid fa-map-location-dot me-1"></i> Land Parcel Information
+            </h6>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <!-- <div class="offcanvas-body sheet-body px-3 py-2" id="parcelInfoBodyMobile" style="overflow-x:hidden;">
+        
+      </div> -->
+
+        <div class="offcanvas-body sheet-body" id="parcelInfoBodyMobile"></div>
+
+    </div>
+    <!-- all HTML above -->
+
+    <!-- bookmark details modal -->
+    <div class="bm-modal-overlay" id="bmModal">
+        <div class="bm-modal">
+
+            <!-- HEADER -->
+            <div class="bm-modal-header">
+                <div class="bm-modal-icon"><i class="fa-solid fa-bookmark"></i></div>
+                <div>
+                    <h4 id="bmTitle">Bookmark Details</h4>
+                    <div id="bmCoords" class="bm-coords">12.853568, 79.687258</div>
+                </div>
+                <button class="bm-modal-close" id="closeBmModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- ACCORDION WRAPPER -->
+            <div class="bm-accordion" id="bmAccordion">
+
+                <!-- Accordion Items (Dynamic Content) -->
+            </div>
+
+        </div>
+    </div>
+
+    <!-- bookmark details modal -->
+
+    <!-- tour -->
+
+    <div id="tourOverlay" class="tour-overlay hidden">
+        <div class="tour-highlight"></div>
+
+        <!-- Welcome Screen -->
+        <div class="tour-content" id="tourCard">
+            <div id="tourWelcome" class="tour-welcome text-center">
+                <i class="fa-solid fa-compass fa-2x text-primary mb-2"></i>
+                <h5 class="fw-bold text-primary mb-2">Welcome to Tamil Nilam!</h5>
+                <p class="text-secondary mb-3">
+                    Let’s explore Tamil Nilam’s key features together.
+                </p>
+                <button id="tourStart" class="btn btn-primary px-4"><i class="fa-solid fa-play me-2"></i> Let’s
+                    Explore</button>
+            </div>
+
+            <!-- Step Card -->
+            <div id="tourSteps" class="tour-steps d-none">
+                <div class="tour-header d-flex justify-content-between align-items-center">
+                    <span id="tourTitle" class="fw-bold text-primary">Header Menu</span>
+                    <small id="tourProgress" class="text-muted">Step 1 of 3</small>
+                </div>
+                <p id="tourDescription" class="text-secondary small mb-3">
+                    Access Tamil Nilam controls, tools, and navigation here.
+                </p>
+
+                <div class="tour-controls d-flex justify-content-between gap-2">
+                    <button id="tourPrev" class="btn btn-outline-primary btn-sm"><i
+                            class="fa-solid fa-arrow-left me-1"></i> Previous</button>
+                    <div class="d-flex gap-2">
+                        <button id="tourSkip" class="btn btn-outline-danger btn-sm"><i
+                                class="fa-solid fa-xmark me-1"></i> Skip</button>
+                        <button id="tourNext" class="btn btn-primary btn-sm">Next <i
+                                class="fa-solid fa-arrow-right ms-1"></i></button>
+                    </div>
+                </div>
+
+
+                <div id="tourArrow" class="tour-arrow"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- tour -->
+
+    <!-- Legend Modal (Bottom Positioned) -->
+
+
+    <div id="LegendDrawer" class="bookmarks-drawer">
+        <div class="drawer-header">
+            <div class="legend-title">
+                <i class="fa-solid fa-bookmark me-2"></i> Legend
+            </div>
+            <button id="closeLegend" class="btn-icon">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <div class="bookmark-grid" id="legendItems"></div>
+        </div>
+    </div>
+
+    <div id="pdfModal" class="pdf-modal">
+        <div class="pdf-overlay"></div>
+
+        <div class="pdf-content">
+            <button class="pdf-close" id="closePdfBtn" aria-label="Close PDF">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Toolbar / header -->
+            <div class="pdf-toolbar">
+                <button id="pdfDownloadBtn" title="Download">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+                <button id="pdfPrintBtn" title="Print">
+                    <i class="fa-solid fa-print"></i>
+                </button>
+                <button id="pdfPrevPageBtn" title="Previous Page">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <span id="pdfPageInfo">1 / 1</span>
+                <button id="pdfNextPageBtn" title="Next Page">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <button id="pdfZoomInBtn" title="Zoom In">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+                <button id="pdfZoomOutBtn" title="Zoom Out">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </button>
+                <button id="pdfZoomResetBtn" title="Reset Zoom">
+                    <i class="fa-solid fa-compress"></i>
+                </button>
+
+                <button id="pdfRotateLeftBtn" title="Rotate Left">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button id="pdfRotateRightBtn" title="Rotate Right">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+                <button id="pdfRotateResetBtn" title="Reset Rotation">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </button>
+            </div>
+
+            <!-- Centered content area -->
+            <div class="pdf-canvas-wrapper">
+                <canvas id="pdfCanvas"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- layout approval pdf modal -->
+
+    <!-- 🌐 Smart Network Status Toast -->
+    <div id="networkToast" class="network-toast">
+        <div class="toast-icon"><i class="fa-solid fa-wifi"></i></div>
+        <div class="toast-content">
+            <span id="toastTitle">Checking connection...</span>
+            <small id="toastMessage">Please wait...</small>
+        </div>
+    </div>
+    <!-- 🌐 Smart Network Status Toast -->
+
+    <!-- loader -->
+    <div id="appLoader">
+        <div class="loader-inner">
+            <div class="pulse-circle"></div>
+            <div class="map-grid">
+                <span class="dot" style="--i:0;"></span>
+                <span class="dot" style="--i:1;"></span>
+                <span class="dot" style="--i:2;"></span>
+                <span class="dot" style="--i:3;"></span>
+            </div>
+            <div class="loader-text">
+                <span class="brand">Tamil Nilam</span>
+                <span class="tagline">Loading Geo Data…</span>
+            </div>
+        </div>
+    </div>
+    <!-- loader -->
+
+
+
+    <!-- PREMIUM BOOKMARK POPOVER -->
+    <div id="bm2Popover" class="bm2-popover compact py-2">
+
+        <!-- Arrow -->
+        <!-- <div class="bm2-arrow"></div> -->
+
+        <div class="bm2-header py-1">
+            <span>Add Bookmark</span>
+            <button id="bm2Close" class="bm2-close">
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+        </div>
+
+        <div class="bm2-body pt-1 pb-2">
+            <label class="form-label bm2-label">Name</label>
+            <input type="text" class="form-control bm2-input" id="bm2Name" placeholder="Enter name">
+
+            <label class="form-label bm2-label mt-2">Description</label>
+            <textarea class="form-control bm2-input" id="bm2Desc" rows="2" placeholder="Optional"></textarea>
+
+            <!-- <div class="form-check mt-1 mb-1">
+            <input class="form-check-input" type="checkbox" id="bm2Default">
+            <label class="form-check-label bm2-small">Default View</label>
+        </div> -->
+
+            <div class="d-flex justify-content-between gap-2 mt-1">
+                <button class="btn bm2-btn-light w-50" id="bm2Cancel">Cancel</button>
+                <button class="btn bm2-btn-primary w-50" id="bm2Save">Save</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- OVERLAY -->
+    <div id="bm2Overlay" class="bm2-overlay"></div>
+
+
+    <!-- LAND PASSBOOK MODAL -->
+    <div class="lp-modal-overlay" id="lpModal">
+        <div class="lp-modal">
+
+            <!-- HEADER -->
+            <div class="lp-modal-header">
+                <div class="lp-modal-icon">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <div class="lp-header-text">
+                    <h4>Land Passbook</h4>
+                    <div class="lp-subtitle">Generated Summary & Info</div>
+                </div>
+
+                <button class="lp-modal-close" id="closeLpModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="lp-modal-content">
+
+                Coming Soon...
+                <!-- <div class="lp-grid-table">
+                    <div class="lp-grid-header">
+                        <div>Name</div>
+                        <div>Created Time</div>
+                        <div>Status</div>
+                        <div>Action</div>
+                    </div>
+
+                    <div class="lp-grid-row">
+                        <div>Land Passbook – Kancheepuram/netteri/Block-2 /Survey No:10/Sub Division:1</div>
+                        <div>2025-12-05 12:00 PM</div>
+                        <div><span class="lp-status pending">Yet to Start</span></div>
+                        <div><button class="lp-download-btn disabled">Download</button></div>
+                    </div>
+
+                    <div class="lp-grid-row">
+                        <div>Land Passbook – Kancheepuram/netteri/Block-1 /Survey No:42/Sub Division:2</div>
+                        <div>2025-12-05 12:30 PM</div>
+                        <div>
+                            <span class="lp-status progress">
+                                <span class="lp-loader"></span> In Progress
+                            </span>
+                        </div>
+                        <div><button class="lp-download-btn disabled">Download</button></div>
+                    </div>
+
+                    <div class="lp-grid-row">
+                        <div>Land Passbook – Kancheepuram/netteri/Block-1 /Survey No:38/Sub Division:2</div>
+                        <div>2025-12-03 11:00 AM</div>
+                        <div><span class="lp-status ready">Ready</span></div>
+                        <div><button class="lp-download-btn" id="downloadLandPassbook">Download</button></div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- DISCLAIMER MODAL -->
+    <div class="disclaimer-modal-overlay" id="disclaimerModal">
+        <div class="disclaimer-modal">
+
+            <!-- HEADER -->
+            <div class="disclaimer-modal-header">
+                <div class="disclaimer-modal-icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+
+                <h4 class="disclaimer-title">Disclaimer</h4>
+
+                <button class="disclaimer-close" id="closeDisclaimer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- BODY -->
+            <div class="disclaimer-body">
+
+                <div class="disc-item">
+                    <i class="fa-solid fa-check-circle disc-icon"></i>
+                    All boundaries displayed are indicative boundaries. The map boundaries shall not be used for any
+                    legal purposes.
+                </div>
+
+                <div class="disc-item">
+                    <i class="fa-solid fa-check-circle disc-icon"></i>
+                    There are possibilities of FMB sketches not updated in this application wherein the FMB sketches
+                    might have got created digitally and may be available in downloads section.
+                </div>
+
+                <div class="disc-item">
+                    <i class="fa-solid fa-check-circle disc-icon"></i>
+                    If FMB sketches are not available or not updated, contact the respective Taluka surveyor and get
+                    them updated in collabland software.
+                </div>
+
+                <div class="disc-item">
+                    <i class="fa-solid fa-check-circle disc-icon"></i>
+                    In case of any wrong depiction of available FMB sketches, please contact the respective Taluka
+                    surveyor for updation.
+                </div>
+
+                <div class="disc-item">
+                    <i class="fa-solid fa-check-circle disc-icon"></i>
+                    The ownership information displayed are as available in Tamil Nilam database maintained and shared
+                    by NIC through API's.
+                </div>
+
+                <div class="disc-item">
+                    <i class="fa-solid fa-check-circle disc-icon"></i>
+                    Correction / objection to the ownership records or the maps therein should be represented to
+                    Department of Survey and Settlements only.
+                </div>
+
+                <div class="disc-item">
+                    <i class="fa-solid fa-check-circle disc-icon"></i>
+                    The Government, Department nor any Officer of Govt and its representatives can't be held responsible
+                    for any loss / damage happened due to the utility / effectiveness of usage of the app and its data
+                    contents.
+                </div>
+
+                <div class="disc-item">
+                    <i class="fa-solid fa-check-circle disc-icon"></i>
+                    Any commercial use from the data of this app and its derivatives is strictly prohibited.
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <script src="vendor/jquery/jquery-3.7.1.min.js"></script>
+    <script src="vendor/jquery/bootstrap.bundle.min.js"></script>
+
+    <!-- ✅ Required Libraries -->
+    <script src="vendor/pdf/jspdf.umd.min.js"></script>
+    <script src="vendor/pdf/jspdf.plugin.autotable.min.js"></script>
+    <script src="vendor/pdf/qrcode.min.js"></script>
+    <script src="vendor/pdf/qrcode.min.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/scripts.js"></script>
+    <script src="assets/js/ui_scripts.js"></script>
+    <script src="vendor/pdf/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf/pdf.worker.min.js";
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="vendor/sweetalert/sweetalert2.js"></script>
+    <script>
+        $(document).ready(function () {
+            changeBasemap('basemap', 'nomap');
+            map.addLayer(geojsonLayer);
+            updateWMSLayerVisibility();
+
+            // Click on result item
+            $(document).on('click', '.search-result-item', function () {
+                let lat = $(this).data('lat');
+                let lon = $(this).data('lon');
+                let name = $(this).text().trim();
+                $('#search_query_text').val(name); // fill input box
+                $('#result_search').addClass('d-none');
+
+                markerSource.clear();
+
+                // Project coordinates and create marker
+                const coord = ol.proj.fromLonLat([lon, lat]);
+                const markerFeature = new ol.Feature({
+                    geometry: new ol.geom.Point(coord)
+                });
+
+                markerSource.addFeature(markerFeature);
+                landDetailsShow(lat, lon);
+                $("#parcelPopup").show();
+            });
+            $('#latitude_div').on('click', function () {
+                $(this).focus();
+                $('#latitude_div').css('pointer-events', 'auto');
+            });
+
+
+        });
+
+        function clearGeoJson() {
+            geojsonSource.clear();
+            geojsonLayer.setVisible(false);
+        }
+        function fetchGeometry(caseType, districtCode, talukCode, villageCode, survey_number, sub_division_number) {
+            $.ajax({
+                url: `${BASE_URL}/v1/get_geom`,
+                method: 'POST',
+                headers: {
+                    'X-APP-NAME': 'NOC'
+                },
+                data: {
+                    case: caseType,
+                    code_type: 'revenue',
+                    district_code: districtCode,
+                    taluk_code: talukCode,
+                    village_code: villageCode,
+                    survey_number: survey_number,
+                    sub_division_number: sub_division_number,
+                },
+                success: function (response) {
+                    if (response.success) {
+                        var featureCollection = response.data;
+
+                        var features = geojsonFormat.readFeatures(featureCollection, {
+                            dataProjection: 'EPSG:4326',
+                            featureProjection: 'EPSG:3857'
+                        });
+                        geojsonSource.clear();
+                        geojsonSource.addFeatures(features);
+
+                        var extent = geojsonSource.getExtent();
+
+                        map.getView().fit(extent, {
+                            duration: 4000,
+                            maxZoom: 18,
+                            padding: [20, 20, 20, 20]
+                        });
+                        geojsonLayer.setVisible(true);
+
+                    } else {
+                        console.error(response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching geometry data:', error);
+                }
+            });
+        }
+
+        function fetchGeometryUrban(caseType, districtCode, talukCode, town_code, ward_code, block_code) {
+            $.ajax({
+                url: `${BASE_URL}/v1/get_geom`,
+                method: 'POST',
+                headers: {
+                    'X-APP-NAME': 'NOC'
+                },
+                data: {
+                    case: caseType,
+                    code_type: 'revenue',
+                    district_code: districtCode,
+                    taluk_code: talukCode || 0,
+                    town_code: town_code || 0,
+                    ward_code: ward_code || 0,
+                    block_code: block_code || 0,
+
+                },
+                success: function (response) {
+                    if (response.success) {
+                        var featureCollection = response.data;
+
+                        var features = geojsonFormat.readFeatures(featureCollection, {
+                            dataProjection: 'EPSG:4326',
+                            featureProjection: 'EPSG:3857'
+                        });
+                        geojsonSource.clear();
+                        geojsonSource.addFeatures(features);
+
+                        var extent = geojsonSource.getExtent();
+
+                        map.getView().fit(extent, {
+                            duration: 4000,
+                            maxZoom: 18,
+                            padding: [20, 20, 20, 20]
+                        });
+                        geojsonLayer.setVisible(true);
+
+                    } else {
+                        console.error(response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching geometry data:', error);
+                }
+            });
+        }
+
+
+        function fetchGeometrySurvey(caseType, admin_type, districtCode, talukCode, villageCode, townCode, wardCode, blockCode, surveyNumber) {
+            $.ajax({
+                url: `${BASE_URL}/v1/get_geom`,
+                method: 'POST',
+                headers: {
+                    'X-APP-NAME': 'NOC'
+                },
+                data: {
+                    case: caseType,
+                    code_type: 'revenue',
+                    district_code: districtCode,
+                    taluk_code: talukCode,
+                    village_code: villageCode,
+                    admin_type: admin_type,
+                    town_code: townCode,
+                    ward_code: wardCode,
+                    block_code: blockCode,
+                    survey_number: surveyNumber
+                },
+                success: function (response) {
+                    if (response.success) {
+                        var featureCollection = response.data;
+
+                        var features = geojsonFormat.readFeatures(featureCollection, {
+                            dataProjection: 'EPSG:4326',
+                            featureProjection: 'EPSG:3857'
+                        });
+                        geojsonSource.clear();
+                        geojsonSource.addFeatures(features);
+
+                        var extent = geojsonSource.getExtent();
+
+                        map.getView().fit(extent, {
+                            duration: 4000,
+                            maxZoom: 15,
+                            padding: [20, 20, 20, 20]
+                        });
+                        geojsonLayer.setVisible(true);
+
+                    } else {
+                        console.error(response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching geometry data:', error);
+                }
+            });
+        }
+
+
+        let searchTimeout;
+
+        function searchlocation() {
+            clearTimeout(searchTimeout);
+            let search_query = $('#search_query_text').val().trim();
+            $('#result_search').empty().addClass('d-none');
+
+            if (search_query.length >= 3) {
+                let data = {
+                    "format": "json",
+                    "countrycodes": "IN",
+                    "addressdetails": 1,
+                    "q": search_query
+                };
+
+                $.ajax({
+                    method: "GET",
+                    url: "https://tngis.tn.gov.in/nominatim/search.php",
+                    data: data
+                }).done(function (msg) {
+                    if (msg.length > 0) {
+                        let result_elements = '';
+                        for (let i = 0; i < msg.length; i++) {
+                            result_elements += `<li class="search-result-item" data-lat="${msg[i].lat}" data-lon="${msg[i].lon}">
+                                ${msg[i].display_name}</li>`;
+                        }
+                        $('#result_search').html(result_elements).removeClass('d-none');
+                    } else {
+                        $('#result_search').html('<li class="search_noresult">No Result Found</li>').removeClass('d-none');
+                    }
+                });
+            }
+        }
+
+        $('#search_query_text').on('input', function () {
+            if ($(this).val().length >= 3) {
+                //$('#search_location').removeClass('d-none');
+                $('.loaderGif').removeClass('d-none');
+                searchTimeout = setTimeout(searchlocation, 2000);
+            }
+            else {
+                //$('#search_location').addClass('d-none');
+                $('#result_search').empty();
+                $('#result_search').addClass('d-none');
+            }
+        });
+
+        // Hide list if clicked outside
+        $(document).on('click', function (e) {
+            if (!$(e.target).closest('.search-input-group').length) {
+                $('#result_search').addClass('d-none');
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const openLegend = document.getElementById("legend");
+            const legendDrawer = document.getElementById("LegendDrawer");
+            const closeLegend = document.getElementById("closeLegend");
+
+            // Open legend drawer
+            if (openLegend) {
+                openLegend.addEventListener("click", () => {
+                    legendDrawer?.classList.add("active");
+                });
+            }
+
+            // Close legend drawer
+            if (closeLegend) {
+                closeLegend.addEventListener("click", () => {
+                    legendDrawer?.classList.remove("active");
+                });
+            }
+
+            // Close on ESC key only
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    legendDrawer?.classList.remove("active");
+                }
+            });
+        });
+
+        document.getElementById("downloadLandPassbook").addEventListener("click", function () {
+            const link = document.createElement("a");
+            link.href = "./assets/pdf/Landpassbook_pdf_new.pdf";
+            link.download = "Landpassbook.pdf";
+            link.click();
+        });
+
+
+    </script>
+</body>
+
+</html>
