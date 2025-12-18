@@ -2452,36 +2452,35 @@ ease;
       <span class="close-login">&times;</span>
 
       <!-- Tabs -->
-      <div class="login-tabs">
-        <button class="login-tab active" data-tab="officials">
-          <i class="bi bi-shield-lock me-2"></i> Officials Login
-        </button>
+       <div class="login-tabs">
+          <button class="login-tab active" data-tab="officials">
+            <i class="bi bi-shield-lock me-2"></i> Officials Login
+          </button>
 
-        <button class="login-tab " data-tab="public">
-          <i class="bi bi-people-fill me-2"></i> Public Login
-        </button>
-      </div>
+          <button class="login-tab" data-tab="public">
+            <i class="bi bi-people-fill me-2"></i> Public Login
+          </button>
+        </div>
 
-
-      <!-- ===========================
+        <!-- ===========================
          OFFICIALS LOGIN (YOUR ORIGINAL CODE)
          =========================== -->
-      <div class="login-pane active" id="officialsLoginPane">
+    <div class="login-pane active"  id="officialsLoginPane">
 
-        <h3 class="text-center mb-3">Login</h3>
-        <p class="text-center text-muted mb-4">Sign in to your account</p>
+        <h3 class="text-center mb-3" id="logintxt">Official Login</h3>
+        <p class="text-center text-muted mb-4" id="loginSubtitle">Sign in to your account</p>
 
         <form name="login_official" id="login_official" method="POST" autocomplete="off">
           <div class="mb-3 input-group-lg position-relative">
             <span class="input-icon"><i class="bi bi-person-fill"></i></span>
          <input type="text" name="login_check_value" id="uname" class="form-control" oninput="this.value = this.value.replace(/[^0-9a-z @.-_]/gi, '')" placeholder="User ID" aria-describedby="emailHelp" required="">
           </div>
-
+        
           <div class="mb-3 input-group-lg position-relative">
             <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
             <input type="password" class="form-control form-control-lg ps-5" name="password" placeholder="Password" required
               id="pass">
-            <span class="eye-icon" id="togglePassword"><i class="bi bi-eye"></i></span>
+            <span class="eye-icon toggle-password" id="togglePassword"><i class="bi bi-eye"></i></span>
           </div>
           <input type="hidden" name="case" value="login">
           <input type="hidden" id="login_check_column" name="login_check_column" value="user_id">
@@ -2510,66 +2509,46 @@ ease;
           </button>
         </form>
 
-      </div>
+        </div>
 
-      <!-- ===========================
+    <!-- ===========================
          PUBLIC LOGIN (NEW DUPLICATED BLOCK)
          =========================== -->
-      <div class="login-pane" id="publicLoginPane">
+    <div class="login-pane" id="publicLoginPane">
+
         <h3 class="text-center mb-3">Public Login</h3>
-          <p class="text-center text-muted mb-4">
-            Access land information services
-          </p>
-                    <h5 class="text-center">Coming soon...</h5>
+        <p class="text-center text-muted mb-4">Access land information services</p>
+          <h5 class="text-center">Coming soon...</h5>
 
         <form id="publicLoginForm">
-          <div class="mb-3 input-group-lg position-relative">
-              <span class="input-icon"
-                ><i class="bi bi-envelope-fill"></i
-              ></span>
-              <input
-                type="text"
-                class="form-control form-control-lg ps-5"
-                placeholder="Enter Email"
-                required disabled
-              />
-          </div>
 
-          <div class="mb-3 input-group-lg position-relative">
+            <div class="mb-3 input-group-lg position-relative">
+                <span class="input-icon"><i class="bi bi-envelope-fill"></i></span>
+                <input type="text" class="form-control form-control-lg ps-5" placeholder="Enter Email" required disabled>
+            </div>
+
+            <div class="mb-3 input-group-lg position-relative">
             <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
-              <input
-                type="password"
-                class="form-control form-control-lg ps-5"
-                placeholder="Password"
-                required=""
-                id="signPassword" disabled
-              />
-              <span class="eye-icon" id="toggleSignPassword"
-                ><i class="bi bi-eye"></i
-              ></span>
+            <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required="" id="signPassword" disabled>
+            <span class="eye-icon" id="toggleSignPassword"><i class="bi bi-eye"></i></span>
           </div>
 
-          <!--  <button type="button" class="btn btn-primary w-100 btn-lg mb-3" id="getOtpBtn">
+           <!--  <button type="button" class="btn btn-primary w-100 btn-lg mb-3" id="getOtpBtn">
                 <i class="bi bi-chat-left-dots"></i> Get OTP
             </button> -->
 
-            <button
-              type="submit"
-              class="sbtbtn btn btn-success w-100 btn-lg d-flex align-items-center justify-content-center gap-2"
-           disabled >
-            <i class="bi bi-box-arrow-in-right"></i> Login
-          </button>
+            <button type="submit" class="sbtbtn btn btn-success w-100 btn-lg d-flex align-items-center justify-content-center gap-2" disabled>
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </button>
         </form>
 
-          <div class="text-center text-muted mb-3 d-none">or</div>
+        <div class="text-center text-muted mb-3 d-none">or</div>
 
-          <button
-            type="button"
-            class="d-none btn btn-outline-danger w-100 btn-lg d-flex align-items-center justify-content-center gap-2 google-btn"
-          >
-          <i class="bi bi-google"></i> Login with Google
+        <button type="button" class=" d-none btn btn-outline-danger w-100 btn-lg d-flex align-items-center justify-content-center gap-2 google-btn">
+            <i class="bi bi-google"></i> Login with Google
         </button>
-      </div>
+        
+    </div>
     </div>
   </div>
   <!-- login -->
@@ -2692,6 +2671,36 @@ ease;
       nextSection.scrollIntoView({ behavior: 'smooth' });
     });
 
+         $(document).on('click', '.login-tab', function () {
+        console.log('Tab clicked:', $(this).data('tab'));
+
+  $('.login-tab').removeClass('active');
+  $(this).addClass('active');
+
+  const tab = $(this).data('tab');
+
+  if (tab === 'public') {
+    $('#logintxt').text('Public Login');
+    $('#loginSubtitle').text('Access land information services');
+    $('#category').val(1);
+    $('#login_check_column').val('mobileno');
+
+    $('#uname')
+      .attr('placeholder', 'Mobile Number')
+      .attr('type', 'text')
+      .addClass('validatemobile');
+
+  } else { // officials
+    $('#logintxt').text('Officials Login');
+    $('#loginSubtitle').text('Sign in to your account');
+    $('#category').val(2);
+    $('#login_check_column').val('user_id');
+
+    $('#uname')
+      .attr('placeholder', 'User ID')
+      .removeClass('validatemobile');
+  }
+});
   </script>
   <!-- navbar -->
   <script>
@@ -2789,29 +2798,6 @@ ease;
       }
     }
 
-    // Form submit validation
-    // document
-    //   .getElementById('signUpForm')
-    //   .addEventListener('submit', function (e) {
-    //     e.preventDefault()
-    //     const enteredCaptcha = this.querySelector(
-    //       'input[placeholder="Enter CAPTCHA"]'
-    //     ).value.trim()
-    //     const pwd = signPassword.value
-    //     const confirmPwd = signConfirmPassword.value
-
-    //     if (enteredCaptcha !== signCaptchaText.textContent) {
-    //       alert('Incorrect CAPTCHA, try again!')
-    //       generateSignCaptcha()
-    //     } else if (pwd !== confirmPwd) {
-    //       alert('Passwords do not match!')
-    //     } else {
-    //       alert('Sign Up successful! (Demo)')
-    //       signUpModal.style.display = 'none'
-    //       this.reset()
-    //       generateSignCaptcha()
-    //     }
-    //   })
   </script>
   <!-- sign up -->
   <script>
@@ -2879,25 +2865,7 @@ ease;
     window.addEventListener("resize", adjustHeroOffset);
   </script>
   <!-- tab switching -->
-  <script>
-    document.querySelectorAll('.login-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
 
-        // Remove active class from all tabs
-        document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
-
-        // Activate clicked tab
-        tab.classList.add('active');
-
-        // Hide all panes
-        document.querySelectorAll('.login-pane').forEach(pane => pane.classList.remove('active'));
-
-        // Show selected pane
-        const target = tab.getAttribute('data-tab');
-        document.querySelector(`#${target}LoginPane`).classList.add('active');
-      });
-    });
-  </script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const navMenu = document.getElementById("lsNavMenu");
