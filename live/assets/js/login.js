@@ -280,152 +280,153 @@ $('#statelist').on('change',function(){
 		});
 	}
 });
-jQuery.validator.addMethod("lettersonly", function(value, element) {
-    return this.optional(element) || /^[a-z]+$/i.test(value);
-}, "Letters only please");
-jQuery.validator.addMethod("pwcheck", function(value) {
-   return /^[A-Za-z0-9\d=!\-@._*]*$/.test(value) // consists of only these
-       && /[A-Z]/.test(value) // has a uppercase letter
-       && /[a-z]/.test(value) // has a lowercase letter
-       && /[0-9]/.test(value) // has a number
-       && /[@._#]/.test(value) // has a number
-},"Password must contain of atlease one (lowercase, uppercase, special character, number)");
-$("#register").validate({
-	ignore:":not(:visible)",
-	rules: {
-		name:
-		{
-			required:true,
-		},
-		dob:
-		{
-			required:true,
-		},
-		careof:
-		{
-			required:true,
-		},
-		father_name:
-		{
-			required:true,
-		},
-		institution:
-		{
-			required:true,
-			lettersonly:true
-		},
-		country:
-		{
-			required:true,
-		},
-		state:
-		{
-			required:true,
-		},
-		district:
-		{
-			required:true,
-		},
-		gender:
-		{
-			required:true,
-		},
-		email:
-		{
-			required:true,
-			remote:{
-			type: "POST",
-			url:   window.env.sso_api,
-			dataType: 'json',
-			headers: { 'X-APP-KEY': 'tngis!@#' },
-			data: {
-					'field_name':'email',
-					'field_value': function () { return $('#email').val(); },
-					'app_id':  '3',
-					'case': 'user_dup_check'
-				}
-			}
-		},
-		reentry_email:
-		{
-			required:true,
-			equalTo: "#email"
-		},
-		password:{
-			required:true,minlength: 8,maxlength: 16,pwcheck:true
-		},
-		reenter_password:{
-			required:true,minlength: 8,maxlength: 16,
-			equalTo: "#password"
-		},
-		mobileno:
-		{
-			required:true,
-			digits: true,
-			minlength: 10,
-			maxlength:10,
-			remote:{
-			type: "POST",
-			url:   window.env.sso_api,
-			dataType: 'json',
-			headers: { 'X-APP-KEY': 'tngis!@#' },
-			data: {
-		      'field_name':'mobileno',
-		      'field_value': function () { return $('#mobileno').val(); },
-		      'app_id':  '3',
-		      'case': 'user_dup_check'
-			 }
-			}
-		},
-	},
-	messages: {
-		email: {
-			remote: "Email already Exist!"
-		}
-	},
-	submitHandler: function(form) {
-	  if ($("#mobileno").val() == '')
-	  {
+// jQuery.validator.addMethod("lettersonly", function(value, element) {
+//     return this.optional(element) || /^[a-z]+$/i.test(value);
+// }, "Letters only please");
 
-	  }
-	  else
-	  {
-	  	$("#otpnumber").text('+91 ' + $("#mobileno").val());
-	  	$(".otpmodal").modal("show");
-      OTP();
-	  }
-	}
-});
-$("#forgotpassword").validate({
-	rules: {
-		forgotemail:
-		{
-			required:true,
-			remote:{
-			type: "POST",
-			url:   window.env.sso_api,
-			dataType: 'json',
-			headers: { 'X-APP-KEY': 'tngis!@#' },
-			data: {
-					'field_name':'email',
-					'field_value': function () { return $('#forgotemail').val(); },
-					'app_id':  '3',
-					'type': 'forgot_password_check',
-					'case': 'user_dup_check'
-				}
-			}
-		},
-	},
-	messages: {
-		email: {
-			remote: "Email already Exist!"
-		}
-	},
-	submitHandler: function(form) {
-		$('#emailToken').val(token());
-		sendEmail();
-	}
-});
+// jQuery.validator.addMethod("pwcheck", function(value) {
+//    return /^[A-Za-z0-9\d=!\-@._*]*$/.test(value) // consists of only these
+//        && /[A-Z]/.test(value) // has a uppercase letter
+//        && /[a-z]/.test(value) // has a lowercase letter
+//        && /[0-9]/.test(value) // has a number
+//        && /[@._#]/.test(value) // has a number
+// },"Password must contain of atlease one (lowercase, uppercase, special character, number)");
+// $("#register").validate({
+// 	ignore:":not(:visible)",
+// 	rules: {
+// 		name:
+// 		{
+// 			required:true,
+// 		},
+// 		dob:
+// 		{
+// 			required:true,
+// 		},
+// 		careof:
+// 		{
+// 			required:true,
+// 		},
+// 		father_name:
+// 		{
+// 			required:true,
+// 		},
+// 		institution:
+// 		{
+// 			required:true,
+// 			lettersonly:true
+// 		},
+// 		country:
+// 		{
+// 			required:true,
+// 		},
+// 		state:
+// 		{
+// 			required:true,
+// 		},
+// 		district:
+// 		{
+// 			required:true,
+// 		},
+// 		gender:
+// 		{
+// 			required:true,
+// 		},
+// 		email:
+// 		{
+// 			required:true,
+// 			remote:{
+// 			type: "POST",
+// 			url:   window.env.sso_api,
+// 			dataType: 'json',
+// 			headers: { 'X-APP-KEY': 'tngis!@#' },
+// 			data: {
+// 					'field_name':'email',
+// 					'field_value': function () { return $('#email').val(); },
+// 					'app_id':  '3',
+// 					'case': 'user_dup_check'
+// 				}
+// 			}
+// 		},
+// 		reentry_email:
+// 		{
+// 			required:true,
+// 			equalTo: "#email"
+// 		},
+// 		password:{
+// 			required:true,minlength: 8,maxlength: 16,pwcheck:true
+// 		},
+// 		reenter_password:{
+// 			required:true,minlength: 8,maxlength: 16,
+// 			equalTo: "#password"
+// 		},
+// 		mobileno:
+// 		{
+// 			required:true,
+// 			digits: true,
+// 			minlength: 10,
+// 			maxlength:10,
+// 			remote:{
+// 			type: "POST",
+// 			url:   window.env.sso_api,
+// 			dataType: 'json',
+// 			headers: { 'X-APP-KEY': 'tngis!@#' },
+// 			data: {
+// 		      'field_name':'mobileno',
+// 		      'field_value': function () { return $('#mobileno').val(); },
+// 		      'app_id':  '3',
+// 		      'case': 'user_dup_check'
+// 			 }
+// 			}
+// 		},
+// 	},
+// 	messages: {
+// 		email: {
+// 			remote: "Email already Exist!"
+// 		}
+// 	},
+// 	submitHandler: function(form) {
+// 	  if ($("#mobileno").val() == '')
+// 	  {
+
+// 	  }
+// 	  else
+// 	  {
+// 	  	$("#otpnumber").text('+91 ' + $("#mobileno").val());
+// 	  	$(".otpmodal").modal("show");
+//       OTP();
+// 	  }
+// 	}
+// });
+// $("#forgotpassword").validate({
+// 	rules: {
+// 		forgotemail:
+// 		{
+// 			required:true,
+// 			remote:{
+// 			type: "POST",
+// 			url:   window.env.sso_api,
+// 			dataType: 'json',
+// 			headers: { 'X-APP-KEY': 'tngis!@#' },
+// 			data: {
+// 					'field_name':'email',
+// 					'field_value': function () { return $('#forgotemail').val(); },
+// 					'app_id':  '3',
+// 					'type': 'forgot_password_check',
+// 					'case': 'user_dup_check'
+// 				}
+// 			}
+// 		},
+// 	},
+// 	messages: {
+// 		email: {
+// 			remote: "Email already Exist!"
+// 		}
+// 	},
+// 	submitHandler: function(form) {
+// 		$('#emailToken').val(token());
+// 		sendEmail();
+// 	}
+// });
 /*START:Re-Send OTP*/
 $("#btnResendOTP").on('click',function(){
 	OTP();

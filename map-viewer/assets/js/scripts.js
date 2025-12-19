@@ -3555,7 +3555,8 @@ function openIGRInfo(data, lat, long) {
 
                     const list = (resp.data && Array.isArray(resp.data.PropertyList)) ? resp.data.PropertyList : [];
                     if (!list.length) {
-                        $("#assessmentList").html('<div style="padding:0.6rem;color:#6b708a;">No assessments found for this building.</div>');
+                        $("#assessmentList").append('<button id="customForm" class="btn btn-outline-primary my-1 mx-2 py-0"><i class="fa-solid fa-file-pdf me-1"></i> </button>');
+                        $("#assessmentList").append('<div style="padding:0.6rem;color:#6b708a;">No assessments found for this building.</div>');
                         return resolve([]);
                     }
 

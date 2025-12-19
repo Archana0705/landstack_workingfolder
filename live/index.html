@@ -602,19 +602,19 @@
     .captcha-box {
     background: linear-gradient(135deg, #0d6efd, #00c0ff);
     background: #00d9ff;
-    color: #fff;
-    padding: 0px;
+      color: #fff;
+    /* padding: 15px 20px; */
     font-weight: 300;
-    border-radius: 8px;
-    font-family: monospace;
-    user-select: none;
+      border-radius: 8px;
+      font-family: monospace;
+      user-select: none;
     transition: transform 0.3s 
 ease;
     font-size: 12px;
 }
 .captcha-box img{
   width: 120px;
-}
+    }
 
     .captcha-box:hover {
       transform: scale(1.05);
@@ -1983,19 +1983,16 @@ ease;
             <li class="nav-item">
               <a href="#faq" class="nav-link"><i class="bi bi-question-circle-fill me-1"></i> FAQ</a>
             </li>
-              <!-- <li class="nav-item">
-                <a
-                  href="https://tngis.tn.gov.in/apps/landstack/map-viewer/"
-                  class="nav-link login-btn"
-                  ><i class="bi bi-box-arrow-in-right me-1"></i> Web Portal</a
-                >
-              </li> -->
+            <!-- <li class="nav-item">
+              <a href="https://tngis.tn.gov.in/apps/landstack/map-viewer/" class="nav-link login-btn"><i
+                  class="bi bi-box-arrow-in-right me-1"></i> Web Portal</a>
+            </li> -->
             <li class="nav-item">
                 <a href="#" id="loginBtn" class="nav-link login-btn"><i class="bi bi-box-arrow-in-right me-1"></i> Login</a>
               </li>
-              <li class="nav-item">
+              <!-- <li class="nav-item">
                 <a href="#" id="signUpBtn" style="color: #fff !important;" class="nav-link signup-btn"><i class="bi bi-person-plus-fill me-1"></i> Sign Up</a>
-              </li>
+              </li> -->
           </ul>
         </div>
       </div>
@@ -2452,30 +2449,30 @@ ease;
       <span class="close-login">&times;</span>
 
       <!-- Tabs -->
-       <div class="login-tabs">
-          <button class="login-tab active" data-tab="officials">
-            <i class="bi bi-shield-lock me-2"></i> Officials Login
-          </button>
+      <div class="login-tabs">
+        <button class="login-tab active" data-tab="officials">
+          <i class="bi bi-shield-lock me-2"></i> Official Login
+        </button>
 
-          <button class="login-tab" data-tab="public">
-            <i class="bi bi-people-fill me-2"></i> Public Login
-          </button>
-        </div>
+        <button class="login-tab" data-tab="public">
+          <i class="bi bi-people-fill me-2"></i> Public Login
+        </button>
+      </div>
 
-        <!-- ===========================
+      <!-- ===========================
          OFFICIALS LOGIN (YOUR ORIGINAL CODE)
          =========================== -->
     <div class="login-pane active"  id="officialsLoginPane">
 
         <h3 class="text-center mb-3" id="logintxt">Official Login</h3>
-        <p class="text-center text-muted mb-4" id="loginSubtitle">Sign in to your account</p>
+        <p class="text-center text-muted mb-4" id="loginSubtitle">Access land information services</p>
 
         <form name="login_official" id="login_official" method="POST" autocomplete="off">
           <div class="mb-3 input-group-lg position-relative">
             <span class="input-icon"><i class="bi bi-person-fill"></i></span>
          <input type="text" name="login_check_value" id="uname" class="form-control" oninput="this.value = this.value.replace(/[^0-9a-z @.-_]/gi, '')" placeholder="User ID" aria-describedby="emailHelp" required="">
           </div>
-        
+
           <div class="mb-3 input-group-lg position-relative">
             <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
             <input type="password" class="form-control form-control-lg ps-5" name="password" placeholder="Password" required
@@ -2509,46 +2506,45 @@ ease;
           </button>
         </form>
 
-        </div>
+      </div>
 
-    <!-- ===========================
+      <!-- ===========================
          PUBLIC LOGIN (NEW DUPLICATED BLOCK)
          =========================== -->
-    <div class="login-pane" id="publicLoginPane">
+      <div class="login-pane" id="publicLoginPane">
 
         <h3 class="text-center mb-3">Public Login</h3>
         <p class="text-center text-muted mb-4">Access land information services</p>
-          <h5 class="text-center">Coming soon...</h5>
 
         <form id="publicLoginForm">
 
-            <div class="mb-3 input-group-lg position-relative">
-                <span class="input-icon"><i class="bi bi-envelope-fill"></i></span>
-                <input type="text" class="form-control form-control-lg ps-5" placeholder="Enter Email" required disabled>
-            </div>
+          <div class="mb-3 input-group-lg position-relative">
+            <span class="input-icon"><i class="bi bi-envelope-fill"></i></span>
+            <input type="text" class="form-control form-control-lg ps-5" placeholder="Enter Email" required disabled>
+          </div>
 
-            <div class="mb-3 input-group-lg position-relative">
+          <div class="mb-3 input-group-lg position-relative">
             <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
             <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required="" id="signPassword" disabled>
             <span class="eye-icon" id="toggleSignPassword"><i class="bi bi-eye"></i></span>
           </div>
 
-           <!--  <button type="button" class="btn btn-primary w-100 btn-lg mb-3" id="getOtpBtn">
+          <!--  <button type="button" class="btn btn-primary w-100 btn-lg mb-3" id="getOtpBtn">
                 <i class="bi bi-chat-left-dots"></i> Get OTP
             </button> -->
 
-            <button type="submit" class="sbtbtn btn btn-success w-100 btn-lg d-flex align-items-center justify-content-center gap-2" disabled>
-                <i class="bi bi-box-arrow-in-right"></i> Login
-            </button>
+          <button type="submit" class="sbtbtn btn btn-success w-100 btn-lg d-flex align-items-center justify-content-center gap-2" disabled>
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </button>
         </form>
 
         <div class="text-center text-muted mb-3 d-none">or</div>
 
         <button type="button" class=" d-none btn btn-outline-danger w-100 btn-lg d-flex align-items-center justify-content-center gap-2 google-btn">
-            <i class="bi bi-google"></i> Login with Google
+          <i class="bi bi-google"></i> Login with Google
         </button>
-        
-    </div>
+
+      </div>
     </div>
   </div>
   <!-- login -->
@@ -2573,7 +2569,7 @@ ease;
         <div class="mb-3 input-group-lg position-relative">
           <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
           <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required
-            id="signPassword">
+            id="signPassword1">
           <span class="eye-icon" id="toggleSignPassword"><i class="bi bi-eye"></i></span>
         </div>
         <!-- Confirm Password -->
@@ -2619,13 +2615,13 @@ ease;
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // Dark mode toggle
-    const toggleBtn = document.getElementById('darkModeToggle');
-    toggleBtn.addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-      toggleBtn.innerHTML = document.body.classList.contains('dark-mode')
-        ? '<i class="bi bi-sun"></i>'
-        : '<i class="bi bi-moon"></i>';
-    });
+    // const toggleBtn = document.getElementById('darkModeToggle');
+    // toggleBtn.addEventListener('click', () => {
+    //   document.body.classList.toggle('dark-mode');
+    //   toggleBtn.innerHTML = document.body.classList.contains('dark-mode')
+    //     ? '<i class="bi bi-sun"></i>'
+    //     : '<i class="bi bi-moon"></i>';
+    // });
 
   </script>
   <script>
@@ -2691,8 +2687,8 @@ ease;
       .addClass('validatemobile');
 
   } else { // officials
-    $('#logintxt').text('Officials Login');
-    $('#loginSubtitle').text('Sign in to your account');
+    $('#logintxt').text('Official Login');
+    $('#loginSubtitle').text('Access land information services');
     $('#category').val(2);
     $('#login_check_column').val('user_id');
 
@@ -2705,53 +2701,130 @@ ease;
   <!-- navbar -->
   <script>
     // Smooth scroll
-    // document
-    //   .querySelectorAll('.navbar-nav .nav-link[href^="#"]')
-    //   .forEach(link => {
-//     link.addEventListener('click', function (e) {
-    //       e.preventDefault()
+    // document.querySelectorAll('.navbar-nav .nav-link[href^="#"]').forEach(link => {
+    //   link.addEventListener('click', function (e) {
+    //     e.preventDefault();
 
-    //       const target = document.querySelector(this.getAttribute('href'))
-    //       if (target) {
-    //         target.scrollIntoView({ behavior: 'smooth' })
-    //       }
+    //     const target = document.querySelector(this.getAttribute('href'));
+    //     if (target) {
+    //       target.scrollIntoView({ behavior: 'smooth' });
+    //     }
 
-    //       // Remove active class from all links
-    //       document
-    //         .querySelectorAll('.navbar-nav .nav-link')
-    //         .forEach(nav => nav.classList.remove('active'))
-    //       // Add active class to clicked link
-    //       this.classList.add('active')
-    //     })
-    //   })
+    //     // Remove active class from all links
+    //     document.querySelectorAll('.navbar-nav .nav-link').forEach(nav => nav.classList.remove('active'));
+    //     // Add active class to clicked link
+    //     this.classList.add('active');
+    //   });
+    // });
 
     // Optional: Update active on scroll
-    window.addEventListener('scroll', () => {
-      const sections = document.querySelectorAll('section[id]');
-      const scrollPos = window.scrollY + 150; // adjust offset for navbar height
+    // window.addEventListener('scroll', () => {
+    //   const sections = document.querySelectorAll('section[id]');
+    //   const scrollPos = window.scrollY + 200; // adjust offset for navbar height
 
-      sections.forEach(sec => {
-        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
-          const id = sec.getAttribute('id');
-          document.querySelectorAll('.navbar-nav .nav-link').forEach(nav => nav.classList.remove('active'));
-          const activeLink = document.querySelector(`.navbar-nav .nav-link[href="#${id}"]`);
-          if (activeLink) activeLink.classList.add('active');
-        }
-      });
-    });
+    //   sections.forEach(sec => {
+    //     if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+    //       const id = sec.getAttribute('id');
+    //       document.querySelectorAll('.navbar-nav .nav-link').forEach(nav => nav.classList.remove('active'));
+    //       const activeLink = document.querySelector(`.navbar-nav .nav-link[href="#${id}"]`);
+    //       if (activeLink) activeLink.classList.add('active');
+    //     }
+    //   });
+    // });
+
+   window.addEventListener('scroll', () => {
+  const sections = document.querySelectorAll('section[id]');
+  const scrollPos = window.scrollY + 270; // SAME OFFSET AS CLICK
+
+  sections.forEach(sec => {
+    if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+      const id = sec.getAttribute('id');
+
+      document.querySelectorAll('.navbar-nav .nav-link')
+        .forEach(nav => nav.classList.remove('active'));
+
+      const activeLink = document.querySelector(`.navbar-nav .nav-link[href="#${id}"]`);
+      if (activeLink) activeLink.classList.add('active');
+    }
+  });
+});
+
+
 
   </script>
   <!-- navbar -->
   <!-- captcha -->
+  <!-- <script>
+    const loginBtn = document.getElementById('loginBtn');
+    const loginModal = document.getElementById('loginModal');
+    const closeLogin = document.querySelector('.close-login');
+    const captchaText = document.getElementById('captchaText');
+    const refreshCaptcha = document.querySelector('.refresh-captcha');
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('passwordInput');
 
+    function generateCaptcha() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let captcha = '';
+      for (let i = 0; i < 6; i++) captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+      captchaText.textContent = captcha;
+    }
+
+    // Show modal
+    loginBtn.onclick = () => {
+      loginModal.style.display = 'block';
+      generateCaptcha();
+    }
+
+    // Close modal
+    closeLogin.onclick = () => loginModal.style.display = 'none';
+    window.onclick = (e) => { if (e.target == loginModal) loginModal.style.display = 'none'; }
+
+    // Refresh CAPTCHA
+    refreshCaptcha.onclick = generateCaptcha;
+
+    // Toggle password visibility
+    togglePassword.onclick = () => {
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        togglePassword.innerHTML = '<i class="bi bi-eye-slash"></i>';
+      } else {
+        passwordInput.type = 'password';
+        togglePassword.innerHTML = '<i class="bi bi-eye"></i>';
+      }
+    }
+
+    // Form submit
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const enteredCaptcha = this.querySelector('input[placeholder="Enter CAPTCHA"]').value.trim();
+      if (enteredCaptcha === captchaText.textContent) {
+        // alert('Login success! (Demo)');
+        window.location.href = "map-viewer";
+        loginModal.style.display = 'none';
+      } else {
+        alert('Incorrect CAPTCHA, try again!');
+        generateCaptcha();
+      }
+    });
+
+
+    const googleBtn = document.querySelector('.google-btn');
+    googleBtn.onclick = () => {
+      // alert('Google Login clicked! Implement OAuth flow here.');
+    };
+
+  </script> -->
   <!-- captcha -->
   <!-- sign up -->
   <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
     const signUpBtn = document.getElementById('signUpBtn');
     const signUpModal = document.getElementById('signUpModal');
     const closeSign = signUpModal.querySelector('.close-login');
     const signCaptchaText = document.getElementById('signCaptchaText');
-    const refreshSignCaptcha = document.getElementById('refreshSignCaptcha');
+    const refreshSignCaptcha = document.getElementById('refresh');
     const toggleSignPassword = document.getElementById('toggleSignPassword');
     const toggleSignConfirmPassword = document.getElementById('toggleSignConfirmPassword');
     const signPassword = document.getElementById('signPassword');
@@ -2761,14 +2834,14 @@ ease;
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let captcha = '';
       for (let i = 0; i < 6; i++) captcha += chars.charAt(Math.floor(Math.random() * chars.length));
-      signCaptchaText.textContent = captcha;
+      // signCaptchaText.textContent = captcha;
     }
 
     // Show Sign-Up modal
-    signUpBtn.onclick = () => {
-      signUpModal.style.display = 'block';
-      generateSignCaptcha();
-    }
+    // signUpBtn.onclick = () => {
+    //   signUpModal.style.display = 'block';
+    //   generateSignCaptcha();
+    // }
 
     // Close modal
     closeSign.onclick = () => signUpModal.style.display = 'none';
@@ -2798,55 +2871,77 @@ ease;
       }
     }
 
+    // Form submit validation
+    // document.getElementById('signUpForm').addEventListener('submit', function (e) {
+    //   e.preventDefault();
+    //   const enteredCaptcha = this.querySelector('input[placeholder="Enter CAPTCHA"]').value.trim();
+    //   const pwd = signPassword.value;
+    //   const confirmPwd = signConfirmPassword.value;
+
+    //   if (enteredCaptcha !== signCaptchaText.textContent) {
+    //     alert('Incorrect CAPTCHA, try again!');
+    //     generateSignCaptcha();
+    //   } else if (pwd !== confirmPwd) {
+    //     alert('Passwords do not match!');
+    //   } else {
+
+    //     alert('Sign Up successful! (Demo)');
+    //     signUpModal.style.display = 'none';
+    //     this.reset();
+    //     generateSignCaptcha();
+    //   }
+    // });
+  });
   </script>
   <!-- sign up -->
   <script>
-    const topbar = document.getElementById('lsTopbar')
-    const header = document.getElementById('lsHeader')
+    const topbar = document.getElementById("lsTopbar");
+    const header = document.getElementById("lsHeader");
 
-    let lastScroll = 0
-    let userHasScrolled = false
+    let lastScroll = 0;
+    let userHasScrolled = false;
 
     // Detect REAL user scroll (wheel/touchpad/touch)
-    window.addEventListener('wheel', () => (userHasScrolled = true))
-    window.addEventListener('touchmove', () => (userHasScrolled = true))
+    window.addEventListener("wheel", () => userHasScrolled = true);
+    window.addEventListener("touchmove", () => userHasScrolled = true);
 
-    window.addEventListener('scroll', () => {
-      const currentScroll = window.pageYOffset
+    window.addEventListener("scroll", () => {
+
+      const currentScroll = window.pageYOffset;
 
       // ❌ Ignore ALL scroll events until the user physically scrolls
       if (!userHasScrolled) {
-        lastScroll = currentScroll
-        return
+        lastScroll = currentScroll;
+        return;
       }
 
       // If scrolling DOWN
       if (currentScroll > lastScroll && currentScroll > 80) {
-        topbar.classList.add('hide')
-        header.classList.add('compact')
+        topbar.classList.add("hide");
+        header.classList.add("compact");
       }
       // If scrolling UP
       else {
-        topbar.classList.remove('hide')
-        header.classList.remove('compact')
+        topbar.classList.remove("hide");
+        header.classList.remove("compact");
       }
 
-      lastScroll = currentScroll
-    })
+      lastScroll = currentScroll;
+    });
   </script>
   <script>
-    window.addEventListener('scroll', () => {
-      const btn = document.getElementById('backToTop')
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("backToTop");
       if (window.pageYOffset > 300) {
-        btn.style.display = 'flex'
+        btn.style.display = "flex";
       } else {
-        btn.style.display = 'none'
+        btn.style.display = "none";
       }
-    })
+    });
 
-    document.getElementById('backToTop').addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    })
+    document.getElementById("backToTop").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   </script>
   <script>
     function adjustHeroOffset() {
@@ -2857,7 +2952,7 @@ ease;
       const totalHeaderHeight = topbarHeight + headerHeight;
 
       // apply to hero
-      document.querySelector(".hero").style.marginTop = totalHeaderHeight + "px";
+      // document.querySelector(".hero").style.marginTop = totalHeaderHeight + "px";
     }
 
     // Run on load and on resize
@@ -2865,7 +2960,25 @@ ease;
     window.addEventListener("resize", adjustHeroOffset);
   </script>
   <!-- tab switching -->
+  <!-- <script>
+    document.querySelectorAll('.login-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
 
+        // Remove active class from all tabs
+        document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+
+        // Activate clicked tab
+        tab.classList.add('active');
+
+        // Hide all panes
+        document.querySelectorAll('.login-pane').forEach(pane => pane.classList.remove('active'));
+
+        // Show selected pane
+        const target = tab.getAttribute('data-tab');
+        document.querySelector(`#${target}LoginPane`).classList.add('active');
+      });
+    });
+  </script> -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const navMenu = document.getElementById("lsNavMenu");
