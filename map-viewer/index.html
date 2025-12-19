@@ -496,6 +496,14 @@
             <button id="exportPassbookBtn1" class="btn btn-outline-primary my-1 mx-2 py-0">
                 <i class="fa-solid fa-file-pdf me-1"></i> Land Passbook
             </button>
+            <br/>
+             <!-- Add Property -->
+            <button id="addProperty" class="btn btn-outline-primary my-1 mx-2 py-0">
+                <i class="fa-solid fa-circle-plus me-1"></i> Add Property
+
+            </button>
+
+
 
 
 
@@ -1730,6 +1738,165 @@
 
     </div>
 </div>
+
+
+
+
+      <!-- Add Property Modal -->
+<div class="ap-modal-overlay" id="apModal">
+    <div class="ap-modal">
+
+        <!-- HEADER -->
+        <div class="ap-modal-header">
+            <div class="ap-modal-icon">
+                <i class="fa-solid fa-circle-plus"></i>
+            </div>
+
+            <div class="ap-header-text">
+                <h4>Add Property</h4>
+                <div class="ap-subtitle">Create / Register a new property</div>
+            </div>
+
+            <button class="ap-modal-close" id="closeApModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <div class="ap-modal-body">
+            <form class="detail-form">
+
+    <div class="form-row">
+        <label>Owner Name</label>
+        <input type="text" value="AMSA AMMAL K SUSEELA">
+    </div>
+
+    <div class="form-row">
+        <label>Address</label>
+        <textarea rows="2">8A, DEVARAJAPURAM GOVINDARAJAN STREET, KANCHEEPURAM - 631502</textarea>
+    </div>
+
+    <div class="form-row">
+        <label>Usage</label>
+        <input type="text" value="RESIDENTIAL">
+    </div>
+
+    <div class="form-row">
+        <label>Assessment Type</label>
+        <input type="text" value="Building">
+    </div>
+
+    <div class="form-row">
+        <label>Survey No</label>
+        <input type="text" value="—">
+    </div>
+
+    <div class="form-row">
+        <label>Zone</label>
+        <input type="text" value="MAIN OFFICE">
+    </div>
+
+    <div class="form-row">
+        <label>Ward</label>
+        <input type="text" value="WARD 01">
+    </div>
+
+    <div class="form-row">
+        <label>Total Area</label>
+        <input type="number" value="450">
+    </div>
+
+    <div class="form-row">
+        <label>Annual Rental Value</label>
+        <input type="number" value="7308.00">
+    </div>
+
+    <div class="form-row">
+        <label>Half Year Tax</label>
+        <input type="number" value="141.00">
+    </div>
+
+    <div class="form-row">
+        <label>Total Demand (₹)</label>
+        <input type="number" value="650.00">
+    </div>
+
+    <div class="form-row">
+        <label>Total Due (₹)</label>
+        <input type="text" value="—">
+    </div>
+
+    <div class="form-row">
+        <label>Assessment Status</label>
+        <input type="text" value="Collectable">
+    </div>
+
+    <div class="form-row">
+        <label>Mobile No</label>
+        <input type="tel" value="9942877477">
+    </div>
+
+    <div class="form-row">
+        <label>Government Flag</label>
+        <input type="text" value="N">
+    </div>
+
+    <div class="form-row">
+        <label>Plan Approval No</label>
+        <input type="text" value="0">
+    </div>
+
+    <div class="form-row">
+        <label>UGD No</label>
+        <input type="text" value="008/001/900073">
+    </div>
+
+    <div class="form-row">
+        <label>UGD Demand (₹)</label>
+        <input type="number" value="1800.00">
+    </div>
+
+    <div class="form-row">
+        <label>UGD Due (₹)</label>
+        <div class="inline-action">
+            <input type="number" value="20.00">
+            <a href="https://chennaicorporation.gov.in/gcc/online-payment/property-tax/property-tax-online-payment/"
+               target="_blank" class="pay-link">Pay</a>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label>Water Connection No</label>
+        <input type="text" value="—">
+    </div>
+
+    <div class="form-row">
+        <label>Water Connection Demand</label>
+        <input type="text" value="—">
+    </div>
+
+    <div class="form-row">
+        <label>Water Connection Due</label>
+        <input type="text" value="—">
+    </div>
+
+</form>
+
+        </div>
+
+        <div class="ap-modal-footer">
+    <button class="btn btn-light ap-btn-cancel">
+        Cancel
+    </button>
+    <button class="btn btn-primary ap-btn-save">
+        Save
+    </button>
+</div>
+
+
+    </div>
+</div>
+
 
 
     <script src="vendor/jquery/jquery-3.7.1.min.js"></script>
