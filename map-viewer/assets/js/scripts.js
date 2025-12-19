@@ -2,7 +2,9 @@
 var view = new ol.View({
     zoom: 7,
     center: [8740410.570496075, 1124711.6162325153], //state view
-    enableRotation: true
+    enableRotation: true,
+    extent: [7700000, 500000, 9700000, 1900000]
+
 });
 /* MAP */
 /*******/
@@ -5621,34 +5623,38 @@ function openECInfo(data) {
                                 : 'No Encumbrance Certificate data found for selected survey/subdivision';
                         showMessage('error', msg + txId);
                     }
+                    ecViewstatus = true;
                 } else {
+
                     showMessage(
                         'error',
-                        'Invalid response received from Encumbrance Certificate server.'
+                        response.message
                     );
+                    ecViewstatus = false;
                 }
             } catch (e) {
-                console.error('EC processing error:', e);
                 $("#ecview").html('<div id="msgBox" class="message-box"></div>');
                 showMessage(
                     'error',
-                    'Unexpected error while processing Encumbrance Certificate.'
+                    response.message
                 );
+                ecViewstatus = false;
+                toggleLoader("inactive");
             } finally {
                 toggleLoader("inactive");
+                ecViewstatus = false;
             }
-            ecViewstatus = true;
+            
             $(".loadingText1").text('');
         },
         error: function (xhr, status, error) {
-            console.error('EC AJAX error:', status, error);
             $("#ecview").html('<div id="msgBox" class="message-box"></div>');
             showMessage(
                 'error',
                 'Unable to connect to Encumbrance Certificate service. Please try again later.'
             );
             toggleLoader("inactive");
-            ecViewstatus = true;
+            ecViewstatus = false;
             $(".loadingText1").text('');
         }
     });
