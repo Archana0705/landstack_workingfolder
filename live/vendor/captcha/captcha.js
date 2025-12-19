@@ -5,7 +5,6 @@
       const closeLogin = document.querySelector('.close-login');
       //const captchaText = document.getElementById('captchaText');
       const refreshCaptcha = document.querySelector('.refresh-captcha');
-      const togglePassword = document.getElementById('togglePassword');
       const passwordInput = document.getElementById('passwordInput');
       
   
@@ -19,21 +18,6 @@
 	  closeLogin.onclick = () => {
 		loginModal.style.display = 'none';
 	  }
-      
-      // Toggle password visibility
-      togglePassword.onclick = () => {
-        if(passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-            togglePassword.innerHTML = '<i class="bi bi-eye-slash"></i>';
-        } else {
-            passwordInput.type = 'password';
-            togglePassword.innerHTML = '<i class="bi bi-eye"></i>';
-        }
-      }
-      
-
-      // Form submit
-     
       
       
       const googleBtn = document.querySelector('.google-btn');

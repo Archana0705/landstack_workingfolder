@@ -20,8 +20,9 @@ $( "#ans" ).keyup(checkInput);
 $( "#ans1" ).keyup(checkInput1);
 $('#reset_captcha_register').click(createSum);
 $('#reset_captcha_register1').click(createSum1);
+
 $(".toggle-password").click(function() {
-  $(this).find('i').toggleClass("mdi-eye mdi-eye-off");
+  $(this).find('i').toggleClass("bi bi-eye bi-eye-slash");
   
   var input = $(this).parent().find('#pass');
   if (input.attr("type") == "password") {
@@ -30,6 +31,7 @@ $(".toggle-password").click(function() {
     input.attr("type", "password");
   }
 });
+
 $('.removespecialchar').on('input',function(){
 	$(this).val($(this).val().replace(/[^0-9a-z ./_]/gi, ''));
 });
@@ -144,7 +146,7 @@ $('#login_official').on('submit',function(e){
          	   	Swal.fire({
          	   	    icon: 'error',
          	   	    title: 'Login Failed',
-         	   	    text: 'Invalid user. Please check your credentials.',
+         	   	    text: ' Please check your credentials.',
          	   	    showConfirmButton: true
          	   	});
          	   	$('#uname').val('');
@@ -173,7 +175,6 @@ $('#login_official').on('submit',function(e){
       	}
    	});
 });
-
 
 
 $('.logout_user').on('click',function(){
