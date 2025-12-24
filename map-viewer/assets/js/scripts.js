@@ -105,7 +105,21 @@ function changeBasemap(type, basemap) {
                 type: 'basemap', // This is a basemap type
                 id: 'kanchidrone-basemap',
             });
-            break;    
+            break;
+        case 'roadmap':
+            basemapLayer = new ol.layer.Tile({
+                source: new ol.source.XYZ({
+                    url: 'http://mt0.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}', 
+                    attributions: [
+                        '© Google Map'
+                    ],
+                }),
+                baseLayer: true,
+                zIndex: -1,
+                type: 'basemap', // This is a basemap type
+                id: 'roadmap-basemap',
+            });
+            break;        
         case 'nomap':
             basemapLayer = new ol.layer.Tile({
                 source: new ol.source.XYZ({
@@ -145,7 +159,7 @@ const cropSeasonLoading = {
     kharif: false
 };
 let tslrViewStatus = false;
-let CURRENT_USER_ID = '1';
+let CURRENT_USER_ID = '2';
 const STORAGE_KEY = window.STORAGE_KEY || "APP_BOOKMARKS";
 let theGeomData = {};
 let theLandDetails = {};
@@ -336,7 +350,7 @@ const oceans_landstack_view = new ol.layer.Tile({
     zIndex: 9,
     displayInLayerSwitcher: false,
 });
-map.addLayer(oceans_landstack_view);
+// map.addLayer(oceans_landstack_view);
 
 // Listen to the moveend event to detect when zoom changes
 map.on('moveend', updateWMSLayerVisibility);
@@ -1645,26 +1659,31 @@ let vertexLayer = null;
 // Function to handle vertex extraction, highlighting, and coordinate display
 function highlightVertices(sgeojsonGeom) {
     $(".error-message").empty().hide();
-    map.removeLayer(vertexLayer);
+
+    // Remove old vertex layer
+    if (vertexLayer) {
+        map.removeLayer(vertexLayer);
+    }
+
     const geojsonGeom = JSON.parse(sgeojsonGeom);
     const vertices = extractVertices(geojsonGeom);
-    // console.log(vertices);
 
+    // Create vertex features
     const vertexFeatures = vertices.map((vertex, index) => {
         const feature = new ol.Feature({
-            geometry: new ol.geom.Point(ol.proj.fromLonLat(vertex)), // Convert to map projection (default EPSG:3857)
+            geometry: new ol.geom.Point(ol.proj.fromLonLat(vertex)),
             coordinates: vertex
         });
 
         feature.setStyle(
             new ol.style.Style({
                 image: new ol.style.Circle({
-                    radius: 5,
+                    radius: 6,
                     fill: new ol.style.Fill({ color: 'blue' }),
                     stroke: new ol.style.Stroke({ color: 'white', width: 1 })
                 }),
                 text: new ol.style.Text({
-                    text: `${index + 1}`, // Display serial number
+                    text: `${index + 1}`,
                     font: '12px Arial',
                     fill: new ol.style.Fill({ color: 'black' }),
                     backgroundFill: new ol.style.Fill({ color: 'white' }),
@@ -1685,20 +1704,44 @@ function highlightVertices(sgeojsonGeom) {
         source: vertexSource,
         zIndex: 1007
     });
-    
+
     map.addLayer(vertexLayer);
 
     displayVertexDetails(vertices);
     enableSubPannelView();
 
-    // Zoom to fit the extent of vertices
+    // ----------------------------
+    // FIT TO EXTENT (FINAL FIXED)
+    // ----------------------------
+
     const extent = vertexSource.getExtent();
-    map.getView().fit(extent, {
-        duration: 4000,
-        maxZoom: 18.4,
-        padding: [19, 19, 19, 19]
-    });
+
+    // Case: Only one vertex
+    if (vertexFeatures.length === 1) {
+        const coord = vertexFeatures[0].getGeometry().getCoordinates();
+        map.getView().setCenter(coord);
+        map.getView().setZoom(19);
+        return;
+    }
+
+    // Buffer for visibility (20m works better)
+    const bufferedExtent = ol.extent.buffer(extent, 20);
+
+    // Delay fit() so UI/layout changes are applied (CRITICAL)
+    setTimeout(() => {
+        map.updateSize(); // Force map to recalc size before fit
+
+        map.getView().fit(bufferedExtent, {
+            duration: 600,
+            padding: [40, 40, 40, 40],
+            maxZoom: 19,
+            constrainResolution: false   // KEY FIX: allows perfect fitting
+        });
+
+    }, 150); // small delay ensures perfect fit
 }
+
+
 function displayVertexDetails(vertices) {
     $(".error-message").empty().hide();
     $("#vertexView").empty();
@@ -3528,7 +3571,7 @@ function openIGRInfo(data, lat, long) {
             `);
             panel.append(content);
 
-            if ($("#assessmentList").length) $("#assessmentList").html('<div style="padding:0.6rem">Loading assessments...</div>');
+            // if ($("#assessmentList").length) $("#assessmentList").html('<div style="padding:0.6rem">Loading assessments...</div>');
 
             let buildingOwnership = $("#buildingOwnership").val();
             buildingOwnership = buildingOwnership === '' ? 'GCC' : buildingOwnership;
@@ -3543,10 +3586,13 @@ function openIGRInfo(data, lat, long) {
                 data: postData,
                 dataType: 'json',
                 contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
-                beforeSend: function () { toggleLoader('active'); },
+                beforeSend: function () { 
+                    toggleLoader('active'); 
+                    $(".loadingText1").text('Assessment Data Loading....');
+                },
                 success: function (resp) {
                     toggleLoader('inactive');
-
+                    $(".loadingText1").text('');
                     if (!resp || (parseInt(resp.success || 0) !== 1 && resp.status !== 'success')) {
                         const msg = (resp && (resp.message || resp.msg)) ? resp.message || resp.msg : 'No assessments found.';
                         $("#assessmentList").html('<div style="padding:0.6rem;color:#6b708a;">' + escapeHtml(String(msg)) + '</div>');
@@ -3555,7 +3601,6 @@ function openIGRInfo(data, lat, long) {
 
                     const list = (resp.data && Array.isArray(resp.data.PropertyList)) ? resp.data.PropertyList : [];
                     if (!list.length) {
-                        $("#assessmentList").append('<button id="customForm" class="btn btn-outline-primary my-1 mx-2 py-0"><i class="fa-solid fa-file-pdf me-1"></i> </button>');
                         $("#assessmentList").append('<div style="padding:0.6rem;color:#6b708a;">No assessments found for this building.</div>');
                         return resolve([]);
                     }
@@ -3574,6 +3619,7 @@ function openIGRInfo(data, lat, long) {
                 },
                 error: function (xhr, status, err) {
                     toggleLoader('inactive');
+                    $(".loadingText1").text('');
                     console.error('buildingAssessmentDetails error', status, err);
                     $("#assessmentList").html('<div style="padding:0.6rem;color:#a00;">Failed to load assessments.</div>');
                     showMessage('error', 'Failed to fetch assessments for building.');
@@ -3652,8 +3698,17 @@ function openIGRInfo(data, lat, long) {
                     { label: 'Total Area', value: normalized.TotalArea || '' },
                     { label: 'Annual Rental Value', value: normalized.AnnualRentalValue || '' },
                     { label: 'Half Year Tax', value: normalized.half_year || '' },
-                    { label: 'Total Demand (₹)', value: normalized.TotalDemand || '' },
-                    { label: 'Total Due (₹)', value: normalized.TotalDue || normalized.balance || '' },
+                    { 
+                        label: 'Total Demand (₹)', 
+                        value: `${normalized.TotalDemand || ''} <a href="https://chennaicorporation.gov.in/gcc/online-payment/property-tax/property-tax-online-payment/" target="_blank" style="margin-left:25px;">Pay</a>`,
+                        isHtml: true 
+                    },
+                    { 
+                        label: 'Total Due (₹)', 
+                        value: `${normalized.TotalDue || normalized.balance || ''} `,
+                        // isHtml: true 
+
+                    },
                     { label: 'Assesment Status', value: normalized.AssesmentStatus || '' },
                     { label: 'Mobile No', value: normalized.MobileNo || '' },
                     { label: 'Government Flag', value: normalized.GovernmentFlag || '' },
@@ -3664,8 +3719,8 @@ function openIGRInfo(data, lat, long) {
                     // ⭐ FIXED — HTML allowed
                     { 
                         label: 'UGD Due (₹)', 
-                        value: `${normalized.UGDDue || ''} <a href="https://chennaicorporation.gov.in/gcc/online-payment/property-tax/property-tax-online-payment/" target="_blank" style="margin-left:25px;">Pay</a>`,
-                        isHtml: true
+                        value: `${normalized.UGDDue || ''} `,
+                        // isHtml: true
                     },
 
                     { label: 'Water Connection No', value: normalized.WaterConnectionNo || '' },
@@ -4017,13 +4072,141 @@ function openIGRInfo(data, lat, long) {
 
 
 
-function laoutApprovalInfo(){
+function laoutApprovalInfo() {
     clearVertexLabels();
     facilitiesMarkerSourceClear();
-    
     enableSubPannelView();
- 
+
+    const lat = $("#latitude").val();
+    const long = $("#longitude").val();
+
+    const container = $(".layoutApprovalContainer");
+    container.empty().append(`<p>Loading...</p>`);
+
+    $.ajax({
+        url: "https://tngis.tnega.org/generic_api/v2/layoutDetails",
+        method: "POST",
+        headers: { 'X-APP-NAME': 'demo' },
+        data: { latitude: lat, longitude: long },
+
+        success: function (res) {
+            console.log("API Response:", res);
+            container.empty(); 
+
+            // ---------------------------
+            // 1️⃣ DATABASE ERROR / FAILED
+            // ---------------------------
+            if (!res || res.success === 0) {
+                container.append(`<p class="error-msg">${res.message || "Server error occurred."}</p>`);
+                return;
+            }
+
+            // ---------------------------
+            // 2️⃣ NO LAYOUT FOUND
+            // success = 2
+            // ---------------------------
+            if (res.success === 2) {
+                
+                container.append(`<div id="msgBox" class="message-box"></div>`);
+                showMessage('info','No layout details found for the selected location.');
+                return;
+            }
+
+            // ---------------------------
+            // 3️⃣ LAYOUT FOUND BUT NO APPROVAL DATA
+            // success = 3
+            // ---------------------------
+            if (res.success === 3) {
+                const b = res.data.layout_basic;
+                container.append(`
+                    <div class="layout-approval-card">
+                        <div class="la-header">
+                            <i class="fa-solid fa-file-signature"></i>
+                            <h5> Layout Identified</h5>
+                        </div>
+
+                        <p>Layout found, but no approval details available.</p>
+
+                    </div>
+                `);
+                return;
+            }
+
+            // ---------------------------
+            // 4️⃣ FULL LAYOUT + APPROVAL DETAILS
+            // success = 1
+            // ---------------------------
+            if (res.success === 1) {
+                const d = res.data.approval_detail;
+
+                container.append(`
+                    <div class="layout-approval-card">
+                        <div class="la-header">
+                            <i class="fa-solid fa-file-signature"></i>
+                            <h5>Layout Approval Details</h5>
+                        </div>
+                        <div class="layout-content">
+                        
+                        <div class="la-grid">
+                            <div class="la-item">
+                                <label>Approval Number</label>
+                                <span>${d.approval_no || '-'}</span>
+                            </div>
+
+                            <div class="la-item">
+                                <label>Applicant Name</label>
+                                <span>${d.applicant_name || '-'}</span>
+                            </div>
+
+                            <div class="la-item full">
+                                <label>Survey Numbers</label>
+                                <div class="survey-tags">
+                                    ${(d.s_f_nos || '').split(',').map(sn => `<span>${sn}</span>`).join('')}
+                                </div>
+                            </div>
+
+                            <div class="la-item">
+                                <label>Village Name</label>
+                                <span>${d.village_name || '-'}</span>
+                            </div>
+
+                            <div class="la-item">
+                                <label>Site Area (sq.ft)</label>
+                                <span>${d.site_area || '-'}</span>
+                            </div>
+
+                            <div class="la-item">
+                                <label>Centage (₹)</label>
+                                <span>${d.centage || '-'}</span>
+                            </div>
+
+                            <div class="la-item">
+                                <label>OSR Charge (₹)</label>
+                                <span>${d.osr_charges || '-'}</span>
+                            </div>
+
+                            <div class="la-item full la-plan">
+                                <label>Layout Plan</label>
+                                <a href="${d.pdf_url}" target="_blank" class="la-link">
+                                    <i class="fa-solid fa-file-pdf"></i> View Approved Plan (PDF)
+                                </a>
+                            </div>
+
+                        </div>
+                        </div>
+                    </div>
+                `);
+            }
+        },
+
+        error: function (err) {
+            console.log(err);
+            container.empty().append(`<p>Error fetching layout approval details</p>`);
+        }
+    });
 }
+
+
 function closeIGRInfoPanel(){
     const infoPanel = document.getElementById("igr-info-panel");
     if (infoPanel) {
@@ -5583,7 +5766,7 @@ function openECInfo(data) {
     enableSubPannelView();
 
     $("#ecview").html('<div id="msgBox" class="message-box"></div>');
-    showMessage('info', 'Fetching Encumbrance Certificate. Please wait...');
+    // showMessage('info', 'Fetching Encumbrance Certificate. Please wait...');
 
     // ---------- AJAX CALL ----------
     $.ajax({
@@ -5684,10 +5867,13 @@ function displayEncumbranceCertificate(base64String) {
             <div class="info-box">
                 <span class="star">*</span> Last 200 transactions will be fetched
             </div>
-            <div class="pdf-thumb-wrapper text-center">
-                <canvas id="ecThumb" style="cursor:pointer; border: 4px solid #2f4cc1b3; border-radius:6px;"></canvas>
-                <div class="pdf-hover-text">Click to View / Download</div>
+            <div>
+                <div class="pdf-thumb-wrapper text-center">
+                    <canvas id="ecThumb" style="cursor:pointer; border: 4px solid #2f4cc1b3; border-radius:6px;"></canvas>
+                    <div class="pdf-hover-text">Click to View / Download</div>
+                </div>
             </div>
+            
         </div>
     `;
 
@@ -7906,9 +8092,70 @@ function getBookmarks() {
   }
 }
 
-function saveBookmarks(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+function saveSingleBookmark(bm, localList) {
+
+  // update only this bookmark in localStorage
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(localList));
+
+  // send only this bookmark to DB
+  saveBookmarkToDB([bm]);
 }
+
+
+async function saveBookmarkToDB(bookmarkList) {
+    const url = "https://tngis.tnega.org/generic_api/land_stack/saveBookmarkedLand";
+
+    try {
+        const response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ bookmarks: bookmarkList })
+        });
+
+        let result;
+
+        // Invalid JSON / Empty response
+        try {
+            result = await response.json();
+        } catch (err) {
+            Swal.fire("Info", "External API connected but returned invalid response", "info");
+            return null;
+        }
+
+        // SUCCESS
+        if (response.ok && result?.data?.status === "SUCCESS") {
+            Swal.fire("Success", "Bookmark saved successfully!", "success");
+            renderBookmarksDropdown();
+            return result;
+        }
+
+        // Backend returned controlled error
+        Swal.fire(
+            "Info",
+            result?.message || "External API connected but throwing an error",
+            "info"
+        );
+        return null;
+
+    } catch (error) {
+
+        // Network / DNS / Server unreachable
+        if (
+            error.message.includes("Failed to fetch") ||
+            error.message.includes("NetworkError")
+        ) {
+            Swal.fire("Info", "Unable to reach the server. Please check your network.", "info");
+            return null;
+        }
+
+        // Unknown error
+        Swal.fire("Error", "Unexpected error: " + error.message, "error");
+        return null;
+    }
+}
+
+
+
 
 /* Get the bookmark object from localStorage by id */
 function getCurrentBookmark() {
@@ -7980,19 +8227,28 @@ function getSectionIcon(label) {
    - Basic land details (if available)
    - Selected sections list
 */
-function loadAccordion() {
+async function loadAccordion(lat,lon) {
   const container = document.getElementById("bmAccordion");
   container.innerHTML = "";
 
   const bookmark = getCurrentBookmark();
-  console.log(bookmark);
   if (!bookmark) {
     container.innerHTML = `<p class="p-2">No bookmark data found.</p>`;
     return;
   }
 
-  // Parse landDetails JSON if present
+  // --------------------------------------------------------------------
+  // 1️⃣ Fetch land details from API based on lat/lon
+  // --------------------------------------------------------------------
   let landDetails = null;
+
+  if (typeof lat !== "undefined" && typeof lon !== "undefined") {
+    landDetails = await getSelectedLandDetails(lat, lon);
+  }
+
+  // --------------------------------------------------------------------
+  // 2️⃣ If bookmark already stored landDetails, override API result
+  // --------------------------------------------------------------------
   if (bookmark.landDetails) {
     try {
       landDetails =
@@ -8004,109 +8260,112 @@ function loadAccordion() {
     }
   }
 
-  let html = "";
-
-  // -------- BASIC LAND DETAILS BLOCK --------
-  if (landDetails) {
-    const d = landDetails;
-    const districtEn = safe(d.district_name);
-    const districtTa = safe(d.district_tamil_name);
-    const talukEn = safe(d.taluk_name);
-    const talukTa = safe(d.taluk_tamil_name);
-    const villageEn = safe(d.village_name);
-    const villageTa = safe(d.village_tamil_name);
-    const surveyNo = safe(d.survey_number);
-    const subDiv = safe(d.sub_division);
-    const revenueTownName = safe(d.revenue_town_name);
-    const revenueTownTamilName = safe(d.revenue_town_tamil_name);
-    const revenueWardName = safe(d.revenue_ward_name);
-    const revenueWardTamilName = safe(d.revenue_ward_tamil_name);
-    const revenueBlockName = safe(d.revenue_block_name);
-    const revenueBlockTamilName = safe(d.revenue_block_tamil_name);
-    const areaType = safe(d.rural_urban);
-    const lgdVillageCode = safe(d.lgd_village_code);
-    let displayStyle = '';
-    let urbanDisplayStyle = '';
-    if(areaType == 'rural'){
-        displayStyle = 'display:block;'
-        urbanDisplayStyle = 'display:none;'
-    }else{
-        displayStyle = 'display:none;';
-        urbanDisplayStyle = 'display:block;';
-    }
-    html += `
-      <div class="bm-info-box bm-land-block mb-1">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-          <h6 class="mb-0">
-            <i class="fa-solid fa-map-location-dot me-1"></i>
-            Land Details
-          </h6>
-          <i class="fa fa-eye js-landview" title="View Land"></i>
-        </div>
-
-        <div class="survey-card">
-          <!-- First row: District / Taluk -->
-          <div class="survey-row survey-row-top">
-            <div class="field-box">
-              <div class="field-label">DISTRICT</div>
-              <div class="field-value-en">${districtEn}</div>
-              <div class="field-value-ta">${districtTa}</div>
-            </div>
-
-            <div class="field-box">
-              <div class="field-label">TALUK</div>
-              <div class="field-value-en">${talukEn}</div>
-              <div class="field-value-ta">${talukTa}</div>
-            </div>
-          </div>
-
-          <!-- Second row: Village -->
-            <div class="survey-row" style="${displayStyle}">
-                <div class="town-box">
-                <span class="field-label">Village:</span>
-                <span class="town-value">${villageEn}</span>
-                <span class="field-value-ta">${villageTa}</span>
-                </div>
-            </div>
-            <div class="survey-row" style="${urbanDisplayStyle}">
-                <div class="town-box">
-                <span class="field-label">Town:</span>
-                <span class="town-value">${revenueTownName} ${revenueTownTamilName}</span>
-                <span class="field-label">&nbsp;/ R.Ward:</span>
-                <span class="town-value">${revenueWardName} ${revenueWardTamilName}</span>
-                <span class="field-label">&nbsp;/ R.Block:</span>
-                <span class="town-value">${revenueBlockName} ${revenueBlockTamilName}</span>
-            </div>
-        </div>
-        <!-- Bottom row -->
-            <div class="survey-row survey-row-bottom">
-                <div class="bottom-item">
-                    <span class="icon-hash"></span>
-                    <span class="bottom-label">Survey No:</span>
-                    <span class="bottom-value strong">${surveyNo}</span>
-                </div>
-
-                <div class="bottom-item">
-                    <span class="icon-sd"></span>
-                    <span class="bottom-label">Sub Division:</span>
-                    <span class="bottom-value strong">${subDiv}</span>
-                </div>
-            </div>
-        </div>
-      </div>
-    `;
+  if (!landDetails) {
+    container.innerHTML = `<p class="p-2 mb-0">No details to display.</p>`;
+    return;
   }
 
-  // -------- SELECTED SECTIONS BLOCK --------
+  let html = "";
+
+  // --------------------------------------------------------------------
+  // 3️⃣ Prepare LAND DETAILS BLOCK
+  // --------------------------------------------------------------------
+  const d = landDetails;
+
+  const districtEn = safe(d.district_name);
+  const districtTa = safe(d.district_tamil_name);
+
+  const talukEn = safe(d.taluk_name);
+  const talukTa = safe(d.taluk_tamil_name);
+
+  const villageEn = safe(d.village_name);
+  const villageTa = safe(d.village_tamil_name);
+
+  const surveyNo = safe(d.survey_number);
+  const subDiv = safe(d.sub_division);
+
+  const revenueTownName = safe(d.revenue_town_name);
+  const revenueTownTamilName = safe(d.revenue_town_tamil_name);
+  const revenueWardName = safe(d.revenue_ward_name);
+  const revenueWardTamilName = safe(d.revenue_ward_tamil_name);
+  const revenueBlockName = safe(d.revenue_block_name);
+  const revenueBlockTamilName = safe(d.revenue_block_tamil_name);
+
+  const areaType = safe(d.rural_urban);
+
+  let ruralDisplay = areaType === "rural" ? "display:block" : "display:none";
+  let urbanDisplay = areaType === "urban" ? "display:block" : "display:none";
+
+  html += `
+    <div class="bm-info-box bm-land-block mb-1">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <h6 class="mb-0">
+          <i class="fa-solid fa-map-location-dot me-1"></i>
+          Land Details
+        </h6>
+        <i class="fa fa-eye js-landview" title="View Land"></i>
+      </div>
+
+      <div class="survey-card">
+        <div class="survey-row survey-row-top">
+          <div class="field-box">
+            <div class="field-label">DISTRICT</div>
+            <div class="field-value-en">${districtEn}</div>
+            <div class="field-value-ta">${districtTa}</div>
+          </div>
+
+          <div class="field-box">
+            <div class="field-label">TALUK</div>
+            <div class="field-value-en">${talukEn}</div>
+            <div class="field-value-ta">${talukTa}</div>
+          </div>
+        </div>
+
+        <div class="survey-row" style="${ruralDisplay}">
+          <div class="town-box">
+            <span class="field-label">Village:</span>
+            <span class="town-value">${villageEn}</span>
+            <span class="field-value-ta">${villageTa}</span>
+          </div>
+        </div>
+
+        <div class="survey-row" style="${urbanDisplay}">
+          <div class="town-box">
+            <span class="field-label">Town:</span>
+            <span class="town-value">${revenueTownName} ${revenueTownTamilName}</span>
+            <span class="field-label">/ R.Ward:</span>
+            <span class="town-value">${revenueWardName} ${revenueWardTamilName}</span>
+            <span class="field-label">/ R.Block:</span>
+            <span class="town-value">${revenueBlockName} ${revenueBlockTamilName}</span>
+          </div>
+        </div>
+
+        <div class="survey-row survey-row-bottom">
+          <div class="bottom-item">
+            <span class="icon-hash"></span>
+            <span class="bottom-label">Survey No:</span>
+            <span class="bottom-value strong">${surveyNo}</span>
+          </div>
+
+          <div class="bottom-item">
+            <span class="icon-sd"></span>
+            <span class="bottom-label">Sub Division:</span>
+            <span class="bottom-value strong">${subDiv}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  `;
+
+  // --------------------------------------------------------------------
+  // 4️⃣ SELECTED SECTIONS BLOCK
+  // --------------------------------------------------------------------
   let hasSections = false;
 
   if (Array.isArray(bookmark.section) && bookmark.section.length > 0) {
-    const sectionObj =
-      bookmark.section[0] && typeof bookmark.section[0] === "object"
-        ? bookmark.section[0]
-        : {};
 
-    // skip anything that looks like land info
+    const sectionObj = typeof bookmark.section[0] === "object" ? bookmark.section[0] : {};
     const sectionKeys = Object.keys(sectionObj).filter(
       (label) => !label.toLowerCase().includes("land")
     );
@@ -8146,13 +8405,74 @@ function loadAccordion() {
     }
   }
 
-  // If nothing to show at all
-  if (!landDetails && !hasSections) {
-    html = `<p class="p-2 mb-0">No details to display for this bookmark.</p>`;
+  if (!hasSections && !landDetails) {
+    html = `<p class="p-2 mb-0">No details to display.</p>`;
   }
 
   container.innerHTML = html;
 }
+
+function getSelectedLandDetails(lat, lon) {
+  return new Promise((resolve) => {
+
+    if (currentRequest != null) {
+      currentRequest.abort();
+    }
+
+    currentRequest = $.ajax({
+      url: `https://tngis.tnega.org/api-gateway/public/api/tngis/land-details`,
+      method: "POST",
+      headers: { "X-APP-NAME": "demo" },
+      data: { latitude: lat, longitude: lon, up: "" },
+
+      success: function (response) {
+        if (response.success == 1) {
+          resolve(response.data);
+        } else {
+          resolve(defaultEmptyLandDetails());
+        }
+      },
+
+      error: function () {
+        resolve(defaultEmptyLandDetails());
+      }
+    });
+
+  });
+}
+
+//  Default empty structure
+function defaultEmptyLandDetails() {
+  return {
+    district_code: "",
+    taluk_code: "",
+    village_code: "",
+    survey_number: "",
+    sub_division: "",
+    is_fmb: 1,
+    ulpin: "",
+    rural_urban: "",
+    district_name: "",
+    district_tamil_name: "",
+    taluk_name: "",
+    taluk_tamil_name: "",
+    lgd_village_code: "",
+    lgd_district_code: "",
+    lgd_taluk_code: "",
+    village_name: "",
+    village_tamil_name: "",
+    admin_type: "",
+    centroid: "",
+    geojson_geom: "",
+    revenue_town_name: "",
+    revenue_town_tamil_name: "",
+    revenue_ward_name: "",
+    revenue_ward_tamil_name: "",
+    revenue_block_name: "",
+    revenue_block_tamil_name: ""
+  };
+}
+
 
 /* Eye click -> go to saved bookmark location (land) */
 $(document).on("click", ".js-landview", function () {
@@ -8226,7 +8546,7 @@ $(document).on("click", ".js-section-view", function () {
  * If same (lat, long) exists -> update that record (merge sections)
  */
 function addBookmark({ userId, name, description, section }) {
-  const bookmarks = getBookmarks();
+  let localList = getBookmarks(); // read cached bookmarks
 
   const lat = $("#latitude").val() || "";
   const long = $("#longitude").val() || "";
@@ -8235,7 +8555,7 @@ function addBookmark({ userId, name, description, section }) {
   const sectionRaw = (section || lastBookmarkSection || "").toLowerCase().trim();
 
   // Find existing bookmark with same user + lat + long
-  let bm = bookmarks.find(
+  let bm = localList.find(
     (b) =>
       b.userId === uid &&
       String(b.lat) === String(lat) &&
@@ -8243,7 +8563,7 @@ function addBookmark({ userId, name, description, section }) {
   );
 
   if (!bm) {
-    // create new
+    // Create new bookmark
     bm = {
       id: "bm_" + Date.now(),
       userId: uid,
@@ -8252,20 +8572,15 @@ function addBookmark({ userId, name, description, section }) {
       createdAt: new Date().toISOString(),
       lat,
       long,
-      landDetails: null,
       propertyTax: null,
       utilities: null,
-      section: [], // e.g. [ { 'Land Info':'Land Info', 'property Tax Info':'property Tax Info' } ]
+      section: []
     };
-    bookmarks.push(bm);
+    localList.push(bm); // only push into local cache
   } else {
+    // Update name/description
     if (name) bm.name = name;
     if (description) bm.description = description;
-  }
-
-  // Land details – usually available for any section
-  if (typeof theLandDetails !== "undefined" && theLandDetails) {
-    bm.landDetails = JSON.stringify(theLandDetails);
   }
 
   // Section-specific data
@@ -8277,96 +8592,154 @@ function addBookmark({ userId, name, description, section }) {
     if (typeof window.currentUtilities !== "undefined") {
       bm.utilities = window.currentUtilities;
     }
-  } else if (sectionRaw === "land info") {
-    // nothing extra; only landDetails already set
   }
 
-  // Track sections in object form
+  // Track sections
   const originalLabel = section || lastBookmarkSection;
   if (originalLabel) {
     if (!Array.isArray(bm.section)) bm.section = [];
-
     if (!bm.section.length || typeof bm.section[0] !== "object") {
       bm.section[0] = {};
     }
 
     const sectionObj = bm.section[0];
-    if (!Object.prototype.hasOwnProperty.call(sectionObj, originalLabel)) {
+    if (!sectionObj[originalLabel]) {
       sectionObj[originalLabel] = originalLabel;
     }
   }
 
-  saveBookmarks(bookmarks);
-
-  Swal.fire({
-        title: "Success!",
-        text: "Bookmark Added!",
-        icon: "success",
-        confirmButtonText: "OK",
-        width: '430px',
-    });
+  // ---- SAVE ONLY THIS ONE BOOKMARK ----
+  saveSingleBookmark(bm, localList);
 }
+
 
 /* Delete bookmark */
-function deleteBookmark(id) {
-  const bookmarks = getBookmarks();
-  const filtered = bookmarks.filter((bm) => bm.id !== id);
-  saveBookmarks(filtered);
+
+async function deleteBookmark(id) {
+  try {
+    const response = await fetch(
+      "https://tngis.tnega.org/generic_api/land_stack/deleteSavedBookmark",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: id,
+          updated_by: CURRENT_USER_ID
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (response.ok && result.status === 200) {
+
+      // --- REMOVE FROM LOCAL STORAGE ---
+      let all = getBookmarks();
+      all = all.filter((bm) => bm.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+
+      Swal.fire({
+        title: "Deleted!",
+        text: "Bookmark deleted successfully.",
+        icon: "success",
+        confirmButtonText: "OK"
+      });
+
+      // Refresh bookmark list
+      renderBookmarksDropdown();
+      updateBookmarkButtonState();
+
+    } else {
+      Swal.fire("Failed", result.message || "Unable to delete bookmark.", "error");
+    }
+
+  } catch (error) {
+    Swal.fire("Error", "Something went wrong while deleting bookmark.", "error");
+    console.error("Error deleting bookmark:", error);
+  }
 }
+
+
+
+
 
 /* ---- Render bookmark list ---- */
 function renderBookmarksDropdown() {
-  const bookmarks = getBookmarks().filter(
-    (bm) => bm.userId === CURRENT_USER_ID
-  );
   const $container = $("#bookmarkItems");
   $container.empty();
 
   const currentLat = $("#latitude").val() || "";
   const currentLong = $("#longitude").val() || "";
 
-  if (!bookmarks.length) {
-    $container.append(
-      `<div class="p-2 text-muted small">No bookmarks saved.</div>`
-    );
-    updateBookmarkButtonState();
-    return;
-  }
+  fetchBookmarksFromDB(CURRENT_USER_ID)
+    .done((response) => {
+      if (response.status !== 200) {
+        Swal.fire("Info", response.message, "info");
+        $container.append(`<div class="p-2 text-muted small">No bookmarks found.</div>`);
+        return;
+      }
 
-  bookmarks.forEach((bm) => {
-    const isCurrent =
-      String(bm.lat) === String(currentLat) &&
-      String(bm.long) === String(currentLong);
+      const bookmarks = response.data || [];
 
-    $container.append(`
-      <div class="bookmark-card ${isCurrent ? "bm-current" : ""}" 
-           data-id="${bm.id}"
-           data-lat="${bm.lat}"
-           data-long="${bm.long}">
-        <div class="bm-icon"><i class="fa-solid fa-bookmark"></i></div>
-        <div class="bm-info">
-          <a href="#" class="bm-title js-bookmark-goto">${safe(bm.name)}</a>
-          <div class="bm-coords">${bm.lat}, ${bm.long}</div>
-          ${
-            bm.description
-              ? `<div class="bm-desc text-muted">${safe(bm.description)}</div>`
-              : ""
-          }
-        </div>
-        <div class="bm-actions">
-          <button class="bm-edit" type="button" title="Edit bookmark name">
-            <i class="fa-solid fa-pen"></i>
-          </button>
-          <button class="bm-delete" type="button" title="Delete bookmark">
-            <i class="fa-solid fa-trash"></i>
-          </button>
-        </div>
-      </div>
-    `);
-  });
+      // --- KEEP localStorage in sync with DB ---
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bookmarks));
 
-  updateBookmarkButtonState();
+      if (!bookmarks.length) {
+        $container.append(`<div class="p-2 text-muted small">No bookmarks saved.</div>`);
+        updateBookmarkButtonState();
+        return;
+      }
+
+      bookmarks.forEach((bm) => {
+        const isCurrent =
+          String(bm.lat) === String(currentLat) &&
+          String(bm.long) === String(currentLong);
+
+        $container.append(`
+          <div class="bookmark-card ${isCurrent ? "bm-current" : ""}" 
+               data-id="${bm.id}"
+               data-lat="${bm.lat}"
+               data-long="${bm.long}">
+            <div class="bm-icon"><i class="fa-solid fa-bookmark"></i></div>
+            <div class="bm-info">
+              <a href="#" class="bm-title js-bookmark-goto">${safe(bm.name)}</a>
+              <div class="bm-coords">${bm.lat}, ${bm.long}</div>
+              ${
+                bm.description
+                  ? `<div class="bm-desc text-muted">${safe(bm.description)}</div>`
+                  : ""
+              }
+            </div>
+            <div class="bm-actions">
+              <button class="bm-edit" type="button" title="Edit bookmark name">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button class="bm-delete" type="button" title="Delete bookmark">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `);
+      });
+
+      updateBookmarkButtonState();
+    })
+    .fail((xhr) => {
+      Swal.fire("Error", "Unable to fetch bookmarks from server", "error");
+      console.error(xhr.responseText);
+    });
 }
+
+
+function fetchBookmarksFromDB(userId) {
+  return $.ajax({
+    url: "https://tngis.tnega.org/generic_api/land_stack/getSavedBookmarkList",
+    type: "POST",
+    data: JSON.stringify({ userId: userId }),
+    contentType: "application/json",
+  });
+}
+
 
 /* ---- Save new bookmark (from popover) ---- */
 $(document).on("click", "#bm2Save", function () {
@@ -8411,27 +8784,73 @@ $(document).on("click", ".bm-edit", function (e) {
   const oldName = all[idx].name || "";
   const newName = window.prompt("Edit bookmark name:", oldName);
 
-  if (newName === null) {
-    // user cancelled
-    return;
-  }
+  if (newName === null) return; // Cancelled
 
   const trimmed = newName.trim();
   if (!trimmed) {
-    alert("Bookmark name cannot be empty.");
+    Swal.fire({
+      icon: "warning",
+      title: "Invalid Name",
+      text: "Bookmark name cannot be empty."
+    });
     return;
   }
 
+  // LOCAL UPDATE
   all[idx].name = trimmed;
-  saveBookmarks(all);
-  renderBookmarksDropdown();
 
-  // If details modal is open for this bookmark, update header title too
   if (currentBookmarkId && currentBookmarkId === String(id)) {
-    const bmTitleElem = document.getElementById("bmTitle");
-    if (bmTitleElem) bmTitleElem.innerText = trimmed;
+    $("#bmTitle").text(trimmed);
   }
+
+  // -------------------------
+  // 👉 API CALL FOR BOOKMARK UPDATE
+  // -------------------------
+  $.ajax({
+    url: "https://tngis.tnega.org/generic_api/land_stack/editBookmarkName",
+    method: "POST",
+    contentType: "application/json",
+    data: JSON.stringify({
+      bookmarks: {
+        id: id,
+        name: trimmed,
+        updatedBy: CURRENT_USER_ID || "1"
+      }
+    }),
+    success: function (res) {
+      console.log("Bookmark updated:", res);
+
+      renderBookmarksDropdown();
+
+      if (res.status !== 200) {
+        Swal.fire({
+          icon: "error",
+          title: "Update Failed",
+          text: res.message
+        });
+        return;
+      }
+
+      // ✅ SWEETALERT SUCCESS POPUP
+      Swal.fire({
+        icon: "success",
+        title: "Success!",
+        text: "Bookmark name updated successfully",
+        showConfirmButton: false
+      });
+    },
+    error: function (xhr, status, err) {
+
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: "Error updating bookmark. Try again."
+      });
+    }
+  });
 });
+
+
 
 /* ---- Delete bookmark ---- */
 $(document).on("click", ".bm-delete", function (e) {
@@ -8449,7 +8868,7 @@ $(document).on("click", ".bm-delete", function (e) {
     }).then((result) => {
         if (result.isConfirmed) {
             deleteBookmark(id);
-            renderBookmarksDropdown();
+            
             if (currentBookmarkId && currentBookmarkId === String(id)) {
                 $("#closeBmModal").trigger("click");
             }
@@ -8480,7 +8899,7 @@ document.addEventListener("click", function (e) {
   currentBookmarkLat = parseFloat(card.dataset.lat || "");
   currentBookmarkLng = parseFloat(card.dataset.long || "");
 
-  loadAccordion(); // now simple summary view
+  loadAccordion(currentBookmarkLat,currentBookmarkLng); // now simple summary view
   bmModal.style.display = "flex";
 });
 

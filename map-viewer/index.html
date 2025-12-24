@@ -432,6 +432,10 @@
                             <div class="icon-wrap"><i class="fa-solid fa-plane-up"></i></div>
                             <span>Drone</span>
                         </button>
+                        <button class="base-card" onclick="changeBasemap('basemap', 'roadmap')">
+                            <div class="icon-wrap"><i class="fa-solid fa-road"></i></div>
+                            <span>Road Map</span>
+                        </button>
                         <button class="base-card active" onclick="changeBasemap('basemap', 'nomap')">
                             <div class="icon-wrap"><i class="fa-solid fa-ban"></i></div>
                             <span>No Map</span>
@@ -498,10 +502,7 @@
             </button>
             <br/>
              <!-- Add Property -->
-            <button id="addProperty" class="btn btn-outline-primary my-1 mx-2 py-0">
-                <i class="fa-solid fa-circle-plus me-1"></i> Add Property
-
-            </button>
+            
 
 
 
@@ -618,6 +619,9 @@
                                 <button class="btn-icon-bookmark proptaxBookmark" data-section="property Tax Info" title="Add Bookmark">
                                     <i class="fa-solid fa-bookmark"></i>
                                 </button>
+                                <!-- <button id="addProperty" title="Add property to land passbook" class="btn btn-outline-primary my-1 mx-2 py-0">
+                                    <i class="fa-solid fa-circle-plus me-1"></i> 
+                                </button> -->
                                <div id="parcelSubPanel111" class="parcel-tax-panel p-0">
                                 <!-- Property Header -->
                                 <div class="property-header">
@@ -700,7 +704,7 @@
 
                                     <!-- LIST VIEW: dropdowns + (optional) list -->
                                     <div id="utilityListView">
-                                        <div class="mb-2">
+                                        <!-- <div class="mb-2">
                                             <label for="waterDropdown" class="form-label">Water</label>
                                             <select id="waterDropdown" class="form-select utilities-filters">
                                                 <option value=""> -- Select -- </option>
@@ -712,7 +716,7 @@
                                             <select id="sewerDropdown" class="form-select utilities-filters">
                                                 <option value=""> -- Select -- </option>
                                             </select>
-                                        </div>
+                                        </div> -->
 
                                         <div class="mb-2">
                                             <label for="electricalDropdown" class="form-label">Electrical (Service Number)</label>
@@ -738,71 +742,7 @@
                     <div class="layoutApprovalContainer">
                           
                         <!-- layout approval -->
-                        <div class="layout-approval-card">
-                            <div class="la-header">
-                                <i class="fa-solid fa-file-signature"></i>
-                                <h5>Layout Approval Details</h5>
-
-                                <div class="section-header-tools">
-
-                                </div>
-
-                            </div>
-
-                            <div class="la-grid">
-                                <div class="la-item">
-                                    <label>Layout Approval</label>
-                                    <span class="status approved"><i class="fa-solid fa-circle-check"></i> Yes</span>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>Approval Number</label>
-                                    <span>TNURB/2025/11234</span>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>Applicant Name</label>
-                                    <span>R. Kumar</span>
-                                </div>
-
-                                <div class="la-item full">
-                                    <label>Survey Numbers</label>
-                                    <div class="survey-tags">
-                                        <span>169/1</span>
-                                        <span>169/2</span>
-                                        <span>169/4</span>
-                                        <span>170/3A</span>
-                                    </div>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>Village Name</label>
-                                    <span>Patchapalayam</span>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>Site Area (sq.ft)</label>
-                                    <span>12,480</span>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>Centage (₹)</label>
-                                    <span>45,000</span>
-                                </div>
-
-                                <div class="la-item">
-                                    <label>OSR Charge (₹)</label>
-                                    <span>1,20,000</span>
-                                </div>
-
-                                <div class="la-item full la-plan">
-                                    <label>Layout Plan</label>
-                                    <a href="assets/pdf/pdf.pdf" target="_blank" class="la-link">
-                                        <i class="fa-solid fa-file-pdf"></i> View Approved Plan (PDF)
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                        
                         <!-- layout approval -->
 
                         

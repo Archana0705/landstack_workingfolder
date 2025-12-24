@@ -25,7 +25,7 @@ body {
       transition: all 0.25s ease-in-out;
       }
       .dropdown-menu.show {
-      z-index: 999999 !important;
+      z-index: 9999 !important;
       }
       html,body,#map{height:100%;}
       body{
@@ -214,7 +214,6 @@ border-radius: 7px 11px;
       }
       /* --- Collapsible + Draggable Layers Panel --- */
       .panel-right {
-        z-index: 9999999999999999999999999999999 !important;
       position: absolute;
       top: var(--panel-top, 80px);
       /*top: 2rem;*/
@@ -5355,10 +5354,13 @@ ease-out both;
     color: #3054E6;
 }
 
-.btn-split, .la-header {
+.btn-split{
     display: flex;
     justify-content: space-between;
-} 
+}
+.la-header {
+    display: flex;
+}
 
 /*bookmark detials modal*/
 /* Overlay */
@@ -8430,4 +8432,8 @@ z-index: 99999 !important;
     border-radius: 10px;
     padding: 6px 22px;
     box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+}
+.layout-content{
+  height: 370px;
+  overflow-y: auto;
 }
