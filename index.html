@@ -796,8 +796,8 @@
       width: 130px;
       }
       .ls-logo-right {
-/*        width: 50px;*/
-       width: 200px;
+      /*        width: 50px;*/
+      width: 200px;
       }
       /* Navigation */
       .ls-nav {
@@ -964,102 +964,78 @@
       background: white;
       border-bottom: 1px solid #E5E7EB;
       }
-      
-      
-
-     
       /* Container styling */
-.landstack-hero {
-    display: inline-flex;
-    font-size: 48px;
-    font-weight: 900;
-    font-family: "Poppins", sans-serif;
-    letter-spacing: 2px;
-    perspective: 800px;
-    margin: 0 auto;
-}
-
-/* Base letter styling */
-.landstack-hero span {
-    display: inline-block;
-    padding: 0 4px;
-    font-weight: 900;
-
-    /* India Flag Proportions: 55% Saffron → 3% White → 42% Green */
-    background: linear-gradient(
-        to bottom,
-        #FF7A22 0%,       /* Saffron start */
-        #FF7A22 55%,      /* Saffron ends at 55% */
-
-        #FFFFFF 55%,      /* White thin band (3%) */
-        #FFFFFF 58%,      /* 55% → 58% */
-
-        #12A43A 58%,      /* Green starts */
-        #12A43A 100%      /* Green ends */
-    );
-
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    /* Premium shine */
-    animation: premiumShine 3s ease-in-out infinite;
-}
-
-@keyframes premiumShine {
-    0%   { filter: drop-shadow(0 0 1px rgba(255,122,34,0.25)); }
-    50%  { filter: drop-shadow(0 0 6px rgba(18,164,58,0.55)); }
-    100% { filter: drop-shadow(0 0 1px rgba(255,122,34,0.25)); }
-}
-
-
-
-
-
-
-
-/* Wave ripple per letter (delays create ripple effect) */
-.landstack-hero span:nth-child(1) { animation-delay: 0s, 0s; }
-.landstack-hero span:nth-child(2) { animation-delay: 0.12s, 0.2s; }
-.landstack-hero span:nth-child(3) { animation-delay: 0.24s, 0.4s; }
-.landstack-hero span:nth-child(4) { animation-delay: 0.36s, 0.6s; }
-.landstack-hero span:nth-child(5) { animation-delay: 0.48s, 0.8s; }
-.landstack-hero span:nth-child(6) { animation-delay: 0.60s, 1s; }
-.landstack-hero span:nth-child(7) { animation-delay: 0.72s, 1.2s; }
-.landstack-hero span:nth-child(8) { animation-delay: 0.84s, 1.4s; }
-.landstack-hero span:nth-child(9) { animation-delay: 0.96s, 1.6s; }
-
-/* 3D Flag Wave Ripple */
-@keyframes flagWave {
-    0%   { transform: translateY(0px) rotateX(0deg); }
-    25%  { transform: translateY(-6px) rotateX(8deg); }
-    50%  { transform: translateY(0px) rotateX(0deg); }
-    75%  { transform: translateY(6px) rotateX(-8deg); }
-    100% { transform: translateY(0px) rotateX(0deg); }
-}
-
-/* Shine sweep (subtle patriotic glow across letters) */
-@keyframes shineSweep {
-    0% { filter: brightness(1); }
-    50% { filter: brightness(1.25); }
-    100% { filter: brightness(1); }
-}
-
-/* Hover boost effect */
-.landstack-hero span:hover {
-    transform: scale(1.25) translateY(-5px);
-    transition: 0.2s ease;
-}
-:not(.homepage) #landstackAnimated span {
-    animation: none !important;
-    filter: none !important;
-    transform: none !important;
-}
-.chakra-wrapper img {
-    width: 46px;
-}
-
-   
-
+      .landstack-hero {
+      display: inline-flex;
+      font-size: 48px;
+      font-weight: 900;
+      font-family: "Poppins", sans-serif;
+      letter-spacing: 2px;
+      perspective: 800px;
+      margin: 0 auto;
+      }
+      /* Base letter styling */
+      .landstack-hero span {
+      display: inline-block;
+      padding: 0 4px;
+      font-weight: 900;
+      /* India Flag Proportions: 55% Saffron → 3% White → 42% Green */
+      background: linear-gradient(
+      to bottom,
+      #FF7A22 0%,       /* Saffron start */
+      #FF7A22 55%,      /* Saffron ends at 55% */
+      #FFFFFF 55%,      /* White thin band (3%) */
+      #FFFFFF 58%,      /* 55% → 58% */
+      #12A43A 58%,      /* Green starts */
+      #12A43A 100%      /* Green ends */
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      /* Premium shine */
+      animation: premiumShine 3s ease-in-out infinite;
+      }
+      @keyframes premiumShine {
+      0%   { filter: drop-shadow(0 0 1px rgba(255,122,34,0.25)); }
+      50%  { filter: drop-shadow(0 0 6px rgba(18,164,58,0.55)); }
+      100% { filter: drop-shadow(0 0 1px rgba(255,122,34,0.25)); }
+      }
+      /* Wave ripple per letter (delays create ripple effect) */
+      .landstack-hero span:nth-child(1) { animation-delay: 0s, 0s; }
+      .landstack-hero span:nth-child(2) { animation-delay: 0.12s, 0.2s; }
+      .landstack-hero span:nth-child(3) { animation-delay: 0.24s, 0.4s; }
+      .landstack-hero span:nth-child(4) { animation-delay: 0.36s, 0.6s; }
+      .landstack-hero span:nth-child(5) { animation-delay: 0.48s, 0.8s; }
+      .landstack-hero span:nth-child(6) { animation-delay: 0.60s, 1s; }
+      .landstack-hero span:nth-child(7) { animation-delay: 0.72s, 1.2s; }
+      .landstack-hero span:nth-child(8) { animation-delay: 0.84s, 1.4s; }
+      .landstack-hero span:nth-child(9) { animation-delay: 0.96s, 1.6s; }
+      /* 3D Flag Wave Ripple */
+      @keyframes flagWave {
+      0%   { transform: translateY(0px) rotateX(0deg); }
+      25%  { transform: translateY(-6px) rotateX(8deg); }
+      50%  { transform: translateY(0px) rotateX(0deg); }
+      75%  { transform: translateY(6px) rotateX(-8deg); }
+      100% { transform: translateY(0px) rotateX(0deg); }
+      }
+      /* Shine sweep (subtle patriotic glow across letters) */
+      @keyframes shineSweep {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(1.25); }
+      100% { filter: brightness(1); }
+      }
+      /* Hover boost effect */
+      .landstack-hero span:hover {
+      transform: scale(1.25) translateY(-5px);
+      transition: 0.2s ease;
+      }
+      :not(.homepage) #landstackAnimated span {
+      animation: none !important;
+      filter: none !important;
+      transform: none !important;
+      }
+      .chakra-wrapper img {
+      width: 46px;
+      }
       /*.ls-title {
       font-size: 26px;
       font-weight: 700;
@@ -1355,220 +1331,335 @@
       }
     </style>
     <style>
-/* Tabs container */
-.login-tabs {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 20px;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #f0f4ff;
-}
-
-/* Tab buttons */
-.login-tab {
-    width: 50%;
-    padding: 12px 0;
-    border: none;
-    background: transparent;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 15px;
-    color: #143254;
-}
-
-.login-tab.active {
-    background: #143254;
-    color: #fff;
-}
-
-/* Pane visibility */
-.login-pane {
-    display: none;
-}
-
-.login-pane.active {
-    display: block;
-}
-
-/* Adjust spacing for modern feel */
-.modal-content-login {
-    padding-top: 65px;
-}
-
-
-@media (max-width: 768px) {
-  .nomob {
-    display: none !important;
-  }
-  .mobFlex {
-        flex-direction: column !important;
-  } 
-}
-
-@media (max-width: 768px) {
-    .ls-mainbar .container {
-        flex-direction: column !important;
-        text-align: center !important;
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 10px !important;
-    }
-
-    .ls-logo-right {
-        width: 40px !important;
-        height: auto !important;
-    }
-
-    .ls-logo-left {
-        width: 80px !important;
-        height: auto !important;
-    }
-
-    .ls-title {
-        font-size: 1.4rem !important;
-        margin: 0 !important;
-        line-height: 1.2 !important;
-    }
-
-    .ls-subtitle {
-        font-size: 0.85rem !important;
-        line-height: 1.2 !important;
-        margin-top: 2px !important;
-    }
-}
-
-
-
-/* -----------------------------
-   MOBILE NAV DRAWER STYLING
--------------------------------- */
-@media (max-width: 992px) {
-
-    /* Move Toggler Button to the LEFT & make it Premium */
-    .navbar-toggler {
-        position: fixed;
-        left: 15px;
-        top: 12px;
-        z-index: 1;
-        border: none !important;
-        background: #fff;
-        padding: 8px 10px;
-        border-radius: 8px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-
-    /* Replace default BS icon */
-    .navbar-toggler-icon {
-        background-image: none !important;
-        width: 24px;
-        height: 2px;
-        background-color: #002b7f;
-        position: relative;
-        display: inline-block;
-    }
-    .navbar-toggler-icon::before,
-    .navbar-toggler-icon::after {
-        content: "";
-        width: 24px;
-        height: 2px;
-        background-color: #002b7f;
-        position: absolute;
-        left: 0;
-        transition: .3s;
-    }
-    .navbar-toggler-icon::before { top: -7px; }
-    .navbar-toggler-icon::after { top: 7px; }
-
-    /* NAV MENU → Now a sliding drawer */
-    #lsNavMenu {
-        position: fixed !important;
-        top: 0;
-        left: -260px;   /* Hidden initially */
-        width: 260px;
-        height: 100vh;
-        background: #ffffff;
-        padding: 20px;
+      /* Tabs container */
+      .login-tabs {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f0f4ff;
+      }
+      /* Tab buttons */
+      .login-tab {
+      width: 50%;
+      padding: 12px 0;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 15px;
+      color: #143254;
+      }
+      .login-tab.active {
+      background: #143254;
+      color: #fff;
+      }
+      /* Pane visibility */
+      .login-pane {
+      display: none;
+      }
+      .login-pane.active {
+      display: block;
+      }
+      /* Adjust spacing for modern feel */
+      /*.modal-content-login {
+      padding-top: 65px;
+      }*/
+      @media (max-width: 768px) {
+      .nomob {
+      display: none !important;
+      }
+      .mobFlex {
+      flex-direction: column !important;
+      } 
+      }
+      @media (max-width: 768px) {
+      .ls-mainbar .container {
+      flex-direction: column !important;
+      text-align: center !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 10px !important;
+      }
+      .ls-logo-right {
+      width: 40px !important;
+      height: auto !important;
+      }
+      .ls-logo-left {
+      width: 80px !important;
+      height: auto !important;
+      }
+      .ls-title {
+      font-size: 1.4rem !important;
+      margin: 0 !important;
+      line-height: 1.2 !important;
+      }
+      .ls-subtitle {
+      font-size: 0.85rem !important;
+      line-height: 1.2 !important;
+      margin-top: 2px !important;
+      }
+      }
+      /* -----------------------------
+      MOBILE NAV DRAWER STYLING
+      -------------------------------- */
+      @media (max-width: 992px) {
+      /* Move Toggler Button to the LEFT & make it Premium */
+      .navbar-toggler {
+      position: fixed;
+      left: 15px;
+      top: 12px;
+      z-index: 1;
+      border: none !important;
+      background: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      }
+      /* Replace default BS icon */
+      .navbar-toggler-icon {
+      background-image: none !important;
+      width: 24px;
+      height: 2px;
+      background-color: #002b7f;
+      position: relative;
+      display: inline-block;
+      }
+      .navbar-toggler-icon::before,
+      .navbar-toggler-icon::after {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background-color: #002b7f;
+      position: absolute;
+      left: 0;
+      transition: .3s;
+      }
+      .navbar-toggler-icon::before { top: -7px; }
+      .navbar-toggler-icon::after { top: 7px; }
+      /* NAV MENU → Now a sliding drawer */
+      #lsNavMenu {
+      position: fixed !important;
+      top: 0;
+      left: -260px;   /* Hidden initially */
+      width: 260px;
+      height: 100vh;
+      background: #ffffff;
+      padding: 20px;
+      overflow-y: auto;
+      z-index: 1999;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+      transition: left 0.35s ease;
+      border-radius: 0 8px 8px 0;
+      }
+      /* Drawer Visible */
+      #lsNavMenu.show {
+      left: 0 !important;
+      }
+      /* NAV LINKS STYLE */
+      #lsNavMenu .nav-link {
+      font-size: 1.1rem;
+      padding: 14px 10px;
+      border-bottom: 1px solid #eee;
+      color: #002b7f !important;
+      }
+      /* CLOSE BUTTON INSIDE PANEL */
+      #mobileCloseBtn {
+      font-size: 28px;
+      color: #444;
+      cursor: pointer;
+      position: absolute;
+      right: 15px;
+      top: 12px;
+      z-index: 3000;
+      display: block !important; 
+      }
+      /* BACKDROP */
+      .mobile-nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.4);
+      z-index: 1500;
+      display: none;
+      }
+      .mobile-nav-overlay.show {
+      display: block;
+      }
+      }
+      #mobileCloseBtn {
+      display: none;
+      }
+      .section-title {
+      font-weight: 700;
+      font-size: 32px;
+      color: #0d3a7b; /* your txt-blue */
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 12px;
+      }
+      .section-title::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 4px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #0d3a7b, #3f7ddb);
+      box-shadow: 0 4px 10px rgba(13, 58, 123, 0.3);
+      }
+      /*public register*/
+      /* Base */
+      .login-pane {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.4s ease;
+      }
+      .login-pane.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      }
+      /* Register specific */
+      .register-pane {
+      animation: slideInRegister 0.45s cubic-bezier(.25,1,.3,1);
+      }
+      @keyframes slideInRegister {
+      from {
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      }
+      to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      }
+      }
+      /* Tabs fade out */
+      .login-tabs.hide {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      }
+      /* Register header */
+      .register-header {
+      text-align: center;
+      margin-bottom: 16px;
+      }
+      .register-header i {
+      font-size: 32px;
+      color: #2563eb;
+      margin-bottom: 6px;
+      }
+      /* Back link */
+      #backToLogin {
+      font-weight: 500;
+      text-decoration: none;
+      }
+      #backToLogin i {
+      margin-right: 6px;
+      }
+      #publicRegisterPane {
+/*      margin-top: -5rem;*/
+      max-height: 75vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      }  
+      .modal-section {
+      animation: fadeSlide 0.35s ease;
+      }
+      @keyframes fadeSlide {
+      from {
+      opacity: 0;
+      transform: translateY(18px);
+      }
+      to {
+      opacity: 1;
+      transform: translateY(0);
+      }
+      }
+      .d-none {
+      display: none !important;
+      }
+      #registerSection {
+      height: 75vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      }
+      .modal-content-login #registerForm .form-control {
+      padding: 12px 15px 12px 12px;   
+      }
+      /* ===============================
+      OTP UI
+      ================================ */
+      #otpSection {
+      max-height: 65vh;
+      overflow-y: auto;
+      }
+      .otp-header i {
+      font-size: 42px;
+      color: #2563eb;
+      margin-bottom: 10px;
+      }
+      .otp-inputs {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 0;
+      }
+      .otp-inputs input {
+      width: 56px;
+      height: 56px;
+      text-align: center;
+      font-size: 22px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      outline: none;
+      }
+      .otp-inputs input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+      }
+      .otp-timer {
+      font-size: 14px;
+      color: #374151;
+      }
+      .otp-resend a {
+      color: #2563eb;
+      text-decoration: none;
+      }
+      .otp-resend a.disabled {
+      pointer-events: none;
+      color: #9ca3af;
+      }
+      .modal-content-login {
+        max-height: 85vh;
         overflow-y: auto;
-        z-index: 1999;
-        box-shadow: 4px 0 15px rgba(0,0,0,0.15);
-        transition: left 0.35s ease;
-        border-radius: 0 8px 8px 0;
-    }
+      }
 
-    /* Drawer Visible */
-    #lsNavMenu.show {
-        left: 0 !important;
-    }
+      #registerSection,
+      #otpSection {
+        padding-top: 10px;
+      }
 
-    /* NAV LINKS STYLE */
-    #lsNavMenu .nav-link {
-        font-size: 1.1rem;
-        padding: 14px 10px;
-        border-bottom: 1px solid #eee;
-        color: #002b7f !important;
-    }
-
-    /* CLOSE BUTTON INSIDE PANEL */
-    #mobileCloseBtn {
-        font-size: 28px;
-        color: #444;
-        cursor: pointer;
-        position: absolute;
-        right: 15px;
-        top: 12px;
-        z-index: 3000;
-        display: block !important; 
-    }
-
-    /* BACKDROP */
-    .mobile-nav-overlay {
-        position: fixed;
+      .register-header {
+        position: sticky;
         top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: rgba(0,0,0,0.4);
-        z-index: 1500;
-        display: none;
-    }
-    .mobile-nav-overlay.show {
-        display: block;
-    }
-}
+        background: #fff;
+        z-index: 5;
+        padding-bottom: 10px;
+      } 
 
-#mobileCloseBtn {
-  display: none;
-}
-
-
-.section-title {
-    font-weight: 700;
-    font-size: 32px;
-    color: #0d3a7b; /* your txt-blue */
-    text-align: center;
-    position: relative;
-    display: inline-block;
-    padding-bottom: 12px;
-}
-
-.section-title::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 4px;
-    border-radius: 50px;
-    background: linear-gradient(90deg, #0d3a7b, #3f7ddb);
-    box-shadow: 0 4px 10px rgba(13, 58, 123, 0.3);
-}
-
-
-</style>
-
+      /*public register*/
+    </style>
     <!-- header -->
   </head>
   <body>
@@ -1595,23 +1686,14 @@
         <div class="container d-flex justify-content-between align-items-center">
           <img src="assets/img/logo.png" class="ls-logo-left">
           <div class="text-center">
-          
-
-          <h1 class="landstack-hero">
-            <span>L</span><span>a</span><span>n</span><span>d</span>
-
-            <!-- Animated Chakra -->
-            <span class="chakra-wrapper"> 
+            <h1 class="landstack-hero">
+              <span>L</span><span>a</span><span>n</span><span>d</span>
+              <!-- Animated Chakra -->
+              <span class="chakra-wrapper"> 
               <img src="assets/img/spin.gif" class="ls-logo-left" alt="Chakra">
-            </span>
-
-            <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span>
-        </h1>  
- 
-
-
- 
-  
+              </span>
+              <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span>
+            </h1>
             <!-- <h1 class="ls-title">Land Stack – Viewer</h1> -->
             <p class="ls-subtitle mb-0">Unified Digital Land Registry System</p>
           </div>
@@ -1625,7 +1707,7 @@
           <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse navbar-collapse justify-content-center" id="lsNavMenu">
-             <span id="mobileCloseBtn">&times;</span> 
+            <span id="mobileCloseBtn">&times;</span> 
             <ul class="navbar-nav ls-menu">
               <li class="nav-item">
                 <a href="#home" class="nav-link active"><i class="bi bi-house-door-fill me-1"></i> Home</a>
@@ -1642,7 +1724,6 @@
               <li class="nav-item">
                 <a href="#faq" class="nav-link"><i class="bi bi-question-circle-fill me-1"></i> FAQ</a>
               </li>
-
               <li class="nav-item">
                 <a href="#" id="loginBtn" class="nav-link login-btn"><i class="bi bi-box-arrow-in-right me-1"></i> Login</a>
               </li>
@@ -1811,20 +1892,17 @@
         </div>
       </div>
     </section>
-
     <section id="faq" class="bg-light py-5 position-relative">
       <div class="container">
         <div class="text-center mb-5" data-aos="fade-up">
           <h2 class="fw-bold text-primary txt-blue section-title">Frequently Asked Questions</h2>
         </div>
-
         <div class="accordion" id="faqAccordion">
-
           <!-- FAQ 1 -->
           <div class="accordion-item" data-aos="fade-up">
             <h2 class="accordion-header">
               <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fq1">
-                What is Land Stack?
+              What is Land Stack?
               </button>
             </h2>
             <div id="fq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
@@ -1834,7 +1912,6 @@
               </div>
             </div>
           </div>
-
           <!-- FAQ 2 -->
           <!-- <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
             <h2 class="accordion-header">
@@ -1847,8 +1924,7 @@
                 You can search using District, Taluk, Village, Survey Number, and Patta Number on the Land Stack Viewer.
               </div>
             </div>
-          </div> -->
-
+            </div> -->
           <!-- FAQ 3 -->
           <!-- <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
             <h2 class="accordion-header">
@@ -1862,8 +1938,7 @@
                 verified survey data, ensuring high accuracy.
               </div>
             </div>
-          </div> -->
-
+            </div> -->
           <!-- FAQ 4 -->
           <!-- <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
             <h2 class="accordion-header">
@@ -1877,8 +1952,7 @@
                 and related reports.
               </div>
             </div>
-          </div> -->
-
+            </div> -->
           <!-- FAQ 5 -->
           <!-- <div class="accordion-item" data-aos="fade-up" data-aos-delay="400">
             <h2 class="accordion-header">
@@ -1892,8 +1966,7 @@
                 to protect user data.
               </div>
             </div>
-          </div> -->
-
+            </div> -->
           <!-- FAQ 6 -->
           <!-- <div class="accordion-item" data-aos="fade-up" data-aos-delay="500">
             <h2 class="accordion-header">
@@ -1906,13 +1979,10 @@
                 For support, email: <b>support@landstack.gov.in</b> or use the helpline number on the official website.
               </div>
             </div>
-          </div> -->
-
+            </div> -->
         </div>
       </div>
     </section>
-
-
     <footer class="footer-section py-5 text-white">
       <div class="container">
         <div class="row align-items-center mb-4">
@@ -2062,128 +2132,261 @@
     <!-- Login Modal -->
     <!-- Login Modal -->
     <div class="modal-login" id="loginModal">
-     <!--  <div class="modal-content-login">
-        <span class="close-login">&times;</span>
-        <h3 class="text-center mb-3">Login</h3>
-        <p class="text-center text-muted mb-4">Sign in to your account</p>
-        <form id="loginForm">
-          <div class="mb-3 input-group-lg position-relative">
-            <span class="input-icon"><i class="bi bi-person-fill"></i></span>
-            <input type="text" class="form-control form-control-lg ps-5" placeholder="Username" required>
-          </div>
-          <div class="mb-3 input-group-lg position-relative">
-            <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
-            <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required id="passwordInput">
-            <span class="eye-icon" id="togglePassword"><i class="bi bi-eye"></i></span>
-          </div>
-          <div class="mb-3 d-flex align-items-center gap-2 captcha-wrapper">
-            <input type="text" class="form-control" placeholder="Enter CAPTCHA" required>
-            <div class="captcha-box" id="captchaText"></div>
-            <i class="bi bi-arrow-clockwise refresh-captcha" title="Refresh CAPTCHA"></i>
-          </div>
-          <button type="submit" class="sbtbtn btn btn-primary w-100 btn-lg d-flex align-items-center justify-content-center gap-2 mb-3">
-          <i class="bi bi-box-arrow-in-right"></i> Login
-          </button>
-        </form>
-        <div class="text-center text-muted mb-3">or</div>
-        <button type="button" class="btn btn-outline-danger w-100 btn-lg d-flex align-items-center justify-content-center gap-2 google-btn">
-        <i class="bi bi-google"></i> Login with Google
-        </button>
-      </div> -->
-
       <div class="modal-content-login">
-
-    <!-- Close Button -->
-    <span class="close-login">&times;</span>
-
-    <!-- Tabs -->
-    <div class="login-tabs">
-    <button class="login-tab active" data-tab="officials">
-        <i class="bi bi-shield-lock me-2"></i> Officials Login
-    </button>
-
-    <button class="login-tab " data-tab="public">
-        <i class="bi bi-people-fill me-2"></i> Public Login
-    </button>
-</div>
-
-
-    <!-- ===========================
-         OFFICIALS LOGIN (YOUR ORIGINAL CODE)
-         =========================== -->
-    <div class="login-pane active" id="officialsLoginPane">
-
-        <h3 class="text-center mb-3">Login</h3>
-        <p class="text-center text-muted mb-4">Sign in to your account</p>
-
-        <form id="loginForm">
-            <div class="mb-3 input-group-lg position-relative">
+        <span class="close-login">&times;</span>
+        <!-- ================= LOGIN SECTION ================= -->
+        <div id="loginSection" class="modal-section active">
+          <!-- Tabs -->
+          <div class="login-tabs">
+            <button class="login-tab active" data-tab="officials">
+            <i class="bi bi-shield-lock me-2"></i> Officials Login
+            </button>
+            <button class="login-tab" data-tab="public">
+            <i class="bi bi-people-fill me-2"></i> Public Login
+            </button>
+          </div>
+          <!-- Officials Login -->
+          <div class="login-pane active" id="officialsLoginPane">
+            <h3 class="text-center mb-3">Login</h3>
+            <p class="text-center text-muted mb-4">Sign in to your account</p>
+            <form id="loginForm">
+              <div class="mb-3 input-group-lg position-relative">
                 <span class="input-icon"><i class="bi bi-person-fill"></i></span>
                 <input type="text" class="form-control form-control-lg ps-5" placeholder="Username" required>
-            </div>
-
-            <div class="mb-3 input-group-lg position-relative">
+              </div>
+              <div class="mb-3 input-group-lg position-relative">
                 <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
                 <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required id="passwordInput">
                 <span class="eye-icon" id="togglePassword"><i class="bi bi-eye"></i></span>
-            </div>
-
-            <div class="mb-3 d-flex align-items-center gap-2 captcha-wrapper">
+              </div>
+              <div class="mb-3 d-flex align-items-center gap-2 captcha-wrapper">
                 <input type="text" class="form-control" placeholder="Enter CAPTCHA" required>
                 <div class="captcha-box" id="captchaText">4N6HZ4</div>
                 <i class="bi bi-arrow-clockwise refresh-captcha" title="Refresh CAPTCHA"></i>
-            </div>
-
-            <button type="submit" class="sbtbtn btn btn-primary w-100 btn-lg d-flex align-items-center justify-content-center gap-2 mb-3">
-                <i class="bi bi-box-arrow-in-right"></i> Login
-            </button>
-        </form>
-
-        
-
-    </div>
-
-    <!-- ===========================
-         PUBLIC LOGIN (NEW DUPLICATED BLOCK)
-         =========================== -->
-    <div class="login-pane" id="publicLoginPane">
-
-        <h3 class="text-center mb-3">Public Login</h3>
-        <p class="text-center text-muted mb-4">Access land information services</p>
-
-        <form id="publicLoginForm">
-
-            <div class="mb-3 input-group-lg position-relative">
+              </div>
+              <button type="submit" class="sbtbtn btn btn-primary w-100 btn-lg d-flex align-items-center justify-content-center gap-2 mb-3">
+              <i class="bi bi-box-arrow-in-right"></i> Login
+              </button>
+            </form>
+          </div>
+          <!-- Public Login -->
+          <div class="login-pane" id="publicLoginPane">
+            <h3 class="text-center mb-3">Public Login</h3>
+            <p class="text-center text-muted mb-4">Access land information services</p>
+            <form id="publicLoginForm">
+              <div class="mb-3 input-group-lg position-relative">
                 <span class="input-icon"><i class="bi bi-envelope-fill"></i></span>
                 <input type="text" class="form-control form-control-lg ps-5" placeholder="Enter Email" required>
-            </div>
-
-            <div class="mb-3 input-group-lg position-relative">
-            <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
-            <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required="" id="signPassword">
-            <span class="eye-icon" id="toggleSignPassword"><i class="bi bi-eye"></i></span>
-          </div>
-
-           <!--  <button type="button" class="btn btn-primary w-100 btn-lg mb-3" id="getOtpBtn">
+              </div>
+              <div class="mb-3 input-group-lg position-relative">
+                <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" class="form-control form-control-lg ps-5" placeholder="Password" required="" id="signPassword">
+                <span class="eye-icon" id="toggleSignPassword"><i class="bi bi-eye"></i></span>
+              </div>
+              <!--  <button type="button" class="btn btn-primary w-100 btn-lg mb-3" id="getOtpBtn">
                 <i class="bi bi-chat-left-dots"></i> Get OTP
-            </button> -->
-
-            <button type="submit" class="sbtbtn btn btn-success w-100 btn-lg d-flex align-items-center justify-content-center gap-2">
-                <i class="bi bi-box-arrow-in-right"></i> Login
-            </button>
-        </form>
-
-        <div class="text-center text-muted mb-3">or</div>
-
-        <button type="button" class="btn btn-outline-danger w-100 btn-lg d-flex align-items-center justify-content-center gap-2 google-btn">
+                </button> -->
+              <button type="submit" class="sbtbtn btn btn-success w-100 btn-lg d-flex align-items-center justify-content-center gap-2">
+              <i class="bi bi-box-arrow-in-right"></i> Login
+              </button>
+            </form>
+            <div class="text-center text-muted mb-3">or</div>
+            <button type="button" class="btn btn-outline-danger w-100 btn-lg d-flex align-items-center justify-content-center gap-2 google-btn">
             <i class="bi bi-google"></i> Login with Google
-        </button>
-        
-    </div>
-
-</div>
-
-
+            </button>
+            <a href="#" id="showRegister" class="text-center d-block mt-3">
+            New user? Register here
+            </a>
+          </div>
+        </div>
+        <!-- ================= REGISTER SECTION ================= -->
+        <div id="registerSection" class="modal-section d-none">
+          <div class="register-header">
+            <i class="bi bi-person-plus-fill"></i>
+            <h3>Public Registration</h3>
+            <p class="text-muted">Create a new account</p>
+          </div>
+          <!-- 🔽 YOUR EXISTING FORM (UNCHANGED) -->
+          <form name="registerForm" id="registerForm" method="POST" autocomplete="off" novalidate="novalidate">
+            <div class="mb-2 col-lg-12">
+              <label class="form-label w-100"><span x-text="$t('registration.select_type')">Select Type</span><span class="error">*</span></label>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="user_type" id="individual" value="ind">
+                <label class="form-check-label" for="individual"><span x-text="$t('registration.individual')">Individual</span></label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="user_type" id="inst" value="ins">
+                <label class="form-check-label" for="inst"><span x-text="$t('registration.inst')">Inst</span></label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="user_type" id="ngo" value="ngo">
+                <label class="form-check-label" for="ngo"><span x-text="$t('registration.ngo')">NGO</span></label>
+              </div>
+            </div>
+            <div class="row">
+              <div class="mb-2 col-lg-4">
+                <select class="form-select" id="salutation" name="salutation">
+                  <option value="0" selected="selected" x-text="$t('registration.mr')">Mr.</option>
+                  <option value="1" x-text="$t('registration.ms')">Ms.</option>
+                  <option value="1" x-text="$t('registration.dr')">Dr.</option>
+                  <option value="1" x-text="$t('registration.er')">Er.</option>
+                </select>
+              </div>
+              <div class="mb-2 col-lg-8">
+                <input type="text" class="form-control removespecialchar" placeholder="Enter Name" id="name" name="name">
+              </div>
+            </div>
+            <div class="mb-2 col-lg-12">
+              <label for="dob" class="form-label">DOB<span class="error">*</span></label>
+              <input type="date" class="form-control" id="dob" name="dob" max="2015-01-01">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <label class="form-label w-100"><span x-text="$t('registration.relation_type')">Relation Type</span><span class="error">*</span></label>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="careof" id="so" value="so">
+                <label class="form-check-label" for="so"><span x-text="$t('registration.so')">S/O</span></label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="careof" id="do" value="do">
+                <label class="form-check-label" for="do"><span x-text="$t('registration.do')">D/O</span></label>
+              </div>
+            </div>
+            <div class="mb-2 col-lg-12">
+              <input type="text" class="form-control removespecialchar" placeholder="Father Name" id="father_name" name="father_name"> 
+            </div>
+            <div class="mb-2 col-lg-12">
+              <label class="form-label w-100"><span x-text="$t('registration.gender.name')">Gender</span><span class="error">*</span></label>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" id="male" value="male">
+                <label class="form-check-label" for="male"><span x-text="$t('registration.gender.male')">Male</span></label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+                <label class="form-check-label" for="female"><span x-text="$t('registration.gender.female')">Female</span></label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="gender" id="unisex" value="transgender">
+                <label class="form-check-label" for="unisex"><span x-text="$t('registration.gender.transgender')">Transgender</span></label>
+              </div>
+            </div>
+            <div class="mb-2 col-lg-12 institution_content d-none">
+              <input type="text" class="form-control removespecialchar" placeholder="Enter Institution" id="institution" name="institution"> 
+            </div>
+            <div class="col-lg-12 mb-2">
+              <label class="form-label w-100"><span x-text="$t('registration.country')">Country</span><span class="error">*</span></label>
+              <select class="form-select" name="country" id="countrylist">
+                <option value="" x-text="$t('registration.select')">Select</option>
+                <option value="India" x-text="$t('registration.india')">India</option>
+              </select>
+            </div>
+            <div class="col-lg-12 mb-2 state_section d-none">
+              <label class="form-label w-100"><span x-text="$t('registration.state')">State</span><span class="error">*</span></label>
+              <select class="form-select" name="state" id="statelist">
+                <option value="" x-text="$t('registration.select')">Select</option>
+                <option value="Tamil Nadu" x-text="$t('registration.tamilnadu')">Tamil Nadu</option>
+              </select>
+            </div>
+            <div class="col-lg-12 mb-2 district_section d-none">
+              <label class="form-label w-100"><span x-text="$t('registration.district')">District</span><span class="error">*</span></label>
+              <select class="form-select" name="district" id="districtlist">
+                <option value="" x-text="$t('registration.select')">Select</option>
+              </select>
+            </div>
+            <div class="mb-2 col-lg-12">
+              <input type="text" class="form-control removespecialchar" placeholder="Plot/Door No" id="plot_door_no" name="doorno">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <input type="text" class="form-control removespecialchar" placeholder="Building / Street" id="building_street" name="street">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <input type="text" class="form-control removespecialchar" placeholder="Address 1" id="address1" name="address1">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <input type="text" class="form-control removespecialchar" placeholder="Address 2" id="address2" name="address2">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <input type="text" class="form-control removespecialchar" placeholder="Area" id="area" name="area">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <input type="text" class="form-control removespecialchar" placeholder="Locality" id="locality" name="locality">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <label class="form-label w-100">Mobile Number <span class="error">*</span></label>
+              <input type="number" class="form-control validatemobile" aria-describedby="mobileno" placeholder="Enter Mobile Number" id="mobileno" name="mobileno">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <label class="form-label w-100">Email <span class="error">*</span></label>
+              <input type="email" class="form-control" aria-describedby="email" placeholder="Enter a valid email address" id="email" name="email">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <input type="email" class="form-control" aria-describedby="reentry_email" placeholder="Re enter email address" id="reentry_email" name="reentry_email">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <label class="form-label w-100">Password <span class="error">*</span></label>
+              <input type="password" class="form-control" aria-describedby="password" placeholder="Enter Password" id="password" name="password">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <input type="password" class="form-control" aria-describedby="password" placeholder="Re Enter Password" id="repassword" name="reenter_password">
+            </div>
+            <div class="mb-2 col-lg-12">
+              <!-- <label for="reset_captcha_register" class="form-label"> -->
+              <label class="form-label">
+              <span x-text="$t('registration.answer')">Answer is </span> (<span id="question">14 + 3</span>)?</label>
+              <a href="javascript:void(0)" value="reset" id="reset_captcha_register"><i class="fa fa-refresh" aria-hidden="true"></i></a>
+              <input type="number" id="ans" class="form-control">
+            </div>
+            <input type="hidden" name="case" value="register">
+            <input type="hidden" name="app_id" value="3">
+            <input type="hidden" name="public_id" value="1">
+            <input type="hidden" id="otp_validated_using" name="otp_validated_using" value="">
+            <div class="col-lg-12">
+              <button class="btn-primary btn custom-btn" id="register_btn"><span x-text="$t('registration.register')">Register</span></button>  
+            </div>
+          </form>
+          <div class="text-center mt-3">
+            <a href="#" id="backToLogin">
+            <i class="bi bi-arrow-left"></i> Back to Login
+            </a>
+          </div>
+        </div>
+        <!-- ===============================
+          OTP VERIFICATION SECTION
+          ================================ -->
+        <div id="otpSection" class="d-none">
+          <div class="otp-header text-center">
+            <i class="bi bi-shield-lock-fill"></i>
+            <h3>OTP Verification</h3>
+            <p class="text-muted">
+              Enter the 4-digit OTP sent to your mobile number
+            </p>
+          </div>
+          <div class="otp-inputs">
+            <input type="text" maxlength="1" inputmode="numeric" />
+            <input type="text" maxlength="1" inputmode="numeric" />
+            <input type="text" maxlength="1" inputmode="numeric" />
+            <input type="text" maxlength="1" inputmode="numeric" />
+          </div>
+          <div class="otp-timer text-center">
+            <span id="otpTimer">02:00</span>
+          </div>
+          <button class="btn btn-primary w-100 mt-3" id="verifyOtpBtn">
+          Verify OTP
+          </button>
+          <div class="otp-resend text-center mt-3">
+            Didn’t receive OTP?
+            <a href="#" id="resendOtp" class="disabled">Resend</a>
+          </div>
+        </div>
+        <!-- ================= SUCCESS SECTION ================= -->
+        <div id="successSection" class="modal-section d-none text-center py-5">
+          <i class="bi bi-check-circle-fill text-success" style="font-size:52px;"></i>
+          <h4 class="mt-3">Registration Successful</h4>
+          <p class="text-muted">You can now login</p>
+          <button class="btn btn-primary mt-3" id="successBackLogin">
+          Back to Login
+          </button>
+        </div>
+      </div>
     </div>
     <!-- login -->
     <!-- sign up -->
@@ -2220,7 +2423,7 @@
             <input type="text" class="form-control" placeholder="Enter CAPTCHA" required>
             <div class="captcha-box" id="signCaptchaText"></div>
             <i class="bi bi-arrow-clockwise refresh-captcha" id="refreshSignCaptcha" title="Refresh CAPTCHA"></i>
-          </div> -->
+            </div> -->
           <!-- Submit Button -->
           <button type="submit" class="btn btn-primary w-100 btn-lg d-flex align-items-center justify-content-center gap-2">
           <i class="bi bi-person-plus-fill"></i> Sign Up
@@ -2535,60 +2738,242 @@
     </script>
     <!-- tab switching -->
     <script>
-document.querySelectorAll('.login-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
+      document.querySelectorAll('.login-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+      
+              // Remove active class from all tabs
+              document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+      
+              // Activate clicked tab
+              tab.classList.add('active');
+      
+              // Hide all panes
+              document.querySelectorAll('.login-pane').forEach(pane => pane.classList.remove('active'));
+      
+              // Show selected pane
+              const target = tab.getAttribute('data-tab');
+              document.querySelector(`#${target}LoginPane`).classList.add('active');
+          });
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+          const navMenu = document.getElementById("lsNavMenu");
+          const closeBtn = document.getElementById("mobileCloseBtn");
+      
+          // Create overlay dynamically
+          const overlay = document.createElement("div");
+          overlay.className = "mobile-nav-overlay";
+          document.body.appendChild(overlay);
+      
+          // When navbar opens (Bootstrap toggles .show)
+          document.querySelector(".navbar-toggler")
+              .addEventListener("click", function () {
+                  setTimeout(() => {
+                      if (navMenu.classList.contains("show")) {
+                          overlay.classList.add("show");
+                      } else {
+                          overlay.classList.remove("show");
+                      }
+                  }, 10);
+              });
+      
+          // Close when clicking the X icon
+          closeBtn.addEventListener("click", function () {
+              navMenu.classList.remove("show");
+              overlay.classList.remove("show");
+          });
+      
+          // Close when clicking overlay
+          overlay.addEventListener("click", function () {
+              navMenu.classList.remove("show");
+              overlay.classList.remove("show");
+          });
+      });
+    </script>
+    <!-- public register -->
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
 
-        // Remove active class from all tabs
-        document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+  /* ===============================
+     ELEMENTS
+  =============================== */
+  const modal = document.querySelector(".modal-content-login");
 
-        // Activate clicked tab
-        tab.classList.add('active');
+  const loginSection    = document.getElementById("loginSection");
+  const registerSection = document.getElementById("registerSection");
+  const otpSection      = document.getElementById("otpSection");
+  const successSection  = document.getElementById("successSection");
 
-        // Hide all panes
-        document.querySelectorAll('.login-pane').forEach(pane => pane.classList.remove('active'));
+  const showRegisterBtn = document.getElementById("showRegister");
+  const backToLoginBtn  = document.getElementById("backToLogin");
+  const successBackBtn  = document.getElementById("successBackLogin");
 
-        // Show selected pane
-        const target = tab.getAttribute('data-tab');
-        document.querySelector(`#${target}LoginPane`).classList.add('active');
+  const registerForm    = document.getElementById("registerForm");
+
+  const otpInputs       = document.querySelectorAll(".otp-inputs input");
+  const verifyOtpBtn    = document.getElementById("verifyOtpBtn");
+  const resendOtpBtn    = document.getElementById("resendOtp");
+  const otpTimer        = document.getElementById("otpTimer");
+
+  let otpInterval = null;
+  let remainingSeconds = 120;
+
+  /* ===============================
+     HELPERS
+  =============================== */
+  function hideAll() {
+    loginSection.classList.add("d-none");
+    registerSection.classList.add("d-none");
+    otpSection.classList.add("d-none");
+    successSection.classList.add("d-none");
+  }
+
+  // function scrollToTop() {
+  //   if (modal) modal.scrollTo({ top: 0, behavior: "instant" });
+  // }
+
+  function scrollToTop() {
+  const activeScrollable =
+    document.querySelector(
+      "#registerSection:not(.d-none), #otpSection:not(.d-none), #loginSection:not(.d-none)"
+    );
+
+  if (activeScrollable) {
+    activeScrollable.scrollTo({
+      top: 0,
+      behavior: "instant"
     });
+  }
+}
+   
+
+  /* ===============================
+     VIEW SWITCHERS
+  =============================== */
+  function showLogin() {
+    hideAll();
+    loginSection.classList.remove("d-none");
+    scrollToTop();
+  }
+
+  function showRegister() {
+    hideAll();
+    registerSection.classList.remove("d-none");
+    scrollToTop();
+  }
+
+  function showOtp() {
+    hideAll();
+    otpSection.classList.remove("d-none");
+    resetOtp();
+    startOtpTimer();
+    scrollToTop();
+    otpInputs[0].focus();
+  }
+
+  function showSuccess() {
+    hideAll();
+    successSection.classList.remove("d-none");
+    scrollToTop();
+  }
+
+  /* ===============================
+     EVENTS
+  =============================== */
+  showRegisterBtn?.addEventListener("click", e => {
+    e.preventDefault();
+    showRegister();
+  });
+
+  backToLoginBtn?.addEventListener("click", e => {
+    e.preventDefault();
+    showLogin();
+  });
+
+  successBackBtn?.addEventListener("click", () => {
+    showLogin();
+  });
+
+  registerForm?.addEventListener("submit", e => {
+    e.preventDefault();
+    // API SUCCESS → OTP
+    showOtp();
+  });
+
+  verifyOtpBtn?.addEventListener("click", () => {
+    const otp = Array.from(otpInputs).map(i => i.value).join("");
+    if (otp.length !== 4) {
+      alert("Please enter valid OTP");
+      return;
+    }
+    clearInterval(otpInterval);
+    showSuccess();
+  });
+
+  /* ===============================
+     OTP INPUT AUTO MOVE
+  =============================== */
+  otpInputs.forEach((input, index) => {
+
+    input.addEventListener("input", () => {
+      input.value = input.value.replace(/\D/g, "");
+      if (input.value && index < otpInputs.length - 1) {
+        otpInputs[index + 1].focus();
+      }
+    });
+
+    input.addEventListener("keydown", e => {
+      if (e.key === "Backspace" && !input.value && index > 0) {
+        otpInputs[index - 1].focus();
+      }
+    });
+
+  });
+
+  /* ===============================
+     OTP TIMER & RESEND
+  =============================== */
+  function startOtpTimer() {
+    clearInterval(otpInterval);
+    remainingSeconds = 120;
+    resendOtpBtn.classList.add("disabled");
+
+    otpInterval = setInterval(() => {
+      remainingSeconds--;
+
+      const min = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+      const sec = String(remainingSeconds % 60).padStart(2, "0");
+      otpTimer.textContent = `${min}:${sec}`;
+
+      if (remainingSeconds <= 0) {
+        clearInterval(otpInterval);
+        otpTimer.textContent = "00:00";
+        resendOtpBtn.classList.remove("disabled");
+      }
+    }, 1000);
+  }
+
+  function resetOtp() {
+    otpInputs.forEach(i => i.value = "");
+    otpTimer.textContent = "02:00";
+    resendOtpBtn.classList.add("disabled");
+  }
+
+  resendOtpBtn?.addEventListener("click", e => {
+    e.preventDefault();
+    if (resendOtpBtn.classList.contains("disabled")) return;
+
+    // 🔥 API CALL FOR RESEND OTP HERE
+    resetOtp();
+    startOtpTimer();
+    otpInputs[0].focus();
+    alert("OTP sent successfully");
+  });
+
 });
 </script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const navMenu = document.getElementById("lsNavMenu");
-    const closeBtn = document.getElementById("mobileCloseBtn");
 
-    // Create overlay dynamically
-    const overlay = document.createElement("div");
-    overlay.className = "mobile-nav-overlay";
-    document.body.appendChild(overlay);
-
-    // When navbar opens (Bootstrap toggles .show)
-    document.querySelector(".navbar-toggler")
-        .addEventListener("click", function () {
-            setTimeout(() => {
-                if (navMenu.classList.contains("show")) {
-                    overlay.classList.add("show");
-                } else {
-                    overlay.classList.remove("show");
-                }
-            }, 10);
-        });
-
-    // Close when clicking the X icon
-    closeBtn.addEventListener("click", function () {
-        navMenu.classList.remove("show");
-        overlay.classList.remove("show");
-    });
-
-    // Close when clicking overlay
-    overlay.addEventListener("click", function () {
-        navMenu.classList.remove("show");
-        overlay.classList.remove("show");
-    });
-});
-</script>
-
-
+    <!-- publix register -->
   </body>
 </html>
