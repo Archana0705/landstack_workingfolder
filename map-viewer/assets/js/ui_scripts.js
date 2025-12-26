@@ -3259,3 +3259,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 // generic passbook
+
+document.querySelectorAll(".pb-option-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const checkbox = card.querySelector("input[type='checkbox']");
+    checkbox.checked = !checkbox.checked;
+    card.classList.toggle("active", checkbox.checked);
+  });
+});
+
