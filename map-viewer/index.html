@@ -502,8 +502,9 @@
             </button>
 
             <button id="createPassBook" class="btn btn-outline-primary my-1 mx-2 py-0">
-                <i class="fa-solid fa-file-pdf me-1"></i> Create Passbook
-            </button>   
+              <i class="fa-solid fa-file-pdf me-1"></i> Create Passbook
+            </button> 
+
             <br/>
              <!-- Add Property -->
             
@@ -1842,6 +1843,85 @@
 </div>
 
 
+<!-- generic passbook -->
+            <!-- ===============================
+ PASSBOOK SLIDE MODAL
+================================ -->
+<div class="cpb-overlay" id="cpbOverlay" aria-hidden="true">
+  <div class="cpb-sheet">
+
+    <!-- HEADER -->
+    <div class="cpb-header">
+      <div class="cpb-icon">
+        <i class="fa-solid fa-bookmark"></i>
+      </div>
+
+      <div>
+        <h4 id="cpbTitle">பேரையூர்</h4>
+        <div class="cpb-coords">9.867367, 77.743007</div>
+      </div>
+
+      <button class="cpb-close" id="cpbClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="cpb-body">
+
+      <!-- LAND DETAILS BLOCK (YOUR CONTENT – UNCHANGED) -->
+      <div class="cpb-info-box">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <h6 class="mb-0">
+            <i class="fa-solid fa-map-location-dot me-1"></i>
+            Land Details
+          </h6>
+          <i class="fa fa-eye" title="View Land"></i>
+        </div>
+
+        <div class="survey-card">
+          <div class="survey-row survey-row-top">
+            <div class="field-box">
+              <div class="field-label">DISTRICT</div>
+              <div class="field-value-en">Madurai</div>
+              <div class="field-value-ta">மதுரை</div>
+            </div>
+
+            <div class="field-box">
+              <div class="field-label">TALUK</div>
+              <div class="field-value-en">Peraiyur</div>
+              <div class="field-value-ta">பேரையூர்</div>
+            </div>
+          </div>
+
+          <div class="survey-row">
+            <div class="town-box">
+              <span class="field-label">Village:</span>
+              <span class="town-value">Thadaiyampatti</span>
+              <span class="field-value-ta">10 தாடையம்பட்டி</span>
+            </div>
+          </div>
+
+          <div class="survey-row survey-row-bottom">
+            <div class="bottom-item">
+              <span class="bottom-label">Survey No:</span>
+              <span class="bottom-value strong">199</span>
+            </div>
+
+            <div class="bottom-item">
+              <span class="bottom-label">Sub Division:</span>
+              <span class="bottom-value strong">5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+            <!-- generic passbook -->
+   
 
     <script src="vendor/jquery/jquery-3.7.1.min.js"></script>
     <script src="vendor/jquery/bootstrap.bundle.min.js"></script>

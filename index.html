@@ -1657,6 +1657,20 @@
         z-index: 5;
         padding-bottom: 10px;
       } 
+      .institution_content {
+  transition: all 0.3s ease;
+}
+
+.institution_content.d-none {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.institution_content:not(.d-none) {
+  opacity: 1;
+  max-height: 80px;
+}
 
       /*public register*/
     </style>
@@ -2269,6 +2283,18 @@
                 <label class="form-check-label" for="unisex"><span x-text="$t('registration.gender.transgender')">Transgender</span></label>
               </div>
             </div>
+
+            <div class="mb-2 col-lg-12 institution_content d-none">
+              <input
+                type="text"
+                class="form-control removespecialchar"
+                placeholder="Enter Institution"
+                id="institution"
+                name="institution"
+              >
+            </div>  
+
+
             <div class="mb-2 col-lg-12 institution_content d-none">
               <input type="text" class="form-control removespecialchar" placeholder="Enter Institution" id="institution" name="institution"> 
             </div>
@@ -2973,6 +2999,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const institutionBox = document.querySelector(".institution_content");
+  const userTypeRadios = document.querySelectorAll("input[name='user_type']");
+
+  function toggleInstitution() {
+    const selected = document.querySelector("input[name='user_type']:checked")?.value;
+
+    if (selected === "ins" || selected === "ngo") {
+      institutionBox.classList.remove("d-none");
+    } else {
+      institutionBox.classList.add("d-none");
+      document.getElementById("institution").value = ""; // reset value
+    }
+  }
+
+  userTypeRadios.forEach(radio => {
+    radio.addEventListener("change", toggleInstitution);
+  });
+
+});
+</script>
+
 
     <!-- publix register -->
   </body>

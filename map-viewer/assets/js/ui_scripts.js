@@ -3216,3 +3216,46 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+
+// generic passbook 
+document.addEventListener("DOMContentLoaded", () => {
+
+  const openBtn  = document.getElementById("createPassBook");
+  const overlay  = document.getElementById("cpbOverlay");
+  const closeBtn = document.getElementById("cpbClose");
+
+  function openPassbookModal() {
+    overlay.classList.add("is-active");
+    overlay.classList.remove("is-closing");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closePassbookModal() {
+    overlay.classList.add("is-closing");
+
+    setTimeout(() => {
+      overlay.classList.remove("is-active", "is-closing");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }, 400);
+  }
+
+  openBtn?.addEventListener("click", openPassbookModal);
+  closeBtn?.addEventListener("click", closePassbookModal);
+
+  /* Click outside to close */
+  overlay.addEventListener("click", e => {
+    if (e.target === overlay) closePassbookModal();
+  });
+
+  /* ESC key support */
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && overlay.classList.contains("is-active")) {
+      closePassbookModal();
+    }
+  });
+
+});
+// generic passbook
